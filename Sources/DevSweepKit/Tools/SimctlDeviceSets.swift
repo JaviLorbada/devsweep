@@ -38,7 +38,8 @@ struct SimctlDeviceSets: Sendable {
                     kilobytes: device.kilobytes,
                     lastUsedDay: device.lastUsedDay,
                     daysSinceUsed: device.daysSinceUsed(now: now),
-                    deviceSet: set)
+                    deviceSet: set,
+                    isAvailable: device.isAvailable ?? true)
             }
         }
         return simulators.sorted { a, b in
