@@ -23,6 +23,9 @@ struct SimulatorDetailsView: View {
                     .foregroundStyle(flagged ? AnyShapeStyle(.orange) : AnyShapeStyle(.muted))
             }
             InspectorSectionView("Runtime") { Text(self.simulator.runtime) }
+            if !self.simulator.isAvailable {
+                InspectorSectionView("What happens") { Text(self.simulator.deviceSet.whatHappensWithoutRuntime) }
+            }
             InspectorSectionView(self.simulator.usageHeading(staleDays: self.staleDays)) {
                 Text(self.simulator.usage)
             }

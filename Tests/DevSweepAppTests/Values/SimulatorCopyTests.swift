@@ -14,6 +14,22 @@ struct SimulatorCopyTests {
     }
 
     @Test
+    func `one whose runtime is gone says so first, and what removes it`() {
+        let gone = sampleSimulators[6]
+        #expect(gone.badge(staleDays: 90) == "runtime gone")
+        #expect(gone.badge(staleDays: 1000) == "runtime gone")
+        #expect(gone.status(staleDays: 90) == "runtime gone")
+        #expect(gone.accessibilityLabel(staleDays: 90) == "iPhone 17, 8 MB, runtime gone")
+        #expect(Simulator.DeviceSet.default.whatHappensWithoutRuntime == "Its runtime is gone, so it can't run. "
+            + "The Overview's Simulators item removes it, with xcrun simctl delete unavailable.")
+        // That item cleans only the default set, so Xcode's own say what does.
+        #expect(Simulator.DeviceSet.previews.whatHappensWithoutRuntime == "Its runtime is gone, so it can't run. "
+            + "DevSweep leaves it: xcrun simctl --set previews delete unavailable removes it.")
+        #expect(Simulator.DeviceSet.testing.whatHappensWithoutRuntime == "Its runtime is gone, so it can't run. "
+            + "DevSweep leaves it: xcrun simctl --set testing delete unavailable removes it.")
+    }
+
+    @Test
     func `a row names the runtime, and the set when Xcode made it on its own`() {
         #expect(sampleSimulators[0].detail == "iOS 27.1")
         #expect(sampleSimulators[3].detail == "iOS 27.1, for previews")
