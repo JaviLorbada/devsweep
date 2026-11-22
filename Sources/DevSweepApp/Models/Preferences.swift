@@ -140,6 +140,7 @@ final class Preferences {
         config.staleDays = self.staleDays
         config.includeAndroid = true
         config.listsKeptFolders = true
+        config.includeSimulators = true
         return config
     }
 }
