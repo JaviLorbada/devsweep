@@ -112,14 +112,12 @@ enum ExtrasScanner {
             return SimulatorRuntime(
                 id: id,
                 identifier: identifier,
-                platform: self.platform(of: identifier),
+                platform: RuntimeIdentifier(identifier).platform,
                 version: runtime.version ?? "?",
                 build: runtime.build ?? "?",
-                kilobytes: Int64(((runtime.sizeBytes ?? 0) / 1024 + 0.5).rounded(.down)),
-                lastUsedDay: runtime.lastUsedAt.flatMap { $0.isEmpty ? nil : String($0.prefix(10)) },
-                daysSinceUsed: runtime.lastUsedAt.flatMap { JavaScriptDate.parse($0) }.map {
-                    Int(((now.timeIntervalSince1970 * 1000 - $0) / 86_400_000).rounded(.down))
-                },
+                kilobytes: runtime.kilobytes,
+                lastUsedDay: runtime.lastUsedDay,
+                daysSinceUsed: runtime.daysSinceUsed(now: now),
                 simulatorCount: devices.count(for: identifier))
         }
         // A stable sort, like JavaScript's.
@@ -135,18 +133,8 @@ enum ExtrasScanner {
             return a.offset < b.offset
         }.map(\.element)
     }
-
-    /// "iOS" from "com.apple.CoreSimulator.SimRuntime.iOS-27-0".
-    static func platform(of identifier: String) -> String {
-        var rest = Substring(identifier)
-        if let marker = identifier.range(of: "SimRuntime.", options: .backwards) {
-            rest = identifier[marker.upperBound...]
-        }
-        return String(rest.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false).first ?? "")
-    }
 }
 
-/// The order of an object's keys in JSON text, which decoding it into a dictionary loses.
 enum JSONKeyOrder {
     static func topLevelKeys(_ data: Data) -> [String] {
         let bytes = [UInt8](data)
