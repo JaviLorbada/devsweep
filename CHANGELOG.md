@@ -12,6 +12,11 @@ shows and the update window leaves out.
   right after DevSweep opens, as at login, instead of opening its window.
 - Automatic checks look every six hours instead of once a day, so an
   update's dot shows soon after its release.
+- A Simulators screen, under Xcode in the sidebar, lists every simulator
+  with its runtime, state, size and last use, and flags the ones unused for
+  as long as Settings says, as it flags runtimes. The ones Xcode makes for
+  SwiftUI previews and for running tests in parallel are listed apart. It
+  only lists them: nothing is erased or deleted.
 
 ### Before and after
 
