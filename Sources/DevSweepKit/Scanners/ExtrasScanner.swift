@@ -1,13 +1,17 @@
 import Foundation
 
 /// Installed Xcodes, simulator runtimes and, when the config asks, git
-/// worktrees. Listed, never deleted by a scan.
+/// worktrees and every simulator. Listed, never deleted by a scan.
 enum ExtrasScanner {
     static func scan(in context: ScanContext) async -> Extras {
-        await Extras(
+        let now = context.clock.now()
+        let deviceSets = context.config.includeSimulators
+            ? await SimctlDeviceSets(simctl: context.tools.simctl) : SimctlDeviceSets()
+        return await Extras(
             xcodes: self.xcodes(in: context),
-            runtimes: self.runtimes(in: context),
-            worktrees: context.config.includeWorktrees ? WorktreeScanner.scan(in: context) : [])
+            runtimes: self.runtimes(in: context, now: now, devices: deviceSets.lists[.default]),
+            worktrees: context.config.includeWorktrees ? WorktreeScanner.scan(in: context) : [],
+            simulators: deviceSets.simulators(now: now))
     }
 
     // MARK: Xcodes
@@ -42,11 +46,9 @@ enum ExtrasScanner {
 
     // MARK: Runtimes
 
-    static func runtimes(in context: ScanContext) async -> [SimulatorRuntime] {
-        await self.runtimes(in: context, now: context.clock.now())
-    }
-
-    static func runtimes(in context: ScanContext, now: Date) async -> [SimulatorRuntime] {
+    /// - Parameter devices: simctl's device list, when the scan already read
+    ///   it; otherwise read once there are runtimes, as the script reads it.
+    static func runtimes(in context: ScanContext, now: Date, devices: SimctlDeviceList?) async -> [SimulatorRuntime] {
         let simctl = context.tools.simctl
         guard simctl.isAvailable, let runtimesData = await simctl.runtimesJSON(),
               !runtimesData.isEmpty
@@ -54,7 +56,11 @@ enum ExtrasScanner {
             return []
         }
         let list = SimctlRuntimeList(runtimesData)
-        let devices = await SimctlDeviceList(simctl.devicesJSON() ?? Data())
+        let devices = if let devices {
+            devices
+        } else {
+            await SimctlDeviceList(simctl.devicesJSON(in: .default) ?? Data())
+        }
         let downloads = self.downloads(list)
         return self.runtimes(list, devices: devices, now: now).map { runtime in
             guard let folder = downloads[runtime.id] else {
