@@ -10,6 +10,9 @@ shows and the update window leaves out.
 
 - The Simulators screen asks before deleting the simulator you pick.
   The simulator and its apps and data go for good, skipping the Trash.
+- With Increase Contrast on, the Overview's charts draw stronger: the
+  ring's segments sit further apart, faded ones keep more of their color,
+  and each block gets a darker outline.
 
 ## 0.9.0
 
