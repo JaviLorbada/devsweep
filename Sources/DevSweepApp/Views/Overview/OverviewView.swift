@@ -30,12 +30,13 @@ struct OverviewContentView: View {
     @Environment(ScanModel.self) private var scan
 
     var body: some View {
+        let contrast = ChartContrast()
         VStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
                 Group {
                     switch self.window.chartStyle {
-                    case .ring: RingChartView()
-                    case .blocks: BlocksChartView()
+                    case .ring: RingChartView(contrast: contrast)
+                    case .blocks: BlocksChartView(contrast: contrast)
                     }
                 }
                 .padding(.horizontal, 20)
@@ -49,7 +50,7 @@ struct OverviewContentView: View {
                     .padding(.horizontal, 4)
             }
 
-            ItemsCardView()
+            ItemsCardView(contrast: contrast)
 
             if !self.scan.warnings.isEmpty {
                 WarningsNoteView(warnings: self.scan.warnings)
