@@ -31,6 +31,7 @@ final class AppCoordinator {
     let keptFolders: KeptFoldersViewModel
     let xcodes: XcodesViewModel
     let runtimes: RuntimesViewModel
+    let simulators: SimulatorsViewModel
     let worktrees: WorktreesViewModel
     let android: AndroidViewModel
     let menuBar: MenuBarViewModel
@@ -122,6 +123,7 @@ final class AppCoordinator {
         self.keptFolders = KeptFoldersViewModel(scan: scan, marks: marks)
         self.xcodes = XcodesViewModel(scan: scan)
         self.runtimes = RuntimesViewModel(scan: scan, preferences: preferences)
+        self.simulators = SimulatorsViewModel(scan: scan, preferences: preferences)
         self.worktrees = WorktreesViewModel(scan: scan)
         self.android = AndroidViewModel(window: window, scan: scan, preferences: preferences)
         let activator = activator ?? ApplicationActivator()
@@ -266,6 +268,7 @@ extension View {
             .environment(app.keptFolders)
             .environment(app.xcodes)
             .environment(app.runtimes)
+            .environment(app.simulators)
             .environment(app.worktrees)
             .environment(app.android)
             .environment(app.menuBar)
