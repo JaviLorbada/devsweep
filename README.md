@@ -294,6 +294,7 @@ flowchart TB
     KeptVM[KeptFoldersViewModel]
     XcodesVM[XcodesViewModel]
     RuntimesVM[RuntimesViewModel]
+    SimulatorsVM[SimulatorsViewModel]
     WorktreesVM[WorktreesViewModel]
     AndroidVM[AndroidViewModel]
     MenuBarVM[MenuBarViewModel]

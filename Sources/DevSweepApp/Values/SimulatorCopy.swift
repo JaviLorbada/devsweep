@@ -1,0 +1,85 @@
+import DevSweepKit
+
+/// The words the Simulators screen uses for each simulator.
+extension Simulator {
+    /// "98 days unused", for a simulator flagged after `staleDays`; nil for
+    /// one that isn't.
+    func badge(staleDays: Int) -> String? {
+        guard self.flagReason(staleDays: staleDays) != nil, let days = self.daysSinceUsed else {
+            return nil
+        }
+        return days == 1 ? "1 day unused" : "\(days) days unused"
+    }
+
+    /// "iOS 27.1", and "iOS 27.1, for previews" for one Xcode made on its own.
+    var detail: String {
+        switch self.deviceSet {
+        case .default: self.runtime
+        case .previews: "\(self.runtime), for previews"
+        case .testing: "\(self.runtime), for tests"
+        }
+    }
+
+    /// When it was last used.
+    var usage: String {
+        guard let day = self.lastUsedDay else {
+            return "Never used."
+        }
+        switch self.daysSinceUsed {
+        case let days? where days == 1: return "Last used on \(day), 1 day ago."
+        case let days? where days > 1: return "Last used on \(day), \(days) days ago."
+        default: return "Last used on \(day)."
+        }
+    }
+
+    /// "used 2026-07-08", or "never used".
+    var lastUse: String {
+        self.lastUsedDay.map { "used \($0)" } ?? "never used"
+    }
+
+    /// What VoiceOver reads for its row: its name, its size and its badge.
+    func accessibilityLabel(staleDays: Int) -> String {
+        let named = "\(self.name), \(SizeText.of(kilobytes: self.kilobytes))"
+        return self.badge(staleDays: staleDays).map { "\(named), \($0)" } ?? named
+    }
+
+    /// The inspector's heading over the last use: why it's flagged, when it is.
+    func usageHeading(staleDays: Int) -> String {
+        self.flagReason(staleDays: staleDays) == nil ? "Usage" : "Why it is flagged"
+    }
+
+    /// "looks unused" for a flagged one, otherwise simctl's state in words:
+    /// "booted", "shut down".
+    func status(staleDays: Int) -> String {
+        if self.flagReason(staleDays: staleDays) != nil {
+            return "looks unused"
+        }
+        return self.state == "Shutdown" ? "shut down" : self.state.lowercased()
+    }
+
+    /// What its size is.
+    var sizeExplanation: String {
+        "Its data, as simctl measures it: the apps installed on it and what they keep."
+    }
+}
+
+/// The words the Simulators inspector uses for each device set.
+extension Simulator.DeviceSet {
+    /// What the inspector calls a simulator in this set.
+    var kind: String {
+        switch self {
+        case .default: "Simulator"
+        case .previews: "Previews simulator"
+        case .testing: "Test clone"
+        }
+    }
+
+    /// Where a simulator in this set comes from.
+    var origin: String {
+        switch self {
+        case .default: "One of the simulators Xcode and Simulator show."
+        case .previews: "Xcode made it to show SwiftUI previews, and makes another when a preview needs one."
+        case .testing: "Xcode cloned it to run tests in parallel, and clones another when tests need one."
+        }
+    }
+}
