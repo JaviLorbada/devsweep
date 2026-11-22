@@ -5,8 +5,22 @@ import Foundation
 struct SimctlDeviceSets: Sendable {
     let lists: [Simulator.DeviceSet: SimctlDeviceList]
 
-    init(_ lists: [Simulator.DeviceSet: SimctlDeviceList]) {
+    init(_ lists: [Simulator.DeviceSet: SimctlDeviceList] = [:]) {
         self.lists = lists
+    }
+
+    /// Each set's list, read once: the runtimes count their simulators in
+    /// the default set's. None when simctl isn't there.
+    init(simctl: any SimctlClient) async {
+        guard simctl.isAvailable else {
+            self.init()
+            return
+        }
+        var lists: [Simulator.DeviceSet: SimctlDeviceList] = [:]
+        for set in Simulator.DeviceSet.allCases {
+            lists[set] = await SimctlDeviceList(simctl.devicesJSON(in: set) ?? Data())
+        }
+        self.init(lists)
     }
 
     /// Every simulator with a UDID, the largest first.
