@@ -230,7 +230,7 @@ struct ToolOutputParsingTests {
         ("plain", "plain"),
     ])
     func `platforms come from the runtime identifier`(identifier: String, platform: String) {
-        #expect(ExtrasScanner.platform(of: identifier) == platform)
+        #expect(RuntimeIdentifier(identifier).platform == platform)
     }
 
     @Test
