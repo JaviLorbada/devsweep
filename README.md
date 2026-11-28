@@ -166,9 +166,9 @@ Scripts/install-cli.sh         # links devsweep into ~/.local/bin
   you close the window, so it can scan once a day. Turn off Show in Dock
   and, once its windows close, DevSweep is in the menu bar only; the
   item's panel has About, Check for Updates…, Settings… and Quit. When the
-  daily check finds an update, an orange dot sits in the item's ring until
-  you look at it, and the same dot leads Update Available… at the top of
-  the panel. When updates download on their own, the row reads Install
+  automatic check finds an update, an orange dot sits in the item's ring
+  until you look at it, and the same dot leads Update Available… at the top
+  of the panel; no update window opens on its own. When updates download on their own, the row reads Install
   Update and Relaunch once the download is done. Turn on Open at login and
   it starts when you log in, waiting in the menu bar without its window, so
   the daily scan carries on after a restart.

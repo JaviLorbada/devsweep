@@ -8,6 +8,9 @@ shows and the update window leaves out.
 
 ## Unreleased
 
+- An update the automatic check finds waits as the menu bar item's dot even
+  right after DevSweep opens, as at login, instead of opening its window.
+
 ## 0.8.1
 
 A build folder kept because it holds a git repository no longer hides in
