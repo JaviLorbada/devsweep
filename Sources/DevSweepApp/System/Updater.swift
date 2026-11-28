@@ -8,13 +8,13 @@ protocol AppUpdating: AnyObject {
     /// Whether a check can start now: not while one is already looking or
     /// downloading in the background.
     var canCheckForUpdates: Bool { get }
-    /// Whether it looks once a day on its own. Off until the person says
+    /// Whether it looks every six hours on its own. Off until the person says
     /// otherwise, in Settings or when Sparkle asks on the second launch.
     var checksAutomatically: Bool { get set }
     /// Whether an update it finds is downloaded and installed without
     /// asking, the next time the app quits.
     var downloadsAutomatically: Bool { get set }
-    /// An update the daily check found that waits for the person: from
+    /// An update the automatic check found that waits for the person: from
     /// when it is found until they look at it, or once downloaded, until it
     /// installs. Nil while none waits.
     var waitingUpdate: WaitingUpdate? { get }

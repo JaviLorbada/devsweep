@@ -5,7 +5,7 @@ import Foundation
 /// nothing: what screenshots and debug runs use, so they show the released
 /// app's menus and Settings without asking the network. With
 /// `DEVSWEEP_UPDATE=available` or `ready`, an update waits from launch, as
-/// after the daily check found or downloaded one: the menu bar item's dot
+/// after the automatic check found or downloaded one: the menu bar item's dot
 /// and its panel's row, which here does nothing.
 @MainActor
 final class StandInUpdater: AppUpdating {

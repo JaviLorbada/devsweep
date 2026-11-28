@@ -10,6 +10,8 @@ shows and the update window leaves out.
 
 - An update the automatic check finds waits as the menu bar item's dot even
   right after DevSweep opens, as at login, instead of opening its window.
+- Automatic checks look every six hours instead of once a day, so an
+  update's dot shows soon after its release.
 
 ## 0.8.1
 
