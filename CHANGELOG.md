@@ -13,6 +13,13 @@ shows and the update window leaves out.
 - Automatic checks look every six hours instead of once a day, so an
   update's dot shows soon after its release.
 
+### Before and after
+
+| | Before | After |
+|---|:---:|:---:|
+| An update found right after DevSweep opens | <img width="400" alt="Before: Sparkle's window, opened on its own: DevSweep 0.8.1 is now available, you have 0.8.0" src="https://github.com/user-attachments/assets/65462b0e-e772-4d06-9d0a-6c38538db197" /> | <img width="396" alt="The menu bar item with an update waiting, in dark and light menu bars: an orange dot in the middle of the ring" src="https://github.com/user-attachments/assets/5930f9fc-ee40-4994-bba6-da7e6dad3181" /> |
+| Settings, General | <img width="300" alt="Before: Settings' General tab says DevSweep checks for updates once a day" src="https://github.com/user-attachments/assets/cd4445ea-0e90-42a4-8d16-fa15a69006ce" /> | <img width="300" alt="After: Settings' General tab says DevSweep checks for updates every six hours" src="https://github.com/user-attachments/assets/fab2fbb9-478d-43cf-afae-d2d40fb04a69" /> |
+
 ## 0.8.1
 
 A build folder kept because it holds a git repository no longer hides in
