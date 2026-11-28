@@ -21,9 +21,9 @@ protocol AppUpdating: AnyObject {
     /// Called when any of the four above changes, here or in Sparkle's own
     /// windows.
     var onChange: (@MainActor () -> Void)? { get set }
-    /// Asked when a scheduled check finds an update that Sparkle would show
-    /// behind other windows: whether it can wait as a gentle reminder
-    /// instead. When this says no, or isn't set, Sparkle shows it.
+    /// Asked when a scheduled check finds an update: whether it can wait as a
+    /// gentle reminder instead of in Sparkle's window. When this says no, or
+    /// isn't set, Sparkle shows it.
     var canRemindGently: (@MainActor () -> Bool)? { get set }
     /// Looks now, and shows what it finds in Sparkle's windows.
     func checkForUpdates()
@@ -126,9 +126,10 @@ final class SparkleUpdater: NSObject, AppUpdating {
 
 /// Sparkle's gentle reminders, for an app that is often in the menu bar
 /// alone: an update a scheduled check finds waits as the menu bar item's
-/// dot, rather than in a window behind the app in front, until the person
-/// looks at it. Sparkle still shows it when it would come to the front, and
-/// whenever there is no menu bar item to remind from.
+/// dot until the person looks at it, rather than in a window. That holds
+/// even when Sparkle would bring the window to the front, as it does just
+/// after the app opens, since the app may have opened at login, out of
+/// sight. Sparkle shows it whenever there is no menu bar item to remind from.
 /// Sparkle's standard user driver, which calls these, is on the main actor.
 extension SparkleUpdater: @MainActor SPUStandardUserDriverDelegate {
     var supportsGentleScheduledUpdateReminders: Bool {
@@ -137,9 +138,9 @@ extension SparkleUpdater: @MainActor SPUStandardUserDriverDelegate {
 
     func standardUserDriverShouldHandleShowingScheduledUpdate(
         _ update: SUAppcastItem,
-        andInImmediateFocus immediateFocus: Bool) -> Bool
+        andInImmediateFocus _: Bool) -> Bool
     {
-        immediateFocus || self.canRemindGently?() != true
+        self.canRemindGently?() != true
     }
 
     func standardUserDriverWillHandleShowingUpdate(
