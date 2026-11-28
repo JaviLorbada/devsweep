@@ -13,12 +13,12 @@ final class UpdatesModel: UpdateChecking {
     let isAvailable: Bool
     /// Whether Check for Updates… can start a check now.
     private(set) var canCheck = false
-    /// Whether it looks once a day on its own.
+    /// Whether it looks every six hours on its own.
     private(set) var checksAutomatically = false
     /// Whether an update it finds installs without asking. Never without
     /// the automatic checks, which find it.
     private(set) var downloadsAutomatically = false
-    /// An update the daily check found that waits for the person: the menu
+    /// An update the automatic check found that waits for the person: the menu
     /// bar item shows a dot, and its panel a row that brings it up or, once
     /// it is downloaded, installs it.
     private(set) var waitingUpdate: WaitingUpdate?
@@ -58,13 +58,13 @@ final class UpdatesModel: UpdateChecking {
         self.updater?.installUpdate()
     }
 
-    /// Turns the daily check on or off, as the person chose in Settings.
+    /// Turns the automatic check on or off, as the person chose in Settings.
     func setChecksAutomatically(_ checks: Bool) {
         self.updater?.checksAutomatically = checks
         self.refresh()
     }
 
-    /// Turns installing what the daily check finds on or off.
+    /// Turns installing what the automatic check finds on or off.
     func setDownloadsAutomatically(_ downloads: Bool) {
         self.updater?.downloadsAutomatically = downloads
         self.refresh()

@@ -1,4 +1,4 @@
-/// An update the daily check found, waiting for the person: the menu bar
+/// An update the automatic check found, waiting for the person: the menu bar
 /// item's dot, and a row at the top of its panel. Debug runs name it with
 /// `DEVSWEEP_UPDATE=available` or `ready`.
 enum WaitingUpdate: String {

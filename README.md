@@ -128,8 +128,8 @@ anything else you download. Move DevSweep to Applications, and `devsweep`
 to a folder on your `PATH`, like `~/.local/bin`.
 
 From then on the app updates itself: choose Check for Updates… in the
-DevSweep menu, or let it look once a day, which it asks about on its second
-launch. The command line tool doesn't; download its new zip from the
+DevSweep menu, or let it look every six hours, which it asks about on its
+second launch. The command line tool doesn't; download its new zip from the
 releases page.
 
 ### From source
@@ -202,10 +202,11 @@ nothing to lose.
 DevSweep collects nothing, and makes one network connection: the app's
 update check. It asks GitHub for the appcast of DevSweep's latest release,
 `https://github.com/JaviLorbada/devsweep/releases/latest/download/appcast.xml`,
-sending only the app's version, never a profile of your Mac. It checks once
-a day only if you allow it, which it asks on its second launch; Check for
-Updates… in the DevSweep menu checks when you choose it. To turn the daily
-check off, untick "Check for updates automatically" in Settings > General.
+sending only the app's version, never a profile of your Mac. It checks every
+six hours only if you allow it, which it asks on its second launch; Check
+for Updates… in the DevSweep menu checks when you choose it. To turn the
+automatic check off, untick "Check for updates automatically" in Settings >
+General.
 The command line tool makes no network connections.
 
 It reads folders in your home folder, and runs a few developer tools to

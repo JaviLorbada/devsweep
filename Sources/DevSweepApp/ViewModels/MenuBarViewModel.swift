@@ -48,7 +48,7 @@ final class MenuBarViewModel {
         self.updates.checkForUpdates()
     }
 
-    /// An update the daily check found that waits: its row heads the
+    /// An update the automatic check found that waits: its row heads the
     /// panel's items, while the menu bar item shows a dot.
     var waitingUpdate: WaitingUpdate? {
         self.updates.waitingUpdate

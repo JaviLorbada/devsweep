@@ -104,9 +104,12 @@ release_signed="<false/>"
 
 # Sparkle's settings. Without SUEnableAutomaticChecks, it asks on the second
 # launch whether to check automatically, so nothing is turned on unasked; it
-# never sends a profile of the Mac. Without a feed, the app starts no updater.
+# never sends a profile of the Mac. Automatic checks look every six hours,
+# not Sparkle's once a day, so a release reaches the menu bar item soon.
+# Without a feed, the app starts no updater.
 updates="  <key>SUPublicEDKey</key><string>$public_key</string>
-  <key>SUEnableSystemProfiling</key><false/>"
+  <key>SUEnableSystemProfiling</key><false/>
+  <key>SUScheduledCheckInterval</key><integer>21600</integer>"
 [[ -z "$feed" ]] || updates+="
   <key>SUFeedURL</key><string>$feed</string>"
 

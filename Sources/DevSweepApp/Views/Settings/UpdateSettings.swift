@@ -23,8 +23,8 @@ struct UpdateSettings: View {
                 .disabled(!updates.checksAutomatically)
         } footer: {
             Text(
-                "With automatic checks, once a day \(ProductInfo.name) asks GitHub for its latest release, sending "
-                    + "only its own version: the one connection it makes. Check for Updates… in the "
+                "With automatic checks, every six hours \(ProductInfo.name) asks GitHub for its latest release, "
+                    + "sending only its own version: the one connection it makes. Check for Updates… in the "
                     + "\(ProductInfo.name) menu asks now.")
                 .settingsFooter()
         }
