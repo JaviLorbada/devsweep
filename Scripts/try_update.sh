@@ -14,7 +14,9 @@
 #   AUTOMATIC=1 instead lets the copy look, download and install on its
 #   own, as with both automatic settings on: it installs when it quits,
 #   which the script asks it to once the download is done. Nothing needs a
-#   click.
+#   click. REMIND=1 instead opens it with the menu bar item, looking on its
+#   own: the update waits as the item's dot until you choose Update
+#   Available… in its panel, then Install Update, then Install and Relaunch.
 # Either way it says whether the copy became the new build, then quits it.
 # The copies don't scan when they open, and are given their settings as
 # launch arguments; Sparkle saves only that it ran and when it last looked,
@@ -91,19 +93,25 @@ SPARKLE_PRIVATE_KEY="$private" PUBLIC_KEY="$public" "$root/Scripts/appcast.sh" "
 python3 -I -m http.server "$port" --bind 127.0.0.1 --directory "$work/feed" > "$work/server.log" 2>&1 &
 server=$!
 
-# Report mode, and no menu bar item. Automatic: both of Sparkle's settings
-# on, and a last check long ago, so it looks as soon as it starts; by hand,
-# no question about automatic checks in the way.
-args=(-scanOnLaunch NO -showInMenuBar NO)
+# Report mode, and no menu bar item but for REMIND. Automatic: both of
+# Sparkle's settings on, and a last check long ago, so it looks as soon as
+# it starts; REMIND the same, with downloads left to you; by hand, no
+# question about automatic checks in the way.
+args=(-scanOnLaunch NO -showInMenuBar "$([[ -n "${REMIND:-}" ]] && echo YES || echo NO)")
 if [[ -n "${AUTOMATIC:-}" ]]; then
   args+=(-SUEnableAutomaticChecks YES -SUAutomaticallyUpdate YES
+    -SULastCheckTime "<date>2000-01-01T00:00:00Z</date>")
+elif [[ -n "${REMIND:-}" ]]; then
+  args+=(-SUEnableAutomaticChecks YES -SUAutomaticallyUpdate NO
     -SULastCheckTime "<date>2000-01-01T00:00:00Z</date>")
 else
   args+=(-SUEnableAutomaticChecks NO)
 fi
 open -n "$old" --args "${args[@]}"
 echo "Opened $PRODUCT_NAME Dev $MARKETING_VERSION ($older) from $old, with updates from $feed."
-if [[ -z "${AUTOMATIC:-}" ]]; then
+if [[ -n "${REMIND:-}" ]]; then
+  echo "Once its menu bar item shows the dot, choose Update Available… in its panel, then Install Update, then Install and Relaunch."
+elif [[ -z "${AUTOMATIC:-}" ]]; then
   echo "Choose Check for Updates… in its app menu, then Install Update, then Install and Relaunch."
 fi
 
