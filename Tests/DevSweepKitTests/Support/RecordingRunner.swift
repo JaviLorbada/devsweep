@@ -1,23 +1,22 @@
 import Foundation
+import Synchronization
 @testable import DevSweepKit
 
 /// Answers every run with the same output, and keeps what it was asked.
-final class RecordingRunner: ProcessRunning, @unchecked Sendable {
-    private let lock = NSLock()
+final class RecordingRunner: ProcessRunning {
     private let output: String
-    private var recordedCalls: [[String]] = []
-    private var recordedInputs: [Data] = []
+    private let recorded = Mutex<(calls: [[String]], inputs: [Data])>(([], []))
 
     init(output: String) {
         self.output = output
     }
 
     var calls: [[String]] {
-        self.lock.withLock { self.recordedCalls }
+        self.recorded.withLock { $0.calls }
     }
 
     var inputs: [Data] {
-        self.lock.withLock { self.recordedInputs }
+        self.recorded.withLock { $0.inputs }
     }
 
     func locate(_ name: String) -> String? {
@@ -25,10 +24,10 @@ final class RecordingRunner: ProcessRunning, @unchecked Sendable {
     }
 
     func run(_ name: String, _ arguments: [String], input: Data?, passthrough: Bool) async -> ProcessOutput? {
-        self.lock.withLock {
-            self.recordedCalls.append([name] + arguments)
+        self.recorded.withLock { recorded in
+            recorded.calls.append([name] + arguments)
             if let input {
-                self.recordedInputs.append(input)
+                recorded.inputs.append(input)
             }
         }
         return ProcessOutput(status: 0, standardOutput: Data(self.output.utf8))
