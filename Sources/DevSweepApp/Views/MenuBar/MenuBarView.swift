@@ -16,9 +16,6 @@ struct MenuBarLabel: View {
                     .monospacedDigit()
             }
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(self.scan.diskSpace
-            .map { "\(SizeText.of(kilobytes: $0.freeKilobytes)) free" } ?? "\(ProductInfo.name)")
     }
 
     /// The text beside the glyph, such as "48.2 GB". A plain string with

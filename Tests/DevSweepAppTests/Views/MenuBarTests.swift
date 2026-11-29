@@ -43,8 +43,6 @@ struct MenuBarTests {
         #expect(MenuBarGlyph.dotDiameter / 2 + 1 <= MenuBarGlyph.radius - MenuBarGlyph.lineWidth / 2)
         let image = MenuBarGlyph(showsUpdateDot: true).image
         #expect(!image.isTemplate, "the menu bar would draw the dot in its text color")
-        // The menu bar reads VoiceOver the glyph's description, and the
-        // label's own accessibility modifiers never reach it.
         #expect(image.accessibilityDescription == "\(ProductInfo.name), update available")
         for (name, ring) in [(NSAppearance.Name.vibrantLight, CGFloat(0)), (.vibrantDark, 1)] {
             let drawn = image.drawn(in: name)
