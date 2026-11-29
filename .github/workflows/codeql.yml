@@ -15,7 +15,9 @@ permissions:
 jobs:
   analyze:
     name: Analyze Swift
-    runs-on: xcode-27
+    # CodeQL can't trace a build on macOS 27 or with Xcode 27, and reads Swift
+    # up to 6.3, so it scans on macOS 26 with Xcode 26.6, the newest there.
+    runs-on: macos-26
     timeout-minutes: 60
     permissions:
       contents: read
@@ -24,17 +26,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Xcode 27.2
-        run: sudo xcode-select -s /Applications/Xcode_27.2.app
+      - name: Xcode 26.6
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app
       - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: swift
           build-mode: manual
-      # SwiftPM runs the program that reads Package.swift inside
-      # /usr/bin/sandbox-exec, which macOS 27 won't start with CodeQL's tracer
-      # injected ("Bad CPU type"). Without the sandbox it runs directly.
+      # In Swift 6 mode, Swift 6.3 rejects three closures that Swift 6.4
+      # accepts. Swift 5 mode builds them, and CodeQL's queries don't rest on
+      # the compiler's data race checks.
       - name: Build what CodeQL reads
-        run: swift build --disable-sandbox
+        run: swift build -Xswiftc -swift-version -Xswiftc 5
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: /language:swift
