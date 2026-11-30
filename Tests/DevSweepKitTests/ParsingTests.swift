@@ -179,8 +179,8 @@ struct ToolOutputParsingTests {
         }
         """.utf8)
         let devices = Data(#"{ "devices": { "com.apple.CoreSimulator.SimRuntime.iOS-27-0": [ {}, {}, {} ] } }"#.utf8)
-        let now = try #require(JavaScriptDate.parse("2026-10-21T12:00:00Z")
-            .map { Date(timeIntervalSince1970: $0 / 1000) })
+        let now = try #require(JavaScriptDate("2026-10-21T12:00:00Z")
+            .map { Date(timeIntervalSince1970: $0.milliseconds / 1000) })
         let parsed = ExtrasScanner().runtimes(SimctlRuntimeList(runtimes), devices: SimctlDeviceList(devices), now: now)
         #expect(parsed.map(\.id) == ["B", "A", "V", "X", "T", "W"])
         #expect(parsed[0].kilobytes == 2)
@@ -235,12 +235,12 @@ struct ToolOutputParsingTests {
 
     @Test
     func `dates parse like JavaScript's Date.parse`() {
-        #expect(JavaScriptDate.parse("1970-01-01T00:00:00Z") == 0)
-        #expect(JavaScriptDate.parse("1970-01-02") == 86_400_000)
-        #expect(JavaScriptDate.parse("1970-01-01T00:00:01.250Z") == 1250)
-        #expect(JavaScriptDate.parse("1970-01-01T01:00:00+01:00") == 0)
-        #expect(JavaScriptDate.parse("yesterday") == nil)
-        #expect(JavaScriptDate.parse("") == nil)
+        #expect(JavaScriptDate("1970-01-01T00:00:00Z")?.milliseconds == 0)
+        #expect(JavaScriptDate("1970-01-02")?.milliseconds == 86_400_000)
+        #expect(JavaScriptDate("1970-01-01T00:00:01.250Z")?.milliseconds == 1250)
+        #expect(JavaScriptDate("1970-01-01T01:00:00+01:00")?.milliseconds == 0)
+        #expect(JavaScriptDate("yesterday") == nil)
+        #expect(JavaScriptDate("") == nil)
     }
 
     @Test

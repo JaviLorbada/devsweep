@@ -4,7 +4,7 @@ import Testing
 
 @Suite("Simulator listing")
 struct SimulatorListingTests {
-    let now = Date(timeIntervalSince1970: JavaScriptDate.parse("2026-11-14T12:00:00Z")! / 1000)
+    let now = Date(timeIntervalSince1970: JavaScriptDate("2026-11-14T12:00:00Z")!.milliseconds / 1000)
 
     /// The three device sets of a Mac with a booted iPhone, an iPad never
     /// used, an iPhone unused since August, one whose runtime is gone, a
