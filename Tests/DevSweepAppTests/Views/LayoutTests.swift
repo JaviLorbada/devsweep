@@ -17,7 +17,7 @@ struct LayoutTests {
         let home = TemporaryHome()
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .xcodeVersions
-        let size = minimumSize(of: XcodesContent(), app: app)
+        let size = minimumSize(of: XcodesContentView(), app: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
     }
 
@@ -26,7 +26,7 @@ struct LayoutTests {
         let home = TemporaryHome()
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .xcodeVersions
-        let size = minimumSize(of: XcodeInspector(), app: app)
+        let size = minimumSize(of: XcodeInspectorView(), app: app)
         #expect(size.height <= WindowLayout.minimumHeight, "needs \(size.height) points")
     }
 }

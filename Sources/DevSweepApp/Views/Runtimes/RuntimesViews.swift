@@ -33,8 +33,8 @@ struct RuntimesContent: View {
                         .isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found.")
                 }
             }
-            XcodesCard()
-            ArchivesNote()
+            XcodesCardView()
+            ArchivesNoteView()
         }
         .padding(.horizontal, 22)
         .padding(.vertical, 18)

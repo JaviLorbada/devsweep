@@ -6,22 +6,22 @@ import SwiftUI
 
 struct XcodeVersionsView: View {
     var body: some View {
-        ScrollView { XcodesContent() }
+        ScrollView { XcodesContentView() }
     }
 }
 
-struct XcodesContent: View {
+struct XcodesContentView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            XcodesCard()
-            ArchivesNote()
+            XcodesCardView()
+            ArchivesNoteView()
         }
         .padding(.horizontal, 22)
         .padding(.vertical, 18)
     }
 }
 
-struct ArchivesNote: View {
+struct ArchivesNoteView: View {
     var body: some View {
         Text("Xcode Archives are never listed: their dSYMs symbolicate crash reports.")
             .font(.callout)
@@ -29,7 +29,7 @@ struct ArchivesNote: View {
     }
 }
 
-struct XcodesCard: View {
+struct XcodesCardView: View {
     @Environment(ScanModel.self) private var scan
 
     var body: some View {
@@ -46,14 +46,14 @@ struct XcodesCard: View {
                 let largest = Double(xcodes.map(\.kilobytes).max() ?? 1)
                 ForEach(xcodes) { xcode in
                     Divider().opacity(0.6)
-                    XcodeRow(xcode: xcode, largest: largest)
+                    XcodeRowView(xcode: xcode, largest: largest)
                 }
             }
         }
     }
 }
 
-private struct XcodeRow: View {
+private struct XcodeRowView: View {
     @Environment(WindowViewModel.self) private var window
     @Environment(XcodesViewModel.self) private var xcodes
     @Environment(ScanModel.self) private var scan
@@ -121,7 +121,7 @@ private struct XcodeRow: View {
     }
 }
 
-struct XcodeInspector: View {
+struct XcodeInspectorView: View {
     @Environment(XcodesViewModel.self) private var xcodes
     @Environment(ScanModel.self) private var scan
 
@@ -130,7 +130,7 @@ struct XcodeInspector: View {
             // Scrolls, so the column never asks the window for the height of
             // its text: at a small width that would be thousands of points.
             ScrollView {
-                XcodeDetails(xcode: xcode, installedCount: self.scan.extras?.xcodes.count ?? 0)
+                XcodeDetailsView(xcode: xcode, installedCount: self.scan.extras?.xcodes.count ?? 0)
             }
             .scrollEdgeEffectStyle(.soft, for: .bottom)
             .safeAreaBar(edge: .bottom) {
@@ -152,7 +152,7 @@ struct XcodeInspector: View {
 }
 
 /// What the inspector says about one Xcode.
-struct XcodeDetails: View {
+struct XcodeDetailsView: View {
     @Environment(ScanModel.self) private var scan
     let xcode: InstalledXcode
     let installedCount: Int

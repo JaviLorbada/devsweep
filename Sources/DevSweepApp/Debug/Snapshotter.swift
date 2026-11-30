@@ -147,7 +147,7 @@ private struct SnapshotLayout: View {
                     SimulatorsContentView()
                     Spacer(minLength: 0)
                 case .xcodeVersions:
-                    XcodesContent()
+                    XcodesContentView()
                     Spacer(minLength: 0)
                 case .worktrees:
                     WorktreesContent()
@@ -189,7 +189,7 @@ private struct SnapshotLayout: View {
                 }
             case .simulatorRuntimes: RuntimeInspector()
             case .simulators: SimulatorInspectorView()
-            case .xcodeVersions: XcodeInspector()
+            case .xcodeVersions: XcodeInspectorView()
             case .androidStudios, .androidSDK, .gradleCaches: AndroidInspector()
             case .worktrees: WorktreeInspector()
             }

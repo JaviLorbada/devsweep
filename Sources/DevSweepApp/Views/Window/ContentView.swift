@@ -214,7 +214,7 @@ struct ContentView: View {
     private var inspector: some View {
         switch self.window.screen {
         case .overview: ItemInspectorView()
-        case .xcodeVersions: XcodeInspector()
+        case .xcodeVersions: XcodeInspectorView()
         case .simulatorRuntimes: RuntimeInspector()
         case .simulators: SimulatorInspectorView()
         case .androidStudios, .androidSDK, .gradleCaches: AndroidInspector()
