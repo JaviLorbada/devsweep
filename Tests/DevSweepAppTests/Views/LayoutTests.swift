@@ -106,10 +106,10 @@ extension LayoutTests {
         app.showResults(sampleResults)
         for style in WindowViewModel.ChartStyle.allCases {
             app.window.chartStyle = style
-            let size = minimumSize(of: OverviewContent(), app: app)
+            let size = minimumSize(of: OverviewContentView(), app: app)
             #expect(size.width <= WindowLayout.centerMinimumWidth, "\(style.rawValue) needs \(size.width) points")
         }
-        let footer = minimumSize(of: OverviewFooter().padding(.horizontal, 22), app: app)
+        let footer = minimumSize(of: OverviewFooterView().padding(.horizontal, 22), app: app)
         #expect(footer.width <= WindowLayout.centerMinimumWidth, "the footer needs \(footer.width) points")
     }
 
@@ -119,7 +119,7 @@ extension LayoutTests {
         let app = makeApp(home: home)
         app.showResults(sampleResults)
         app.overview.select(.derivedData)
-        let size = minimumSize(of: ItemInspector(), app: app)
+        let size = minimumSize(of: ItemInspectorView(), app: app)
         #expect(size.height <= WindowLayout.minimumHeight, "needs \(size.height) points")
     }
 
@@ -179,11 +179,11 @@ extension LayoutTests {
 
     @Test
     func `the ring shrinks with its card, and the table drops its bar first`() {
-        #expect(RingChart.diameter(forWidth: 800) == 240)
-        #expect(RingChart.diameter(forWidth: 376) < 200)
-        #expect(RingChart.diameter(forWidth: 100) == 150)
-        #expect(!ItemsCard.showsBar(forWidth: WindowLayout.centerMinimumWidth))
-        #expect(ItemsCard.showsBar(forWidth: 900))
+        #expect(RingChartView.diameter(forWidth: 800) == 240)
+        #expect(RingChartView.diameter(forWidth: 376) < 200)
+        #expect(RingChartView.diameter(forWidth: 100) == 150)
+        #expect(!ItemsCardView.showsBar(forWidth: WindowLayout.centerMinimumWidth))
+        #expect(ItemsCardView.showsBar(forWidth: 900))
     }
 }
 

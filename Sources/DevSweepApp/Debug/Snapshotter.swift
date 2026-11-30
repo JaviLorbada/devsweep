@@ -135,9 +135,9 @@ private struct SnapshotLayout: View {
                 SnapshotHeader()
                 switch self.window.screen {
                 case .overview:
-                    OverviewContent()
+                    OverviewContentView()
                     Spacer(minLength: 0)
-                    OverviewFooter()
+                    OverviewFooterView()
                         .padding(.horizontal, 22)
                         .padding(.vertical, 12)
                 case .simulatorRuntimes:
@@ -182,9 +182,9 @@ private struct SnapshotLayout: View {
             case .overview:
                 if let item = overview.selection, let row = scan.rows[item] {
                     VStack(spacing: 0) {
-                        ItemDetails(row: row)
+                        ItemDetailsView(row: row)
                         Spacer(minLength: 0)
-                        InspectorAction(row: row).padding(18)
+                        InspectorActionView(row: row).padding(18)
                     }
                 }
             case .simulatorRuntimes: RuntimeInspector()

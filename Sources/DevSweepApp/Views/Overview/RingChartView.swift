@@ -5,7 +5,7 @@ import SwiftUI
 /// Two concentric rings: families inside, their items outside, with the
 /// reclaimable total in the hole. Unmeasured items are drawn in a faint tone
 /// so the ring is whole from the start and fills in.
-struct RingChart: View {
+struct RingChartView: View {
     @Environment(OverviewViewModel.self) private var overview
     @Environment(ScanModel.self) private var scan
 
@@ -29,9 +29,9 @@ struct RingChart: View {
         let shares = self.itemShares
         return HStack(spacing: diameter < 200 ? 18 : 28) {
             ZStack {
-                Ring(segments: self.outerSegments(shares), innerRatio: 0.75, inset: 1.6) { self.select($0) }
+                RingView(segments: self.outerSegments(shares), innerRatio: 0.75, inset: 1.6) { self.select($0) }
                     .frame(width: diameter, height: diameter)
-                Ring(segments: self.innerSegments(shares), innerRatio: 0.786, inset: 1.6) { self.select($0) }
+                RingView(segments: self.innerSegments(shares), innerRatio: 0.786, inset: 1.6) { self.select($0) }
                     .frame(width: diameter * 0.7, height: diameter * 0.7)
                 VStack(spacing: 2) {
                     Text(SizeText.of(kilobytes: self.scan.tally.reclaimableKilobytes))
@@ -56,7 +56,7 @@ struct RingChart: View {
             .animation(Motion.animation(.easeInOut(duration: 0.4)), value: self.scan.tally.reclaimableKilobytes)
             .animation(Motion.animation(.easeInOut(duration: 0.25)), value: self.overview.selection)
 
-            FamilyLegend(showsShare: width - diameter > 260)
+            FamilyLegendView(showsShare: width - diameter > 260)
                 .frame(maxWidth: .infinity)
         }
     }
@@ -105,20 +105,20 @@ struct RingChart: View {
     }
 
     /// Items grouped by family, in palette order so segments keep their places.
-    private func outerSegments(_ shares: [Item: Double]) -> [Ring.Segment] {
+    private func outerSegments(_ shares: [Item: Double]) -> [RingView.Segment] {
         Family.allCases.flatMap { family in
-            family.items.compactMap { item -> Ring.Segment? in
+            family.items.compactMap { item -> RingView.Segment? in
                 guard let row = scan.rows[item] else {
                     return nil
                 }
-                return Ring.Segment(id: item.rawValue, weight: shares[item] ?? 0, color: self.color(for: row))
+                return RingView.Segment(id: item.rawValue, weight: shares[item] ?? 0, color: self.color(for: row))
             }
         }
     }
 
     /// Each family as the sum of its items' shares, so it spans exactly its
     /// items in the outer ring.
-    private func innerSegments(_ shares: [Item: Double]) -> [Ring.Segment] {
+    private func innerSegments(_ shares: [Item: Double]) -> [RingView.Segment] {
         Family.allCases.map { family in
             let rows = family.items.compactMap { self.scan.rows[$0] }
             let weight = rows.reduce(0) { $0 + (shares[$1.item] ?? 0) }
@@ -137,7 +137,7 @@ struct RingChart: View {
             } else {
                 Palette.color(family).opacity(0.42)
             }
-            return Ring.Segment(id: family.rawValue, weight: weight, color: color)
+            return RingView.Segment(id: family.rawValue, weight: weight, color: color)
         }
     }
 
@@ -161,7 +161,7 @@ struct RingChart: View {
 }
 
 /// One ring of sectors. Clicking a sector reports its id.
-struct Ring: View {
+struct RingView: View {
     struct Segment: Identifiable {
         let id: String
         let weight: Double
@@ -210,7 +210,7 @@ struct Ring: View {
 ///
 /// The bar draws the families as the ring does, with small ones larger
 /// (`ChartScale`); the percentages and sizes are exact.
-struct FamilyLegend: View {
+struct FamilyLegendView: View {
     @Environment(OverviewViewModel.self) private var overview
     @Environment(ScanModel.self) private var scan
     var showsShare = true

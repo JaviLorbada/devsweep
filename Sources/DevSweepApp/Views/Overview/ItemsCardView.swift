@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The eleven items, largest first: mark, color, name, a proportional bar,
 /// size and what can be done with it.
-struct ItemsCard: View {
+struct ItemsCardView: View {
     @Environment(ScanModel.self) private var scan
     @Environment(MarksModel.self) private var marks
     @Environment(KeptFoldersViewModel.self) private var kept
@@ -50,7 +50,7 @@ struct ItemsCard: View {
 
             ForEach(rows) { row in
                 Divider().opacity(0.6)
-                ItemRow(row: row, largest: largest, showsBar: showsBar)
+                ItemRowView(row: row, largest: largest, showsBar: showsBar)
             }
         }
     }
@@ -62,7 +62,7 @@ struct ItemsCard: View {
     }
 }
 
-struct ItemRow: View {
+struct ItemRowView: View {
     @Environment(OverviewViewModel.self) private var overview
     @Environment(MarksModel.self) private var marks
     @Environment(KeptFoldersViewModel.self) private var kept
@@ -150,7 +150,7 @@ struct ItemRow: View {
                 .frame(width: 64, alignment: .trailing)
                 .contentTransition(.numericText())
 
-            RowAction(row: self.row)
+            RowActionView(row: self.row)
                 .frame(width: 84)
         }
     }
@@ -170,7 +170,7 @@ struct ItemRow: View {
         .font(.caption)
         // Under the name: past the mark, the color and their gaps.
         .padding(.leading, 48)
-        .frame(height: ItemsCard.warningHeight, alignment: .top)
+        .frame(height: ItemsCardView.warningHeight, alignment: .top)
     }
 
     private var name: some View {
@@ -221,7 +221,7 @@ enum RowWords {
 }
 
 /// The trailing cell of a row: what can be done now, or what is happening.
-struct RowAction: View {
+struct RowActionView: View {
     @Environment(OverviewViewModel.self) private var overview
     @Environment(ScanModel.self) private var scan
     @Environment(CleaningModel.self) private var cleaning
@@ -232,7 +232,7 @@ struct RowAction: View {
         case .waiting:
             Text("Waiting").font(.caption).foregroundStyle(.muted)
         case .measuring:
-            Pulsing { Text("Measuring").font(.caption).foregroundStyle(.muted) }
+            PulsingView { Text("Measuring").font(.caption).foregroundStyle(.muted) }
         case .notMeasured:
             Text("Not measured").font(.caption).foregroundStyle(.muted)
         case .cleaning:
@@ -262,7 +262,7 @@ struct RowAction: View {
 }
 
 /// Fades its content in and out while it is shown.
-struct Pulsing<Content: View>: View {
+struct PulsingView<Content: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ViewBuilder let content: Content
 

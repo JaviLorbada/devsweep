@@ -5,7 +5,7 @@ import SwiftUI
 /// each by the project it belongs to, with its size and where the
 /// repository sits in it, to tick and clean on its own. Nothing shows when
 /// the item kept none.
-struct KeptList: View {
+struct KeptListView: View {
     @Environment(KeptFoldersViewModel.self) private var kept
     let item: Item
 

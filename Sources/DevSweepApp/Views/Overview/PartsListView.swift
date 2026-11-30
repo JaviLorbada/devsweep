@@ -47,9 +47,9 @@ enum DerivedDataParts {
 /// An item's parts, largest first, each with a box to clean it on its own:
 /// DerivedData's shared caches, projects with their last build, and the
 /// rest; or a build item's folders, by the project each belongs to, but
-/// the kept ones, which `KeptList` shows. Past the five largest projects or
+/// the kept ones, which `KeptListView` shows. Past the five largest projects or
 /// folders, the rest open to show each.
-struct PartsList: View {
+struct PartsListView: View {
     @Environment(ScanModel.self) private var scan
     @Environment(MarksModel.self) private var marks
     @Environment(CleaningModel.self) private var cleaning

@@ -213,7 +213,7 @@ struct ContentView: View {
     @ViewBuilder
     private var inspector: some View {
         switch self.window.screen {
-        case .overview: ItemInspector()
+        case .overview: ItemInspectorView()
         case .xcodeVersions: XcodeInspector()
         case .simulatorRuntimes: RuntimeInspector()
         case .simulators: SimulatorInspectorView()
