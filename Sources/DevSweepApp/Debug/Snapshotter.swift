@@ -190,7 +190,7 @@ private struct SnapshotLayout: View {
             case .simulatorRuntimes: RuntimeInspectorView()
             case .simulators: SimulatorInspectorView()
             case .xcodeVersions: XcodeInspectorView()
-            case .androidStudios, .androidSDK, .gradleCaches: AndroidInspector()
+            case .androidStudios, .androidSDK, .gradleCaches: AndroidInspectorView()
             case .worktrees: WorktreeInspectorView()
             }
         }

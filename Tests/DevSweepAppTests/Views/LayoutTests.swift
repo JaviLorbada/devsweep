@@ -215,9 +215,9 @@ extension LayoutTests {
         let app = makeApp(home: home)
         app.scan.showListings(extras: nil, android: sampleAndroid)
         for (screen, size) in [
-            (Screen.androidStudios, minimumSize(of: AndroidStudiosContent(), app: app)),
-            (.androidSDK, minimumSize(of: AndroidSDKContent(), app: app)),
-            (.gradleCaches, minimumSize(of: GradleCachesContent(), app: app)),
+            (Screen.androidStudios, minimumSize(of: AndroidStudiosContentView(), app: app)),
+            (.androidSDK, minimumSize(of: AndroidSDKContentView(), app: app)),
+            (.gradleCaches, minimumSize(of: GradleCachesContentView(), app: app)),
         ] {
             #expect(size.width <= WindowLayout.centerMinimumWidth, "\(screen) needs \(size.width) points")
         }
@@ -230,7 +230,7 @@ extension LayoutTests {
         app.scan.showListings(extras: nil, android: sampleAndroid)
         for screen in [Screen.androidStudios, .androidSDK, .gradleCaches] {
             app.window.screen = screen
-            let size = minimumSize(of: AndroidInspector(), app: app)
+            let size = minimumSize(of: AndroidInspectorView(), app: app)
             #expect(size.height <= WindowLayout.minimumHeight, "\(screen) needs \(size.height) points")
         }
     }

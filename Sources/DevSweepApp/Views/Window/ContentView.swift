@@ -217,7 +217,7 @@ struct ContentView: View {
         case .xcodeVersions: XcodeInspectorView()
         case .simulatorRuntimes: RuntimeInspectorView()
         case .simulators: SimulatorInspectorView()
-        case .androidStudios, .androidSDK, .gradleCaches: AndroidInspector()
+        case .androidStudios, .androidSDK, .gradleCaches: AndroidInspectorView()
         case .worktrees: WorktreeInspectorView()
         }
     }

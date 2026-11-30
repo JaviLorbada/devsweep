@@ -6,28 +6,28 @@ import SwiftUI
 
 struct AndroidStudiosView: View {
     var body: some View {
-        ScrollView { AndroidStudiosContent() }
+        ScrollView { AndroidStudiosContentView() }
     }
 }
 
 struct AndroidSDKView: View {
     var body: some View {
-        ScrollView { AndroidSDKContent() }
+        ScrollView { AndroidSDKContentView() }
     }
 }
 
 struct GradleCachesView: View {
     var body: some View {
-        ScrollView { GradleCachesContent() }
+        ScrollView { GradleCachesContentView() }
     }
 }
 
-struct AndroidStudiosContent: View {
+struct AndroidStudiosContentView: View {
     @Environment(ScanModel.self) private var scan
 
     var body: some View {
-        AndroidScreen {
-            AndroidCard(
+        AndroidScreenView {
+            AndroidCardView(
                 title: "Android Studio",
                 note: "",
                 entries: self.scan.android?.studios ?? [],
@@ -36,34 +36,34 @@ struct AndroidStudiosContent: View {
     }
 }
 
-struct AndroidSDKContent: View {
+struct AndroidSDKContentView: View {
     @Environment(AndroidViewModel.self) private var android
     @Environment(ScanModel.self) private var scan
 
     var body: some View {
         let android = self.scan.android
-        AndroidScreen {
-            AndroidCard(
+        AndroidScreenView {
+            AndroidCardView(
                 title: "Emulators",
                 note: "flagged after \(self.android.staleDays) days unchanged",
                 entries: android?.emulators ?? [],
                 empty: "No emulators in ~/.android/avd.")
-            AndroidCard(
+            AndroidCardView(
                 title: "System images",
                 note: "flagged after \(self.android.staleDays) days without an emulator run",
                 entries: android?.systemImages ?? [],
                 empty: "No system images in the SDK.")
-            AndroidCard(
+            AndroidCardView(
                 title: "Platforms",
                 note: "",
                 entries: android?.platforms ?? [],
                 empty: "No platforms in the SDK.")
-            AndroidCard(
+            AndroidCardView(
                 title: "Build tools",
                 note: "",
                 entries: android?.buildTools ?? [],
                 empty: "No build tools in the SDK.")
-            AndroidCard(
+            AndroidCardView(
                 title: "Everything else in the SDK",
                 note: "",
                 entries: android?.otherSDKParts ?? [],
@@ -72,12 +72,12 @@ struct AndroidSDKContent: View {
     }
 }
 
-struct GradleCachesContent: View {
+struct GradleCachesContentView: View {
     @Environment(ScanModel.self) private var scan
 
     var body: some View {
-        AndroidScreen {
-            AndroidCard(
+        AndroidScreenView {
+            AndroidCardView(
                 title: "~/.gradle",
                 note: "shared by every Gradle project",
                 entries: self.scan.android?.gradleCaches ?? [],
@@ -87,7 +87,7 @@ struct GradleCachesContent: View {
 }
 
 /// The cards of an Android screen, and the promise under them.
-private struct AndroidScreen<Cards: View>: View {
+private struct AndroidScreenView<Cards: View>: View {
     @ViewBuilder let cards: Cards
 
     var body: some View {
@@ -102,7 +102,7 @@ private struct AndroidScreen<Cards: View>: View {
     }
 }
 
-private struct AndroidCard: View {
+private struct AndroidCardView: View {
     @Environment(ScanModel.self) private var scan
     let title: String
     let note: String
@@ -117,14 +117,14 @@ private struct AndroidCard: View {
                 let largest = Double(entries.map(\.kilobytes).max() ?? 1)
                 ForEach(self.entries) { entry in
                     Divider().opacity(0.6)
-                    AndroidRow(entry: entry, largest: largest)
+                    AndroidRowView(entry: entry, largest: largest)
                 }
             }
         }
     }
 }
 
-private struct AndroidRow: View {
+private struct AndroidRowView: View {
     @Environment(AndroidViewModel.self) private var android
     @Environment(\.extrasColumns) private var columns
     let entry: AndroidEntry
@@ -192,7 +192,7 @@ private struct AndroidRow: View {
 
 // MARK: Inspector
 
-struct AndroidInspector: View {
+struct AndroidInspectorView: View {
     @Environment(AndroidViewModel.self) private var android
     @Environment(ScanModel.self) private var scan
 
@@ -200,7 +200,7 @@ struct AndroidInspector: View {
         if let entry = android.current {
             // Scrolls, so the column never asks the window for the height of its text.
             ScrollView {
-                AndroidDetails(entry: entry)
+                AndroidDetailsView(entry: entry)
             }
             .scrollEdgeEffectStyle(.soft, for: .bottom)
             .safeAreaBar(edge: .bottom) {
@@ -221,7 +221,7 @@ struct AndroidInspector: View {
 }
 
 /// What the inspector says about one Android entry.
-struct AndroidDetails: View {
+struct AndroidDetailsView: View {
     @Environment(AndroidViewModel.self) private var android
     @Environment(ScanModel.self) private var scan
     let entry: AndroidEntry
