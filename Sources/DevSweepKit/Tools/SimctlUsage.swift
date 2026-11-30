@@ -23,8 +23,8 @@ extension SimctlUsage {
     /// Whole days from its last use to `now`; nil when never or the date
     /// doesn't parse.
     func daysSinceUsed(now: Date) -> Int? {
-        self.lastUsedAt.flatMap { JavaScriptDate.parse($0) }.map {
-            Int(((now.timeIntervalSince1970 * 1000 - $0) / 86_400_000).rounded(.down))
+        self.lastUsedAt.flatMap(JavaScriptDate.init).map {
+            Int(((now.timeIntervalSince1970 * 1000 - $0.milliseconds) / 86_400_000).rounded(.down))
         }
     }
 }

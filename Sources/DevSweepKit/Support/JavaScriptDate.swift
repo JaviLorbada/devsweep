@@ -1,9 +1,13 @@
 import Foundation
 
-/// The ISO 8601 forms of JavaScript's `Date.parse`, in milliseconds. Date-time
-/// forms without an offset are local time; date-only forms are UTC.
-enum JavaScriptDate {
-    static func parse(_ text: String) -> Double? {
+/// A date in one of the ISO 8601 forms JavaScript's `Date.parse` reads.
+/// Date-time forms without an offset are local time; date-only forms are UTC.
+struct JavaScriptDate {
+    /// Since 1970, as `Date.parse` returns it.
+    let milliseconds: Double
+
+    /// Nil for text in any other form.
+    init?(_ text: String) {
         // swiftlint:disable:next line_length
         let pattern = #/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(Z|[+-]\d{2}:\d{2})?)?$/#
         guard let match = text.wholeMatch(of: pattern) else {
@@ -42,6 +46,6 @@ enum JavaScriptDate {
         if let fraction = match.7 {
             milliseconds += Double(String(fraction.prefix(3)).padding(toLength: 3, withPad: "0", startingAt: 0)) ?? 0
         }
-        return milliseconds
+        self.milliseconds = milliseconds
     }
 }
