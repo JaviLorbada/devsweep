@@ -168,7 +168,7 @@ struct ContentView: View {
             Text(CleanPrompt.message(for: pending, moveToTrash: self.cleaning.moveToTrash))
         }
         .sheet(item: $runtimeRemoval.pending) { runtime in
-            RemoveRuntimeSheet(runtime: runtime)
+            RemoveRuntimeSheetView(runtime: runtime)
                 .environment(self.runtimes)
         }
         .sheet(item: $worktreeRemoval.pending) { worktree in
@@ -215,7 +215,7 @@ struct ContentView: View {
         switch self.window.screen {
         case .overview: ItemInspectorView()
         case .xcodeVersions: XcodeInspectorView()
-        case .simulatorRuntimes: RuntimeInspector()
+        case .simulatorRuntimes: RuntimeInspectorView()
         case .simulators: SimulatorInspectorView()
         case .androidStudios, .androidSDK, .gradleCaches: AndroidInspector()
         case .worktrees: WorktreeInspector()

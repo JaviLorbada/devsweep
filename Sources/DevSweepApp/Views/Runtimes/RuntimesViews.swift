@@ -6,12 +6,12 @@ import SwiftUI
 
 struct SimulatorRuntimesView: View {
     var body: some View {
-        ScrollView { RuntimesContent() }
+        ScrollView { RuntimesContentView() }
     }
 }
 
 /// Runtimes, then the installed Xcodes, as on the Extras board.
-struct RuntimesContent: View {
+struct RuntimesContentView: View {
     @Environment(RuntimesViewModel.self) private var runtimes
     @Environment(ScanModel.self) private var scan
 
@@ -26,7 +26,7 @@ struct RuntimesContent: View {
                     let largest = Double(runtimes.map(\.kilobytes).max() ?? 1)
                     ForEach(runtimes) { runtime in
                         Divider().opacity(0.6)
-                        RuntimeRow(runtime: runtime, largest: largest)
+                        RuntimeRowView(runtime: runtime, largest: largest)
                     }
                 } else {
                     EmptyExtrasRow(text: self.scan
@@ -41,7 +41,7 @@ struct RuntimesContent: View {
     }
 }
 
-private struct RuntimeRow: View {
+private struct RuntimeRowView: View {
     @Environment(WindowViewModel.self) private var window
     @Environment(RuntimesViewModel.self) private var runtimes
     @Environment(\.extrasColumns) private var columns
@@ -118,7 +118,7 @@ private struct RuntimeRow: View {
 
 // MARK: The inspector
 
-struct RuntimeInspector: View {
+struct RuntimeInspectorView: View {
     @Environment(RuntimesViewModel.self) private var runtimes
     @Environment(ScanModel.self) private var scan
 
@@ -127,7 +127,7 @@ struct RuntimeInspector: View {
             // Scrolls, so the column never asks the window for the height of
             // its text: at a small width that would be thousands of points.
             ScrollView {
-                RuntimeDetails(runtime: runtime)
+                RuntimeDetailsView(runtime: runtime)
             }
             .scrollEdgeEffectStyle(.soft, for: .bottom)
             .safeAreaBar(edge: .bottom) {
@@ -148,7 +148,7 @@ struct RuntimeInspector: View {
 }
 
 /// What the inspector says about one runtime.
-struct RuntimeDetails: View {
+struct RuntimeDetailsView: View {
     @Environment(RuntimesViewModel.self) private var runtimes
     let runtime: SimulatorRuntime
 
@@ -193,7 +193,7 @@ struct RuntimeDetails: View {
 // MARK: Removing a runtime
 
 /// The confirmation before removing a runtime, showing the exact command.
-struct RemoveRuntimeSheet: View {
+struct RemoveRuntimeSheetView: View {
     @Environment(RuntimesViewModel.self) private var runtimes
     @Environment(\.dismiss) private var dismiss
     let runtime: SimulatorRuntime

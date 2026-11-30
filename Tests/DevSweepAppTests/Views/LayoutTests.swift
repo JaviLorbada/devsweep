@@ -83,7 +83,7 @@ extension LayoutTests {
         let home = TemporaryHome()
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .simulatorRuntimes
-        let size = minimumSize(of: RuntimesContent(), app: app)
+        let size = minimumSize(of: RuntimesContentView(), app: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
     }
 
@@ -93,7 +93,7 @@ extension LayoutTests {
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .simulatorRuntimes
         app.runtimes.select(sampleExtras.runtimes[1])
-        let size = minimumSize(of: RuntimeInspector(), app: app)
+        let size = minimumSize(of: RuntimeInspectorView(), app: app)
         #expect(size.height <= WindowLayout.minimumHeight, "needs \(size.height) points")
     }
 }

@@ -141,7 +141,7 @@ private struct SnapshotLayout: View {
                         .padding(.horizontal, 22)
                         .padding(.vertical, 12)
                 case .simulatorRuntimes:
-                    RuntimesContent()
+                    RuntimesContentView()
                     Spacer(minLength: 0)
                 case .simulators:
                     SimulatorsContentView()
@@ -168,7 +168,7 @@ private struct SnapshotLayout: View {
             if let runtime = runtimes.removal.pending {
                 ZStack {
                     Color.black.opacity(0.35)
-                    RemoveRuntimeSheet(runtime: runtime)
+                    RemoveRuntimeSheetView(runtime: runtime)
                         .background(Color(nsColor: .windowBackgroundColor), in: RoundedRectangle(cornerRadius: 14))
                         .shadow(radius: 20)
                 }
@@ -187,7 +187,7 @@ private struct SnapshotLayout: View {
                         InspectorActionView(row: row).padding(18)
                     }
                 }
-            case .simulatorRuntimes: RuntimeInspector()
+            case .simulatorRuntimes: RuntimeInspectorView()
             case .simulators: SimulatorInspectorView()
             case .xcodeVersions: XcodeInspectorView()
             case .androidStudios, .androidSDK, .gradleCaches: AndroidInspector()
