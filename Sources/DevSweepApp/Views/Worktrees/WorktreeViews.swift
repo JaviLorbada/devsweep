@@ -62,7 +62,7 @@ private struct WorktreeRowView: View {
         let selected = self.window.screen == .worktrees && self.worktrees.current?.id == self.worktree.id
         let tint: Color = kept == nil ? .orange : .secondary.opacity(0.6)
         HStack(spacing: 12) {
-            Dot(color: tint)
+            DotView(color: tint)
             // The reason or the branch gives way first, then the name truncates.
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(self.worktree.name).fontWeight(.medium).lineLimit(1).truncationMode(.middle).layoutPriority(2)
@@ -81,7 +81,7 @@ private struct WorktreeRowView: View {
                     .frame(width: 140, alignment: .leading)
             }
             if self.columns.showsBar {
-                ThinBar(fraction: Double(self.worktree.kilobytes) / max(self.largest, 1), color: tint)
+                ThinBarView(fraction: Double(self.worktree.kilobytes) / max(self.largest, 1), color: tint)
                     .frame(width: 100)
             }
             Text(SizeText.of(kilobytes: self.worktree.kilobytes))
@@ -157,8 +157,8 @@ struct WorktreeDetailsView: View {
         let kept = self.worktree.keptBecause
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 7) {
-                Dot(color: kept == nil ? .orange : .secondary.opacity(0.6))
-                Eyebrow(text: "Git worktree")
+                DotView(color: kept == nil ? .orange : .secondary.opacity(0.6))
+                EyebrowView(text: "Git worktree")
             }
             Text(self.worktree.name).font(.title3.weight(.semibold))
             HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -214,7 +214,7 @@ struct RemoveWorktreeSheetView: View {
                 .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: 5) {
-                Eyebrow(text: "Runs")
+                EyebrowView(text: "Runs")
                 Text(self.scan.policy.map { self.worktree.removalCommand(policy: $0) } ?? "")
                     .font(.callout.monospaced())
                     .textSelection(.enabled)

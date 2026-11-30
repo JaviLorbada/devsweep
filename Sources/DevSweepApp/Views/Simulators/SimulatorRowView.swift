@@ -16,7 +16,7 @@ struct SimulatorRowView: View {
         let badge = self.simulator.badge(staleDays: self.staleDays)
         let tint: Color = badge == nil ? .secondary.opacity(0.6) : .orange
         HStack(spacing: 12) {
-            Dot(color: tint)
+            DotView(color: tint)
             // The runtime and the badge give way first, then the name truncates.
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(self.simulator.name).fontWeight(.medium).lineLimit(1).layoutPriority(2)
@@ -25,9 +25,9 @@ struct SimulatorRowView: View {
                     .foregroundStyle(.muted)
                     .lineLimit(1)
                 if let badge {
-                    Badge(text: badge, color: .orange)
+                    BadgeView(text: badge, color: .orange)
                 } else if self.simulator.isBooted {
-                    Badge(text: "booted", color: .accentColor)
+                    BadgeView(text: "booted", color: .accentColor)
                 }
                 Spacer(minLength: 0)
             }
@@ -40,7 +40,7 @@ struct SimulatorRowView: View {
                     .frame(width: 120, alignment: .leading)
             }
             if self.columns.showsBar {
-                ThinBar(fraction: Double(self.simulator.kilobytes) / max(self.largest, 1), color: tint)
+                ThinBarView(fraction: Double(self.simulator.kilobytes) / max(self.largest, 1), color: tint)
                     .frame(width: 100)
             }
             Text(SizeText.of(kilobytes: self.simulator.kilobytes))

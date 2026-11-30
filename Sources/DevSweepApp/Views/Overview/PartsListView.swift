@@ -190,7 +190,7 @@ struct PartsListView: View {
 
     private func list(_ lines: [Line], largest: Double, partsClean: PartsClean?) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Eyebrow(text: self.isDerivedData ? "Inside" : "Folders")
+            EyebrowView(text: self.isDerivedData ? "Inside" : "Folders")
             if let partsClean {
                 self.lastClean(partsClean)
             }
@@ -246,7 +246,7 @@ struct PartsListView: View {
                     .truncationMode(.middle)
                     .padding(.leading, indent)
             }
-            ThinBar(fraction: Double(line.kilobytes) / largest, color: self.color, height: 3)
+            ThinBarView(fraction: Double(line.kilobytes) / largest, color: self.color, height: 3)
                 .padding(.leading, indent)
         }
         .padding(.vertical, 4)

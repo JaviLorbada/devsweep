@@ -46,7 +46,7 @@ struct AboutView: View {
             Divider()
 
             VStack(alignment: .leading, spacing: 12) {
-                Eyebrow(text: "Acknowledgements")
+                EyebrowView(text: "Acknowledgements")
                 Acknowledgement(
                     name: "swift-argument-parser",
                     note: "Reads the command line tool's options.",

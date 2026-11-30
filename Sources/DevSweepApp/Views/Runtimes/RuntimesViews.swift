@@ -53,13 +53,15 @@ private struct RuntimeRowView: View {
         let selected = self.window.screen == .simulatorRuntimes && self.runtimes.current?.id == self.runtime.id
         let tint: Color = reason == nil ? .secondary.opacity(0.6) : .orange
         HStack(spacing: 12) {
-            Dot(color: tint)
+            DotView(color: tint)
             // Everything here can shrink: the badge or count gives way first,
             // then the title truncates.
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(self.runtime.title).fontWeight(.medium).lineLimit(1).layoutPriority(2)
                 if let reason {
-                    Badge(text: RuntimeWords.badge(self.runtime, staleDays: self.runtimes.staleDays), color: .orange)
+                    BadgeView(
+                        text: RuntimeWords.badge(self.runtime, staleDays: self.runtimes.staleDays),
+                        color: .orange)
                         .help(reason)
                 } else {
                     Text(self.runtime.simulatorCount == 1 ? "1 simulator" : "\(self.runtime.simulatorCount) simulators")
@@ -78,7 +80,7 @@ private struct RuntimeRowView: View {
                     .frame(width: 120, alignment: .leading)
             }
             if self.columns.showsBar {
-                ThinBar(fraction: Double(self.runtime.kilobytes) / max(self.largest, 1), color: tint)
+                ThinBarView(fraction: Double(self.runtime.kilobytes) / max(self.largest, 1), color: tint)
                     .frame(width: 100)
             }
             Text(SizeText.of(kilobytes: self.runtime.kilobytes))
@@ -156,8 +158,8 @@ struct RuntimeDetailsView: View {
         let reason = self.runtime.flagReason(staleDays: self.runtimes.staleDays)
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 7) {
-                Dot(color: reason == nil ? .secondary.opacity(0.6) : .orange)
-                Eyebrow(text: "Simulator runtime")
+                DotView(color: reason == nil ? .secondary.opacity(0.6) : .orange)
+                EyebrowView(text: "Simulator runtime")
             }
             Text(self.runtime.title).font(.title3.weight(.semibold))
             HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -208,7 +210,7 @@ struct RemoveRuntimeSheetView: View {
                 .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: 5) {
-                Eyebrow(text: "Runs")
+                EyebrowView(text: "Runs")
                 Text(self.runtime.removalCommand)
                     .font(.callout.monospaced())
                     .textSelection(.enabled)

@@ -138,7 +138,7 @@ struct MenuBarPanel: View {
             VStack(spacing: 6) {
                 ForEach(Family.allCases) { family in
                     HStack(spacing: 8) {
-                        Dot(color: Palette.color(family))
+                        DotView(color: Palette.color(family))
                         Text(family.name)
                         Spacer()
                         Text(self.scan.tally.measuredKilobytes(of: family).map { SizeText.of(kilobytes: $0) } ?? "–")
@@ -183,7 +183,7 @@ struct MenuBarPanel: View {
                         // The item's dot leads here, as the families' dots
                         // lead their rows. The title says what it means.
                         HStack(spacing: 8) {
-                            Dot(color: Self.updateDotColor)
+                            DotView(color: Self.updateDotColor)
                                 .accessibilityHidden(true)
                             self.menuItem(update.title)
                         }

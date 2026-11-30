@@ -13,7 +13,7 @@ struct InspectorSectionView<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Eyebrow(text: self.title)
+            EyebrowView(text: self.title)
             self.content
                 .font(.callout)
                 .foregroundStyle(.muted)

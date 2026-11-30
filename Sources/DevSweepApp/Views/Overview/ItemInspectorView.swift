@@ -46,7 +46,7 @@ struct ItemDetailsView: View {
             self.header(self.row)
             self.location(self.row)
             VStack(alignment: .leading, spacing: 5) {
-                Eyebrow(text: "What happens")
+                EyebrowView(text: "What happens")
                 Text(item.whatHappens)
                     .font(.callout)
                     .foregroundStyle(.muted)
@@ -72,8 +72,8 @@ struct ItemDetailsView: View {
     private func header(_ row: ScanRow) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 7) {
-                Dot(color: Palette.color(row.item.family))
-                Eyebrow(text: row.item.family.name)
+                DotView(color: Palette.color(row.item.family))
+                EyebrowView(text: row.item.family.name)
             }
             Text(row.shownResult?.label ?? row.item.name)
                 .font(.title3.weight(.semibold))
@@ -92,7 +92,7 @@ struct ItemDetailsView: View {
     private func location(_ row: ScanRow) -> some View {
         let paths = row.shownResult?.paths ?? []
         return VStack(alignment: .leading, spacing: 5) {
-            Eyebrow(text: "Where")
+            EyebrowView(text: "Where")
             Text(row.shownResult?.location ?? "")
                 .font(.caption.monospaced())
                 .foregroundStyle(.muted)

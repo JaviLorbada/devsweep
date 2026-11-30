@@ -13,7 +13,7 @@ struct KeptListView: View {
         let lines = self.kept.lines(of: self.item)
         if !lines.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
-                Eyebrow(text: "Kept")
+                EyebrowView(text: "Kept")
                 ForEach(lines) { line in
                     self.line(line)
                 }

@@ -262,7 +262,7 @@ private struct SnapshotSidebar: View {
             self.heading("Caches")
             ForEach(Family.allCases) { family in
                 self.row {
-                    Dot(color: Palette.color(family))
+                    DotView(color: Palette.color(family))
                     Text(family.name)
                     Spacer()
                     Text(self.scan.tally.measuredKilobytes(of: family).map { SizeText.of(kilobytes: $0) } ?? "–")
@@ -285,7 +285,7 @@ private struct SnapshotSidebar: View {
                     .monospacedDigit()
             }
             Spacer()
-            DiskMeter().padding(.horizontal, 6)
+            DiskMeterView().padding(.horizontal, 6)
         }
         .padding(.horizontal, 10)
         .padding(.top, 44)

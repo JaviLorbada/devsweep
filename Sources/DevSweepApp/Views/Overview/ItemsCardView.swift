@@ -107,7 +107,7 @@ struct ItemRowView: View {
                 .labelsHidden()
                 .disabled(!self.row.isLive)
 
-            Dot(color: emphasized ? .white : Palette.color(self.row.item))
+            DotView(color: emphasized ? .white : Palette.color(self.row.item))
 
             Button {
                 self.overview.select(self.row.item)
@@ -133,7 +133,7 @@ struct ItemRowView: View {
             .buttonStyle(.plain)
 
             if self.showsBar {
-                ThinBar(
+                ThinBarView(
                     fraction: Double(self.row.state == .cleaning ? self.row.leftKilobytes : self.row.shownKilobytes)
                         / self.largest,
                     color: emphasized ? .white : self.barColor)

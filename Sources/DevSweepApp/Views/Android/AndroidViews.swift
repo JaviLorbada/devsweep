@@ -135,12 +135,12 @@ private struct AndroidRowView: View {
         let selected = self.android.current?.path == self.entry.path
         let tint: Color = flagged ? .orange : .secondary.opacity(0.6)
         HStack(spacing: 12) {
-            Dot(color: tint)
+            DotView(color: tint)
             // The detail or badge gives way first, then the title truncates.
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(self.entry.title).fontWeight(.medium).lineLimit(1).layoutPriority(2)
                 if flagged, let days = entry.daysUnused() {
-                    Badge(text: "\(days) days unused", color: .orange)
+                    BadgeView(text: "\(days) days unused", color: .orange)
                 } else if !self.entry.detail.isEmpty {
                     Text(self.entry.detail)
                         .font(.caption)
@@ -158,7 +158,7 @@ private struct AndroidRowView: View {
                     .frame(width: 120, alignment: .leading)
             }
             if self.columns.showsBar {
-                ThinBar(fraction: Double(self.entry.kilobytes) / max(self.largest, 1), color: tint)
+                ThinBarView(fraction: Double(self.entry.kilobytes) / max(self.largest, 1), color: tint)
                     .frame(width: 100)
             }
             Text(SizeText.of(kilobytes: self.entry.kilobytes))
@@ -230,8 +230,8 @@ struct AndroidDetailsView: View {
         let reason = self.entry.flagReason(staleDays: self.android.staleDays)
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 7) {
-                Dot(color: reason == nil ? .secondary.opacity(0.6) : .orange)
-                Eyebrow(text: AndroidWords.kind(self.entry.kind))
+                DotView(color: reason == nil ? .secondary.opacity(0.6) : .orange)
+                EyebrowView(text: AndroidWords.kind(self.entry.kind))
             }
             Text(self.entry.title).font(.title3.weight(.semibold))
             HStack(alignment: .firstTextBaseline, spacing: 10) {
