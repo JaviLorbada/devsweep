@@ -10,7 +10,7 @@ struct ExtrasScanner: ListingScanner {
         return await Extras(
             xcodes: self.xcodes(in: context),
             runtimes: self.runtimes(in: context, now: now, devices: deviceSets.lists[.default]),
-            worktrees: context.config.includeWorktrees ? WorktreeScanner.scan(in: context) : [],
+            worktrees: context.config.includeWorktrees ? WorktreeScanner().scan(in: context) : [],
             simulators: deviceSets.simulators(now: now))
     }
 

@@ -263,7 +263,7 @@ public struct Engine: Sendable {
         let git = self.tools.git
         guard let real = self.policy.safePath(worktree.path), self.policy.safePath(worktree.repository) != nil,
               let listing = await git.worktreeList(in: worktree.repository),
-              let entry = WorktreeScanner.parse(listing).dropFirst()
+              let entry = WorktreeScanner().parse(listing).dropFirst()
                   .first(where: { FileSystem.physicalDirectory($0.path)?.bytesEqual(real) ?? false }),
               !entry.isLocked, !entry.isPrunable,
               let status = await git.status(in: entry.path), status.isEmpty

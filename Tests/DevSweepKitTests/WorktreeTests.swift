@@ -217,14 +217,14 @@ struct WorktreeTests {
         home.write(home.path("Repo/.git/worktrees/w/commondir"), "../..\n")
         home.write(home.path("w/.git"), "gitdir: ../Repo/.git/worktrees/w\n")
         let repository = try #require(FileSystem.physicalDirectory(home.path("Repo")))
-        #expect(WorktreeScanner.repository(ofWorktree: home.path("w")) == repository)
+        #expect(WorktreeScanner().repository(ofWorktree: home.path("w")) == repository)
         // A submodule's names a folder under modules.
         home.mkdir(home.path("Repo/.git/modules/lib"))
         home.write(home.path("Repo/lib/.git"), "gitdir: ../.git/modules/lib\n")
-        #expect(WorktreeScanner.repository(ofWorktree: home.path("Repo/lib")) == nil)
+        #expect(WorktreeScanner().repository(ofWorktree: home.path("Repo/lib")) == nil)
         // A worktree whose repository is gone leads nowhere.
         home.write(home.path("orphan/.git"), "gitdir: \(home.path("Gone/.git/worktrees/orphan"))\n")
-        #expect(WorktreeScanner.repository(ofWorktree: home.path("orphan")) == nil)
+        #expect(WorktreeScanner().repository(ofWorktree: home.path("orphan")) == nil)
     }
 
     @Test
@@ -266,7 +266,7 @@ struct WorktreeTests {
         prunable gitdir file points to non-existent location
 
         """
-        #expect(WorktreeScanner.parse(listing) == [
+        #expect(WorktreeScanner().parse(listing) == [
             .init(path: "/r/App", branch: "main"),
             .init(path: "/r/wt/one", branch: "feature/one", isLocked: true),
             .init(path: "/r/wt/two", branch: nil),
@@ -338,7 +338,7 @@ extension WorktreeTests {
         home.symlink(home.outside("Jösé"), at: home.outside("link"))
         let policy = try PathPolicy(home: home.outside("link"))
         #expect(policy.homeReal.hasSuffix("/Jösé"))
-        #expect(WorktreeScanner.fromHome("\(policy.homeReal)/Workspace/App", policy: policy) ==
+        #expect(WorktreeScanner().fromHome("\(policy.homeReal)/Workspace/App", policy: policy) ==
             "\(policy.home)/Workspace/App")
     }
 }
