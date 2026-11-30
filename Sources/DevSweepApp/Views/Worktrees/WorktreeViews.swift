@@ -8,11 +8,11 @@ import SwiftUI
 
 struct WorktreesView: View {
     var body: some View {
-        ScrollView { WorktreesContent() }
+        ScrollView { WorktreesContentView() }
     }
 }
 
-struct WorktreesContent: View {
+struct WorktreesContentView: View {
     @Environment(ScanModel.self) private var scan
 
     var body: some View {
@@ -26,7 +26,7 @@ struct WorktreesContent: View {
                     let largest = Double(worktrees.map(\.kilobytes).max() ?? 1)
                     ForEach(worktrees) { worktree in
                         Divider().opacity(0.6)
-                        WorktreeRow(worktree: worktree, largest: largest)
+                        WorktreeRowView(worktree: worktree, largest: largest)
                     }
                 } else {
                     EmptyExtrasRow(text: self.scan.isLoadingExtras ? "Listing worktrees…" : "No worktrees found.")
@@ -50,7 +50,7 @@ struct WorktreesContent: View {
     }
 }
 
-private struct WorktreeRow: View {
+private struct WorktreeRowView: View {
     @Environment(WindowViewModel.self) private var window
     @Environment(WorktreesViewModel.self) private var worktrees
     @Environment(\.extrasColumns) private var columns
@@ -118,7 +118,7 @@ private struct WorktreeRow: View {
     }
 }
 
-struct WorktreeInspector: View {
+struct WorktreeInspectorView: View {
     @Environment(WorktreesViewModel.self) private var worktrees
     @Environment(ScanModel.self) private var scan
 
@@ -126,7 +126,7 @@ struct WorktreeInspector: View {
         if let worktree = worktrees.current {
             // Scrolls, so the column never asks the window for the height of its text.
             ScrollView {
-                WorktreeDetails(worktree: worktree)
+                WorktreeDetailsView(worktree: worktree)
             }
             .scrollEdgeEffectStyle(.soft, for: .bottom)
             .safeAreaBar(edge: .bottom) {
@@ -149,7 +149,7 @@ struct WorktreeInspector: View {
 }
 
 /// What the inspector says about one worktree.
-struct WorktreeDetails: View {
+struct WorktreeDetailsView: View {
     @Environment(ScanModel.self) private var scan
     let worktree: GitWorktree
 
@@ -198,7 +198,7 @@ struct WorktreeDetails: View {
     }
 }
 
-struct RemoveWorktreeSheet: View {
+struct RemoveWorktreeSheetView: View {
     @Environment(WorktreesViewModel.self) private var worktrees
     @Environment(ScanModel.self) private var scan
     @Environment(\.dismiss) private var dismiss

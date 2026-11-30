@@ -172,7 +172,7 @@ struct ContentView: View {
                 .environment(self.runtimes)
         }
         .sheet(item: $worktreeRemoval.pending) { worktree in
-            RemoveWorktreeSheet(worktree: worktree)
+            RemoveWorktreeSheetView(worktree: worktree)
                 .environment(self.worktrees)
                 .environment(self.scan)
         }
@@ -218,7 +218,7 @@ struct ContentView: View {
         case .simulatorRuntimes: RuntimeInspectorView()
         case .simulators: SimulatorInspectorView()
         case .androidStudios, .androidSDK, .gradleCaches: AndroidInspector()
-        case .worktrees: WorktreeInspector()
+        case .worktrees: WorktreeInspectorView()
         }
     }
 

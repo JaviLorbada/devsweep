@@ -193,7 +193,7 @@ extension LayoutTests {
         let home = TemporaryHome()
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .worktrees
-        let size = minimumSize(of: WorktreesContent(), app: app)
+        let size = minimumSize(of: WorktreesContentView(), app: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
     }
 
@@ -204,7 +204,7 @@ extension LayoutTests {
         app.window.screen = .worktrees
         for worktree in sampleWorktrees {
             app.worktrees.select(worktree)
-            let size = minimumSize(of: WorktreeInspector(), app: app)
+            let size = minimumSize(of: WorktreeInspectorView(), app: app)
             #expect(size.height <= WindowLayout.minimumHeight, "\(worktree.name) needs \(size.height) points")
         }
     }
