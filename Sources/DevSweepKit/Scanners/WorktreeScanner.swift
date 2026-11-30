@@ -6,8 +6,8 @@ import Foundation
 /// worktrees works as well: each leads back to its repository, wherever that
 /// is. Only worktrees and repositories inside the home folder are listed.
 /// Listing changes nothing.
-enum WorktreeScanner {
-    static func scan(in context: ScanContext) async -> [GitWorktree] {
+struct WorktreeScanner: ListingScanner {
+    func scan(in context: ScanContext) async -> [GitWorktree] {
         let roots = context.policy.projectFolders(context.config.projectDirectories).roots
         let repositories = self.repositories(under: roots, policy: context.policy)
         var seen: Set<String> = []
@@ -40,7 +40,7 @@ enum WorktreeScanner {
     /// removing a worktree checks. Neither is searched further, nor are
     /// dependency and build folders, where package checkouts would count as
     /// repositories.
-    static func repositories(under roots: [String], policy: PathPolicy) -> [String] {
+    func repositories(under roots: [String], policy: PathPolicy) -> [String] {
         let library = "\(policy.homeReal)/Library"
         let pruned = ProjectSearch.prunedNames.union([".build"])
         var found: [String] = []
@@ -83,7 +83,7 @@ enum WorktreeScanner {
     /// `worktrees`, whose `commondir` leads back to the repository's git
     /// folder. That is `<repository>/.git`, or the repository itself when it
     /// is bare. Nil for any other `.git` file, a submodule's for one.
-    static func repository(ofWorktree folder: String) -> String? {
+    func repository(ofWorktree folder: String) -> String? {
         guard let line = self.firstLine(of: "\(folder)/.git"), line.hasPrefix("gitdir: ") else {
             return nil
         }
@@ -102,7 +102,7 @@ enum WorktreeScanner {
     }
 
     /// A file's first line, without its line ending.
-    private static func firstLine(of path: String) -> String? {
+    private func firstLine(of path: String) -> String? {
         guard FileSystem.isRegularFile(path), !FileSystem.isSymlink(path),
               let data = FileManager.default.contents(atPath: path),
               let text = String(data: data, encoding: .utf8)
@@ -117,7 +117,7 @@ enum WorktreeScanner {
     /// home folder as `HOME` names it instead, so it shortens to `~`. The
     /// two differ when `HOME` goes through a symlink. The prefix is compared
     /// and dropped as bytes: a letter like ö takes two.
-    static func fromHome(_ path: String, policy: PathPolicy) -> String {
+    func fromHome(_ path: String, policy: PathPolicy) -> String {
         guard !policy.home.bytesEqual(policy.homeReal), path.hasBytePrefix(policy.homeReal + "/") else {
             return path
         }
@@ -135,7 +135,7 @@ enum WorktreeScanner {
     }
 
     /// Entries are separated by blank lines; each starts with `worktree <path>`.
-    static func parse(_ listing: String) -> [Entry] {
+    func parse(_ listing: String) -> [Entry] {
         var entries: [Entry] = []
         for line in listing.split(separator: "\n", omittingEmptySubsequences: false) {
             if line.hasPrefix("worktree ") {
@@ -155,7 +155,7 @@ enum WorktreeScanner {
         return entries
     }
 
-    static func describe(
+    func describe(
         _ entry: Entry,
         real: String,
         repository: String,
