@@ -246,7 +246,7 @@ struct ToolOutputParsingTests {
     @Test
     func `JSON key order survives nesting, escapes and arrays`() {
         let json = Data(#"{ "z": { "a": 1, "b": [ "x", { "c": 2 } ] }, "y\"q": "v,w", "x": [] }"#.utf8)
-        #expect(JSONKeyOrder.topLevelKeys(json) == ["z", "y\"q", "x"])
+        #expect(JSONKeyOrder(json).topLevelKeys == ["z", "y\"q", "x"])
     }
 }
 
