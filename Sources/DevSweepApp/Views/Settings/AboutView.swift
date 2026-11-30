@@ -47,7 +47,7 @@ struct AboutView: View {
 
             VStack(alignment: .leading, spacing: 12) {
                 EyebrowView(text: "Acknowledgements")
-                Acknowledgement(
+                AcknowledgementView(
                     name: "swift-argument-parser",
                     note: "Reads the command line tool's options.",
                     links: [
@@ -56,14 +56,14 @@ struct AboutView: View {
                             URL(string: "https://github.com/apple/swift-argument-parser/blob/main/LICENSE.txt")!),
                         ("Source", URL(string: "https://github.com/apple/swift-argument-parser")!),
                     ])
-                Acknowledgement(
+                AcknowledgementView(
                     name: "Sparkle",
                     note: "Updates the app.",
                     links: [
                         ("MIT License", URL(string: "https://github.com/sparkle-project/Sparkle/blob/2.x/LICENSE")!),
                         ("Source", URL(string: "https://github.com/sparkle-project/Sparkle")!),
                     ])
-                Acknowledgement(
+                AcknowledgementView(
                     name: "devclean",
                     note: "The bash script in \(Self.author)'s dotfiles that the command line tool grew "
                         + "from, and still matches word for word.",
@@ -83,7 +83,7 @@ struct AboutView: View {
 }
 
 /// One thing the project builds on: its name, what it does here, and links.
-private struct Acknowledgement: View {
+private struct AcknowledgementView: View {
     let name: String
     let note: String
     let links: [(title: String, url: URL)]
