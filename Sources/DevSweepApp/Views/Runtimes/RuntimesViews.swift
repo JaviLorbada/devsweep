@@ -17,7 +17,7 @@ struct RuntimesContentView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ExtrasCard(
+            ExtrasCardView(
                 title: "Runtimes",
                 note: "flagged after \(self.runtimes.staleDays) days unused or with no simulators",
                 rowCount: self.scan.extras?.runtimes.count ?? 0)
@@ -29,7 +29,7 @@ struct RuntimesContentView: View {
                         RuntimeRowView(runtime: runtime, largest: largest)
                     }
                 } else {
-                    EmptyExtrasRow(text: self.scan
+                    EmptyExtrasRowView(text: self.scan
                         .isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found.")
                 }
             }

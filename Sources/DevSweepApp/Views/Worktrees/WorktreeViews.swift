@@ -17,7 +17,7 @@ struct WorktreesContentView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ExtrasCard(
+            ExtrasCardView(
                 title: "Worktrees",
                 note: "found through your project folders",
                 rowCount: self.scan.extras?.worktrees.count ?? 0)
@@ -29,7 +29,7 @@ struct WorktreesContentView: View {
                         WorktreeRowView(worktree: worktree, largest: largest)
                     }
                 } else {
-                    EmptyExtrasRow(text: self.scan.isLoadingExtras ? "Listing worktrees…" : "No worktrees found.")
+                    EmptyExtrasRowView(text: self.scan.isLoadingExtras ? "Listing worktrees…" : "No worktrees found.")
                 }
             }
             Text(self.isEmpty

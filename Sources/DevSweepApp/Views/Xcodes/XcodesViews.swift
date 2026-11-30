@@ -34,13 +34,13 @@ struct XcodesCardView: View {
 
     var body: some View {
         let xcodes = self.scan.extras?.xcodes ?? []
-        ExtrasCard(
+        ExtrasCardView(
             title: "Xcode versions",
             note: xcodes.count > 1 ? "each keeps its own compilation cache in DerivedData" : "",
             rowCount: xcodes.count)
         {
             if xcodes.isEmpty {
-                EmptyExtrasRow(text: self.scan
+                EmptyExtrasRowView(text: self.scan
                     .isLoadingExtras ? "Listing Xcodes…" : "No Xcode found in the applications folders.")
             } else {
                 let largest = Double(xcodes.map(\.kilobytes).max() ?? 1)

@@ -103,11 +103,11 @@ enum Palette {
 /// light gray and draws its own darker label, which white would wash out.
 struct ProminentActionStyle: PrimitiveButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        ProminentActionButton(configuration: configuration)
+        ProminentActionButtonView(configuration: configuration)
     }
 }
 
-private struct ProminentActionButton: View {
+private struct ProminentActionButtonView: View {
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.appearsActive) private var appearsActive
     let configuration: PrimitiveButtonStyleConfiguration

@@ -110,9 +110,10 @@ private struct AndroidCardView: View {
     let empty: String
 
     var body: some View {
-        ExtrasCard(title: self.title, note: self.note, rowCount: self.entries.count) {
+        ExtrasCardView(title: self.title, note: self.note, rowCount: self.entries.count) {
             if self.entries.isEmpty {
-                EmptyExtrasRow(text: self.scan.isLoadingAndroid && self.scan.android == nil ? "Listing…" : self.empty)
+                EmptyExtrasRowView(
+                    text: self.scan.isLoadingAndroid && self.scan.android == nil ? "Listing…" : self.empty)
             } else {
                 let largest = Double(entries.map(\.kilobytes).max() ?? 1)
                 ForEach(self.entries) { entry in
