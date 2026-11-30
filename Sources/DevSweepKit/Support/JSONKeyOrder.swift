@@ -1,7 +1,12 @@
 import Foundation
 
-enum JSONKeyOrder {
-    static func topLevelKeys(_ data: Data) -> [String] {
+/// A JSON object's keys in the order its text lists them, which
+/// `JSONDecoder` doesn't keep.
+struct JSONKeyOrder {
+    /// The outermost object's keys.
+    let topLevelKeys: [String]
+
+    init(_ data: Data) {
         let bytes = [UInt8](data)
         var keys: [String] = []
         var depth = 0
@@ -39,6 +44,6 @@ enum JSONKeyOrder {
             }
             index += 1
         }
-        return keys
+        self.topLevelKeys = keys
     }
 }
