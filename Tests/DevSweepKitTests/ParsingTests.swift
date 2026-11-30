@@ -181,7 +181,7 @@ struct ToolOutputParsingTests {
         let devices = Data(#"{ "devices": { "com.apple.CoreSimulator.SimRuntime.iOS-27-0": [ {}, {}, {} ] } }"#.utf8)
         let now = try #require(JavaScriptDate.parse("2026-10-21T12:00:00Z")
             .map { Date(timeIntervalSince1970: $0 / 1000) })
-        let parsed = ExtrasScanner.runtimes(SimctlRuntimeList(runtimes), devices: SimctlDeviceList(devices), now: now)
+        let parsed = ExtrasScanner().runtimes(SimctlRuntimeList(runtimes), devices: SimctlDeviceList(devices), now: now)
         #expect(parsed.map(\.id) == ["B", "A", "V", "X", "T", "W"])
         #expect(parsed[0].kilobytes == 2)
         #expect(parsed[0].simulatorCount == 3)
@@ -196,7 +196,7 @@ struct ToolOutputParsingTests {
     }
 
     func runtimes(_ runtimes: String, devices: String = "") -> [SimulatorRuntime] {
-        ExtrasScanner.runtimes(
+        ExtrasScanner().runtimes(
             SimctlRuntimeList(Data(runtimes.utf8)),
             devices: SimctlDeviceList(Data(devices.utf8)),
             now: Date())

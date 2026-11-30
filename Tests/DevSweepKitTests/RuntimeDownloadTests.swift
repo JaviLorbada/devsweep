@@ -65,8 +65,8 @@ struct RuntimeDownloadTests {
           "NOT-AN-ASSET": { "parentImagePath": "/Library/Developer/CoreSimulator/Images/d.dmg" }
         }
         """.utf8)
-        #expect(ExtrasScanner.downloads(SimctlRuntimeList(json)) == ["PARENT-Z": "/Assets/z.asset"])
-        #expect(ExtrasScanner.downloads(SimctlRuntimeList(Data("nope".utf8))).isEmpty)
+        #expect(ExtrasScanner().downloads(SimctlRuntimeList(json)) == ["PARENT-Z": "/Assets/z.asset"])
+        #expect(ExtrasScanner().downloads(SimctlRuntimeList(Data("nope".utf8))).isEmpty)
     }
 
     @Test(arguments: [
@@ -84,6 +84,6 @@ struct RuntimeDownloadTests {
         ("/p.asset\n/q.asset", nil),
     ])
     func `a download is the MobileAsset folder its image is in`(path: String, folder: String?) {
-        #expect(ExtrasScanner.assetFolder(path) == folder)
+        #expect(ExtrasScanner().assetFolder(path) == folder)
     }
 }

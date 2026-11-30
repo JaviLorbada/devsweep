@@ -2,8 +2,8 @@ import Foundation
 
 /// Installed Xcodes, simulator runtimes and, when the config asks, git
 /// worktrees and every simulator. Listed, never deleted by a scan.
-enum ExtrasScanner {
-    static func scan(in context: ScanContext) async -> Extras {
+struct ExtrasScanner: ListingScanner {
+    func scan(in context: ScanContext) async -> Extras {
         let now = context.clock.now()
         let deviceSets = context.config.includeSimulators
             ? await SimctlDeviceSets(simctl: context.tools.simctl) : SimctlDeviceSets()
@@ -16,7 +16,7 @@ enum ExtrasScanner {
 
     // MARK: Xcodes
 
-    static func xcodes(in context: ScanContext) async -> [InstalledXcode] {
+    func xcodes(in context: ScanContext) async -> [InstalledXcode] {
         var selected = await context.tools.xcodeSelect.selectedDeveloperDirectory()
         selected = selected.removingSuffix("/Contents/Developer")
         let selectedReal = selected.isEmpty ? nil : FileSystem.physicalDirectory(selected)
@@ -48,7 +48,7 @@ enum ExtrasScanner {
 
     /// - Parameter devices: simctl's device list, when the scan already read
     ///   it; otherwise read once there are runtimes, as the script reads it.
-    static func runtimes(in context: ScanContext, now: Date, devices: SimctlDeviceList?) async -> [SimulatorRuntime] {
+    func runtimes(in context: ScanContext, now: Date, devices: SimctlDeviceList?) async -> [SimulatorRuntime] {
         let simctl = context.tools.simctl
         guard simctl.isAvailable, let runtimesData = await simctl.runtimesJSON(),
               !runtimesData.isEmpty
@@ -78,7 +78,7 @@ enum ExtrasScanner {
     /// holds any runtime's own files, this one's included, which `sizeBytes`
     /// already counts, and one several runtimes name, which removing one of
     /// them doesn't free.
-    static func downloads(_ list: SimctlRuntimeList) -> [String: String] {
+    func downloads(_ list: SimctlRuntimeList) -> [String: String] {
         var parents: [String: String] = [:]
         for (id, runtime) in list.runtimes {
             parents[id] = runtime.parentImagePath.flatMap(self.assetFolder)
@@ -95,7 +95,7 @@ enum ExtrasScanner {
     /// The `.asset` folder a path is in, as the script's `/^(.*\.asset)(\/|$)/`
     /// finds it: up to the last `.asset` that ends the path or a folder's
     /// name, on the path's first line. Nil when there is none.
-    static func assetFolder(_ path: String) -> String? {
+    func assetFolder(_ path: String) -> String? {
         let bytes = Array(path.utf8)
         let marker = Array(".asset".utf8)
         // JavaScript's `.` stops at a line break: \n, \r, U+2028 or U+2029.
@@ -112,7 +112,7 @@ enum ExtrasScanner {
 
     /// Joins `simctl runtime list -j` with `simctl list devices -j`, sorted by
     /// platform, then newest version first.
-    static func runtimes(_ list: SimctlRuntimeList, devices: SimctlDeviceList, now: Date) -> [SimulatorRuntime] {
+    func runtimes(_ list: SimctlRuntimeList, devices: SimctlDeviceList, now: Date) -> [SimulatorRuntime] {
         let parsed = list.runtimes.map { id, runtime in
             let identifier = runtime.runtimeIdentifier ?? ""
             return SimulatorRuntime(

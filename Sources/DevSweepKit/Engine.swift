@@ -126,7 +126,7 @@ public struct Engine: Sendable {
         continuation.yield(.done(totalBytes: totalKilobytes * 1024, freeBytes: free * 1024))
 
         if self.config.includeExtras, !Task.isCancelled {
-            await continuation.yield(.extras(ExtrasScanner.scan(in: context)))
+            await continuation.yield(.extras(ExtrasScanner().scan(in: context)))
         }
         if self.config.includeAndroid, !Task.isCancelled {
             await continuation.yield(.android(AndroidScanner().scan(in: context)))
@@ -154,7 +154,7 @@ public struct Engine: Sendable {
             func perform(_ job: Job) async {
                 switch job {
                 case .extras:
-                    let extras = await ExtrasScanner.scan(in: context)
+                    let extras = await ExtrasScanner().scan(in: context)
                     if !Task.isCancelled {
                         continuation.yield(.extras(extras))
                     }
@@ -223,7 +223,7 @@ public struct Engine: Sendable {
 
     /// Lists installed Xcodes and simulator runtimes again, without scanning the items.
     public func extras() async -> Extras {
-        await ExtrasScanner.scan(in: self.listingContext())
+        await ExtrasScanner().scan(in: self.listingContext())
     }
 
     /// Lists what Android Studio keeps, without scanning the items.
