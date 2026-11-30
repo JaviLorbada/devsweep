@@ -16,7 +16,7 @@ struct MenuBarTests {
                 totalKilobytes: 5_000_000_000,
                 availableKilobytes: kilobytes / 2,
                 availableIncludingPurgeableKilobytes: kilobytes)
-            let title = MenuBarLabel.title(space)
+            let title = MenuBarLabelView.title(space)
             #expect(title == SizeText.of(kilobytes: kilobytes))
             #expect(!title.contains("Image("))
             #expect(!title.contains("provider:"))
@@ -71,7 +71,7 @@ struct MenuBarTests {
         for scheme in [ColorScheme.light, .dark] {
             // On a material, as the menu bar shows it, where the hierarchical
             // styles turn vibrant: in light, `.secondary` drew darker than `.primary`.
-            let renderer = ImageRenderer(content: MenuBarPanel()
+            let renderer = ImageRenderer(content: MenuBarPanelView()
                 .background(.regularMaterial)
                 .environment(models: app)
                 .environment(\.colorScheme, scheme))
@@ -139,14 +139,14 @@ struct MenuBarTests {
     }
 
     private func panelHeight(_ app: AppCoordinator) -> CGFloat {
-        NSHostingController(rootView: MenuBarPanel().environment(models: app))
+        NSHostingController(rootView: MenuBarPanelView().environment(models: app))
             .sizeThatFits(in: CGSize(width: 280, height: 2000)).height
     }
 
     /// How many of the panel's pixels, drawn at twice its size, are the
     /// update dot's color. No family's color is that close to it.
     private func updateDotPixels(_ app: AppCoordinator, scheme: ColorScheme) throws -> Int {
-        let renderer = ImageRenderer(content: MenuBarPanel()
+        let renderer = ImageRenderer(content: MenuBarPanelView()
             .environment(models: app)
             .environment(\.colorScheme, scheme))
         renderer.scale = 2

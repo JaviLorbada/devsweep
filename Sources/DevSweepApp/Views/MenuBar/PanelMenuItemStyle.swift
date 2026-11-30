@@ -8,10 +8,10 @@ struct PanelMenuItemStyle: ButtonStyle {
     static let inset: CGFloat = 8
 
     func makeBody(configuration: Configuration) -> some View {
-        Row(configuration: configuration)
+        RowView(configuration: configuration)
     }
 
-    private struct Row: View {
+    private struct RowView: View {
         let configuration: ButtonStyleConfiguration
         @Environment(\.isEnabled) private var isEnabled
         @State private var isHovered = false

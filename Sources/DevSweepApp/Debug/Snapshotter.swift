@@ -98,7 +98,7 @@ private struct MenuBarSnapshot: View {
         VStack(alignment: .trailing, spacing: 6) {
             HStack {
                 Spacer()
-                MenuBarLabel()
+                MenuBarLabelView()
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
                     .background(.fill.secondary, in: Capsule())
@@ -106,7 +106,7 @@ private struct MenuBarSnapshot: View {
             .padding(.horizontal, 8)
             .frame(height: 30)
             .background(.bar)
-            MenuBarPanel()
+            MenuBarPanelView()
                 .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
                 .padding([.horizontal, .bottom], 8)
         }
