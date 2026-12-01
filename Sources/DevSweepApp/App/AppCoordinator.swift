@@ -75,15 +75,7 @@ final class AppCoordinator {
         self.links = links ?? WorkspaceLinkOpener()
         let workspaceApps = WorkspaceRunningApps()
         let environment = LaunchEnvironment(environment).variables
-        var live = Dependencies.live(environment: environment)
-        live.tools.runningApps = workspaceApps
-        #if DEBUG
-        // Trying the app against a fake home shouldn't fill the real Trash.
-        if let folder = environment["DEVSWEEP_TRASH_FOLDER"] {
-            live.tools.trash = FolderTrash(folder: folder)
-        }
-        #endif
-        let dependencies = dependencies ?? live
+        let dependencies = dependencies ?? Dependencies(app: environment, runningApps: workspaceApps)
 
         // The shared models, each on the ones it needs.
         let scan = ScanModel(
