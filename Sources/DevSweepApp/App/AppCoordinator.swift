@@ -74,15 +74,7 @@ final class AppCoordinator {
         self.notifier = notifier
         self.links = links ?? WorkspaceLinkOpener()
         let workspaceApps = WorkspaceRunningApps()
-        // Opened from Finder, the app gets launchd's short PATH, without
-        // Homebrew, so Homebrew's usual places go after it. A PATH given on
-        // purpose, a terminal's or a test's, is left as it is.
-        var environment = environment
-        let launchdPath = "/usr/bin:/bin:/usr/sbin:/sbin"
-        let path = environment["PATH"] ?? launchdPath
-        if path == launchdPath {
-            environment["PATH"] = ([path] + ["/opt/homebrew/bin", "/usr/local/bin"]).joined(separator: ":")
-        }
+        let environment = LaunchEnvironment(environment).variables
         var live = Dependencies.live(environment: environment)
         live.tools.runningApps = workspaceApps
         #if DEBUG
