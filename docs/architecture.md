@@ -82,7 +82,7 @@ The kit's public entry points, `Engine.init(config:dependencies:)` and
 
 `Dependencies.live(environment:)` builds the real one, and the app's
 `Dependencies(app:runningApps:)` the same with `WorkspaceRunningApps` and, in
-a development build, a `FolderTrash` when `DEVSWEEP_TRASH_FOLDER` names one.
+a debug build, a `FolderTrash` when `DEVSWEEP_TRASH_FOLDER` names one.
 `Tools.unavailable` is a machine with none of the tools, which the app's tests
 use. The path policy
 and the `du`-style measurer stay on the real disk on purpose: they are the

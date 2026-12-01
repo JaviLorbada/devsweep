@@ -3,7 +3,7 @@ import DevSweepKit
 extension Dependencies {
     /// The machine as the app sees it: the tools found through
     /// `environment`'s `PATH`, and Xcode and Simulator as the workspace
-    /// reports them. A development build tried against a fake home trashes
+    /// reports them. A debug build tried against a fake home trashes
     /// into the folder `DEVSWEEP_TRASH_FOLDER` names, so the real Trash
     /// stays as it is.
     init(app environment: [String: String], runningApps: WorkspaceRunningApps) {
