@@ -245,7 +245,7 @@ struct WorktreeTests {
     }
 
     @Test
-    func `git's porcelain listing is read entry by entry`() {
+    func `git's porcelain listing gives the linked worktrees in order, without the main working copy`() {
         let listing = """
         worktree /r/App
         HEAD 1111
@@ -266,8 +266,7 @@ struct WorktreeTests {
         prunable gitdir file points to non-existent location
 
         """
-        #expect(WorktreeScanner().parse(listing) == [
-            .init(path: "/r/App", branch: "main"),
+        #expect(GitWorktreeList(listing).linkedWorktrees == [
             .init(path: "/r/wt/one", branch: "feature/one", isLocked: true),
             .init(path: "/r/wt/two", branch: nil),
             .init(path: "/r/wt/gone", branch: nil, isPrunable: true),
