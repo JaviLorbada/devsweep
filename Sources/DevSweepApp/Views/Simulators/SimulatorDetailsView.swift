@@ -10,8 +10,8 @@ struct SimulatorDetailsView: View {
         let flagged = self.simulator.badge(staleDays: self.staleDays) != nil
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 7) {
-                Dot(color: flagged ? .orange : .secondary.opacity(0.6))
-                Eyebrow(text: self.simulator.deviceSet.kind)
+                DotView(color: flagged ? .orange : .secondary.opacity(0.6))
+                EyebrowView(text: self.simulator.deviceSet.kind)
             }
             Text(self.simulator.name).font(.title3.weight(.semibold))
             HStack(alignment: .firstTextBaseline, spacing: 10) {

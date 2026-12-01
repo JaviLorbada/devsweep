@@ -5,7 +5,7 @@ import SwiftUI
 /// each by the project it belongs to, with its size and where the
 /// repository sits in it, to tick and clean on its own. Nothing shows when
 /// the item kept none.
-struct KeptList: View {
+struct KeptListView: View {
     @Environment(KeptFoldersViewModel.self) private var kept
     let item: Item
 
@@ -13,7 +13,7 @@ struct KeptList: View {
         let lines = self.kept.lines(of: self.item)
         if !lines.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
-                Eyebrow(text: "Kept")
+                EyebrowView(text: "Kept")
                 ForEach(lines) { line in
                     self.line(line)
                 }

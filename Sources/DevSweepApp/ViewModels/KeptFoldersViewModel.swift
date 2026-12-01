@@ -40,7 +40,7 @@ final class KeptFoldersViewModel {
         else {
             return []
         }
-        let names = PartsList.folderNames(kept.map(\.path))
+        let names = PartsListView.folderNames(kept.map(\.path))
         return kept.map { folder in
             Line(
                 part: .folder(folder.path),

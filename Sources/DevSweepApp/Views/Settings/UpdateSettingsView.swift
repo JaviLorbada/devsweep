@@ -4,7 +4,7 @@ import SwiftUI
 /// Settings > General's updates section: whether the app looks for updates
 /// on its own, and installs them. Sparkle asks the same on the second
 /// launch; either answer shows here.
-struct UpdateSettings: View {
+struct UpdateSettingsView: View {
     let updates: UpdatesModel
 
     var body: some View {

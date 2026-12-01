@@ -8,11 +8,11 @@ struct OverviewView: View {
         // The footer is a bar the items scroll under, softened by the scroll
         // edge effect, like the header above.
         ScrollView {
-            OverviewContent()
+            OverviewContentView()
         }
         .scrollEdgeEffectStyle(.soft, for: .bottom)
         .safeAreaBar(edge: .bottom) {
-            OverviewFooter()
+            OverviewFooterView()
                 .padding(.horizontal, 22)
                 .padding(.top, 12)
                 .padding(.bottom, WindowLayout.controlInset)
@@ -25,7 +25,7 @@ struct OverviewView: View {
 }
 
 /// The chart card, the items and any notes from the scan.
-struct OverviewContent: View {
+struct OverviewContentView: View {
     @Environment(WindowViewModel.self) private var window
     @Environment(ScanModel.self) private var scan
 
@@ -34,8 +34,8 @@ struct OverviewContent: View {
             VStack(alignment: .leading, spacing: 6) {
                 Group {
                     switch self.window.chartStyle {
-                    case .ring: RingChart()
-                    case .blocks: BlocksChart()
+                    case .ring: RingChartView()
+                    case .blocks: BlocksChartView()
                     }
                 }
                 .padding(.horizontal, 20)
@@ -49,10 +49,10 @@ struct OverviewContent: View {
                     .padding(.horizontal, 4)
             }
 
-            ItemsCard()
+            ItemsCardView()
 
             if !self.scan.warnings.isEmpty {
-                WarningsNote(warnings: self.scan.warnings)
+                WarningsNoteView(warnings: self.scan.warnings)
             }
         }
         .padding(.horizontal, 22)
@@ -62,7 +62,7 @@ struct OverviewContent: View {
 
 /// Things the scan skipped and why, in the script's words, in yellow so
 /// they aren't missed.
-struct WarningsNote: View {
+struct WarningsNoteView: View {
     let warnings: [String]
     @State private var expanded = false
 
@@ -92,7 +92,7 @@ struct WarningsNote: View {
 }
 
 /// The Trash toggle, what is marked, and the button that cleans it.
-struct OverviewFooter: View {
+struct OverviewFooterView: View {
     @Environment(ScanModel.self) private var scan
     @Environment(MarksModel.self) private var marks
     @Environment(CleaningModel.self) private var cleaning

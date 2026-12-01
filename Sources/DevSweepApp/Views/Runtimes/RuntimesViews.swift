@@ -6,18 +6,18 @@ import SwiftUI
 
 struct SimulatorRuntimesView: View {
     var body: some View {
-        ScrollView { RuntimesContent() }
+        ScrollView { RuntimesContentView() }
     }
 }
 
 /// Runtimes, then the installed Xcodes, as on the Extras board.
-struct RuntimesContent: View {
+struct RuntimesContentView: View {
     @Environment(RuntimesViewModel.self) private var runtimes
     @Environment(ScanModel.self) private var scan
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ExtrasCard(
+            ExtrasCardView(
                 title: "Runtimes",
                 note: "flagged after \(self.runtimes.staleDays) days unused or with no simulators",
                 rowCount: self.scan.extras?.runtimes.count ?? 0)
@@ -26,22 +26,22 @@ struct RuntimesContent: View {
                     let largest = Double(runtimes.map(\.kilobytes).max() ?? 1)
                     ForEach(runtimes) { runtime in
                         Divider().opacity(0.6)
-                        RuntimeRow(runtime: runtime, largest: largest)
+                        RuntimeRowView(runtime: runtime, largest: largest)
                     }
                 } else {
-                    EmptyExtrasRow(text: self.scan
+                    EmptyExtrasRowView(text: self.scan
                         .isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found.")
                 }
             }
-            XcodesCard()
-            ArchivesNote()
+            XcodesCardView()
+            ArchivesNoteView()
         }
         .padding(.horizontal, 22)
         .padding(.vertical, 18)
     }
 }
 
-private struct RuntimeRow: View {
+private struct RuntimeRowView: View {
     @Environment(WindowViewModel.self) private var window
     @Environment(RuntimesViewModel.self) private var runtimes
     @Environment(\.extrasColumns) private var columns
@@ -53,13 +53,15 @@ private struct RuntimeRow: View {
         let selected = self.window.screen == .simulatorRuntimes && self.runtimes.current?.id == self.runtime.id
         let tint: Color = reason == nil ? .secondary.opacity(0.6) : .orange
         HStack(spacing: 12) {
-            Dot(color: tint)
+            DotView(color: tint)
             // Everything here can shrink: the badge or count gives way first,
             // then the title truncates.
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(self.runtime.title).fontWeight(.medium).lineLimit(1).layoutPriority(2)
                 if let reason {
-                    Badge(text: RuntimeWords.badge(self.runtime, staleDays: self.runtimes.staleDays), color: .orange)
+                    BadgeView(
+                        text: RuntimeWords.badge(self.runtime, staleDays: self.runtimes.staleDays),
+                        color: .orange)
                         .help(reason)
                 } else {
                     Text(self.runtime.simulatorCount == 1 ? "1 simulator" : "\(self.runtime.simulatorCount) simulators")
@@ -78,7 +80,7 @@ private struct RuntimeRow: View {
                     .frame(width: 120, alignment: .leading)
             }
             if self.columns.showsBar {
-                ThinBar(fraction: Double(self.runtime.kilobytes) / max(self.largest, 1), color: tint)
+                ThinBarView(fraction: Double(self.runtime.kilobytes) / max(self.largest, 1), color: tint)
                     .frame(width: 100)
             }
             Text(SizeText.of(kilobytes: self.runtime.kilobytes))
@@ -118,7 +120,7 @@ private struct RuntimeRow: View {
 
 // MARK: The inspector
 
-struct RuntimeInspector: View {
+struct RuntimeInspectorView: View {
     @Environment(RuntimesViewModel.self) private var runtimes
     @Environment(ScanModel.self) private var scan
 
@@ -127,7 +129,7 @@ struct RuntimeInspector: View {
             // Scrolls, so the column never asks the window for the height of
             // its text: at a small width that would be thousands of points.
             ScrollView {
-                RuntimeDetails(runtime: runtime)
+                RuntimeDetailsView(runtime: runtime)
             }
             .scrollEdgeEffectStyle(.soft, for: .bottom)
             .safeAreaBar(edge: .bottom) {
@@ -148,7 +150,7 @@ struct RuntimeInspector: View {
 }
 
 /// What the inspector says about one runtime.
-struct RuntimeDetails: View {
+struct RuntimeDetailsView: View {
     @Environment(RuntimesViewModel.self) private var runtimes
     let runtime: SimulatorRuntime
 
@@ -156,8 +158,8 @@ struct RuntimeDetails: View {
         let reason = self.runtime.flagReason(staleDays: self.runtimes.staleDays)
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 7) {
-                Dot(color: reason == nil ? .secondary.opacity(0.6) : .orange)
-                Eyebrow(text: "Simulator runtime")
+                DotView(color: reason == nil ? .secondary.opacity(0.6) : .orange)
+                EyebrowView(text: "Simulator runtime")
             }
             Text(self.runtime.title).font(.title3.weight(.semibold))
             HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -193,7 +195,7 @@ struct RuntimeDetails: View {
 // MARK: Removing a runtime
 
 /// The confirmation before removing a runtime, showing the exact command.
-struct RemoveRuntimeSheet: View {
+struct RemoveRuntimeSheetView: View {
     @Environment(RuntimesViewModel.self) private var runtimes
     @Environment(\.dismiss) private var dismiss
     let runtime: SimulatorRuntime
@@ -208,7 +210,7 @@ struct RemoveRuntimeSheet: View {
                 .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: 5) {
-                Eyebrow(text: "Runs")
+                EyebrowView(text: "Runs")
                 Text(self.runtime.removalCommand)
                     .font(.callout.monospaced())
                     .textSelection(.enabled)

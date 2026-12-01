@@ -8,16 +8,16 @@ import SwiftUI
 
 struct WorktreesView: View {
     var body: some View {
-        ScrollView { WorktreesContent() }
+        ScrollView { WorktreesContentView() }
     }
 }
 
-struct WorktreesContent: View {
+struct WorktreesContentView: View {
     @Environment(ScanModel.self) private var scan
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ExtrasCard(
+            ExtrasCardView(
                 title: "Worktrees",
                 note: "found through your project folders",
                 rowCount: self.scan.extras?.worktrees.count ?? 0)
@@ -26,10 +26,10 @@ struct WorktreesContent: View {
                     let largest = Double(worktrees.map(\.kilobytes).max() ?? 1)
                     ForEach(worktrees) { worktree in
                         Divider().opacity(0.6)
-                        WorktreeRow(worktree: worktree, largest: largest)
+                        WorktreeRowView(worktree: worktree, largest: largest)
                     }
                 } else {
-                    EmptyExtrasRow(text: self.scan.isLoadingExtras ? "Listing worktrees…" : "No worktrees found.")
+                    EmptyExtrasRowView(text: self.scan.isLoadingExtras ? "Listing worktrees…" : "No worktrees found.")
                 }
             }
             Text(self.isEmpty
@@ -50,7 +50,7 @@ struct WorktreesContent: View {
     }
 }
 
-private struct WorktreeRow: View {
+private struct WorktreeRowView: View {
     @Environment(WindowViewModel.self) private var window
     @Environment(WorktreesViewModel.self) private var worktrees
     @Environment(\.extrasColumns) private var columns
@@ -62,7 +62,7 @@ private struct WorktreeRow: View {
         let selected = self.window.screen == .worktrees && self.worktrees.current?.id == self.worktree.id
         let tint: Color = kept == nil ? .orange : .secondary.opacity(0.6)
         HStack(spacing: 12) {
-            Dot(color: tint)
+            DotView(color: tint)
             // The reason or the branch gives way first, then the name truncates.
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(self.worktree.name).fontWeight(.medium).lineLimit(1).truncationMode(.middle).layoutPriority(2)
@@ -81,7 +81,7 @@ private struct WorktreeRow: View {
                     .frame(width: 140, alignment: .leading)
             }
             if self.columns.showsBar {
-                ThinBar(fraction: Double(self.worktree.kilobytes) / max(self.largest, 1), color: tint)
+                ThinBarView(fraction: Double(self.worktree.kilobytes) / max(self.largest, 1), color: tint)
                     .frame(width: 100)
             }
             Text(SizeText.of(kilobytes: self.worktree.kilobytes))
@@ -118,7 +118,7 @@ private struct WorktreeRow: View {
     }
 }
 
-struct WorktreeInspector: View {
+struct WorktreeInspectorView: View {
     @Environment(WorktreesViewModel.self) private var worktrees
     @Environment(ScanModel.self) private var scan
 
@@ -126,7 +126,7 @@ struct WorktreeInspector: View {
         if let worktree = worktrees.current {
             // Scrolls, so the column never asks the window for the height of its text.
             ScrollView {
-                WorktreeDetails(worktree: worktree)
+                WorktreeDetailsView(worktree: worktree)
             }
             .scrollEdgeEffectStyle(.soft, for: .bottom)
             .safeAreaBar(edge: .bottom) {
@@ -149,7 +149,7 @@ struct WorktreeInspector: View {
 }
 
 /// What the inspector says about one worktree.
-struct WorktreeDetails: View {
+struct WorktreeDetailsView: View {
     @Environment(ScanModel.self) private var scan
     let worktree: GitWorktree
 
@@ -157,8 +157,8 @@ struct WorktreeDetails: View {
         let kept = self.worktree.keptBecause
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 7) {
-                Dot(color: kept == nil ? .orange : .secondary.opacity(0.6))
-                Eyebrow(text: "Git worktree")
+                DotView(color: kept == nil ? .orange : .secondary.opacity(0.6))
+                EyebrowView(text: "Git worktree")
             }
             Text(self.worktree.name).font(.title3.weight(.semibold))
             HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -198,7 +198,7 @@ struct WorktreeDetails: View {
     }
 }
 
-struct RemoveWorktreeSheet: View {
+struct RemoveWorktreeSheetView: View {
     @Environment(WorktreesViewModel.self) private var worktrees
     @Environment(ScanModel.self) private var scan
     @Environment(\.dismiss) private var dismiss
@@ -214,7 +214,7 @@ struct RemoveWorktreeSheet: View {
                 .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: 5) {
-                Eyebrow(text: "Runs")
+                EyebrowView(text: "Runs")
                 Text(self.scan.policy.map { self.worktree.removalCommand(policy: $0) } ?? "")
                     .font(.callout.monospaced())
                     .textSelection(.enabled)

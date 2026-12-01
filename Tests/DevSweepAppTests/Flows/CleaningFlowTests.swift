@@ -230,9 +230,9 @@ struct FolderCleaningFlowTests {
         }
         let app = await scannedApp(home: home, projectFolders: projects)
         let before = try #require(app.scan.rows[.swiftpmBuilds]?.result)
-        #expect(PartsList.listsFolders(before))
+        #expect(PartsListView.listsFolders(before))
         let atlas = try #require(before.paths.first { $0.hasSuffix("/Atlas/.build") })
-        #expect(PartsList.folderNames(before.paths)[atlas] == "Atlas")
+        #expect(PartsListView.folderNames(before.paths)[atlas] == "Atlas")
 
         app.marks.setMarked(.folder(atlas), of: .swiftpmBuilds, true)
         #expect(CleanPrompt.partsSummary(app.marks.markedParts(of: .swiftpmBuilds), in: .swiftpmBuilds) == "1 folder")
@@ -265,10 +265,10 @@ struct FolderCleaningFlowTests {
         let app = await scannedApp(home: home, projectFolders: projects)
         let before = try #require(app.scan.rows[.nodeModules]?.result)
         #expect(!app.marks.marked.contains(.nodeModules), "never ticked by default")
-        #expect(PartsList.listsFolders(before))
+        #expect(PartsListView.listsFolders(before))
         let folder = { (name: String) in try #require(before.paths.first { $0.hasSuffix("/\(name)/node_modules") }) }
         let web = try folder("web"), docs = try folder("docs"), site = try folder("site")
-        #expect(PartsList.folderNames(before.paths)[web] == "web")
+        #expect(PartsListView.folderNames(before.paths)[web] == "web")
 
         app.cleaning.moveToTrash = moveToTrash
         app.marks.setMarked(.folder(web), of: .nodeModules, true)

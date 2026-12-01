@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The selected item: what it is, where it lives, what cleaning it does, and
 /// for DerivedData what is inside.
-struct ItemInspector: View {
+struct ItemInspectorView: View {
     @Environment(OverviewViewModel.self) private var overview
     @Environment(ScanModel.self) private var scan
 
@@ -12,12 +12,12 @@ struct ItemInspector: View {
             ScrollView {
                 // A fresh one per item, so a list expanded for one item
                 // starts short for the next.
-                ItemDetails(row: row)
+                ItemDetailsView(row: row)
                     .id(item)
             }
             .scrollEdgeEffectStyle(.soft, for: .bottom)
             .safeAreaBar(edge: .bottom) {
-                InspectorAction(row: row)
+                InspectorActionView(row: row)
                     .padding(18)
             }
         } else {
@@ -30,7 +30,7 @@ struct ItemInspector: View {
 }
 
 /// Everything the inspector says about one item.
-struct ItemDetails: View {
+struct ItemDetailsView: View {
     @Environment(ScanModel.self) private var scan
     @Environment(CleaningModel.self) private var cleaning
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -46,22 +46,22 @@ struct ItemDetails: View {
             self.header(self.row)
             self.location(self.row)
             VStack(alignment: .leading, spacing: 5) {
-                Eyebrow(text: "What happens")
+                EyebrowView(text: "What happens")
                 Text(item.whatHappens)
                     .font(.callout)
                     .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             // Shown empty too after its parts went, to say so and put them back.
-            if let result = row.shownResult, row.wasMeasured || row.showsPrevious, PartsList.lists(result),
+            if let result = row.shownResult, row.wasMeasured || row.showsPrevious, PartsListView.lists(result),
                !result.isEmpty || self.cleaning.lastPartsClean(of: item) != nil
             {
-                PartsList(
+                PartsListView(
                     result: result,
                     color: Palette.color(item),
                     selectable: self.row.result != nil && [.measured, .cleaning].contains(self.row.state))
             }
-            KeptList(item: item)
+            KeptListView(item: item)
         }
         .padding(.horizontal, 18)
         .padding(.top, WindowLayout.inspectorTopPadding)
@@ -72,8 +72,8 @@ struct ItemDetails: View {
     private func header(_ row: ScanRow) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 7) {
-                Dot(color: Palette.color(row.item.family))
-                Eyebrow(text: row.item.family.name)
+                DotView(color: Palette.color(row.item.family))
+                EyebrowView(text: row.item.family.name)
             }
             Text(row.shownResult?.label ?? row.item.name)
                 .font(.title3.weight(.semibold))
@@ -92,14 +92,14 @@ struct ItemDetails: View {
     private func location(_ row: ScanRow) -> some View {
         let paths = row.shownResult?.paths ?? []
         return VStack(alignment: .leading, spacing: 5) {
-            Eyebrow(text: "Where")
+            EyebrowView(text: "Where")
             Text(row.shownResult?.location ?? "")
                 .font(.caption.monospaced())
                 .foregroundStyle(.muted)
                 .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
             // A build item's folders are listed with their sizes further down.
-            if paths.count > 1, !(row.shownResult.map(PartsList.listsFolders) ?? false) {
+            if paths.count > 1, !(row.shownResult.map(PartsListView.listsFolders) ?? false) {
                 VStack(alignment: .leading, spacing: 2) {
                     ForEach(self.showsAllPaths ? paths : Array(paths.prefix(Self.pathsShown)), id: \.self) { path in
                         Text(self.scan.tilde(path))
@@ -161,7 +161,7 @@ struct ItemDetails: View {
 }
 
 /// The inspector's bottom button: Clean, Put back, or a disabled Measuring.
-struct InspectorAction: View {
+struct InspectorActionView: View {
     @Environment(ScanModel.self) private var scan
     @Environment(MarksModel.self) private var marks
     @Environment(CleaningModel.self) private var cleaning

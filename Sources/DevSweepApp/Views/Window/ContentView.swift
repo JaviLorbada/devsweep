@@ -57,7 +57,7 @@ struct ContentView: View {
                 }
                 .scrollEdgeEffectStyle(.soft, for: .top)
                 .safeAreaBar(edge: .top) {
-                    CenterHeader(title: self.title, subtitle: self.subtitle, sidebarHidden: self.sidebarHidden)
+                    CenterHeaderView(title: self.title, subtitle: self.subtitle, sidebarHidden: self.sidebarHidden)
                 }
                 .frame(minWidth: WindowLayout.centerMinimumWidth, maxWidth: .infinity, maxHeight: .infinity)
                 .panel()
@@ -68,8 +68,8 @@ struct ContentView: View {
                         .overlay(alignment: .topTrailing) {
                             // On the top row's line, with the center header's
                             // controls, at the inspector's own margin.
-                            InspectorToggle()
-                                .frame(height: CenterHeader.rowHeight)
+                            InspectorToggleView()
+                                .frame(height: CenterHeaderView.rowHeight)
                                 .padding(.top, WindowLayout.controlInset)
                                 .padding(.trailing, 18)
                         }
@@ -88,7 +88,7 @@ struct ContentView: View {
                         .frame(maxHeight: .infinity)
                         .panel()
                         .shadow(color: .black.opacity(0.25), radius: 16, y: 6)
-                        .padding(.top, CenterHeader.height(sidebarHidden: self.sidebarHidden))
+                        .padding(.top, CenterHeaderView.height(sidebarHidden: self.sidebarHidden))
                         .padding(
                             .bottom,
                             (self.window.screen == .overview ? self.window.overviewFooterHeight : 0) + WindowLayout.gap)
@@ -122,7 +122,7 @@ struct ContentView: View {
             .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
             .toolbar {
                 if self.sidebarHidden {
-                    ToolbarItem(placement: .navigation) { SidebarToggle() }
+                    ToolbarItem(placement: .navigation) { SidebarToggleView() }
                         .sharedBackgroundVisibility(.hidden)
                 }
             }
@@ -168,11 +168,11 @@ struct ContentView: View {
             Text(CleanPrompt.message(for: pending, moveToTrash: self.cleaning.moveToTrash))
         }
         .sheet(item: $runtimeRemoval.pending) { runtime in
-            RemoveRuntimeSheet(runtime: runtime)
+            RemoveRuntimeSheetView(runtime: runtime)
                 .environment(self.runtimes)
         }
         .sheet(item: $worktreeRemoval.pending) { worktree in
-            RemoveWorktreeSheet(worktree: worktree)
+            RemoveWorktreeSheetView(worktree: worktree)
                 .environment(self.worktrees)
                 .environment(self.scan)
         }
@@ -213,12 +213,12 @@ struct ContentView: View {
     @ViewBuilder
     private var inspector: some View {
         switch self.window.screen {
-        case .overview: ItemInspector()
-        case .xcodeVersions: XcodeInspector()
-        case .simulatorRuntimes: RuntimeInspector()
+        case .overview: ItemInspectorView()
+        case .xcodeVersions: XcodeInspectorView()
+        case .simulatorRuntimes: RuntimeInspectorView()
         case .simulators: SimulatorInspectorView()
-        case .androidStudios, .androidSDK, .gradleCaches: AndroidInspector()
-        case .worktrees: WorktreeInspector()
+        case .androidStudios, .androidSDK, .gradleCaches: AndroidInspectorView()
+        case .worktrees: WorktreeInspectorView()
         }
     }
 
@@ -274,7 +274,7 @@ enum InspectorMotion {
 /// Reports the width of the window it sits in, now and whenever it resizes.
 /// Shows the hidden sidebar, as the system's toggle does, without the glass
 /// circle the window's toolbar puts behind it over the center panel.
-struct SidebarToggle: View {
+struct SidebarToggleView: View {
     var body: some View {
         Button("Show Sidebar", systemImage: "sidebar.left") {
             NSApplication.shared.sendAction(#selector(NSSplitViewController.toggleSidebar(_:)), to: nil, from: nil)
@@ -408,7 +408,7 @@ extension View {
 }
 
 /// The small upper-case headings used in the inspector.
-struct Eyebrow: View {
+struct EyebrowView: View {
     let text: String
 
     var body: some View {
@@ -421,7 +421,7 @@ struct Eyebrow: View {
 }
 
 /// A thin proportional bar on a faint track.
-struct ThinBar: View {
+struct ThinBarView: View {
     let fraction: Double
     let color: Color
     var height: CGFloat = 4
@@ -441,7 +441,7 @@ struct ThinBar: View {
 }
 
 /// A colored dot standing for an item or family.
-struct Dot: View {
+struct DotView: View {
     let color: Color
     var size: CGFloat = 8
 
@@ -456,7 +456,7 @@ struct Dot: View {
 /// in dark mode: the color itself on its tint is about 2:1 for orange and
 /// 3:1 for blue. On a selected row it turns white on a darker patch of the
 /// selection color: a light patch, or the tint, would drop it below 4.5:1.
-struct Badge: View {
+struct BadgeView: View {
     @Environment(\.backgroundProminence) private var prominence
     @Environment(\.colorScheme) private var colorScheme
     let text: String

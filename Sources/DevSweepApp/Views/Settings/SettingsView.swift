@@ -8,9 +8,9 @@ import SwiftUI
 struct SettingsView: View {
     var body: some View {
         TabView {
-            Tab("General", systemImage: "gearshape") { GeneralSettings() }
-            Tab("Folders", systemImage: "folder") { FolderSettings() }
-            Tab("Items", systemImage: "checklist") { ItemSettings() }
+            Tab("General", systemImage: "gearshape") { GeneralSettingsView() }
+            Tab("Folders", systemImage: "folder") { FolderSettingsView() }
+            Tab("Items", systemImage: "checklist") { ItemSettingsView() }
         }
         // A fixed ideal size, as the main window has, so no change in a tab
         // makes SwiftUI animate the window to a new one.
@@ -26,7 +26,7 @@ struct SettingsView: View {
     }
 }
 
-private struct GeneralSettings: View {
+private struct GeneralSettingsView: View {
     @Environment(Preferences.self) private var preferences
     @Environment(CleaningModel.self) private var cleaning
     @Environment(UpdatesModel.self) private var updates
@@ -104,7 +104,7 @@ private struct GeneralSettings: View {
                     .settingsFooter()
             }
             if self.updates.isAvailable {
-                UpdateSettings(updates: self.updates)
+                UpdateSettingsView(updates: self.updates)
             }
         }
         .formStyle(.grouped)
@@ -116,7 +116,7 @@ private struct GeneralSettings: View {
     }
 }
 
-private struct FolderSettings: View {
+private struct FolderSettingsView: View {
     @Environment(Preferences.self) private var preferences
     @Environment(ScanModel.self) private var scan
     @State private var selection: Set<String> = []
@@ -179,7 +179,7 @@ private struct FolderSettings: View {
     }
 }
 
-private struct ItemSettings: View {
+private struct ItemSettingsView: View {
     @Environment(Preferences.self) private var preferences
 
     var body: some View {

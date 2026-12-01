@@ -14,9 +14,9 @@ struct SimulatorsCardView: View {
     let select: @MainActor (Simulator) -> Void
 
     var body: some View {
-        ExtrasCard(title: self.title, note: self.note, rowCount: self.simulators.count) {
+        ExtrasCardView(title: self.title, note: self.note, rowCount: self.simulators.count) {
             if self.simulators.isEmpty {
-                EmptyExtrasRow(text: self.empty)
+                EmptyExtrasRowView(text: self.empty)
             } else {
                 let largest = Double(self.simulators.map(\.kilobytes).max() ?? 1)
                 ForEach(self.simulators) { simulator in

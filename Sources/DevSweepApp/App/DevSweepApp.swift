@@ -93,10 +93,10 @@ struct DevSweepApp: App {
             get: { self.app.preferences.showInMenuBar },
             set: { self.app.preferences.showInMenuBar = $0 }))
         {
-            MenuBarPanel()
+            MenuBarPanelView()
                 .environment(models: self.app)
         } label: {
-            MenuBarLabel()
+            MenuBarLabelView()
                 .environment(models: self.app)
         }
         .menuBarExtraStyle(.window)

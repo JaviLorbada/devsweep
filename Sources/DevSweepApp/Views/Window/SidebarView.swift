@@ -18,7 +18,7 @@ struct SidebarView: View {
         HStack {
             Text(title).lineLimit(1)
             Spacer()
-            SidebarSize(kilobytes: kilobytes, showsZero: showsZero)
+            SidebarSizeView(kilobytes: kilobytes, showsZero: showsZero)
         }
         .tag(screen)
         .accessibilityElement(children: .combine)
@@ -36,10 +36,10 @@ struct SidebarView: View {
                         self.overview.pick(family)
                     } label: {
                         HStack(spacing: 9) {
-                            Dot(color: Palette.color(family))
+                            DotView(color: Palette.color(family))
                             Text(family.name).lineLimit(1)
                             Spacer()
-                            SidebarSize(kilobytes: self.scan.tally.measuredKilobytes(of: family))
+                            SidebarSizeView(kilobytes: self.scan.tally.measuredKilobytes(of: family))
                                 .opacity(self.scan.tally.familyShowsPrevious(family) ? 0.5 : 1)
                         }
                         .contentShape(Rectangle())
@@ -85,14 +85,14 @@ struct SidebarView: View {
         }
         .listStyle(.sidebar)
         .safeAreaInset(edge: .bottom) {
-            DiskMeter()
+            DiskMeterView()
                 .padding(.horizontal, 16)
                 .padding(.bottom, 16)
         }
     }
 }
 
-private struct SidebarSize: View {
+private struct SidebarSizeView: View {
     let kilobytes: Int64?
     /// False leaves a size of zero out rather than saying "Zero KB".
     var showsZero = true
@@ -108,7 +108,7 @@ private struct SidebarSize: View {
 }
 
 /// The boot volume: used, reclaimable, free.
-struct DiskMeter: View {
+struct DiskMeterView: View {
     @Environment(ScanModel.self) private var scan
 
     var body: some View {

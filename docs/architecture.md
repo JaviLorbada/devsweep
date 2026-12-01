@@ -270,7 +270,7 @@ The app's folders follow those kinds, and its tests use the same ones.
 ```mermaid
 sequenceDiagram
   actor You
-  participant Header as CenterHeader
+  participant Header as CenterHeaderView
   participant Scan as ScanModel
   participant Engine
   participant Coordinator as AppCoordinator

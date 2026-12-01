@@ -17,7 +17,7 @@ struct LayoutTests {
         let home = TemporaryHome()
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .xcodeVersions
-        let size = minimumSize(of: XcodesContent(), app: app)
+        let size = minimumSize(of: XcodesContentView(), app: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
     }
 
@@ -26,7 +26,7 @@ struct LayoutTests {
         let home = TemporaryHome()
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .xcodeVersions
-        let size = minimumSize(of: XcodeInspector(), app: app)
+        let size = minimumSize(of: XcodeInspectorView(), app: app)
         #expect(size.height <= WindowLayout.minimumHeight, "needs \(size.height) points")
     }
 }
@@ -83,7 +83,7 @@ extension LayoutTests {
         let home = TemporaryHome()
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .simulatorRuntimes
-        let size = minimumSize(of: RuntimesContent(), app: app)
+        let size = minimumSize(of: RuntimesContentView(), app: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
     }
 
@@ -93,7 +93,7 @@ extension LayoutTests {
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .simulatorRuntimes
         app.runtimes.select(sampleExtras.runtimes[1])
-        let size = minimumSize(of: RuntimeInspector(), app: app)
+        let size = minimumSize(of: RuntimeInspectorView(), app: app)
         #expect(size.height <= WindowLayout.minimumHeight, "needs \(size.height) points")
     }
 }
@@ -106,10 +106,10 @@ extension LayoutTests {
         app.showResults(sampleResults)
         for style in WindowViewModel.ChartStyle.allCases {
             app.window.chartStyle = style
-            let size = minimumSize(of: OverviewContent(), app: app)
+            let size = minimumSize(of: OverviewContentView(), app: app)
             #expect(size.width <= WindowLayout.centerMinimumWidth, "\(style.rawValue) needs \(size.width) points")
         }
-        let footer = minimumSize(of: OverviewFooter().padding(.horizontal, 22), app: app)
+        let footer = minimumSize(of: OverviewFooterView().padding(.horizontal, 22), app: app)
         #expect(footer.width <= WindowLayout.centerMinimumWidth, "the footer needs \(footer.width) points")
     }
 
@@ -119,7 +119,7 @@ extension LayoutTests {
         let app = makeApp(home: home)
         app.showResults(sampleResults)
         app.overview.select(.derivedData)
-        let size = minimumSize(of: ItemInspector(), app: app)
+        let size = minimumSize(of: ItemInspectorView(), app: app)
         #expect(size.height <= WindowLayout.minimumHeight, "needs \(size.height) points")
     }
 
@@ -152,38 +152,39 @@ extension LayoutTests {
         // Centered on the traffic lights' line, 26 points from the window's
         // top, the controls came within 2 to 4 points of the panel's edge.
         #expect(WindowLayout.controlInset >= 14)
-        #expect(CenterHeader.rowHeight >= ChartStylePicker.height)
-        #expect(WindowLayout.controlInset + CenterHeader.rowHeight / 2 == WindowLayout.topRowLine)
+        #expect(CenterHeaderView.rowHeight >= ChartStylePickerView.height)
+        #expect(WindowLayout.controlInset + CenterHeaderView.rowHeight / 2 == WindowLayout.topRowLine)
         // The eyebrow's line is about 13 points.
         #expect(WindowLayout.inspectorTopPadding + 13 / 2 == WindowLayout.topRowLine)
         // The inset, the row and the status under it fit the header.
-        #expect(WindowLayout.controlInset + CenterHeader.rowHeight + 16 <= CenterHeader.height(sidebarHidden: false))
+        #expect(WindowLayout.controlInset + CenterHeaderView.rowHeight + 16
+            <= CenterHeaderView.height(sidebarHidden: false))
     }
 
     @Test
     func `with the sidebar hidden the title goes under the window's controls, and the controls after them`() {
         // The traffic lights and the sidebar's plain toggle end 124 points in.
-        let controlsStart = WindowLayout.gap + CenterHeader.horizontalPadding + CenterHeader.insetWithoutSidebar
+        let controlsStart = WindowLayout.gap + CenterHeaderView.horizontalPadding + CenterHeaderView.insetWithoutSidebar
         #expect(controlsStart >= 124 + 12)
         // The title's line starts below the row, which is below the traffic
         // lights, centered 26 points down and 14 tall.
-        #expect(WindowLayout.gap + WindowLayout.controlInset + CenterHeader.rowHeight >= 26 + 7)
-        #expect(CenterHeader.height(sidebarHidden: true)
-            == CenterHeader.height(sidebarHidden: false) + CenterHeader.titleLineHeight)
+        #expect(WindowLayout.gap + WindowLayout.controlInset + CenterHeaderView.rowHeight >= 26 + 7)
+        #expect(CenterHeaderView.height(sidebarHidden: true)
+            == CenterHeaderView.height(sidebarHidden: false) + CenterHeaderView.titleLineHeight)
         // The controls drop their words by what the inset takes: in the
         // screenshot's 686-point window, with the center 670 wide, the
         // progress drops its text and Ring and Blocks keep theirs.
-        let fit = CenterHeader.Fit(width: 670 - CenterHeader.insetWithoutSidebar)
+        let fit = CenterHeaderView.Fit(width: 670 - CenterHeaderView.insetWithoutSidebar)
         #expect(!fit.capsuleText && fit.pickerText)
     }
 
     @Test
     func `the ring shrinks with its card, and the table drops its bar first`() {
-        #expect(RingChart.diameter(forWidth: 800) == 240)
-        #expect(RingChart.diameter(forWidth: 376) < 200)
-        #expect(RingChart.diameter(forWidth: 100) == 150)
-        #expect(!ItemsCard.showsBar(forWidth: WindowLayout.centerMinimumWidth))
-        #expect(ItemsCard.showsBar(forWidth: 900))
+        #expect(RingChartView.diameter(forWidth: 800) == 240)
+        #expect(RingChartView.diameter(forWidth: 376) < 200)
+        #expect(RingChartView.diameter(forWidth: 100) == 150)
+        #expect(!ItemsCardView.showsBar(forWidth: WindowLayout.centerMinimumWidth))
+        #expect(ItemsCardView.showsBar(forWidth: 900))
     }
 }
 
@@ -193,7 +194,7 @@ extension LayoutTests {
         let home = TemporaryHome()
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .worktrees
-        let size = minimumSize(of: WorktreesContent(), app: app)
+        let size = minimumSize(of: WorktreesContentView(), app: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
     }
 
@@ -204,7 +205,7 @@ extension LayoutTests {
         app.window.screen = .worktrees
         for worktree in sampleWorktrees {
             app.worktrees.select(worktree)
-            let size = minimumSize(of: WorktreeInspector(), app: app)
+            let size = minimumSize(of: WorktreeInspectorView(), app: app)
             #expect(size.height <= WindowLayout.minimumHeight, "\(worktree.name) needs \(size.height) points")
         }
     }
@@ -215,9 +216,9 @@ extension LayoutTests {
         let app = makeApp(home: home)
         app.scan.showListings(extras: nil, android: sampleAndroid)
         for (screen, size) in [
-            (Screen.androidStudios, minimumSize(of: AndroidStudiosContent(), app: app)),
-            (.androidSDK, minimumSize(of: AndroidSDKContent(), app: app)),
-            (.gradleCaches, minimumSize(of: GradleCachesContent(), app: app)),
+            (Screen.androidStudios, minimumSize(of: AndroidStudiosContentView(), app: app)),
+            (.androidSDK, minimumSize(of: AndroidSDKContentView(), app: app)),
+            (.gradleCaches, minimumSize(of: GradleCachesContentView(), app: app)),
         ] {
             #expect(size.width <= WindowLayout.centerMinimumWidth, "\(screen) needs \(size.width) points")
         }
@@ -230,7 +231,7 @@ extension LayoutTests {
         app.scan.showListings(extras: nil, android: sampleAndroid)
         for screen in [Screen.androidStudios, .androidSDK, .gradleCaches] {
             app.window.screen = screen
-            let size = minimumSize(of: AndroidInspector(), app: app)
+            let size = minimumSize(of: AndroidInspectorView(), app: app)
             #expect(size.height <= WindowLayout.minimumHeight, "\(screen) needs \(size.height) points")
         }
     }

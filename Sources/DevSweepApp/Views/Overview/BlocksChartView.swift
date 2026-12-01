@@ -4,7 +4,7 @@ import SwiftUI
 
 /// The live items as a squarified treemap, with the total and the families
 /// beside it. Cells slide into place as items are measured and cleaned.
-struct BlocksChart: View {
+struct BlocksChartView: View {
     @Environment(OverviewViewModel.self) private var overview
     @Environment(ScanModel.self) private var scan
 
@@ -45,7 +45,7 @@ struct BlocksChart: View {
             .frame(width: 150)
 
             GeometryReader { proxy in
-                TreemapCells(size: proxy.size)
+                TreemapCellsView(size: proxy.size)
             }
         }
     }
@@ -108,7 +108,7 @@ struct BlocksChart: View {
     }
 }
 
-private struct TreemapCells: View {
+private struct TreemapCellsView: View {
     @Environment(OverviewViewModel.self) private var overview
     @Environment(ScanModel.self) private var scan
     let size: CGSize
@@ -128,9 +128,9 @@ private struct TreemapCells: View {
                             .foregroundStyle(.muted)
                     }
             }
-            ForEach(BlocksChart.drawnCells(cells), id: \.id) { cell in
+            ForEach(BlocksChartView.drawnCells(cells), id: \.id) { cell in
                 if let row = scan.rows[cell.id] {
-                    TreemapCell(row: row, frame: cell.frame, selected: self.overview.selection == cell.id)
+                    TreemapCellView(row: row, frame: cell.frame, selected: self.overview.selection == cell.id)
                 }
             }
         }
@@ -139,7 +139,7 @@ private struct TreemapCells: View {
     }
 }
 
-private struct TreemapCell: View {
+private struct TreemapCellView: View {
     @Environment(OverviewViewModel.self) private var overview
     let row: ScanRow
     let frame: CGRect
@@ -148,7 +148,7 @@ private struct TreemapCell: View {
     var body: some View {
         let color = Palette.color(self.row.item)
         let size = SizeText.of(kilobytes: self.row.shownKilobytes)
-        let label = BlocksChart.label(for: self.frame.size, name: self.row.item.shortName, sizeText: size)
+        let label = BlocksChartView.label(for: self.frame.size, name: self.row.item.shortName, sizeText: size)
         Button {
             self.overview.select(self.row.item)
         } label: {
@@ -167,8 +167,8 @@ private struct TreemapCell: View {
                         .lineLimit(1)
                 }
             }
-            .padding(.horizontal, BlocksChart.labelPadding.horizontal)
-            .padding(.vertical, BlocksChart.labelPadding.vertical)
+            .padding(.horizontal, BlocksChartView.labelPadding.horizontal)
+            .padding(.vertical, BlocksChartView.labelPadding.vertical)
             .frame(width: max(self.frame.width, 0), height: max(self.frame.height, 0), alignment: .topLeading)
             .background(color.opacity(self.selected ? 0.55 : 0.3), in: RoundedRectangle(cornerRadius: 6))
             .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(

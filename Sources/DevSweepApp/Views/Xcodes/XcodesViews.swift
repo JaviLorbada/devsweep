@@ -6,22 +6,22 @@ import SwiftUI
 
 struct XcodeVersionsView: View {
     var body: some View {
-        ScrollView { XcodesContent() }
+        ScrollView { XcodesContentView() }
     }
 }
 
-struct XcodesContent: View {
+struct XcodesContentView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            XcodesCard()
-            ArchivesNote()
+            XcodesCardView()
+            ArchivesNoteView()
         }
         .padding(.horizontal, 22)
         .padding(.vertical, 18)
     }
 }
 
-struct ArchivesNote: View {
+struct ArchivesNoteView: View {
     var body: some View {
         Text("Xcode Archives are never listed: their dSYMs symbolicate crash reports.")
             .font(.callout)
@@ -29,31 +29,31 @@ struct ArchivesNote: View {
     }
 }
 
-struct XcodesCard: View {
+struct XcodesCardView: View {
     @Environment(ScanModel.self) private var scan
 
     var body: some View {
         let xcodes = self.scan.extras?.xcodes ?? []
-        ExtrasCard(
+        ExtrasCardView(
             title: "Xcode versions",
             note: xcodes.count > 1 ? "each keeps its own compilation cache in DerivedData" : "",
             rowCount: xcodes.count)
         {
             if xcodes.isEmpty {
-                EmptyExtrasRow(text: self.scan
+                EmptyExtrasRowView(text: self.scan
                     .isLoadingExtras ? "Listing Xcodes…" : "No Xcode found in the applications folders.")
             } else {
                 let largest = Double(xcodes.map(\.kilobytes).max() ?? 1)
                 ForEach(xcodes) { xcode in
                     Divider().opacity(0.6)
-                    XcodeRow(xcode: xcode, largest: largest)
+                    XcodeRowView(xcode: xcode, largest: largest)
                 }
             }
         }
     }
 }
 
-private struct XcodeRow: View {
+private struct XcodeRowView: View {
     @Environment(WindowViewModel.self) private var window
     @Environment(XcodesViewModel.self) private var xcodes
     @Environment(ScanModel.self) private var scan
@@ -64,13 +64,13 @@ private struct XcodeRow: View {
     var body: some View {
         let selected = self.window.screen == .xcodeVersions && self.xcodes.current?.path == self.xcode.path
         HStack(spacing: 12) {
-            Dot(color: .secondary.opacity(0.6))
+            DotView(color: .secondary.opacity(0.6))
             // Everything here can shrink: the path gives way first, then the
             // title truncates. Nothing in a row may insist on its full width.
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(self.xcode.title).fontWeight(.medium).lineLimit(1).layoutPriority(2)
                 if self.xcode.isSelected {
-                    Badge(text: "selected", color: .accentColor).layoutPriority(2)
+                    BadgeView(text: "selected", color: .accentColor).layoutPriority(2)
                 }
                 if self.columns != .compact {
                     Text(self.scan.tilde(self.xcode.path))
@@ -90,7 +90,9 @@ private struct XcodeRow: View {
                     .frame(width: 120, alignment: .leading)
             }
             if self.columns.showsBar {
-                ThinBar(fraction: Double(self.xcode.kilobytes) / max(self.largest, 1), color: .secondary.opacity(0.6))
+                ThinBarView(
+                    fraction: Double(self.xcode.kilobytes) / max(self.largest, 1),
+                    color: .secondary.opacity(0.6))
                     .frame(width: 100)
             }
             Text(SizeText.of(kilobytes: self.xcode.kilobytes))
@@ -121,7 +123,7 @@ private struct XcodeRow: View {
     }
 }
 
-struct XcodeInspector: View {
+struct XcodeInspectorView: View {
     @Environment(XcodesViewModel.self) private var xcodes
     @Environment(ScanModel.self) private var scan
 
@@ -130,7 +132,7 @@ struct XcodeInspector: View {
             // Scrolls, so the column never asks the window for the height of
             // its text: at a small width that would be thousands of points.
             ScrollView {
-                XcodeDetails(xcode: xcode, installedCount: self.scan.extras?.xcodes.count ?? 0)
+                XcodeDetailsView(xcode: xcode, installedCount: self.scan.extras?.xcodes.count ?? 0)
             }
             .scrollEdgeEffectStyle(.soft, for: .bottom)
             .safeAreaBar(edge: .bottom) {
@@ -152,7 +154,7 @@ struct XcodeInspector: View {
 }
 
 /// What the inspector says about one Xcode.
-struct XcodeDetails: View {
+struct XcodeDetailsView: View {
     @Environment(ScanModel.self) private var scan
     let xcode: InstalledXcode
     let installedCount: Int
@@ -160,8 +162,8 @@ struct XcodeDetails: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 7) {
-                Dot(color: .secondary.opacity(0.6))
-                Eyebrow(text: "Xcode")
+                DotView(color: .secondary.opacity(0.6))
+                EyebrowView(text: "Xcode")
             }
             Text(self.xcode.title).font(.title3.weight(.semibold))
             HStack(alignment: .firstTextBaseline, spacing: 10) {

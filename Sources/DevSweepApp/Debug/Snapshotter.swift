@@ -98,7 +98,7 @@ private struct MenuBarSnapshot: View {
         VStack(alignment: .trailing, spacing: 6) {
             HStack {
                 Spacer()
-                MenuBarLabel()
+                MenuBarLabelView()
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
                     .background(.fill.secondary, in: Capsule())
@@ -106,7 +106,7 @@ private struct MenuBarSnapshot: View {
             .padding(.horizontal, 8)
             .frame(height: 30)
             .background(.bar)
-            MenuBarPanel()
+            MenuBarPanelView()
                 .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
                 .padding([.horizontal, .bottom], 8)
         }
@@ -135,22 +135,22 @@ private struct SnapshotLayout: View {
                 SnapshotHeader()
                 switch self.window.screen {
                 case .overview:
-                    OverviewContent()
+                    OverviewContentView()
                     Spacer(minLength: 0)
-                    OverviewFooter()
+                    OverviewFooterView()
                         .padding(.horizontal, 22)
                         .padding(.vertical, 12)
                 case .simulatorRuntimes:
-                    RuntimesContent()
+                    RuntimesContentView()
                     Spacer(minLength: 0)
                 case .simulators:
                     SimulatorsContentView()
                     Spacer(minLength: 0)
                 case .xcodeVersions:
-                    XcodesContent()
+                    XcodesContentView()
                     Spacer(minLength: 0)
                 case .worktrees:
-                    WorktreesContent()
+                    WorktreesContentView()
                     Spacer(minLength: 0)
                 case .androidStudios, .androidSDK, .gradleCaches:
                     Spacer(minLength: 0)
@@ -168,7 +168,7 @@ private struct SnapshotLayout: View {
             if let runtime = runtimes.removal.pending {
                 ZStack {
                     Color.black.opacity(0.35)
-                    RemoveRuntimeSheet(runtime: runtime)
+                    RemoveRuntimeSheetView(runtime: runtime)
                         .background(Color(nsColor: .windowBackgroundColor), in: RoundedRectangle(cornerRadius: 14))
                         .shadow(radius: 20)
                 }
@@ -182,16 +182,16 @@ private struct SnapshotLayout: View {
             case .overview:
                 if let item = overview.selection, let row = scan.rows[item] {
                     VStack(spacing: 0) {
-                        ItemDetails(row: row)
+                        ItemDetailsView(row: row)
                         Spacer(minLength: 0)
-                        InspectorAction(row: row).padding(18)
+                        InspectorActionView(row: row).padding(18)
                     }
                 }
-            case .simulatorRuntimes: RuntimeInspector()
+            case .simulatorRuntimes: RuntimeInspectorView()
             case .simulators: SimulatorInspectorView()
-            case .xcodeVersions: XcodeInspector()
-            case .androidStudios, .androidSDK, .gradleCaches: AndroidInspector()
-            case .worktrees: WorktreeInspector()
+            case .xcodeVersions: XcodeInspectorView()
+            case .androidStudios, .androidSDK, .gradleCaches: AndroidInspectorView()
+            case .worktrees: WorktreeInspectorView()
             }
         }
         .frame(width: 300)
@@ -262,7 +262,7 @@ private struct SnapshotSidebar: View {
             self.heading("Caches")
             ForEach(Family.allCases) { family in
                 self.row {
-                    Dot(color: Palette.color(family))
+                    DotView(color: Palette.color(family))
                     Text(family.name)
                     Spacer()
                     Text(self.scan.tally.measuredKilobytes(of: family).map { SizeText.of(kilobytes: $0) } ?? "–")
@@ -285,7 +285,7 @@ private struct SnapshotSidebar: View {
                     .monospacedDigit()
             }
             Spacer()
-            DiskMeter().padding(.horizontal, 6)
+            DiskMeterView().padding(.horizontal, 6)
         }
         .padding(.horizontal, 10)
         .padding(.top, 44)

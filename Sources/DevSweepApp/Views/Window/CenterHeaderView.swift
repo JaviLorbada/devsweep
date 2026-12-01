@@ -11,7 +11,7 @@ import SwiftUI
 ///
 /// Sized from the width it is given, like the footer, so the controls drop
 /// their words instead of asking the column for more room.
-struct CenterHeader: View {
+struct CenterHeaderView: View {
     @Environment(WindowViewModel.self) private var window
     @Environment(ScanModel.self) private var scan
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -85,11 +85,11 @@ struct CenterHeader: View {
                             // With the container's default transition, the capsule
                             // appearing when a scan starts stayed invisible and took
                             // no room.
-                            ScanCapsule(showsText: fit.capsuleText)
+                            ScanCapsuleView(showsText: fit.capsuleText)
                                 .glassEffectTransition(.identity)
                         }
                         if window.screen == .overview {
-                            ChartStylePicker(selection: $window.chartStyle, showsText: fit.pickerText)
+                            ChartStylePickerView(selection: $window.chartStyle, showsText: fit.pickerText)
                         }
                         Button(self.scan.isScanning ? "Stop" : "Scan Again") {
                             self.scan.isScanning ? self.scan.stopScan() : self.scan.scan()
@@ -100,7 +100,7 @@ struct CenterHeader: View {
                         .disabled(!self.scan.canScanOrStop)
                         .help(self.scan.isCleaning ? "Scan again once cleaning is done" : "")
                         if window.inspectorPlacement != .docked {
-                            InspectorToggle()
+                            InspectorToggleView()
                         }
                     }
                 }
@@ -128,7 +128,7 @@ struct CenterHeader: View {
 /// while the inspector is docked, and in the center panel's header, after
 /// Scan Again, while it floats or is hidden. The window has no toolbar strip
 /// to put it in.
-struct InspectorToggle: View {
+struct InspectorToggleView: View {
     @Environment(WindowViewModel.self) private var window
 
     var body: some View {
@@ -143,7 +143,7 @@ struct InspectorToggle: View {
 }
 
 /// "Measuring DerivedData" with a thin bar for how many items are done.
-struct ScanCapsule: View {
+struct ScanCapsuleView: View {
     @Environment(ScanModel.self) private var scan
     var showsText = true
 
@@ -162,7 +162,7 @@ struct ScanCapsule: View {
                 .animation(Motion.animation(.easeInOut(duration: 0.3)), value: self.scan.tally.progress)
         }
         .padding(.horizontal, 14)
-        .frame(height: ChartStylePicker.height)
+        .frame(height: ChartStylePickerView.height)
         .glassEffect(.regular, in: .capsule)
         .help(self.capsuleText)
         .accessibilityElement(children: .ignore)
@@ -185,7 +185,7 @@ struct ScanCapsule: View {
 /// the way macOS 26 draws a segmented control in a toolbar; outside one, the
 /// system control has no glass. Click a segment to choose it, or drag the
 /// thumb and let go nearer the other.
-struct ChartStylePicker: View {
+struct ChartStylePickerView: View {
     @Binding var selection: WindowViewModel.ChartStyle
     var showsText = true
     @Namespace private var glass
