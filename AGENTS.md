@@ -22,6 +22,7 @@
 - State is `private(set)`. Only what a view binds stays settable (the screen, the chart, the Trash toggle, an open sheet); everything else changes through a method named for what it does.
 - New state goes in the model that owns it. No model grows into the app: past SwiftLint's limits, it splits.
 - A new file goes in its kind's folder; a new screen gets a folder under `Views`, its view model goes in `ViewModels`, and its tests in the same folders under `Tests`.
+- Under `Sources/DevSweepApp/Views`, give types that directly conform to `View` a `View` suffix, including private helpers. When a file is named after a view, keep the filename and type name in sync.
 - Each model and view model has its own test file, named after it, that builds it with fakes for the protocols it takes (`Tests/DevSweepAppTests/Support/Fakes.swift`). Only the coordinator's tests, the end-to-end tests in `Flows` and the view tests build the whole app.
 
 ## Apple's APIs
