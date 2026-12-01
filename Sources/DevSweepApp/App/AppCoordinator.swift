@@ -115,28 +115,13 @@ final class AppCoordinator {
         self.menuBar = MenuBarViewModel(scan: scan, updates: updates, app: activator)
         self.settings = SettingsViewModel(loginItem: loginItem ?? MainAppLoginItem())
 
-        self.wire()
-        self.launch.onLaunch = { [weak self] atLogin in
-            self?.launched(atLogin: atLogin)
-        }
-        workspaceApps.onChange = { [weak runningApps] in
-            Task {
-                await runningApps?.refresh()
-            }
-        }
-        Task { [weak self] in
-            while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(30))
-                guard let self else {
-                    return
-                }
-                self.tick(now: Date())
-            }
-        }
+        self.wire(apps: workspaceApps)
     }
 
-    /// What a scan's start and end set off in the other models.
-    private func wire() {
+    /// What a scan's start and end set off in the other models, and what
+    /// launching, Xcode or Simulator launching or quitting, and the
+    /// half-minute tick set off.
+    private func wire(apps: WorkspaceRunningApps) {
         self.scan.onStart = { [weak self] in
             guard let self else {
                 return
@@ -158,6 +143,23 @@ final class AppCoordinator {
         }
         self.scan.onFinished = { [weak self] in
             self?.checkGrowth()
+        }
+        self.launch.onLaunch = { [weak self] atLogin in
+            self?.launched(atLogin: atLogin)
+        }
+        apps.onChange = { [weak runningApps = self.runningApps] in
+            Task {
+                await runningApps?.refresh()
+            }
+        }
+        Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(30))
+                guard let self else {
+                    return
+                }
+                self.tick(now: Date())
+            }
         }
     }
 
