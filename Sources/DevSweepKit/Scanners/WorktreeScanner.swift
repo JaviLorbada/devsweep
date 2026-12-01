@@ -19,8 +19,7 @@ struct WorktreeScanner: ListingScanner {
             guard let listing = await context.tools.git.worktreeList(in: repository) else {
                 continue
             }
-            // The first entry is always the repository's main working copy.
-            for entry in self.parse(listing).dropFirst() where !entry.isPrunable {
+            for entry in GitWorktreeList(listing).linkedWorktrees where !entry.isPrunable {
                 guard let real = context.policy.safePath(entry.path), seen.insert(real).inserted else {
                     continue
                 }
@@ -124,39 +123,8 @@ struct WorktreeScanner: ListingScanner {
         return policy.home + path.removingPrefix(policy.homeReal)
     }
 
-    /// One entry of `git worktree list --porcelain`.
-    struct Entry: Equatable {
-        var path: String
-        /// The branch's short name, nil when HEAD is detached.
-        var branch: String?
-        var isLocked = false
-        /// Its folder is gone; `git worktree prune` would forget it.
-        var isPrunable = false
-    }
-
-    /// Entries are separated by blank lines; each starts with `worktree <path>`.
-    func parse(_ listing: String) -> [Entry] {
-        var entries: [Entry] = []
-        for line in listing.split(separator: "\n", omittingEmptySubsequences: false) {
-            if line.hasPrefix("worktree ") {
-                entries.append(Entry(path: String(line.dropFirst("worktree ".count))))
-            } else if !entries.isEmpty {
-                if line.hasPrefix("branch ") {
-                    let reference = line.dropFirst("branch ".count)
-                    entries[entries.count - 1].branch = String(
-                        reference.hasPrefix("refs/heads/") ? reference.dropFirst("refs/heads/".count) : reference)
-                } else if line == "locked" || line.hasPrefix("locked ") {
-                    entries[entries.count - 1].isLocked = true
-                } else if line == "prunable" || line.hasPrefix("prunable ") {
-                    entries[entries.count - 1].isPrunable = true
-                }
-            }
-        }
-        return entries
-    }
-
     func describe(
-        _ entry: Entry,
+        _ entry: GitWorktreeList.Entry,
         real: String,
         repository: String,
         in context: ScanContext) async -> GitWorktree
