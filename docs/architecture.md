@@ -80,8 +80,11 @@ The kit's public entry points, `Engine.init(config:dependencies:)` and
 | Files: list, attributes, read, remove | `FileSystemAccess` | `LiveFileSystem` | The temp folder itself, or a recording fake |
 | The time | `WallClock` | `SystemClock` | `FixedClock` |
 
-`Dependencies.live(environment:)` builds the real one; `Tools.unavailable` is
-a machine with none of the tools, which the app's tests use. The path policy
+`Dependencies.live(environment:)` builds the real one, and the app's
+`Dependencies(app:runningApps:)` the same with `WorkspaceRunningApps` and, in
+a development build, a `FolderTrash` when `DEVSWEEP_TRASH_FOLDER` names one.
+`Tools.unavailable` is a machine with none of the tools, which the app's tests
+use. The path policy
 and the `du`-style measurer stay on the real disk on purpose: they are the
 safety rule and the numbers the report must match, and each test gets its
 own temp folder to run them against.
@@ -262,7 +265,7 @@ The app's folders follow those kinds, and its tests use the same ones.
 | `ViewModels` | A view model per screen, and `Removal`. |
 | `Values` | `Tally`, `StatusText`, `CleanPrompt`, `CleanNotice` (what the window says after a clean), `PendingClean` (the question a clean waits on), `PartsClean` (what a parts clean took, and putting it back), `FeedbackLink` (the issue forms, filled in), the items', a kept folder's and the simulators' words, the Simulators screen's subtitle (`SimulatorsSubtitle`), free space and a disk's capacity as Finder writes them (sizes are the kit's `SizeText`), the window's and Settings' sizes (`WindowLayout`, `SettingsLayout`), `ScanStopwatch`, which times a scan, `DockIcon`, when the app shows in the Dock, `WaitingUpdate`, an update found or downloaded, with its row's words, `LaunchEnvironment`, the `PATH` the tools run with, Homebrew's places added when Finder opens the app, and `LaunchEvent`, whether macOS opened the app at login. |
 | `Views` | A folder per screen (`Overview`, `Xcodes`, `Runtimes`, `Simulators`, `Worktrees`, `Android`), the window's frame (`Window`), `MenuBar`, `Settings`, pieces the screens share (`Shared`), and `Style`: the palette and the icon. |
-| `System` | The app's own ways into macOS: quitting Xcode, Reveal in Finder, opening a page in the browser, Sparkle, the Dock icon, bringing the app forward and quitting it, the login item, and when launching finishes. |
+| `System` | The app's own ways into macOS: its live dependencies, quitting Xcode, Reveal in Finder, opening a page in the browser, Sparkle, the Dock icon, bringing the app forward and quitting it, the login item, and when launching finishes. |
 | `Debug` | Development builds only: the debug launch and the screenshots. |
 
 ### A scan
