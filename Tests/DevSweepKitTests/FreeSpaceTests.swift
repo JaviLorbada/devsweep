@@ -24,6 +24,13 @@ struct FreeSpaceTests {
         #expect(report.output.contains(/(?m)^  Free space now +[0-9.]+ (GB|MB|KB)$/))
     }
 
+    @Test(arguments: [Int64(0), -1024])
+    func `non-positive macOS capacity is unavailable`(capacity: Int64) async {
+        let home = FakeHome()
+        let reader = SystemFreeSpace { _ in capacity }
+        #expect(await reader.availableBytes(on: home.home) == nil)
+    }
+
     @Test
     func `devclean asks osascript the script's way, with its JavaScript on standard input`() async {
         let runner = RecordingRunner(output: "123456789012\n")
@@ -36,6 +43,7 @@ struct FreeSpaceTests {
 
     @Test(arguments: [
         ("123", Int64?(123)),
+        ("0", Int64?(0)),
         ("", nil),
         ("12a", nil),
         ("-5", nil),

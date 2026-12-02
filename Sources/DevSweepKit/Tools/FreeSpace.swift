@@ -11,13 +11,30 @@ public protocol FreeSpaceReading: Sendable {
 
 /// Asks macOS directly, as the app and `devsweep` do.
 public struct SystemFreeSpace: FreeSpaceReading {
-    public init() {}
+    private let readCapacity: @Sendable (String) -> Int64?
+
+    public init() {
+        self.init { path in
+            // A new URL each time: a URL keeps the values it was asked for.
+            let values = try? URL(fileURLWithPath: path)
+                .resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
+            return values?.volumeAvailableCapacityForImportantUsage
+        }
+    }
+
+    init(readCapacity: @escaping @Sendable (String) -> Int64?) {
+        self.readCapacity = readCapacity
+    }
 
     public func availableBytes(on path: String) async -> Int64? {
-        // A new URL each time: a URL keeps the values it was asked for.
-        let values = try? URL(fileURLWithPath: path)
-            .resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
-        return values?.volumeAvailableCapacityForImportantUsage
+        self.readAvailableBytes(on: path)
+    }
+
+    func readAvailableBytes(on path: String) -> Int64? {
+        guard let bytes = self.readCapacity(path), bytes > 0 else {
+            return nil
+        }
+        return bytes
     }
 }
 
@@ -43,7 +60,7 @@ public struct OsascriptFreeSpace: FreeSpaceReading {
     """
 
     /// What `osascript` prints, whatever its exit status, when it is digits
-    /// and nothing else, as the script's `case` takes it.
+    /// and nothing else, including zero, as the script's `case` takes it.
     public func availableBytes(on path: String) async -> Int64? {
         guard let output = await runner.run("osascript", ["-l", "JavaScript", "-", path], input: Data(Self.script.utf8))
         else {

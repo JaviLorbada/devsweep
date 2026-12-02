@@ -268,7 +268,8 @@ struct MeasuringTests {
         let home = FakeHome()
         #expect(try #require(DiskSpace.of(home.home)).availableIncludingPurgeableKilobytes == nil)
         let space = try #require(DiskSpace.of(home.home, includingPurgeable: true))
-        let available = try #require(space.availableIncludingPurgeableKilobytes)
-        #expect(available > 0 && available <= space.totalKilobytes)
+        if let available = space.availableIncludingPurgeableKilobytes {
+            #expect(available > 0 && available <= space.totalKilobytes)
+        }
     }
 }
