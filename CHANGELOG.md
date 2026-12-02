@@ -8,6 +8,8 @@ shows and the update window leaves out.
 
 ## Unreleased
 
+- Free space shows the disk's free blocks instead of 0 KB when macOS
+  doesn't report it.
 - The compilation caches Xcode builds can share outside DerivedData, in
   `~/Library/Caches`, show in the Overview and the report.
 - An update the automatic check finds waits as the menu bar item's dot even

@@ -1,5 +1,4 @@
 import Darwin
-import Foundation
 
 /// Space on the volume that holds a path, as `df -k` reports it, and, when
 /// asked for, as Finder and System Settings do.
@@ -32,17 +31,11 @@ public struct DiskSpace: Sendable, Equatable {
             return nil
         }
         let blockSize = Int64(info.f_bsize)
+        let finderBytes = includingPurgeable ? SystemFreeSpace().readAvailableBytes(on: path) : nil
+        let finderKilobytes = finderBytes.map { $0 / 1024 }
         return DiskSpace(
             totalKilobytes: Int64(info.f_blocks) * blockSize / 1024,
             availableKilobytes: Int64(info.f_bavail) * blockSize / 1024,
-            availableIncludingPurgeableKilobytes: includingPurgeable ? self.availableIncludingPurgeable(path) : nil)
-    }
-
-    /// Finder's figure, in kilobytes. A new URL each time: a URL keeps the
-    /// values it was asked for, and this one changes.
-    private static func availableIncludingPurgeable(_ path: String) -> Int64? {
-        let values = try? URL(fileURLWithPath: path)
-            .resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
-        return values?.volumeAvailableCapacityForImportantUsage.map { $0 / 1024 }
+            availableIncludingPurgeableKilobytes: finderKilobytes == 0 ? nil : finderKilobytes)
     }
 }
