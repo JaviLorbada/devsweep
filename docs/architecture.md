@@ -20,8 +20,8 @@ the app scans four at a time, quickest first (`ScanOptions.interactive`).
 
 Each item has a `Scanner`: it lists the folders the item would delete, each
 through the path policy, and measures them the way `du -sk` does. Groups the
-app lists but never cleans, like the extras and Android Studio's, have a
-`ListingScanner`: the same contract with a listing for a result, so a clean
+scan lists without cleaning them, like the extras and Android Studio's, have
+a `ListingScanner`: the same contract with a listing for a result, so a clean
 step can be added later without touching the command line's items.
 
 `PathPolicy` is the safety rule in code: a path is acted on only when it is a
