@@ -32,12 +32,12 @@ As `devsweep` the tool also takes `--version`, and its help lists it; the
 script has none, so under its name `--version` is an unknown option and the
 help is the script's.
 
-The same goes for the items the script doesn't have: `cocoapods-pods`,
-`cargo-builds` and `node-modules`. As `devsweep` the tool lists them, and
-its help and `--skip` name them. Under the script's name it skips them
-(`Item.known(by:)`), `--skip` rejects them with the script's error and its
-list of items, and the help leaves them out, so no search for them runs and
-the report is the script's.
+The same goes for the items the script doesn't have: `compile-cache`,
+`cocoapods-pods`, `cargo-builds` and `node-modules`. As `devsweep` the tool
+lists them, and its help and `--skip` name them. Under the script's name it
+skips them (`Item.known(by:)`), `--skip` rejects them with the script's error
+and its list of items, and the help leaves them out, so no search for them
+runs and the report is the script's.
 
 As `devsweep`, every search for build folders also keeps out of every other
 build folder (`.build`, `build`, `target`, `.venv`, `node_modules`, `Pods`),

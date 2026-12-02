@@ -86,6 +86,9 @@ public struct CommandLineOptions: Sendable, Equatable {
     /// the script's.
     public static func usage(_ command: CommandName = .product) -> String {
         let version = command == .product ? "\n  --version        Show the version" : ""
+        let compilationCache = command == .product
+            ? "\n  compile-cache    Shared Xcode compilation caches in ~/Library/Caches"
+            : ""
         let otherLanguages = command == .product
             ? "\n  cocoapods-pods   Pods folders next to a Podfile.lock"
             + "\n  cargo-builds     target folders next to a Cargo.toml"
@@ -109,7 +112,7 @@ public struct CommandLineOptions: Sendable, Equatable {
           -h, --help       Show this help\(version)
 
         Items:
-          derived-data     Xcode DerivedData, including the compilation cache
+          derived-data     Xcode DerivedData, including the compilation cache\(compilationCache)
           simulators       Simulators whose iOS version is no longer installed
           device-installs  Cached app installs for physical devices
           device-support   Device debug symbols, except the newest version for

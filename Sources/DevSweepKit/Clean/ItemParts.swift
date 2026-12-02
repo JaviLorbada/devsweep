@@ -193,7 +193,7 @@ extension Engine {
                 paths[part] = FileSystem.dirname(path).bytesEqual(first) && !path.bytesEqual(first) ? [path] : []
             case let .folder(path):
                 paths[part] = result.paths.contains { $0.bytesEqual(path) } ? [path] : []
-            case .compilationCache where isDerivedData: paths[part] = ["\(first)/CompilationCache.noindex"]
+            case .compilationCache where isDerivedData: paths[part] = ["\(first)/\(CompilationCacheScanner.folderName)"]
             case .moduleCache where isDerivedData: paths[part] = ["\(first)/ModuleCache.noindex"]
             case .other where isDerivedData:
                 paths[part] = DerivedDataScanner.otherEntries(of: first, files: dependencies.files)

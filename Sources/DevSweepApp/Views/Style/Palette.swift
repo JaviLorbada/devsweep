@@ -13,6 +13,7 @@ import SwiftUI
 enum Palette {
     static func color(_ item: Item) -> Color {
         switch item {
+        case .compilationCache: Color(light: 0x0B3063, dark: 0x16458B)
         case .derivedData: Color(light: 0x104281, dark: 0x1C5CAB)
         case .deviceSupport: Color(light: 0x1C5CAB, dark: 0x3987E5)
         case .simulators: Color(light: 0x2A78D6, dark: 0x6DA7EC)

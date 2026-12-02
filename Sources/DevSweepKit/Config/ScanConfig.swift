@@ -123,7 +123,7 @@ public struct ScanConfig: Sendable {
         return items
     }
 
-    /// True when the four items Xcode or Simulator may be using are all skipped.
+    /// True when the items Xcode or Simulator may be using are all skipped.
     public var skipsEverythingXcodeUses: Bool {
         Item.allCases.filter(\.needsXcodeClosed).allSatisfy(self.skipped.contains)
     }

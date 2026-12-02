@@ -96,6 +96,7 @@ make_home() {
   dd="$home/Library/Developer/Xcode/DerivedData"
   blob "$dd/CompilationCache.noindex/cache" 46
   blob "$dd/ModuleCache.noindex/cache" 9
+  blob "$home/Library/Caches/Acme/CompilationCache.noindex/cache" 67
   for project in "Atlas 25 2026-10-19" "Fieldwork 9 2026-09-02" "Recipes 4 2026-03-11" "Pebble 2 2026-08-21" "Ledger 2 2026-07-14" "Notes 1 2026-05-02"; do
     set -- $project
     mkdir -p "$ws/$1/$1.xcodeproj"

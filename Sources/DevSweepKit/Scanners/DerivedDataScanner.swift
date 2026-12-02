@@ -57,7 +57,7 @@ public struct DerivedDataScanner: Scanner {
         for (name, measurement) in zip(names, measured) {
             let kilobytes = measurement.kilobytes
             switch name {
-            case "CompilationCache.noindex":
+            case CompilationCacheScanner.folderName:
                 result.compilationCacheKilobytes += kilobytes
             case "ModuleCache.noindex":
                 result.moduleCacheKilobytes += kilobytes
