@@ -168,4 +168,31 @@ struct AndroidTests {
         let scan = try #require(store.load(home: "/x"))
         #expect(scan.android == nil)
     }
+
+    @Test(arguments: [
+        ("platform-tools", "Platform tools"),
+        ("ndk-bundle", "NDK"),
+        ("tools", "SDK tools, old"),
+        ("mine", "mine"),
+    ])
+    func `an SDK folder reads as its part's name, or as itself`(folder: String, title: String) {
+        #expect(AndroidSDKFolder(folder).title == title)
+    }
+
+    @Test(arguments: [("caches", "Dependency and build caches"), ("jdks", "Downloaded JDKs"), ("mine", "mine")])
+    func `a Gradle folder reads as what it holds, or as itself`(folder: String, title: String) {
+        #expect(GradleFolder(folder).title == title)
+    }
+
+    @Test
+    func `a properties file gives each key's first value, without comments or spaces`() {
+        let home = FakeHome()
+        let file = home.path("source.properties")
+        home.write(file, "# comment=no\n key = one \nkey=two\nnot a pair\n=empty\n")
+        let properties = Properties(file)
+        #expect(properties["key"] == "one")
+        #expect(properties["# comment"] == nil)
+        #expect(properties[""] == nil)
+        #expect(Properties(home.path("missing"))["key"] == nil)
+    }
 }

@@ -19,7 +19,7 @@ struct AndroidScanner: ListingScanner {
         if let sdk {
             found += self.sdkParts(in: sdk, context: context)
         }
-        found += emulators(in: context)
+        found += self.emulators(in: context)
         found += self.gradleCaches(in: context)
 
         // One measuring pass over everything, so the context can measure
@@ -91,7 +91,7 @@ struct AndroidScanner: ListingScanner {
                 result += self.systemImages(in: path, context: context)
             case "platforms":
                 for platform in self.safeChildren(of: path, context: context) {
-                    let properties = Properties.read("\(platform)/source.properties")
+                    let properties = Properties("\(platform)/source.properties")
                     let folder = FileSystem.basename(platform)
                     let title: String = if let version = properties["Platform.Version"],
                                            let level = properties["AndroidVersion.ApiLevel"]
@@ -122,7 +122,7 @@ struct AndroidScanner: ListingScanner {
                 result.append(AndroidEntry(
                     kind: .sdkPart,
                     path: part,
-                    title: Self.sdkPartName(name),
+                    title: AndroidSDKFolder(name).title,
                     detail: name,
                     kilobytes: 0))
             }
@@ -136,7 +136,7 @@ struct AndroidScanner: ListingScanner {
         for api in self.safeChildren(of: folder, context: context) {
             for tag in self.safeChildren(of: api, context: context) {
                 for abi in self.safeChildren(of: tag, context: context) {
-                    let properties = Properties.read("\(abi)/source.properties")
+                    let properties = Properties("\(abi)/source.properties")
                     let level = properties["AndroidVersion.ApiLevel"] ?? FileSystem.basename(api)
                         .removingPrefix("android-")
                     // Several tags come as one list: "Google APIs PlayStore,Page Size 16KB".
@@ -148,29 +148,11 @@ struct AndroidScanner: ListingScanner {
                         title: "API \(level), \(tagName)",
                         detail: properties["SystemImage.Abi"] ?? FileSystem.basename(abi),
                         kilobytes: 0,
-                        lastUsed: Self.date(context.files.modificationTime(abi))))
+                        lastUsed: self.date(context.files.modificationTime(abi))))
                 }
             }
         }
         return result
-    }
-
-    static func sdkPartName(_ folder: String) -> String {
-        switch folder {
-        case "emulator": "Emulator"
-        case "platform-tools": "Platform tools"
-        case "cmdline-tools": "Command-line tools"
-        case "sources": "Sources"
-        case "ndk", "ndk-bundle": "NDK"
-        case "cmake": "CMake"
-        case "extras": "Extras"
-        case "skins": "Device skins"
-        case "fonts": "Fonts"
-        case "licenses": "Licenses"
-        case "patcher": "Patcher"
-        case "tools": "SDK tools, old"
-        default: folder
-        }
     }
 
     // MARK: Emulators
@@ -178,7 +160,7 @@ struct AndroidScanner: ListingScanner {
     func emulators(in context: ScanContext) -> [AndroidEntry] {
         let folder = "\(context.home)/.android/avd"
         return self.safeChildren(of: folder, context: context).filter { $0.hasSuffix(".avd") }.map { avd in
-            let config = Properties.read("\(avd)/config.ini")
+            let config = Properties("\(avd)/config.ini")
             let name = FileSystem.basename(avd).removingSuffix(".avd")
             let target = config["target"].map { $0.removingPrefix("android-") }.map { "API \($0)" }
             return AndroidEntry(
@@ -187,14 +169,14 @@ struct AndroidScanner: ListingScanner {
                 title: config["avd.ini.displayname"] ?? name.replacingOccurrences(of: "_", with: " "),
                 detail: [target, config["tag.display"]].compactMap(\.self).joined(separator: ", "),
                 kilobytes: 0,
-                lastUsed: Self.date(Self.newestChange(in: avd, files: context.files)))
+                lastUsed: self.date(self.newestChange(in: avd, files: context.files)))
         }
     }
 
     /// An emulator's `image.sysdir.1` names its system image relative to the SDK.
     func emulatorUses(_ emulator: AndroidEntry, image: AndroidEntry, sdk: String?) -> Bool {
         guard let sdk,
-              let sysdir = Properties.read("\(emulator.path)/config.ini")["image.sysdir.1"]
+              let sysdir = Properties("\(emulator.path)/config.ini")["image.sysdir.1"]
         else {
             return false
         }
@@ -203,7 +185,7 @@ struct AndroidScanner: ListingScanner {
 
     /// The newest modification time of a folder and what sits directly in it.
     /// Running an emulator rewrites its disk images, so this is when it last ran.
-    static func newestChange(in folder: String, files: any FileSystemAccess) -> Int {
+    private func newestChange(in folder: String, files: any FileSystemAccess) -> Int {
         files.childNames(folder).map { files.modificationTime("\(folder)/\($0)") }
             .reduce(files.modificationTime(folder), max)
     }
@@ -225,24 +207,9 @@ struct AndroidScanner: ListingScanner {
             return AndroidEntry(
                 kind: .gradleCache,
                 path: folder,
-                title: Self.gradleFolderName(name),
+                title: GradleFolder(name).title,
                 detail: detail,
                 kilobytes: 0)
-        }
-    }
-
-    static func gradleFolderName(_ folder: String) -> String {
-        switch folder {
-        case "caches": "Dependency and build caches"
-        case "wrapper": "Gradle versions"
-        case "daemon": "Daemon logs"
-        case "jdks": "Downloaded JDKs"
-        case "native": "Native libraries"
-        case "build-scan-data": "Build scan data"
-        case "kotlin-profile": "Kotlin build reports"
-        case "nodejs": "Node.js downloads"
-        case "android": "Android caches, old"
-        default: folder
         }
     }
 
@@ -259,30 +226,7 @@ struct AndroidScanner: ListingScanner {
         }
     }
 
-    private static func date(_ seconds: Int) -> Date? {
+    private func date(_ seconds: Int) -> Date? {
         seconds > 0 ? Date(timeIntervalSince1970: TimeInterval(seconds)) : nil
-    }
-}
-
-/// `key=value` files: the SDK's `source.properties` and an emulator's `config.ini`.
-enum Properties {
-    static func read(_ path: String) -> [String: String] {
-        guard let data = FileManager.default.contents(atPath: path),
-              let text = String(data: data, encoding: .utf8)
-        else {
-            return [:]
-        }
-        var values: [String: String] = [:]
-        for line in text.split(whereSeparator: \.isNewline) {
-            guard !line.hasPrefix("#"), let equals = line.firstIndex(of: "=") else {
-                continue
-            }
-            let key = line[..<equals].trimmingCharacters(in: .whitespaces)
-            let value = line[line.index(after: equals)...].trimmingCharacters(in: .whitespaces)
-            if !key.isEmpty, values[key] == nil {
-                values[key] = value
-            }
-        }
-        return values
     }
 }
