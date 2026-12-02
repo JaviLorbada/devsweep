@@ -66,8 +66,8 @@ struct CommandLineOptionTests {
         #expect(PreflightError.unknownItem("x").description
             ==
             "Unknown item 'x'. Items: derived-data compile-cache simulators device-installs device-support "
-            + "swiftpm-cache swiftpm-builds xcode-builds gradle-builds cocoapods-pods cargo-builds node-modules "
-            + "npm-cache homebrew tool-caches")
+            + "swiftpm-cache source-packages swiftpm-builds xcode-builds gradle-builds cocoapods-pods "
+            + "cargo-builds node-modules npm-cache homebrew tool-caches")
         #expect(PreflightError.unknownItem("x").description(for: .original)
             ==
             "Unknown item 'x'. Items: derived-data simulators device-installs device-support swiftpm-cache "
@@ -114,6 +114,8 @@ struct CommandLineOptionTests {
         config.skipped.insert(.deviceSupport)
         #expect(!config.skipsEverythingXcodeUses)
         config.skipped.insert(.compilationCache)
+        #expect(!config.skipsEverythingXcodeUses)
+        config.skipped.insert(.sourcePackages)
         #expect(config.skipsEverythingXcodeUses)
     }
 }

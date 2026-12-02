@@ -179,7 +179,9 @@ struct ScanTests {
         let home = FakeHome(), tools = FakeTools(home: home)
         tools.running = [.simulator]
         #expect(try await engine(home, tools).runningAppsBlockingClean() == [.simulator])
-        let skips: Set<Item> = [.derivedData, .compilationCache, .simulators, .deviceInstalls, .deviceSupport]
+        let skips: Set<Item> = [
+            .derivedData, .compilationCache, .sourcePackages, .simulators, .deviceInstalls, .deviceSupport,
+        ]
         #expect(try await engine(home, tools, skipped: skips).runningAppsBlockingClean() == [])
     }
 

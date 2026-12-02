@@ -20,6 +20,7 @@ enum Palette {
         case .xcodeBuilds: Color(light: 0x5598E7, dark: 0x9EC5F4)
         case .deviceInstalls: Color(light: 0x86B6EF, dark: 0xCDE2FB)
         case .swiftpmCache: Color(light: 0xC94A1C, dark: 0xD95926)
+        case .sourcePackages: Color(light: 0xA83D18, dark: 0xC44D23)
         case .swiftpmBuilds: Color(light: 0xEB6834, dark: 0xEE9A74)
         case .homebrew: Color(light: 0x1BAF7A, dark: 0x199E70)
         case .nodeModules: Color(light: 0xC68206, dark: 0xA46B04)

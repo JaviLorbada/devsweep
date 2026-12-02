@@ -28,7 +28,7 @@ extension Item {
     /// Fixed folders first, then what brew and simctl report, then the project
     /// folder searches, then DerivedData.
     public static let quickestFirst: [Item] = [
-        .npmCache, .toolCaches, .deviceInstalls, .simulators, .deviceSupport, .swiftpmCache,
+        .npmCache, .toolCaches, .deviceInstalls, .simulators, .deviceSupport, .swiftpmCache, .sourcePackages,
         .homebrew, .cocoapodsPods, .cargoBuilds, .nodeModules, .gradleBuilds, .xcodeBuilds, .swiftpmBuilds,
         .compilationCache, .derivedData,
     ]
