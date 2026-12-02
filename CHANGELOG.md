@@ -8,29 +8,41 @@ shows and the update window leaves out.
 
 ## Unreleased
 
-- Free space shows the disk's free blocks instead of 0 KB when macOS
-  doesn't report it.
-- Shared package checkouts outside DerivedData appear in the report and under
-  Swift packages in the Overview.
-- The compilation caches Xcode builds can share outside DerivedData, in
-  `~/Library/Caches`, show in the Overview and the report.
-- An update the automatic check finds waits as the menu bar item's dot even
-  right after DevSweep opens, as at login, instead of opening its window.
-- Automatic checks look every six hours instead of once a day, so an
-  update's dot shows soon after its release.
+## 0.9.0
+
+A Simulators screen lists every simulator, and flags the ones you no longer
+use. The compilation caches and package checkouts that Xcode builds can
+share outside DerivedData show up, to clean like the rest. And an update
+found as DevSweep opens waits in the menu bar.
+
 - A Simulators screen, under Xcode in the sidebar, lists every simulator
   with its runtime, state, size and last use, and flags the ones unused for
   as long as Settings says, as it flags runtimes. The ones Xcode makes for
   SwiftUI previews and for running tests in parallel are listed apart, and
   the ones whose runtime is gone are marked, with what removes them. The
   screen only lists them: nothing is erased or deleted.
+- The compilation caches Xcode builds can share outside DerivedData, in
+  `~/Library/Caches`, show in the Overview and the report.
+- Shared package checkouts outside DerivedData appear in the report and under
+  Swift packages in the Overview.
+- An update the automatic check finds waits as the menu bar item's dot even
+  right after DevSweep opens, as at login, instead of opening its window.
+- Automatic checks look every six hours instead of once a day, so an
+  update's dot shows soon after its release.
+- Free space shows the disk's free blocks instead of 0 KB when macOS
+  doesn't report it.
 
 ### Before and after
 
 | | Before | After |
 |---|:---:|:---:|
+| The Simulators screen | | <img width="400" alt="The Simulators screen, with iPhone Air flagged as unused, two simulators marked runtime gone, and the Previews and tests card" src="https://github.com/user-attachments/assets/afab6f94-1698-4efb-840d-3035658c83db" /> |
+| A shared compilation cache | <img width="400" alt="Before: the Overview, with no shared compilation cache listed" src="https://github.com/user-attachments/assets/3e00fcac-d3a1-4cea-97d6-c92a3c6b633c" /> | <img width="400" alt="After: the Overview lists the shared Xcode compilation cache, and its inspector the folder it found" src="https://github.com/user-attachments/assets/c20a7af8-1f5e-476e-b717-8fb7baa50017" /> |
+| Shared package checkouts | <img width="400" alt="Before: the Overview, with no shared package checkouts listed" src="https://github.com/user-attachments/assets/c20a7af8-1f5e-476e-b717-8fb7baa50017" /> | <img width="400" alt="After: the Overview lists the shared package checkouts under Swift packages, and its inspector the folder it found" src="https://github.com/user-attachments/assets/f21507d9-b1e5-47dc-92de-59305e70eee3" /> |
 | An update found right after DevSweep opens | <img width="400" alt="Before: Sparkle's window, opened on its own: DevSweep 0.8.1 is now available, you have 0.8.0" src="https://github.com/user-attachments/assets/65462b0e-e772-4d06-9d0a-6c38538db197" /> | <img width="396" alt="The menu bar item with an update waiting, in dark and light menu bars: an orange dot in the middle of the ring" src="https://github.com/user-attachments/assets/5930f9fc-ee40-4994-bba6-da7e6dad3181" /> |
 | Settings, General | <img width="300" alt="Before: Settings' General tab says DevSweep checks for updates once a day" src="https://github.com/user-attachments/assets/cd4445ea-0e90-42a4-8d16-fa15a69006ce" /> | <img width="300" alt="After: Settings' General tab says DevSweep checks for updates every six hours" src="https://github.com/user-attachments/assets/fab2fbb9-478d-43cf-afae-d2d40fb04a69" /> |
+| Free space macOS doesn't report, in the window | <img width="233" alt="Before: the window's footer shows 0 KB free" src="https://github.com/user-attachments/assets/f5108f6f-31c1-4eb9-b4b2-75090c9a876e" /> | <img width="233" alt="After: the window's footer shows 127.9 GB free" src="https://github.com/user-attachments/assets/e0418fde-4ac6-4271-96fd-b7581e403bd2" /> |
+| Free space macOS doesn't report, in the menu bar | <img width="296" alt="Before: the menu bar panel shows 0 KB free" src="https://github.com/user-attachments/assets/e2b8c903-041d-4ce9-b091-22291df5e32b" /> | <img width="296" alt="After: the menu bar panel shows 127.9 GB free" src="https://github.com/user-attachments/assets/11b49213-77d7-4c0b-8682-6f4fe140fe6b" /> |
 
 ## 0.8.1
 
