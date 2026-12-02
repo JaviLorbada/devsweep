@@ -10,6 +10,8 @@ shows and the update window leaves out.
 
 - Free space shows the disk's free blocks instead of 0 KB when macOS
   doesn't report it.
+- Shared package checkouts outside DerivedData appear in the report and under
+  Swift packages in the Overview.
 - The compilation caches Xcode builds can share outside DerivedData, in
   `~/Library/Caches`, show in the Overview and the report.
 - An update the automatic check finds waits as the menu bar item's dot even

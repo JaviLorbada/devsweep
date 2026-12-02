@@ -76,8 +76,9 @@ built to err on the side of keeping things.
   `npm install`, `pod install` or a full build before it runs again. On the
   command line, `--run` deletes them with the rest of the report; add
   `--skip node-modules,cocoapods-pods,cargo-builds` to keep them.
-- **Not while Xcode runs.** Cleaning the Xcode items waits until Xcode and
-  Simulator have quit; DevSweep asks to quit them for you.
+- **Not while Xcode runs.** Cleaning the Xcode items or shared package
+  checkouts waits until Xcode and Simulator have quit. DevSweep asks to quit
+  them for you.
 - **Worktrees only with nothing to lose.** DevSweep removes a git worktree
   only when you ask, with git's own `git worktree remove`, and only when it
   has no uncommitted changes and a branch holds every commit in it. The
@@ -102,6 +103,7 @@ report it privately, as [SECURITY.md](SECURITY.md) describes.
 | `device-installs` | Cached app installs for physical devices | the CoreDevice cache in `~/Library/Containers` |
 | `device-support` | Device debug symbols, except the newest per device model | `~/Library/Developer/Xcode/<OS> DeviceSupport` |
 | `swiftpm-cache` | SwiftPM's shared package clones | `~/Library/Caches/org.swift.swiftpm` |
+| `source-packages` | Package checkouts and artifacts Xcode builds share | `~/Library/Caches/*/SourcePackages` with `checkouts`, `repositories` and `artifacts` |
 | `swiftpm-builds` | `.build` folders next to a `Package.swift` | your project folders |
 | `xcode-builds` | `build` folders holding Xcode output | your project folders |
 | `gradle-builds` | `build` folders next to a Gradle build file | your project folders |

@@ -159,6 +159,7 @@ public enum Scanners {
         FixedFoldersScanner.deviceInstalls,
         DeviceSupportScanner(),
         FixedFoldersScanner.swiftpmCache,
+        SourcePackagesScanner(),
         ProjectBuildScanner.swiftpm,
         ProjectBuildScanner.xcode,
         ProjectBuildScanner.gradle,

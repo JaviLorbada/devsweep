@@ -6,6 +6,7 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
     case deviceInstalls = "device-installs"
     case deviceSupport = "device-support"
     case swiftpmCache = "swiftpm-cache"
+    case sourcePackages = "source-packages"
     case swiftpmBuilds = "swiftpm-builds"
     case xcodeBuilds = "xcode-builds"
     case gradleBuilds = "gradle-builds"
@@ -29,6 +30,7 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
         case .deviceInstalls: "Device install cache"
         case .deviceSupport: "Old Device Support"
         case .swiftpmCache: "SwiftPM package cache"
+        case .sourcePackages: "Shared package checkouts"
         case .swiftpmBuilds: "SwiftPM .build folders"
         case .xcodeBuilds: "Xcode build folders"
         case .gradleBuilds: "Gradle build folders"
@@ -44,8 +46,8 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
     /// Whether the report shows how many folders it found.
     public var showsCount: Bool {
         switch self {
-        case .compilationCache, .simulators, .deviceSupport, .swiftpmBuilds, .xcodeBuilds, .gradleBuilds,
-             .cocoapodsPods, .cargoBuilds, .nodeModules, .toolCaches: true
+        case .compilationCache, .sourcePackages, .simulators, .deviceSupport, .swiftpmBuilds, .xcodeBuilds,
+             .gradleBuilds, .cocoapodsPods, .cargoBuilds, .nodeModules, .toolCaches: true
         default: false
         }
     }
@@ -58,7 +60,7 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
     /// Items that Xcode or Simulator may be using while they run.
     public var needsXcodeClosed: Bool {
         switch self {
-        case .derivedData, .compilationCache, .simulators, .deviceInstalls, .deviceSupport: true
+        case .derivedData, .compilationCache, .sourcePackages, .simulators, .deviceInstalls, .deviceSupport: true
         default: false
         }
     }
@@ -66,7 +68,7 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
     public var family: Family {
         switch self {
         case .derivedData, .compilationCache, .deviceSupport, .simulators, .xcodeBuilds, .deviceInstalls: .xcode
-        case .swiftpmCache, .swiftpmBuilds: .swiftPackages
+        case .swiftpmCache, .sourcePackages, .swiftpmBuilds: .swiftPackages
         case .homebrew: .homebrew
         case .npmCache, .nodeModules: .npm
         case .toolCaches, .gradleBuilds, .cocoapodsPods, .cargoBuilds: .otherTools
@@ -79,7 +81,7 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
         switch self {
         case .derivedData, .simulators, .deviceInstalls, .deviceSupport, .swiftpmCache, .swiftpmBuilds, .xcodeBuilds,
              .gradleBuilds, .npmCache, .homebrew, .toolCaches: true
-        case .compilationCache, .cocoapodsPods, .cargoBuilds, .nodeModules: false
+        case .compilationCache, .sourcePackages, .cocoapodsPods, .cargoBuilds, .nodeModules: false
         }
     }
 
@@ -123,7 +125,7 @@ public enum Family: String, CaseIterable, Sendable, Identifiable, Hashable, Coda
     public var items: [Item] {
         switch self {
         case .xcode: [.compilationCache, .derivedData, .deviceSupport, .simulators, .xcodeBuilds, .deviceInstalls]
-        case .swiftPackages: [.swiftpmCache, .swiftpmBuilds]
+        case .swiftPackages: [.sourcePackages, .swiftpmCache, .swiftpmBuilds]
         case .homebrew: [.homebrew]
         case .npm: [.nodeModules, .npmCache]
         case .otherTools: [.cargoBuilds, .cocoapodsPods, .toolCaches, .gradleBuilds]

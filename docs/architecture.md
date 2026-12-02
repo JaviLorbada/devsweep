@@ -24,9 +24,10 @@ scan lists without cleaning them, like the extras and Android Studio's, have
 a `ListingScanner`: the same contract with a listing for a result, so a clean
 step can be added later without touching the command line's items.
 
-The shared compilation caches under `~/Library/Caches` have their own
-scanner and item. A cache inside the configured DerivedData folder still
-counts with DerivedData.
+The shared compilation caches and package checkouts under
+`~/Library/Caches` each have their own scanner and item. The shared package
+checkouts appear under Swift packages. A cache inside the configured
+DerivedData folder still counts with DerivedData.
 
 `PathPolicy` is the safety rule in code: a path is acted on only when it is a
 directory, not itself a symlink, and resolves strictly inside the resolved

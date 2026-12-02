@@ -89,6 +89,9 @@ public struct CommandLineOptions: Sendable, Equatable {
         let compilationCache = command == .product
             ? "\n  compile-cache    Shared Xcode compilation caches in ~/Library/Caches"
             : ""
+        let sourcePackages = command == .product
+            ? "\n  source-packages  Shared Xcode package checkouts in ~/Library/Caches"
+            : ""
         let otherLanguages = command == .product
             ? "\n  cocoapods-pods   Pods folders next to a Podfile.lock"
             + "\n  cargo-builds     target folders next to a Cargo.toml"
@@ -117,7 +120,7 @@ public struct CommandLineOptions: Sendable, Equatable {
           device-installs  Cached app installs for physical devices
           device-support   Device debug symbols, except the newest version for
                            each device model (Xcode copies them again on connect)
-          swiftpm-cache    SwiftPM's shared package clones
+          swiftpm-cache    SwiftPM's shared package clones\(sourcePackages)
           swiftpm-builds   .build folders next to a Package.swift
           xcode-builds     build folders with Xcode output, next to an Xcode
                            project, workspace or Package.swift
