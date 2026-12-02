@@ -9,6 +9,8 @@ See how much space developer caches take up on your Mac, and clean what you
 choose. A SwiftUI app and a command line tool, `devsweep`, for macOS 26 on
 Apple silicon.
 
+**[Download for Mac](https://github.com/JaviLorbada/devsweep/releases/latest)** · macOS 26 on Apple silicon
+
 [![CI](https://github.com/JaviLorbada/devsweep/actions/workflows/ci.yml/badge.svg)](https://github.com/JaviLorbada/devsweep/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/JaviLorbada/devsweep?include_prereleases&sort=semver)](https://github.com/JaviLorbada/devsweep/releases)
 ![macOS 26 on Apple silicon](https://img.shields.io/badge/macOS-26_on_Apple_silicon-blue)
