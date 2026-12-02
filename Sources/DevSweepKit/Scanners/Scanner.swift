@@ -154,6 +154,7 @@ public enum Scanners {
     /// One scanner per item, in report order.
     public static let all: [any Scanner] = [
         DerivedDataScanner(),
+        CompilationCacheScanner(),
         SimulatorsScanner(),
         FixedFoldersScanner.deviceInstalls,
         DeviceSupportScanner(),

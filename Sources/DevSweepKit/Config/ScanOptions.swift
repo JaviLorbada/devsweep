@@ -30,6 +30,6 @@ extension Item {
     public static let quickestFirst: [Item] = [
         .npmCache, .toolCaches, .deviceInstalls, .simulators, .deviceSupport, .swiftpmCache,
         .homebrew, .cocoapodsPods, .cargoBuilds, .nodeModules, .gradleBuilds, .xcodeBuilds, .swiftpmBuilds,
-        .derivedData,
+        .compilationCache, .derivedData,
     ]
 }

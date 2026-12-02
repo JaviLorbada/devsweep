@@ -65,9 +65,9 @@ struct CommandLineOptionTests {
         #expect(throws: PreflightError.unknownItem("nope")) { try ScanConfig.parseSkip("homebrew,nope,other") }
         #expect(PreflightError.unknownItem("x").description
             ==
-            "Unknown item 'x'. Items: derived-data simulators device-installs device-support swiftpm-cache "
-            + "swiftpm-builds xcode-builds gradle-builds cocoapods-pods cargo-builds node-modules npm-cache homebrew "
-            + "tool-caches")
+            "Unknown item 'x'. Items: derived-data compile-cache simulators device-installs device-support "
+            + "swiftpm-cache swiftpm-builds xcode-builds gradle-builds cocoapods-pods cargo-builds node-modules "
+            + "npm-cache homebrew tool-caches")
         #expect(PreflightError.unknownItem("x").description(for: .original)
             ==
             "Unknown item 'x'. Items: derived-data simulators device-installs device-support swiftpm-cache "
@@ -107,11 +107,13 @@ struct CommandLineOptionTests {
     }
 
     @Test
-    func `the four Xcode items are the ones that need Xcode closed`() {
+    func `skipping every item Xcode uses lets the other items clean`() {
         var config = ScanConfig(home: "/h", projectDirectories: [], applicationsDirectories: [])
         config.skipped = [.derivedData, .simulators, .deviceInstalls]
         #expect(!config.skipsEverythingXcodeUses)
         config.skipped.insert(.deviceSupport)
+        #expect(!config.skipsEverythingXcodeUses)
+        config.skipped.insert(.compilationCache)
         #expect(config.skipsEverythingXcodeUses)
     }
 }

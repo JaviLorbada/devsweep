@@ -7,6 +7,7 @@ extension Item {
     var shortName: String {
         switch self {
         case .derivedData: "DerivedData"
+        case .compilationCache: "Compilation cache"
         case .simulators: "Simulators"
         case .deviceInstalls: "Device install cache"
         case .deviceSupport: "Device Support"
@@ -29,6 +30,9 @@ extension Item {
         case .derivedData:
             "Build products, indexes and the shared compilation and module caches. Xcode rebuilds them on the next "
                 + "build, so the first build after cleaning is slower."
+        case .compilationCache:
+            "Compilation results that Xcode builds share across checkouts, outside DerivedData. Builds fill "
+                + "it again, so the first build after cleaning is slower."
         case .swiftpmCache:
             "Shared clones of every package you have resolved. The next package resolve downloads what it needs again."
         case .deviceSupport:
@@ -75,7 +79,8 @@ extension Item {
     /// does DerivedData's parts.
     var cleansByFolder: Bool {
         switch self {
-        case .swiftpmBuilds, .xcodeBuilds, .gradleBuilds, .cocoapodsPods, .cargoBuilds, .nodeModules: true
+        case .compilationCache, .swiftpmBuilds, .xcodeBuilds, .gradleBuilds, .cocoapodsPods, .cargoBuilds, .nodeModules:
+            true
         default: false
         }
     }

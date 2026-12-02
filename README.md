@@ -97,6 +97,7 @@ report it privately, as [SECURITY.md](SECURITY.md) describes.
 | Item | What | Where |
 |---|---|---|
 | `derived-data` | Xcode's build products, indexes and shared caches | `~/Library/Developer/Xcode/DerivedData`, or Xcode's custom location inside home |
+| `compile-cache` | Compilation caches Xcode builds share outside DerivedData | `~/Library/Caches/*/CompilationCache.noindex` |
 | `simulators` | Simulators whose runtime is gone | removed by `xcrun simctl delete unavailable` |
 | `device-installs` | Cached app installs for physical devices | the CoreDevice cache in `~/Library/Containers` |
 | `device-support` | Device debug symbols, except the newest per device model | `~/Library/Developer/Xcode/<OS> DeviceSupport` |
