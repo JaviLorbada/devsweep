@@ -172,8 +172,8 @@ struct ContentView: View {
             RemoveRuntimeSheetView(runtime: runtime)
                 .environment(self.runtimes)
         }
-        .sheet(item: $simulatorRemoval.pending) { simulator in
-            DeleteSimulatorSheetView(simulator: simulator)
+        .sheet(item: $simulatorRemoval.pending) { request in
+            SimulatorActionSheetView(request: request)
                 .environment(self.simulators)
         }
         .sheet(item: $worktreeRemoval.pending) { worktree in

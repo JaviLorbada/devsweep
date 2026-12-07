@@ -3,15 +3,15 @@ import Foundation
 import Observation
 
 /// The Simulators screen's own state: the simulator selected, and what the
-/// screen says under its title, on its cards and in its deletion sheet.
+/// screen says under its title, on its cards and in its delete and erase sheet.
 @MainActor
 @Observable
 final class SimulatorsViewModel {
     /// The simulator selected, by its UDID.
     private(set) var selectedID: String?
-    /// The simulator the sheet asks about, and the result of its confirmed deletion.
-    let removal = Removal<Simulator>()
-    /// Covers both the running-app check and the deletion it allows.
+    /// What the sheet asks to do to which simulator, and how it went.
+    let removal = Removal<SimulatorRequest>()
+    /// Covers both the running-app check and the action it allows.
     private(set) var isConfirmingRemoval = false
     private let scan: any Listings
     private let preferences: Preferences
@@ -67,10 +67,10 @@ final class SimulatorsViewModel {
         self.selectedID = simulator.id
     }
 
-    /// Why deletion is blocked for the selected device.
+    /// Why deleting or erasing is blocked for the selected device.
     func removalBlock(for simulator: Simulator) -> LocalizedStringResource? {
         if self.apps.running.contains(.simulator) {
-            return "Quit Simulator before deleting."
+            return "Quit Simulator first."
         }
         if self.scan.isLoadingExtras {
             return "Wait for the simulator listing to finish."
@@ -88,10 +88,10 @@ final class SimulatorsViewModel {
 
     /// The reason shown in the sheet while it awaits confirmation.
     var pendingRemovalBlock: LocalizedStringResource? {
-        guard let simulator = self.removal.pending, !self.isConfirmingRemoval else {
+        guard let request = self.removal.pending, !self.isConfirmingRemoval else {
             return nil
         }
-        return self.removalBlock(for: simulator)
+        return self.removalBlock(for: request.simulator)
     }
 
     /// Whether the sheet can accept confirmation for the pending device.
@@ -99,31 +99,33 @@ final class SimulatorsViewModel {
         self.removal.pending != nil && !self.isConfirmingRemoval && self.pendingRemovalBlock == nil
     }
 
-    func askToRemove(_ simulator: Simulator) {
+    /// Opens the sheet that asks to delete or erase `simulator`.
+    func ask(_ action: Simulator.Action, about simulator: Simulator) {
         guard self.removal.pending == nil, !self.isConfirmingRemoval, self.removalBlock(for: simulator) == nil else {
             return
         }
         self.select(simulator)
         self.removal.clearError()
-        self.removal.ask(simulator)
+        self.removal.ask(SimulatorRequest(action: action, simulator: simulator))
     }
 
-    func remove(_ simulator: Simulator) async {
-        guard self.removal.pending == simulator, !self.isConfirmingRemoval else {
+    /// Deletes or erases the simulator once Simulator is checked again. A
+    /// deleted one leaves the selection; an erased one stays selected.
+    func confirm(_ request: SimulatorRequest) async {
+        guard self.removal.pending == request, !self.isConfirmingRemoval else {
             return
         }
         self.isConfirmingRemoval = true
         defer { self.isConfirmingRemoval = false }
         self.removal.clearError()
         await self.apps.refresh()
-        guard self.removal.pending == simulator, self.removalBlock(for: simulator) == nil else {
+        guard self.removal.pending == request, self.removalBlock(for: request.simulator) == nil else {
             return
         }
-        let removed = await self.removal.run(
-            simulator,
-            failure: "Couldn’t delete this simulator. Scan again to check its current state.",
-            remove: { await self.scan.perform(.delete, on: $0) })
-        if removed {
+        let done = await self.removal.run(request, failure: request.action.failure) { request in
+            await self.scan.perform(request.action, on: request.simulator)
+        }
+        if done, request.action == .delete {
             self.selectedID = nil
         }
     }

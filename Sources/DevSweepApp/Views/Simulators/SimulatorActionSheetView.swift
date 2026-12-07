@@ -1,18 +1,20 @@
 import DevSweepKit
 import SwiftUI
 
-struct DeleteSimulatorSheetView: View {
+/// Asks before deleting or erasing one simulator.
+struct SimulatorActionSheetView: View {
     @Environment(SimulatorsViewModel.self) private var simulatorsViewModel
     @Environment(\.dismiss) private var dismiss
-    let simulator: Simulator
+    let request: SimulatorRequest
 
     var body: some View {
+        let action = self.request.action
         VStack(alignment: .leading, spacing: 14) {
-            Text("Delete \(self.simulator.name)?")
+            Text(action.question(self.request.simulator))
                 .font(.title3.weight(.semibold))
-            Text(self.simulator.detail)
+            Text(self.request.simulator.detail)
                 .foregroundStyle(.muted)
-            Text("This permanently deletes the simulator and all its apps and data. Nothing goes to the Trash.")
+            Text(action.warning)
                 .fixedSize(horizontal: false, vertical: true)
             if let blocked = self.simulatorsViewModel.pendingRemovalBlock {
                 Text(blocked).foregroundStyle(.orange)
@@ -21,7 +23,7 @@ struct DeleteSimulatorSheetView: View {
             }
             HStack {
                 if self.simulatorsViewModel.isConfirmingRemoval {
-                    ProgressView("Deleting…").controlSize(.small)
+                    ProgressView(action.progress).controlSize(.small)
                 }
                 Spacer()
                 Button("Cancel", role: .cancel) {
@@ -29,9 +31,9 @@ struct DeleteSimulatorSheetView: View {
                 }
                 .keyboardShortcut(.cancelAction)
                 .disabled(self.simulatorsViewModel.isConfirmingRemoval)
-                Button("Delete Simulator", role: .destructive) {
+                Button(action.title, role: .destructive) {
                     Task {
-                        await self.simulatorsViewModel.remove(self.simulator)
+                        await self.simulatorsViewModel.confirm(self.request)
                     }
                 }
                 .disabled(!self.simulatorsViewModel.canConfirmRemoval)

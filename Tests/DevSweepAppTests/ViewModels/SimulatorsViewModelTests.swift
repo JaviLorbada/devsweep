@@ -12,38 +12,42 @@ struct SimulatorsViewModelTests {
         SimulatorsViewModel(scan: listings, preferences: self.preferences, apps: self.apps)
     }
 
-    @Test(arguments: [true, false])
-    func `only confirmation requests deletion and a failure keeps the sheet open`(succeeds: Bool) async {
+    @Test(arguments: [true, false], [Simulator.Action.delete, .erase])
+    func `only confirmation deletes or erases and a failure keeps the sheet open`(
+        succeeds: Bool, action: Simulator.Action) async
+    {
         let listings = FakeListings(extras: sampleExtras)
         listings.removes = succeeds
         let model = self.model(listings)
         let simulator = sampleSimulators[3]
-        await model.remove(simulator)
-        model.askToRemove(simulator)
+        let request = SimulatorRequest(action: action, simulator: simulator)
+        await model.confirm(request)
+        model.ask(action, about: simulator)
         #expect(model.current == simulator)
-        #expect(model.removal.pending == simulator)
+        #expect(model.removal.pending == request)
         #expect(listings.askedToRemove.isEmpty)
-        await model.remove(simulator)
-        #expect(listings.askedToRemove == ["delete \(simulator.id)"])
-        #expect(model.removal.pending == (succeeds ? nil : simulator))
-        #expect((model.removal.error == nil) == succeeds)
+        await model.confirm(request)
+        #expect(listings.askedToRemove == ["\(action.rawValue) \(simulator.id)"])
+        #expect(model.removal.pending == (succeeds ? nil : request))
+        #expect(model.removal.error == (succeeds ? nil : action.failure))
         #expect(!model.removal.isRemoving)
-        #expect(model.current == (succeeds ? sampleSimulators[2] : simulator))
+        // A deleted device leaves the selection; an erased one keeps it.
+        #expect(model.current == (succeeds && action == .delete ? sampleSimulators[2] : simulator))
     }
 
     @Test
-    func `a booted device or an open Simulator prevents deletion`() async {
+    func `a booted device or an open Simulator prevents deleting or erasing`() async {
         let listings = FakeListings(extras: sampleExtras)
         let model = self.model(listings)
-        model.askToRemove(sampleSimulators[0])
+        model.ask(.erase, about: sampleSimulators[0])
         #expect(model.removal.pending == nil)
         #expect(model.removalBlock(for: sampleSimulators[0]) == "Shut down this simulator, then scan again.")
 
         let simulator = sampleSimulators[2]
-        model.askToRemove(simulator)
+        model.ask(.delete, about: simulator)
         #expect(model.canConfirmRemoval)
         self.apps.running = [.simulator]
-        #expect(model.pendingRemovalBlock == "Quit Simulator before deleting.")
+        #expect(model.pendingRemovalBlock == "Quit Simulator first.")
         #expect(!model.canConfirmRemoval)
 
         self.apps.running = []
@@ -53,20 +57,20 @@ struct SimulatorsViewModelTests {
             self.apps.running = [.simulator]
         }
         defer { self.apps.onRefresh = nil }
-        await model.remove(simulator)
+        await model.confirm(SimulatorRequest(action: .delete, simulator: simulator))
         #expect(listings.askedToRemove.isEmpty)
-        #expect(model.removal.pending == simulator)
+        #expect(model.removal.pending?.simulator == simulator)
         #expect(model.removal.error == nil)
         self.apps.running = []
         #expect(model.canConfirmRemoval)
     }
 
     @Test(arguments: ["Booted", "Shutting Down"])
-    func `an open deletion sheet follows the latest simulator listing`(state: String) async {
+    func `an open sheet follows the latest simulator listing`(state: String) async {
         let listings = FakeListings(extras: sampleExtras)
         let model = self.model(listings)
         let simulator = sampleSimulators[2]
-        model.askToRemove(simulator)
+        model.ask(.delete, about: simulator)
         #expect(model.canConfirmRemoval)
 
         listings.isLoadingExtras = true
@@ -79,12 +83,12 @@ struct SimulatorsViewModelTests {
         ])
         #expect(model.pendingRemovalBlock == "Shut down this simulator, then scan again.")
         #expect(!model.canConfirmRemoval)
-        await model.remove(simulator)
+        await model.confirm(SimulatorRequest(action: .delete, simulator: simulator))
 
         listings.extras = Extras()
         #expect(model.pendingRemovalBlock == "This simulator is no longer listed.")
         #expect(!model.canConfirmRemoval)
-        await model.remove(simulator)
+        await model.confirm(SimulatorRequest(action: .delete, simulator: simulator))
         #expect(listings.askedToRemove.isEmpty)
         #expect(model.removal.error == nil)
     }

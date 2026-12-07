@@ -1,3 +1,4 @@
+import DevSweepKit
 import SwiftUI
 
 /// The simulator selected, or why there is none.
@@ -18,10 +19,16 @@ struct SimulatorInspectorView: View {
                     if let blocked {
                         Text(blocked).font(.callout).foregroundStyle(.muted)
                     }
-                    Button("Delete Simulator") {
-                        self.simulators.askToRemove(simulator)
+                    HStack {
+                        Button(Simulator.Action.erase.title) {
+                            self.simulators.ask(.erase, about: simulator)
+                        }
+                        .buttonStyle(.glass)
+                        Button(Simulator.Action.delete.title) {
+                            self.simulators.ask(.delete, about: simulator)
+                        }
+                        .buttonStyle(.prominentAction)
                     }
-                    .buttonStyle(.prominentAction)
                     .controlSize(.large)
                     .disabled(blocked != nil)
                 }
