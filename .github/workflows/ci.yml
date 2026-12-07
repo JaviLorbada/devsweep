@@ -26,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
       - name: SwiftFormat
-        run: docker run --rm -v "$PWD:/work" -w /work ghcr.io/nicklockwood/swiftformat:0.64.0 Sources Tests --lint
+        run: docker run --rm -v "$PWD:/work" -w /work ghcr.io/nicklockwood/swiftformat:0.64.8 Sources Tests --lint
       - name: SwiftLint
         run: docker run --rm -v "$PWD:/work" -w /work ghcr.io/realm/swiftlint:0.65.1 swiftlint --strict --no-cache
 

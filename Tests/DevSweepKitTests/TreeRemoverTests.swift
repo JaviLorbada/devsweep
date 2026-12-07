@@ -76,7 +76,7 @@ struct TreeRemoverTests {
     }
 
     @Test
-    func `says so when it can't remove everything, and leaves the rest`() throws {
+    func `says so when it can't remove everything, and leaves the rest`() {
         let home = FakeHome()
         let tree = home.outside("cache")
         home.fill("\(tree)/open")
