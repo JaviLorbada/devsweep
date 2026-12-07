@@ -29,6 +29,21 @@ struct SimulatorCopyTests {
     }
 
     @Test
+    func `each sheet says what goes, and erasing says the device stays`() {
+        let simulator = sampleSimulators[0]
+        #expect(Simulator.Action.delete.question(simulator) == "Delete iPhone 18 Pro Max?")
+        #expect(Simulator.Action.delete.confirmation == Simulator.Action.delete.title)
+        #expect(Simulator.Action.erase.title == "Erase All Content and Settings")
+        #expect(Simulator.Action.erase.question(simulator)
+            == "Erase all content and settings on iPhone 18 Pro Max?")
+        #expect(Simulator.Action.erase.confirmation == "Erase")
+        #expect(Simulator.Action.erase.warning == "Its apps, their data and its settings go, "
+            + "as if it were new. The simulator itself stays. This can't be undone.")
+        #expect(Simulator.Action.erase.failure
+            == "Couldn’t erase this simulator. Scan again to check its current state.")
+    }
+
+    @Test
     func `a row names the runtime, and the set when Xcode made it on its own`() {
         #expect(sampleSimulators[0].detail == "iOS 27.1")
         #expect(sampleSimulators[3].detail == "iOS 27.1, for previews")

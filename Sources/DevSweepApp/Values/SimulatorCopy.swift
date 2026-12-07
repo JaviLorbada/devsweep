@@ -116,3 +116,63 @@ extension Simulator.DeviceSet {
         }
     }
 }
+
+/// The words the inspector's buttons and their sheets use for each action.
+/// Erasing uses Simulator's and Xcode's own name for it.
+extension Simulator.Action {
+    /// The inspector's button.
+    var title: String {
+        switch self {
+        case .delete:
+            "Delete Simulator"
+        case .erase:
+            "Erase All Content and Settings"
+        }
+    }
+
+    /// The sheet's button, short where the title is long.
+    var confirmation: String {
+        switch self {
+        case .delete:
+            "Delete Simulator"
+        case .erase:
+            "Erase"
+        }
+    }
+
+    /// "Erase all content and settings on iPhone 17?"
+    func question(_ simulator: Simulator) -> String {
+        switch self {
+        case .delete:
+            "Delete \(simulator.name)?"
+        case .erase:
+            "Erase all content and settings on \(simulator.name)?"
+        }
+    }
+
+    /// What goes, and what stays.
+    var warning: String {
+        switch self {
+        case .delete:
+            "This permanently deletes the simulator and all its apps and data. Nothing goes to the Trash."
+        case .erase:
+            "Its apps, their data and its settings go, as if it were new. "
+                + "The simulator itself stays. This can't be undone."
+        }
+    }
+
+    /// What the sheet says while simctl works.
+    var progress: String {
+        switch self {
+        case .delete:
+            "Deleting…"
+        case .erase:
+            "Erasing…"
+        }
+    }
+
+    /// What the sheet says when simctl fails.
+    var failure: String {
+        "Couldn’t \(self.rawValue) this simulator. Scan again to check its current state."
+    }
+}
