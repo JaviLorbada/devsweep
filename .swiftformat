@@ -31,6 +31,9 @@
 # as a Binding's get or a map, stays on one line.
 --enable wrapGuardStatementBodies,wrapClosureBodies
 --wrap-closure-bodies Task,Task.detached,MainActor.assumeIsolated
+# On by default until 0.64.8: if bodies, loop bodies and computed properties
+# go on lines of their own too.
+--enable wrapIfStatementBodies,wrapIfExpressionBodies,wrapLoopBodies,wrapPropertyBodies
 
 # Rules left off
 --disable redundantSendable # Keep explicit concurrency contracts visible
