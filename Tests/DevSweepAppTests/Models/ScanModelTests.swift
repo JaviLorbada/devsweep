@@ -109,6 +109,65 @@ struct ScanModelTests {
         #expect(scan.engine?.config.skipped == [.homebrew])
         scan.stopScan()
     }
+
+    @Test(arguments: [true, false])
+    func `a removal holds off other operations and refreshes only on success`(succeeds: Bool) async {
+        let home = TemporaryHome(), tool = RuntimeRemovalRunner()
+        let scan = self.removalScan(home: home, tool: tool)
+        scan.showListings(extras: sampleExtras, android: nil)
+        let completion = AsyncStream<Bool>.makeStream()
+        tool.remove = {
+            var results = completion.stream.makeAsyncIterator()
+            return await results.next() ?? false
+        }
+        let runtime = sampleExtras.runtimes[0]
+        let removal = Task {
+            await scan.removeRuntime(runtime)
+        }
+        await waitUntil { tool.removalCount == 1 }
+
+        #expect(scan.isRemovingListing)
+        #expect(!scan.canScanOrStop)
+        scan.scan()
+        #expect(!scan.isScanTaskRunning)
+        #expect(scan.beginCleaning() == nil)
+        tool.remove = { true }
+        #expect(await !scan.removeRuntime(runtime))
+        #expect(tool.removalCount == 1)
+        completion.continuation.yield(succeeds)
+        completion.continuation.finish()
+        #expect(await removal.value == succeeds)
+        #expect(tool.listingCount == (succeeds ? 1 : 0))
+        #expect(scan.extras?.runtimes == (succeeds ? [] : sampleExtras.runtimes))
+        #expect(!scan.isRemovingListing)
+        #expect(scan.canScanOrStop)
+    }
+
+    @Test
+    func `a scan or clean keeps removal from reaching the tool`() async {
+        let home = TemporaryHome(), tool = RuntimeRemovalRunner()
+        let scan = self.removalScan(home: home, tool: tool)
+        let runtime = sampleExtras.runtimes[0]
+        #expect(scan.beginCleaning() != nil)
+        #expect(await !scan.removeRuntime(runtime))
+        scan.endCleaning(warnings: [])
+        scan.scan()
+        #expect(scan.isScanning)
+        #expect(await !scan.removeRuntime(runtime))
+        #expect(tool.removalCount == 0)
+        scan.stopScan()
+        await waitUntil { !scan.isScanTaskRunning }
+    }
+
+    private func removalScan(home: TemporaryHome, tool: RuntimeRemovalRunner) -> ScanModel {
+        var tools = Tools.unavailable
+        tools.simctl = LiveSimctlClient(runner: tool)
+        return ScanModel(
+            environment: testEnvironment(home: home),
+            store: InMemoryScanStore(),
+            preferences: Preferences(storage: InMemoryPreferencesStore()),
+            dependencies: Dependencies(tools: tools))
+    }
 }
 
 @MainActor

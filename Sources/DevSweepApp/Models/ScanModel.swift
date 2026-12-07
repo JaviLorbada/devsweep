@@ -7,8 +7,8 @@ import SwiftUI
 /// the one source of truth the window's screens and the menu bar read.
 ///
 /// Only it changes the rows. A clean changes them through the methods under
-/// "Cleaning", between `beginCleaning()` and `endCleaning()`, and a scan and
-/// a clean never run at once.
+/// "Cleaning", between `beginCleaning()` and `endCleaning()`. Scanning,
+/// cleaning and removing a listing each require the others to be idle.
 @MainActor
 @Observable
 final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
@@ -23,6 +23,8 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
     private(set) var isScanning = false
     /// A clean is running; no scan starts until it ends.
     private(set) var isCleaning = false
+    /// A runtime, simulator or worktree is being removed.
+    private(set) var isRemovingListing = false
     private(set) var isLoadingExtras = false
     private(set) var isLoadingAndroid = false
     private(set) var lastScan: Date?
@@ -103,7 +105,7 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
     // MARK: Scanning
 
     func scan() {
-        guard !self.isScanning, !self.isCleaning else {
+        guard !self.isScanning, !self.isCleaning, !self.isRemovingListing else {
             return
         }
         // Preferences changed since the last scan apply from this one.
@@ -154,46 +156,37 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
         self.diskSpace = self.engine?.diskSpace() ?? self.diskSpace
     }
 
-    /// Lists the Xcodes, runtimes, simulators and worktrees again.
-    func refreshExtras() async {
-        guard let engine else {
-            return
-        }
-        self.isLoadingExtras = true
-        let fresh = await engine.extras()
-        withAnimation(Motion.animation()) { self.extras = fresh }
-        self.isLoadingExtras = false
-    }
-
     /// Removes a runtime through simctl, then lists the extras again.
     /// Whether simctl removed it.
     func removeRuntime(_ runtime: SimulatorRuntime) async -> Bool {
-        guard let engine else {
-            return false
+        await self.removeListing { engine in
+            await engine.removeRuntime(runtime)
         }
-        let removed = await engine.removeRuntime(runtime)
-        if removed {
-            await self.extrasChanged()
-        }
-        return removed
     }
 
     /// Removes a worktree with git, then lists the extras again. Whether git
     /// removed it.
     func removeWorktree(_ worktree: GitWorktree) async -> Bool {
-        guard let engine else {
-            return false
+        await self.removeListing { engine in
+            await engine.removeWorktree(worktree)
         }
-        let removed = await engine.removeWorktree(worktree)
-        if removed {
-            await self.extrasChanged()
-        }
-        return removed
     }
 
-    private func extrasChanged() async {
-        await self.refreshExtras()
-        self.diskSpace = self.engine?.diskSpace()
+    private func removeListing(_ remove: (Engine) async -> Bool) async -> Bool {
+        guard let engine, !self.isScanning, !self.isLoadingExtras, !self.isCleaning, !self.isRemovingListing else {
+            return false
+        }
+        self.isRemovingListing = true
+        defer { self.isRemovingListing = false }
+        guard await remove(engine) else {
+            return false
+        }
+        self.isLoadingExtras = true
+        let fresh = await engine.extras()
+        withAnimation(Motion.animation()) { self.extras = fresh }
+        self.isLoadingExtras = false
+        self.diskSpace = engine.diskSpace()
+        return true
     }
 
     private func apply(_ event: ScanEvent) {
@@ -309,10 +302,9 @@ extension ScanModel {
         self.engine != nil
     }
 
-    /// Whether Scan Again, or Stop, can be used: not while cleaning, which
-    /// `scan()` waits out by doing nothing.
+    /// Whether Scan Again or Stop can be used.
     var canScanOrStop: Bool {
-        self.engine != nil && !self.isCleaning
+        self.engine != nil && !self.isCleaning && !self.isRemovingListing
     }
 
     /// Whether a scan's task is still winding down, even after `isScanning` turned false.
@@ -395,10 +387,10 @@ extension ScanModel {
 /// The rows during a clean: what CleaningModel asks for, between
 /// `beginCleaning()` and `endCleaning(warnings:)`.
 extension ScanModel {
-    /// Takes the rows for a clean or a put back, and hands back the engine to
-    /// do it with: nil while scanning or cleaning, or with no home to clean in.
+    /// Hands over the rows and the engine for a clean or a put back when
+    /// scanning, cleaning and listing removal are idle and there is a home.
     func beginCleaning() -> (any Cleaner)? {
-        guard let engine, !self.isScanning, !self.isCleaning else {
+        guard let engine, !self.isScanning, !self.isCleaning, !self.isRemovingListing else {
             return nil
         }
         self.isCleaning = true

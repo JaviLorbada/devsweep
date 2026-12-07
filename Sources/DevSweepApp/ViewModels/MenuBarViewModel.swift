@@ -22,9 +22,9 @@ final class MenuBarViewModel {
         self.scan.isScanning ? "Scanning…" : "Scan Now"
     }
 
-    /// Not while a scan or a clean runs, nor without a home to scan.
+    /// Scan Now uses the same lock as Scan Again in the window.
     var canScanNow: Bool {
-        !self.scan.isScanning && !self.scan.isCleaning && self.scan.canScan
+        !self.scan.isScanning && self.scan.canScanOrStop
     }
 
     func scanNow() {

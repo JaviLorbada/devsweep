@@ -21,14 +21,10 @@ struct MenuBarViewModelTests {
     }
 
     @Test
-    func `Scan Now waits while a clean runs, and does nothing without a home to scan`() {
+    func `Scan Now respects the shared scan lock`() {
         let scan = FakeScanning()
         let menuBar = MenuBarViewModel(scan: scan, updates: FakeUpdateChecking(), app: FakeActivator())
-        scan.isCleaning = true
-        #expect(!menuBar.canScanNow)
-        menuBar.scanNow()
-        scan.isCleaning = false
-        scan.canScan = false
+        scan.canScanOrStop = false
         #expect(!menuBar.canScanNow)
         menuBar.scanNow()
         #expect(scan.scans == 0)
