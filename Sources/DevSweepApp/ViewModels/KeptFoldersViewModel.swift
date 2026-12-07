@@ -87,6 +87,15 @@ final class KeptFoldersViewModel {
         self.marks.setMarked(line.part, of: item, isMarked)
     }
 
+    /// Ticks the folder, or unticks it: Space on its line. Waits, as its box
+    /// does, while a scan or a clean runs.
+    func toggle(_ line: Line, of item: Item) {
+        guard self.canTick else {
+            return
+        }
+        self.setMarked(line, of: item, !self.isMarked(line, of: item))
+    }
+
     private func row(of item: Item) -> ScanRow? {
         self.scan.tally.rows.first { $0.item == item }
     }

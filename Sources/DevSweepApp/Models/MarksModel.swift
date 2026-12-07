@@ -37,6 +37,15 @@ final class MarksModel: Marking {
         }
     }
 
+    /// Ticks the item, or unticks it if it is ticked: Space on its row. One
+    /// with nothing to clean stays unticked.
+    func toggle(_ item: Item) {
+        guard self.scan.tally.live.contains(where: { $0.item == item }) else {
+            return
+        }
+        self.setMarked(item, !self.marked.contains(item))
+    }
+
     /// Ticks everything with something to clean.
     func markAll() {
         self.touched = true

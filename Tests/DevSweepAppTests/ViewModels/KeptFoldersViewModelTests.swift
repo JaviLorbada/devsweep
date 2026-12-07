@@ -85,4 +85,18 @@ struct KeptFoldersViewModelTests {
         scan.isCleaning = true
         #expect(!kept.canTick)
     }
+
+    @Test
+    func `toggling one ticks it, unticks it, and waits while a scan runs`() throws {
+        let (kept, scan) = self.kept(ScanRow(item: .cargoBuilds, state: .measured, result: self.found))
+        let line = try #require(kept.lines(of: .cargoBuilds).first)
+        kept.toggle(line, of: .cargoBuilds)
+        #expect(kept.isMarked(line, of: .cargoBuilds))
+        kept.toggle(line, of: .cargoBuilds)
+        #expect(!kept.isMarked(line, of: .cargoBuilds))
+
+        scan.statusFacts.isScanning = true
+        kept.toggle(line, of: .cargoBuilds)
+        #expect(!kept.isMarked(line, of: .cargoBuilds))
+    }
 }

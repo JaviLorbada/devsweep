@@ -80,11 +80,14 @@ struct ItemsCardView: View {
     }
 }
 
+/// One item: its mark, name, bar, size and action. For the keyboard it is
+/// one stop, as a table row is: focusing it selects it, and Space marks it.
 struct ItemRowView: View {
     @Environment(OverviewViewModel.self) private var overview
     @Environment(MarksModel.self) private var marks
     @Environment(KeptFoldersViewModel.self) private var kept
     @Environment(\.appearsActive) private var appearsActive
+    @FocusState private var focused: Bool
     let row: ScanRow
     let largest: Double
     /// Whether it is ticked; never while it has nothing to clean.
@@ -111,6 +114,13 @@ struct ItemRowView: View {
         .tableRowSelection(selected)
         .contentShape(Rectangle())
         .onTapGesture { self.overview.select(self.row.item) }
+        .keyboardStop { self.marks.toggle(self.row.item) }
+        .focused(self.$focused)
+        .onChange(of: self.focused) { _, focused in
+            if focused {
+                self.overview.select(self.row.item)
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(
             "\(self.row.result?.label ?? self.row.item.name), "
@@ -129,6 +139,8 @@ struct ItemRowView: View {
                 .toggleStyle(.checkbox)
                 .labelsHidden()
                 .disabled(!self.row.isLive)
+                // The row is the stop, and Space ticks it.
+                .focusable(false)
 
             DotView(color: emphasized ? .white : Palette.color(self.row.item))
 
@@ -154,6 +166,8 @@ struct ItemRowView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            // The row is the stop, and focusing it selects it.
+            .focusable(false)
 
             if self.showsBar {
                 ThinBarView(
@@ -273,6 +287,9 @@ struct RowActionView: View {
                     .controlSize(.small)
                     .rowControl()
                     .disabled(!self.canClean)
+                    // The row is the stop: mark it and press Return, or use
+                    // the inspector's Clean.
+                    .focusable(false)
             }
         }
     }

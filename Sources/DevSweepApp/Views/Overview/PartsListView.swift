@@ -250,6 +250,26 @@ struct PartsListView: View {
                 .padding(.leading, indent)
         }
         .padding(.vertical, 4)
+        // A stop where the line does something: ticking its part, or opening
+        // the line that sums the rest.
+        .keyboardStop(self.selectable || line.part == nil) { self.press(line) }
+    }
+
+    /// Space on a line: what clicking its box, or its name, does.
+    private func press(_ line: Line) {
+        guard let part = line.part else {
+            return self.toggleAll()
+        }
+        guard self.canTick else {
+            return
+        }
+        let item = self.result.item
+        self.marks.setMarked(part, of: item, !self.marks.markedParts(of: item).contains(part))
+    }
+
+    /// Ticks wait while a scan or a clean runs.
+    private var canTick: Bool {
+        !self.scan.isCleaning && !self.scan.isScanning
     }
 
     @ViewBuilder
@@ -261,7 +281,9 @@ struct PartsListView: View {
                 set: { self.marks.setMarked(part, of: item, $0) }))
                 .toggleStyle(.checkbox)
                 .labelsHidden()
-                .disabled(self.scan.isCleaning || self.scan.isScanning)
+                .disabled(!self.canTick)
+                // The line is the stop, so the box isn't a second one.
+                .focusable(false)
                 .frame(width: Self.checkboxWidth - 8, alignment: .leading)
         } else {
             Color.clear.frame(width: Self.checkboxWidth - 8)
@@ -278,6 +300,8 @@ struct PartsListView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        // The line is the stop, so the button isn't a second one.
+        .focusable(false)
         .help(self
             .isDerivedData ? "Show each project, to clean it on its own" : "Show each folder, to clean it on its own")
     }
