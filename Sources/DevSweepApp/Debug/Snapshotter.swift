@@ -319,10 +319,8 @@ extension AppCoordinator {
             self.xcodes.select(xcode)
         } else if let worktree = self.scan.extras?.worktrees.first(where: { $0.name == id }) {
             self.worktrees.select(worktree)
-        } else {
-            if let runtime = self.runtimes.runtimes.first(where: { $0.id == id }) {
-                self.runtimes.select(runtime)
-            }
+        } else if let runtime = self.runtimes.runtimes.first(where: { $0.id == id }) {
+            self.runtimes.select(runtime)
         }
     }
 }
