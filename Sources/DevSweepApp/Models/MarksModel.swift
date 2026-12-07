@@ -37,6 +37,15 @@ final class MarksModel: Marking {
         }
     }
 
+    /// Ticks the item, or unticks it if it is ticked: Space on its row. One
+    /// with nothing to clean stays unticked.
+    func toggle(_ item: Item) {
+        guard self.scan.tally.live.contains(where: { $0.item == item }) else {
+            return
+        }
+        self.setMarked(item, !self.marked.contains(item))
+    }
+
     /// Ticks everything with something to clean.
     func markAll() {
         self.touched = true
@@ -81,6 +90,20 @@ final class MarksModel: Marking {
         } else {
             self.partMarks[item]?.remove(part)
         }
+    }
+
+    /// Parts wait, ticked or not, while a scan or a clean runs.
+    var canTickParts: Bool {
+        !self.scan.statusFacts.isScanning && !self.scan.isCleaning
+    }
+
+    /// Ticks the part, or unticks it if it is ticked: Space on its line in
+    /// the inspector. Waits, as its box does, while a scan or a clean runs.
+    func toggle(_ part: ItemPart, of item: Item) {
+        guard self.canTickParts else {
+            return
+        }
+        self.setMarked(part, of: item, !self.markedParts(of: item).contains(part))
     }
 
     /// `parts` of `item` were cleaned, so they can't be ticked any more.

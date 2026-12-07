@@ -4,8 +4,10 @@ import SwiftUI
 /// The eleven items, largest first: mark, color, name, a proportional bar,
 /// size and what can be done with it.
 struct ItemsCardView: View {
+    @Environment(OverviewViewModel.self) private var overview
     @Environment(ScanModel.self) private var scan
     @Environment(MarksModel.self) private var marks
+    @Environment(CleaningModel.self) private var cleaning
     @Environment(KeptFoldersViewModel.self) private var kept
     let contrast: ChartContrast
 
@@ -51,8 +53,23 @@ struct ItemsCardView: View {
 
             ForEach(rows) { row in
                 Divider().opacity(0.6)
-                ItemRowView(row: row, largest: largest, contrast: self.contrast, showsBar: showsBar)
+                ItemRowView(
+                    row: row,
+                    largest: largest,
+                    marked: row.isLive && self.marks.marked.contains(row.item),
+                    canClean: row.isLive && !self.scan.isScanning && !self.scan.isCleaning,
+                    contrast: self.contrast,
+                    showsBar: showsBar,
+                    clean: { self.clean(row.item) })
             }
+        }
+    }
+
+    /// What a row's Clean does: shows the item and asks to clean it.
+    private func clean(_ item: Item) {
+        self.overview.select(item)
+        Task {
+            await self.cleaning.requestClean([item])
         }
     }
 
@@ -63,15 +80,22 @@ struct ItemsCardView: View {
     }
 }
 
+/// One item: its mark, name, bar, size and action. For the keyboard it is
+/// one stop, as a table row is: focusing it selects it, and Space marks it.
 struct ItemRowView: View {
     @Environment(OverviewViewModel.self) private var overview
     @Environment(MarksModel.self) private var marks
     @Environment(KeptFoldersViewModel.self) private var kept
     @Environment(\.appearsActive) private var appearsActive
+    @FocusState private var focused: Bool
     let row: ScanRow
     let largest: Double
+    /// Whether it is ticked; never while it has nothing to clean.
+    let marked: Bool
+    let canClean: Bool
     let contrast: ChartContrast
     var showsBar = true
+    let clean: () -> Void
 
     var body: some View {
         let selected = self.overview.selection == self.row.item
@@ -90,6 +114,13 @@ struct ItemRowView: View {
         .tableRowSelection(selected)
         .contentShape(Rectangle())
         .onTapGesture { self.overview.select(self.row.item) }
+        .keyboardStop { self.marks.toggle(self.row.item) }
+        .focused(self.$focused)
+        .onChange(of: self.focused) { _, focused in
+            if focused {
+                self.overview.select(self.row.item)
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(
             "\(self.row.result?.label ?? self.row.item.name), "
@@ -103,11 +134,13 @@ struct ItemRowView: View {
     private func columns(emphasized: Bool) -> some View {
         HStack(spacing: 12) {
             Toggle("Mark \(self.row.item.name) for cleaning", isOn: Binding(
-                get: { self.marks.marked.contains(self.row.item) && self.row.isLive },
+                get: { self.marked },
                 set: { self.marks.setMarked(self.row.item, $0) }))
                 .toggleStyle(.checkbox)
                 .labelsHidden()
                 .disabled(!self.row.isLive)
+                // The row is the stop, and Space ticks it.
+                .focusable(false)
 
             DotView(color: emphasized ? .white : Palette.color(self.row.item))
 
@@ -133,6 +166,8 @@ struct ItemRowView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            // The row is the stop, and focusing it selects it.
+            .focusable(false)
 
             if self.showsBar {
                 ThinBarView(
@@ -152,7 +187,7 @@ struct ItemRowView: View {
                 .frame(width: 64, alignment: .trailing)
                 .contentTransition(.numericText())
 
-            RowActionView(row: self.row)
+            RowActionView(row: self.row, canClean: self.canClean, clean: self.clean)
                 .frame(width: 84)
         }
     }
@@ -224,10 +259,9 @@ enum RowWords {
 
 /// The trailing cell of a row: what can be done now, or what is happening.
 struct RowActionView: View {
-    @Environment(OverviewViewModel.self) private var overview
-    @Environment(ScanModel.self) private var scan
-    @Environment(CleaningModel.self) private var cleaning
     let row: ScanRow
+    let canClean: Bool
+    let clean: () -> Void
 
     var body: some View {
         switch self.row.state {
@@ -249,15 +283,13 @@ struct RowActionView: View {
                 .foregroundStyle(.green)
         case .measured:
             if self.row.isLive {
-                Button("Clean") {
-                    self.overview.select(self.row.item)
-                    Task {
-                        await self.cleaning.requestClean([self.row.item])
-                    }
-                }
-                .controlSize(.small)
-                .rowControl()
-                .disabled(self.scan.isScanning || self.scan.isCleaning)
+                Button("Clean", action: self.clean)
+                    .controlSize(.small)
+                    .rowControl()
+                    .disabled(!self.canClean)
+                    // The row is the stop: mark it and press Return, or use
+                    // the inspector's Clean.
+                    .focusable(false)
             }
         }
     }

@@ -13,6 +13,9 @@ shows and the update window leaves out.
 - With Increase Contrast on, the Overview's charts draw stronger: the
   ring's segments sit further apart, faded ones keep more of their color,
   each block gets a darker outline, and quieter text darkens.
+- Tab moves through the Overview's items, largest first, and the
+  inspector follows the one focused; Space marks it. In the inspector, Tab
+  stops at each line you can tick or open, and Space presses it.
 
 ## 0.9.0
 

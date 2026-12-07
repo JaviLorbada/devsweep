@@ -67,8 +67,8 @@ struct KeptFoldersViewModelTests {
     }
 
     @Test
-    func `ticking one marks its folder to clean, and waits while a scan or a clean runs`() throws {
-        let (kept, scan) = self.kept(ScanRow(item: .cargoBuilds, state: .measured, result: self.found))
+    func `ticking one marks its folder to clean, and waits while parts can't be ticked`() throws {
+        let (kept, _) = self.kept(ScanRow(item: .cargoBuilds, state: .measured, result: self.found))
         let line = try #require(kept.lines(of: .cargoBuilds).first)
         #expect(kept.canTick)
         #expect(!kept.isMarked(line, of: .cargoBuilds))
@@ -79,10 +79,21 @@ struct KeptFoldersViewModelTests {
         kept.setMarked(line, of: .cargoBuilds, false)
         #expect(self.marks.markedParts(of: .cargoBuilds).isEmpty)
 
-        scan.statusFacts.isScanning = true
+        self.marks.canTickParts = false
         #expect(!kept.canTick)
-        scan.statusFacts.isScanning = false
-        scan.isCleaning = true
-        #expect(!kept.canTick)
+    }
+
+    @Test
+    func `toggling one ticks it, unticks it, and waits while parts can't be ticked`() throws {
+        let (kept, _) = self.kept(ScanRow(item: .cargoBuilds, state: .measured, result: self.found))
+        let line = try #require(kept.lines(of: .cargoBuilds).first)
+        kept.toggle(line, of: .cargoBuilds)
+        #expect(kept.isMarked(line, of: .cargoBuilds))
+        kept.toggle(line, of: .cargoBuilds)
+        #expect(!kept.isMarked(line, of: .cargoBuilds))
+
+        self.marks.canTickParts = false
+        kept.toggle(line, of: .cargoBuilds)
+        #expect(!kept.isMarked(line, of: .cargoBuilds))
     }
 }
