@@ -250,8 +250,7 @@ final class FakeRunningApps: RunningApps {
 @MainActor
 final class FakeScanning: Scanning {
     var isScanning = false
-    var isCleaning = false
-    var canScan = true
+    var canScanOrStop = true
     private(set) var scans = 0
     func scan() { self.scans += 1 }
 }

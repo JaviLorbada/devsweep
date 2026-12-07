@@ -205,7 +205,7 @@ cells and ring segments take plain values.
 | `MenuBarViewModel` | An update that waits, Scan Now's title and whether it can start, Check for Updates…, bringing the app to the front once the window, Settings or About opens, Quit. | The menu bar item and its panel |
 | `SettingsViewModel` | Open at login: the login item's status, read again whenever Settings shows since macOS keeps it, turning it on or off, Login Items when it waits on approval, and why a change failed. | Settings > General |
 | `Removal` | One removal sheet's state: what is waiting, whether it runs, why it failed. | Runtimes, worktrees |
-| `ScanModel` | The rows, one per item, and the scan that fills them; the listings, the free space, the last scan kept for the next launch. Only it changes the rows, and a scan and a clean never run at once. | Every screen, the menu bar, `CleaningModel` |
+| `ScanModel` | The rows, one per item, and the scan that fills them; the listings, the free space, the last scan kept for the next launch. Only it changes the rows. Scanning, cleaning and removing a listing each require the others to be idle. | Every screen, the menu bar, `CleaningModel` |
 | `CleaningModel` | A clean from the question to the end: quitting Xcode, confirming, the Trash or deleting, Put Back, cleaning parts, this session's totals, the notices. | Overview footer, items list, inspector, the window's alerts |
 | `MarksModel` | What is ticked, items and parts, and the three biggest ticked by default. | Items list, inspector, `CleaningModel` |
 | `RunningAppsModel` | Whether Xcode and Simulator are open, and quitting them. | `CleaningModel`, the status line |
@@ -232,13 +232,13 @@ hands it fakes instead, so a view model's test needs no scan.
 |---|---|---|---|
 | `ScanResults` | The tally, the facts the status lines are written from, whether a clean holds the rows, and paths with a `~`. | `ScanModel` | `OverviewViewModel`, `MarksModel`, `KeptFoldersViewModel` |
 | `Listings` | The Xcodes, runtimes, simulators, worktrees and Android lists; removing a runtime or a worktree. | `ScanModel` | The Xcodes, runtimes, simulators, worktrees and Android view models |
-| `ScanRows` | The rows as a clean changes them, and the lock that keeps a scan and a clean apart: taking it hands over the `Cleaner`. | `ScanModel` | `CleaningModel` |
+| `ScanRows` | The rows as a clean changes them, and the lock that hands over the `Cleaner` when scanning, cleaning and listing removal are idle. | `ScanModel` | `CleaningModel` |
 | `Cleaner` | Cleaning an item or some of its parts, and Put Back. | The kit's `Engine` | `CleaningModel`, only from `ScanRows.beginCleaning()` |
 | `Marking` | The ticked parts, ticking one, and clearing what was cleaned. | `MarksModel` | `CleaningModel`, `KeptFoldersViewModel` |
 | `RunningApps` | Whether Xcode and Simulator are open, and quitting them. | `RunningAppsModel` | `CleaningModel`, `OverviewViewModel` |
 | `CleaningTotals` | What this session moved to the Trash and deleted. | `CleaningModel` | `OverviewViewModel` |
 | `Navigation` | The screen on show, and showing another. | `WindowViewModel` | `OverviewViewModel`, `AndroidViewModel` |
-| `Scanning` | Whether a scan runs or a clean holds the rows, whether there is a home to scan, and starting a scan. | `ScanModel` | `MenuBarViewModel` |
+| `Scanning` | Whether a scan runs, whether the window's scan control is available, and starting a scan. | `ScanModel` | `MenuBarViewModel` |
 | `UpdateChecking` | Whether the build updates itself, whether a check can start, starting one, and the update that waits, with installing it once it is downloaded. | `UpdatesModel` | `MenuBarViewModel` |
 
 Three things have no protocol, on purpose:
