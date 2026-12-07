@@ -15,8 +15,7 @@ struct SelectableRow: ViewModifier {
             .tableRowSelection(self.isSelected)
             .contentShape(Rectangle())
             .onTapGesture { self.select() }
-            .focusable()
-            .onKeyPress(.space) { self.select(); return .handled }
+            .keyboardStop { self.select() }
             .accessibilityElement(children: .contain)
             .accessibilityLabel(self.label)
             .accessibilityAddTraits(self.isSelected ? .isSelected : [])
