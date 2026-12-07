@@ -1,0 +1,83 @@
+name: CodeQL re-run
+
+# GitHub's Macs run short. A scan that waits about fifteen minutes for one is
+# cancelled: "The job was not acquired by Runner of type hosted even after
+# multiple attempts". None of it ran, so this asks again, twice at most, and
+# a person doesn't have to.
+on:
+  # After each run of CodeQL, the name codeql.yml gives itself, and always
+  # from main's copy of this file, whatever the run scanned. Nothing of a
+  # pull request's is checked out or run here.
+  workflow_run:
+    workflows: [CodeQL]
+    types: [completed]
+
+# Nothing by default; the job asks for what it needs.
+permissions: {}
+
+jobs:
+  rerun:
+    name: Re-run a scan no runner took
+    # No runner starts for a scan that passed. A run whose scan GitHub
+    # cancelled for lack of a runner ends as a failure; one that a newer push
+    # or a person cancelled ends as cancelled, and is left alone. A re-run is
+    # another attempt of the same run, so this stops at the third attempt.
+    if: ${{ github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt < 3 }}
+    # Pinned: ubuntu-latest moves to a new Ubuntu on GitHub's schedule.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write # Re-runs the job.
+      checks: read # Reads why GitHub cancelled it.
+      pull-requests: read # Reads the pull request's head.
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # In the environment, not written into the script: a branch's name is
+      # its author's to choose.
+      RUN: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+      EVENT: ${{ github.event.workflow_run.event }}
+      HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Re-run the scan, if GitHub cancelled it for lack of a runner
+        run: |
+          api="repos/$GITHUB_REPOSITORY"
+
+          # The scan, by its name in codeql.yml. A job no runner took was
+          # cancelled with no runner and no steps. A scan that failed on a
+          # runner failed on its own, and stays so.
+          job=$(gh api "$api/actions/runs/$RUN/attempts/$ATTEMPT/jobs" --jq '
+            first(.jobs[] | select(.name == "Analyze Swift"
+              and .conclusion == "cancelled"
+              and (.runner_id // 0) == 0
+              and (.steps | length) == 0) | .id)')
+          if [[ -z "$job" ]]; then
+            echo "A runner took the scan, so its failure is its own. Nothing is re-run."
+            exit 0
+          fi
+
+          # The reason, in GitHub's words, on the job. If GitHub rewords it,
+          # nothing is re-run, and a person re-runs the scan, as before.
+          reason=$(gh api "$api/check-runs/$job/annotations" --jq '.[].message')
+          if [[ "$reason" != *"not acquired by Runner of type hosted"* ]]; then
+            echo "GitHub doesn't say it cancelled the scan for lack of a runner. Nothing is re-run."
+            exit 0
+          fi
+
+          # A pull request's scans share a concurrency group in codeql.yml, so
+          # re-running the scan of an older push would cancel the newest
+          # push's. Only an open pull request from this repository, still at
+          # the commit the run scanned, is re-run. A fork's is left to a
+          # person.
+          if [[ "$EVENT" == "pull_request" ]]; then
+            heads=$(gh api --method GET "$api/pulls" -f state=open \
+              -f head="$GITHUB_REPOSITORY_OWNER:$HEAD_BRANCH" --jq '.[].head.sha')
+            if [[ "$heads" != *"$HEAD_SHA"* ]]; then
+              echo "No open pull request from this repository is at $HEAD_SHA. Nothing is re-run."
+              exit 0
+            fi
+          fi
+
+          gh api --method POST "$api/actions/jobs/$job/rerun" --silent
+          echo "::notice title=Scan re-run::No runner took attempt $ATTEMPT of the scan, so it runs again."
