@@ -199,7 +199,7 @@ cells and ring segments take plain values.
 | `KeptFoldersViewModel` | The build folders a scan kept for their git repositories: the warning under their row, the inspector's list of them, and ticking one to clean it. | Items list, the inspector's Kept list |
 | `XcodesViewModel` | The selected Xcode and the screen's subtitle. | Xcode versions |
 | `RuntimesViewModel` | The selected runtime, its removal sheet, the subtitle. | Simulator runtimes |
-| `SimulatorsViewModel` | The selected simulator and its deletion sheet; the ones Xcode and Simulator show, apart from those Xcode made for previews and tests; the subtitle and what each card says. | Simulators |
+| `SimulatorsViewModel` | The selected simulator and its delete or erase sheet; the ones Xcode and Simulator show, apart from those Xcode made for previews and tests; the subtitle and what each card says. | Simulators |
 | `WorktreesViewModel` | The selected worktree, its removal sheet, the subtitle, the git command. | Worktrees |
 | `AndroidViewModel` | A selection for each Android screen, their lists and subtitles. | The three Android screens |
 | `MenuBarViewModel` | An update that waits, Scan Now's title and whether it can start, Check for Updates…, bringing the app to the front once the window, Settings or About opens, Quit. | The menu bar item and its panel |
@@ -231,7 +231,7 @@ hands it fakes instead, so a view model's test needs no scan.
 | Protocol | What it gives | Who conforms | Who takes it |
 |---|---|---|---|
 | `ScanResults` | The tally, the facts the status lines are written from, whether a clean holds the rows, and paths with a `~`. | `ScanModel` | `OverviewViewModel`, `MarksModel`, `KeptFoldersViewModel` |
-| `Listings` | The Xcodes, runtimes, simulators, worktrees and Android lists; removing one runtime, simulator or worktree. | `ScanModel` | The Xcodes, runtimes, simulators, worktrees and Android view models |
+| `Listings` | The Xcodes, runtimes, simulators, worktrees and Android lists; removing one runtime, simulator or worktree, and erasing a simulator. | `ScanModel` | The Xcodes, runtimes, simulators, worktrees and Android view models |
 | `ScanRows` | The rows as a clean changes them, and the lock that hands over the `Cleaner` when scanning, cleaning and listing removal are idle. | `ScanModel` | `CleaningModel` |
 | `Cleaner` | Cleaning an item or some of its parts, and Put Back. | The kit's `Engine` | `CleaningModel`, only from `ScanRows.beginCleaning()` |
 | `Marking` | The ticked parts, ticking one, and clearing what was cleaned. | `MarksModel` | `CleaningModel`, `KeptFoldersViewModel` |
@@ -268,7 +268,7 @@ The app's folders follow those kinds, and its tests use the same ones.
 | `Protocols` | What the models and view models see of each other. |
 | `Models` | The shared models and `Preferences`. |
 | `ViewModels` | A view model per screen, and `Removal`. |
-| `Values` | `Tally`, `StatusText`, `CleanPrompt`, `CleanNotice` (what the window says after a clean), `PendingClean` (the question a clean waits on), `PartsClean` (what a parts clean took, and putting it back), `FeedbackLink` (the issue forms, filled in), the items', a kept folder's and the simulators' words, the Simulators screen's subtitle (`SimulatorsSubtitle`), free space and a disk's capacity as Finder writes them (sizes are the kit's `SizeText`), the window's and Settings' sizes (`WindowLayout`, `SettingsLayout`), `ScanStopwatch`, which times a scan, `DockIcon`, when the app shows in the Dock, `WaitingUpdate`, an update found or downloaded, with its row's words, `LaunchEnvironment`, the `PATH` the tools run with, Homebrew's places added when Finder opens the app, and `LaunchEvent`, whether macOS opened the app at login. |
+| `Values` | `Tally`, `StatusText`, `CleanPrompt`, `CleanNotice` (what the window says after a clean), `PendingClean` (the question a clean waits on), `PartsClean` (what a parts clean took, and putting it back), `FeedbackLink` (the issue forms, filled in), the items', a kept folder's and the simulators' words, the Simulators screen's subtitle (`SimulatorsSubtitle`), `SimulatorRequest`, the delete or erase a simulator's sheet waits on, free space and a disk's capacity as Finder writes them (sizes are the kit's `SizeText`), the window's and Settings' sizes (`WindowLayout`, `SettingsLayout`), `ScanStopwatch`, which times a scan, `DockIcon`, when the app shows in the Dock, `WaitingUpdate`, an update found or downloaded, with its row's words, `LaunchEnvironment`, the `PATH` the tools run with, Homebrew's places added when Finder opens the app, and `LaunchEvent`, whether macOS opened the app at login. |
 | `Views` | A folder per screen (`Overview`, `Xcodes`, `Runtimes`, `Simulators`, `Worktrees`, `Android`), the window's frame (`Window`), `MenuBar`, `Settings`, pieces the screens share (`Shared`), and `Style`: the palette, how the charts draw at each contrast (`ChartContrast`) and the icon. |
 | `System` | The app's own ways into macOS: its live dependencies, quitting Xcode, Reveal in Finder, opening a page in the browser, Sparkle, the Dock icon, bringing the app forward and quitting it, the login item, and when launching finishes. |
 | `Debug` | Development builds only: the debug launch and the screenshots. |

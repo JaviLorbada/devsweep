@@ -28,7 +28,8 @@ final class FakeScanResults: ScanResults {
 }
 
 /// What a scan listed, as a test sets it. simctl and git remove what they
-/// are asked to unless `removes` is false; either way, what was asked is kept.
+/// are asked to unless `removes` is false; either way, what was asked is kept,
+/// a simulator's with its action.
 @MainActor
 final class FakeListings: Listings {
     var extras: Extras?
@@ -52,9 +53,9 @@ final class FakeListings: Listings {
         return self.removes
     }
 
-    func removeSimulator(_ simulator: Simulator) async -> Bool {
-        self.askedToRemove.append(simulator.id)
-        if self.removes, let extras = self.extras {
+    func perform(_ action: Simulator.Action, on simulator: Simulator) async -> Bool {
+        self.askedToRemove.append("\(action.rawValue) \(simulator.id)")
+        if self.removes, action == .delete, let extras = self.extras {
             self.extras = Extras(
                 xcodes: extras.xcodes,
                 runtimes: extras.runtimes,

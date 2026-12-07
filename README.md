@@ -83,8 +83,8 @@ built to err on the side of keeping things.
   only when you ask, with git's own `git worktree remove`, and only when it
   has no uncommitted changes and a branch holds every commit in it. The
   branch stays.
-- **One simulator at a time.** DevSweep deletes a simulator only when you
-  ask from the Simulators screen.
+- **One simulator at a time.** DevSweep deletes or erases a simulator only
+  when you ask from the Simulators screen.
 - **Never touched:** Xcode Archives (their dSYMs symbolicate crash reports),
   simulator runtimes, installed Xcodes, Android
   Studio and its SDK and emulators, build folders tracked in git, and
@@ -168,7 +168,8 @@ Scripts/install-cli.sh         # links devsweep into ~/.local/bin
   long as Settings says, as it flags runtimes. The ones Xcode makes on its
   own, for SwiftUI previews and for running tests in parallel, are listed
   apart. You can delete a shut-down simulator from its inspector after
-  confirming. Its apps and data go with it for good. The screen marks
+  confirming. Its apps and data go with it for good. Or erase it: its apps,
+  data and settings go, and the device stays. The screen marks
   simulators whose runtime is gone and shows what removes them.
 - **Find worktrees.** DevSweep lists the worktrees of the repositories in
   your project folders, wherever the worktrees are. If a tool keeps its

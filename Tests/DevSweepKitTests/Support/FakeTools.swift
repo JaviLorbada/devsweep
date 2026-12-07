@@ -131,9 +131,10 @@ struct FakeSimctl: SimctlClient {
         return self.deleteSucceeds
     }
 
-    func deleteSimulator(_ udid: UUID, in set: Simulator.DeviceSet) async -> Bool {
+    func perform(_ action: Simulator.Action, on udid: UUID, in set: Simulator.DeviceSet) async -> Bool {
         self.log
-            .record((["xcrun", "simctl"] + set.simctlArguments + ["delete", udid.uuidString]).joined(separator: " "))
+            .record((["xcrun", "simctl"] + set.simctlArguments + [action.rawValue, udid.uuidString])
+                .joined(separator: " "))
         return self.deleteSucceeds
     }
 }

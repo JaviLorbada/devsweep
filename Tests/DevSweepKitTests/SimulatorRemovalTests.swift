@@ -12,10 +12,11 @@ struct SimulatorRemovalTests {
         (.default, "--help", nil),
         (.default, "79CDB9F9-4BD5-4272-A90E-ADDD1FB2A156", nil), // Booted.
         (.default, "8E6A4C2B-7D5F-4E3A-B1C9-2F4D6E8A0B1C", nil), // In previews.
-    ])
-    func `deletes only a shut-down device in its own set`(
-        set: Simulator.DeviceSet, id: String, setArguments: [String]?) async throws
+    ], [Simulator.Action.delete, .erase])
+    func `deletes or erases only a shut-down device in its own set`(
+        device: (Simulator.DeviceSet, String, [String]?), action: Simulator.Action) async throws
     {
+        let (set, id, setArguments) = device
         let home = FakeHome(), tools = FakeTools(home: home)
         tools.stubRuntimes()
         tools.stubDeviceSets()
@@ -29,22 +30,22 @@ struct SimulatorRemovalTests {
             daysSinceUsed: nil,
             deviceSet: set,
             isAvailable: true)
-        let removed = try await engine(home, tools).removeSimulator(simulator)
-        #expect(removed == (setArguments != nil))
+        let done = try await engine(home, tools).perform(action, on: simulator)
+        #expect(done == (setArguments != nil))
         guard let setArguments else {
-            #expect(!tools.log.calls.contains { $0.contains(" delete ") })
+            #expect(!tools.log.calls.contains { $0.contains(" \(action.rawValue) ") })
             return
         }
 
         let prefix = ["xcrun", "simctl"] + setArguments
-        let command = prefix + ["delete", id]
+        let command = prefix + [action.rawValue, id]
         #expect(tools.log.calls == [
             (prefix + ["list", "devices", "-j"]).joined(separator: " "),
             command.joined(separator: " "),
         ])
         let runner = RecordingRunner(output: "")
         let udid = try #require(UUID(uuidString: id))
-        #expect(await LiveSimctlClient(runner: runner).deleteSimulator(udid, in: set))
+        #expect(await LiveSimctlClient(runner: runner).perform(action, on: udid, in: set))
         #expect(runner.calls == [command])
     }
 }
