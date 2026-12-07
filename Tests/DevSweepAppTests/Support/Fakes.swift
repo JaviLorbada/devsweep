@@ -52,6 +52,18 @@ final class FakeListings: Listings {
         return self.removes
     }
 
+    func removeSimulator(_ simulator: Simulator) async -> Bool {
+        self.askedToRemove.append(simulator.id)
+        if self.removes, let extras = self.extras {
+            self.extras = Extras(
+                xcodes: extras.xcodes,
+                runtimes: extras.runtimes,
+                worktrees: extras.worktrees,
+                simulators: extras.simulators.filter { $0.id != simulator.id || $0.deviceSet != simulator.deviceSet })
+        }
+        return self.removes
+    }
+
     func removeWorktree(_ worktree: GitWorktree) async -> Bool {
         self.askedToRemove.append(worktree.path)
         if self.removes {
@@ -226,6 +238,7 @@ final class FakeMarking: Marking {
 final class FakeRunningApps: RunningApps {
     /// Settable, so a test can open Xcode between a question and its answer.
     var running: Set<DeveloperApp>
+    var onRefresh: (() -> Void)?
     private(set) var askedToQuit: [[DeveloperApp]] = []
     private let quits: Bool
 
@@ -234,7 +247,9 @@ final class FakeRunningApps: RunningApps {
         self.quits = quits
     }
 
-    func refresh() async {}
+    func refresh() async {
+        self.onRefresh?()
+    }
 
     func quit(_ apps: [DeveloperApp]) async -> Bool {
         self.askedToQuit.append(apps)

@@ -23,6 +23,7 @@ struct ContentView: View {
 
     var body: some View {
         @Bindable var runtimeRemoval = self.runtimes.removal
+        @Bindable var simulatorRemoval = self.simulators.removal
         @Bindable var worktreeRemoval = self.worktrees.removal
         NavigationSplitView {
             SidebarView()
@@ -170,6 +171,10 @@ struct ContentView: View {
         .sheet(item: $runtimeRemoval.pending) { runtime in
             RemoveRuntimeSheetView(runtime: runtime)
                 .environment(self.runtimes)
+        }
+        .sheet(item: $simulatorRemoval.pending) { simulator in
+            DeleteSimulatorSheetView(simulator: simulator)
+                .environment(self.simulators)
         }
         .sheet(item: $worktreeRemoval.pending) { worktree in
             RemoveWorktreeSheetView(worktree: worktree)

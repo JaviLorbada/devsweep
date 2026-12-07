@@ -8,6 +8,9 @@ shows and the update window leaves out.
 
 ## Unreleased
 
+- The Simulators screen asks before deleting the simulator you pick.
+  The simulator and its apps and data go for good, skipping the Trash.
+
 ## 0.9.0
 
 A Simulators screen lists every simulator, and flags the ones you no longer

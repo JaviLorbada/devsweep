@@ -6,10 +6,27 @@ struct SimulatorInspectorView: View {
 
     var body: some View {
         if let simulator = self.simulators.current {
+            let blocked = self.simulators.removalBlock(for: simulator)
             // Scrolls, so the column never asks the window for the height of
             // its text: at a small width that would be thousands of points.
             ScrollView {
                 SimulatorDetailsView(simulator: simulator, staleDays: self.simulators.staleDays)
+            }
+            .scrollEdgeEffectStyle(.soft, for: .bottom)
+            .safeAreaBar(edge: .bottom) {
+                VStack(alignment: .leading, spacing: 7) {
+                    if let blocked {
+                        Text(blocked).font(.callout).foregroundStyle(.muted)
+                    }
+                    Button("Delete Simulator") {
+                        self.simulators.askToRemove(simulator)
+                    }
+                    .buttonStyle(.prominentAction)
+                    .controlSize(.large)
+                    .disabled(blocked != nil)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(18)
             }
         } else {
             ContentUnavailableView(

@@ -1,19 +1,26 @@
 import DevSweepKit
+import Foundation
 import Observation
 
 /// The Simulators screen's own state: the simulator selected, and what the
-/// screen says under its title and on its cards.
+/// screen says under its title, on its cards and in its deletion sheet.
 @MainActor
 @Observable
 final class SimulatorsViewModel {
     /// The simulator selected, by its UDID.
     private(set) var selectedID: String?
+    /// The simulator the sheet asks about, and the result of its confirmed deletion.
+    let removal = Removal<Simulator>()
+    /// Covers both the running-app check and the deletion it allows.
+    private(set) var isConfirmingRemoval = false
     private let scan: any Listings
     private let preferences: Preferences
+    private let apps: any RunningApps
 
-    init(scan: any Listings, preferences: Preferences) {
+    init(scan: any Listings, preferences: Preferences, apps: any RunningApps) {
         self.scan = scan
         self.preferences = preferences
+        self.apps = apps
     }
 
     /// Days unused before a simulator is flagged: the setting runtimes use.
@@ -58,6 +65,67 @@ final class SimulatorsViewModel {
 
     func select(_ simulator: Simulator) {
         self.selectedID = simulator.id
+    }
+
+    /// Why deletion is blocked for the selected device.
+    func removalBlock(for simulator: Simulator) -> LocalizedStringResource? {
+        if self.apps.running.contains(.simulator) {
+            return "Quit Simulator before deleting."
+        }
+        if self.scan.isLoadingExtras {
+            return "Wait for the simulator listing to finish."
+        }
+        guard let listed = self.all.first(where: {
+            $0.id == simulator.id && $0.deviceSet == simulator.deviceSet
+        }) else {
+            return "This simulator is no longer listed."
+        }
+        if !listed.isShutdown {
+            return "Shut down this simulator, then scan again."
+        }
+        return nil
+    }
+
+    /// The reason shown in the sheet while it awaits confirmation.
+    var pendingRemovalBlock: LocalizedStringResource? {
+        guard let simulator = self.removal.pending, !self.isConfirmingRemoval else {
+            return nil
+        }
+        return self.removalBlock(for: simulator)
+    }
+
+    /// Whether the sheet can accept confirmation for the pending device.
+    var canConfirmRemoval: Bool {
+        self.removal.pending != nil && !self.isConfirmingRemoval && self.pendingRemovalBlock == nil
+    }
+
+    func askToRemove(_ simulator: Simulator) {
+        guard self.removal.pending == nil, !self.isConfirmingRemoval, self.removalBlock(for: simulator) == nil else {
+            return
+        }
+        self.select(simulator)
+        self.removal.clearError()
+        self.removal.ask(simulator)
+    }
+
+    func remove(_ simulator: Simulator) async {
+        guard self.removal.pending == simulator, !self.isConfirmingRemoval else {
+            return
+        }
+        self.isConfirmingRemoval = true
+        defer { self.isConfirmingRemoval = false }
+        self.removal.clearError()
+        await self.apps.refresh()
+        guard self.removal.pending == simulator, self.removalBlock(for: simulator) == nil else {
+            return
+        }
+        let removed = await self.removal.run(
+            simulator,
+            failure: "Couldn’t delete this simulator. Scan again to check its current state.",
+            remove: self.scan.removeSimulator)
+        if removed {
+            self.selectedID = nil
+        }
     }
 
     var subtitle: String {

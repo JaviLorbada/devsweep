@@ -130,6 +130,12 @@ struct FakeSimctl: SimctlClient {
         self.log.record("xcrun simctl runtime delete \(id)")
         return self.deleteSucceeds
     }
+
+    func deleteSimulator(_ udid: UUID, in set: Simulator.DeviceSet) async -> Bool {
+        self.log
+            .record((["xcrun", "simctl"] + set.simctlArguments + ["delete", udid.uuidString]).joined(separator: " "))
+        return self.deleteSucceeds
+    }
 }
 
 struct FakeBrew: BrewClient {

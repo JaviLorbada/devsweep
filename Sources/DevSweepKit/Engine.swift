@@ -252,6 +252,20 @@ public struct Engine: Sendable {
         return await self.tools.simctl.deleteRuntime(runtime.id)
     }
 
+    /// Deletes one simulator after simctl confirms it is still shut down in its device set.
+    public func removeSimulator(_ simulator: Simulator) async -> Bool {
+        let simctl = self.tools.simctl
+        let set = simulator.deviceSet
+        guard let udid = UUID(uuidString: simulator.id),
+              let data = await simctl.devicesJSON(in: set),
+              SimctlDeviceSets([set: SimctlDeviceList(data)]).simulators(now: self.dependencies.clock.now())
+                  .first(where: { $0.id == simulator.id })?.isShutdown == true
+        else {
+            return false
+        }
+        return await simctl.deleteSimulator(udid, in: set)
+    }
+
     /// Removes a git worktree with `git worktree remove`, never forced, the
     /// command the report shows. A scan never calls this; only an explicit
     /// request does. Right before, it checks again what the listing said:

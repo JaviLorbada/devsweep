@@ -107,7 +107,7 @@ final class AppCoordinator {
         self.keptFolders = KeptFoldersViewModel(scan: scan, marks: marks)
         self.xcodes = XcodesViewModel(scan: scan)
         self.runtimes = RuntimesViewModel(scan: scan, preferences: preferences)
-        self.simulators = SimulatorsViewModel(scan: scan, preferences: preferences)
+        self.simulators = SimulatorsViewModel(scan: scan, preferences: preferences, apps: runningApps)
         self.worktrees = WorktreesViewModel(scan: scan)
         self.android = AndroidViewModel(window: window, scan: scan, preferences: preferences)
         let activator = activator ?? ApplicationActivator()

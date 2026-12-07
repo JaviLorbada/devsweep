@@ -22,11 +22,10 @@ struct SimulatorCopyTests {
         #expect(gone.accessibilityLabel(staleDays: 90) == "iPhone 17, 8 MB, runtime gone")
         #expect(Simulator.DeviceSet.default.whatHappensWithoutRuntime == "Its runtime is gone, so it can't run. "
             + "The Overview's Simulators item removes it, with xcrun simctl delete unavailable.")
-        // That item cleans only the default set, so Xcode's own say what does.
-        #expect(Simulator.DeviceSet.previews.whatHappensWithoutRuntime == "Its runtime is gone, so it can't run. "
-            + "DevSweep leaves it: xcrun simctl --set previews delete unavailable removes it.")
-        #expect(Simulator.DeviceSet.testing.whatHappensWithoutRuntime == "Its runtime is gone, so it can't run. "
-            + "DevSweep leaves it: xcrun simctl --set testing delete unavailable removes it.")
+        for set in [Simulator.DeviceSet.previews, .testing] {
+            #expect(set.whatHappensWithoutRuntime == "Its runtime is gone, so it can't run. "
+                + "You can delete it here. The Overview cleans only the default device set.")
+        }
     }
 
     @Test

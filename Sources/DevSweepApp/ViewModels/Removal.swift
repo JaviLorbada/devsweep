@@ -1,8 +1,7 @@
 import Observation
 
 /// One removal sheet's state: what is waiting on it, whether the removal is
-/// running, and why it failed. The runtimes and the worktrees screens each
-/// keep one.
+/// running, and why it failed. Runtimes, Simulators and Worktrees each keep one.
 @MainActor
 @Observable
 final class Removal<Thing: Identifiable> {

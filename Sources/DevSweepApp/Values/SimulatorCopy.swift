@@ -60,7 +60,7 @@ extension Simulator {
         if self.flagReason(staleDays: staleDays) != nil {
             return "looks unused"
         }
-        return self.state == "Shutdown" ? "shut down" : self.state.lowercased()
+        return self.isShutdown ? "shut down" : self.state.lowercased()
     }
 
     /// What its size is.
@@ -96,7 +96,7 @@ extension Simulator.DeviceSet {
         return switch self {
         case .default: "\(gone) The Overview's Simulators item removes it, with xcrun simctl delete unavailable."
         case .previews, .testing:
-            "\(gone) \(ProductInfo.name) leaves it: xcrun simctl --set \(self.rawValue) delete unavailable removes it."
+            "\(gone) You can delete it here. The Overview cleans only the default device set."
         }
     }
 }

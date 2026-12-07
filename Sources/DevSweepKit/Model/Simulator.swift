@@ -1,6 +1,5 @@
 /// A simulator, as `simctl list devices -j` lists it: one of those Xcode and
 /// Simulator show, or one Xcode made on its own for previews or tests.
-/// DevSweep lists them; it never erases or deletes one.
 public struct Simulator: Sendable, Identifiable, Equatable, Codable {
     /// Which of simctl's device sets a simulator is in.
     public enum DeviceSet: String, Sendable, Codable, CaseIterable {
@@ -22,7 +21,7 @@ public struct Simulator: Sendable, Identifiable, Equatable, Codable {
     public let name: String
     /// "iOS 27.1"
     public let runtime: String
-    /// "Booted" or "Shutdown", as simctl says it.
+    /// The state from simctl, including transitions such as "Shutting Down".
     public let state: String
     /// Its data, as simctl measures it: the apps on it and what they keep.
     public let kilobytes: Int64
@@ -69,5 +68,10 @@ public struct Simulator: Sendable, Identifiable, Equatable, Codable {
 
     public var isBooted: Bool {
         self.state == "Booted"
+    }
+
+    /// Whether simctl reports `Shutdown`, the fully shut-down state.
+    public var isShutdown: Bool {
+        self.state == "Shutdown"
     }
 }

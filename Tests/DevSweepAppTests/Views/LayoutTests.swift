@@ -56,8 +56,11 @@ extension LayoutTests {
         // Were they to read a model missing from their environment, SwiftUI
         // would stop the run as it draws them.
         let preferences = Preferences(storage: InMemoryPreferencesStore())
-        let listed = SimulatorsViewModel(scan: FakeListings(extras: sampleExtras), preferences: preferences)
-        let none = SimulatorsViewModel(scan: FakeListings(), preferences: preferences)
+        let listed = SimulatorsViewModel(
+            scan: FakeListings(extras: sampleExtras),
+            preferences: preferences,
+            apps: FakeRunningApps())
+        let none = SimulatorsViewModel(scan: FakeListings(), preferences: preferences, apps: FakeRunningApps())
         for model in [listed, none] {
             let content = NSHostingController(rootView: SimulatorsContentView().environment(model))
             let inspector = NSHostingController(rootView: SimulatorInspectorView().environment(model))

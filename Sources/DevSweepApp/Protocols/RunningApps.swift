@@ -3,8 +3,8 @@ import DevSweepKit
 /// Whether Xcode and Simulator are open, and quitting them before a clean
 /// that needs them closed.
 ///
-/// `RunningAppsModel` conforms. `CleaningModel` and `OverviewViewModel`
-/// take it.
+/// `RunningAppsModel` conforms. `CleaningModel`, `OverviewViewModel` and
+/// `SimulatorsViewModel` take it.
 @MainActor
 protocol RunningApps: AnyObject {
     /// The ones open when last looked.

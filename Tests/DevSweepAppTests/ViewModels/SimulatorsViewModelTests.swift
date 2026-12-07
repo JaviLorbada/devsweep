@@ -6,21 +6,103 @@ import Testing
 @Suite("Simulators screen")
 struct SimulatorsViewModelTests {
     let preferences = Preferences(storage: InMemoryPreferencesStore())
+    let apps = FakeRunningApps()
+
+    private func model(_ listings: FakeListings) -> SimulatorsViewModel {
+        SimulatorsViewModel(scan: listings, preferences: self.preferences, apps: self.apps)
+    }
+
+    @Test(arguments: [true, false])
+    func `only confirmation requests deletion and a failure keeps the sheet open`(succeeds: Bool) async {
+        let listings = FakeListings(extras: sampleExtras)
+        listings.removes = succeeds
+        let model = self.model(listings)
+        let simulator = sampleSimulators[3]
+        await model.remove(simulator)
+        model.askToRemove(simulator)
+        #expect(model.current == simulator)
+        #expect(model.removal.pending == simulator)
+        #expect(listings.askedToRemove.isEmpty)
+        await model.remove(simulator)
+        #expect(listings.askedToRemove == [simulator.id])
+        #expect(model.removal.pending == (succeeds ? nil : simulator))
+        #expect((model.removal.error == nil) == succeeds)
+        #expect(!model.removal.isRemoving)
+        #expect(model.current == (succeeds ? sampleSimulators[2] : simulator))
+    }
+
+    @Test
+    func `a booted device or an open Simulator prevents deletion`() async {
+        let listings = FakeListings(extras: sampleExtras)
+        let model = self.model(listings)
+        model.askToRemove(sampleSimulators[0])
+        #expect(model.removal.pending == nil)
+        #expect(model.removalBlock(for: sampleSimulators[0]) == "Shut down this simulator, then scan again.")
+
+        let simulator = sampleSimulators[2]
+        model.askToRemove(simulator)
+        #expect(model.canConfirmRemoval)
+        self.apps.running = [.simulator]
+        #expect(model.pendingRemovalBlock == "Quit Simulator before deleting.")
+        #expect(!model.canConfirmRemoval)
+
+        self.apps.running = []
+        self.apps.onRefresh = {
+            #expect(model.isConfirmingRemoval)
+            #expect(!model.canConfirmRemoval)
+            self.apps.running = [.simulator]
+        }
+        defer { self.apps.onRefresh = nil }
+        await model.remove(simulator)
+        #expect(listings.askedToRemove.isEmpty)
+        #expect(model.removal.pending == simulator)
+        #expect(model.removal.error == nil)
+        self.apps.running = []
+        #expect(model.canConfirmRemoval)
+    }
+
+    @Test(arguments: ["Booted", "Shutting Down"])
+    func `an open deletion sheet follows the latest simulator listing`(state: String) async {
+        let listings = FakeListings(extras: sampleExtras)
+        let model = self.model(listings)
+        let simulator = sampleSimulators[2]
+        model.askToRemove(simulator)
+        #expect(model.canConfirmRemoval)
+
+        listings.isLoadingExtras = true
+        #expect(model.pendingRemovalBlock == "Wait for the simulator listing to finish.")
+        #expect(!model.canConfirmRemoval)
+
+        listings.isLoadingExtras = false
+        listings.extras = Extras(simulators: [
+            sampleSimulator(simulator.name, state: state, kilobytes: simulator.kilobytes, daysAgo: 0),
+        ])
+        #expect(model.pendingRemovalBlock == "Shut down this simulator, then scan again.")
+        #expect(!model.canConfirmRemoval)
+        await model.remove(simulator)
+
+        listings.extras = Extras()
+        #expect(model.pendingRemovalBlock == "This simulator is no longer listed.")
+        #expect(!model.canConfirmRemoval)
+        await model.remove(simulator)
+        #expect(listings.askedToRemove.isEmpty)
+        #expect(model.removal.error == nil)
+    }
 
     @Test
     func `the simulators Xcode and Simulator show are listed apart from the ones Xcode made for previews and tests`() {
-        let model = SimulatorsViewModel(scan: FakeListings(extras: sampleExtras), preferences: self.preferences)
+        let model = self.model(FakeListings(extras: sampleExtras))
         #expect(model.simulators.map(\.name) == [
             "iPhone 18 Pro Max", "iPhone 16 Pro", "iPhone Air", "iPad Pro 13-inch (M5)", "iPhone 17",
         ])
         #expect(model.previewsAndTests.map(\.name) == ["iPhone 17 Pro", "Clone 1 of iPhone 17 Pro Max"])
-        #expect(SimulatorsViewModel(scan: FakeListings(), preferences: self.preferences).simulators.isEmpty)
+        #expect(self.model(FakeListings()).simulators.isEmpty)
     }
 
     @Test
     func `the inspector shows the selected simulator, else the first flagged one, else the first`() {
         let listings = FakeListings(extras: sampleExtras)
-        let model = SimulatorsViewModel(scan: listings, preferences: self.preferences)
+        let model = self.model(listings)
         // iPhone Air hasn't been used in 98 days, past the 90 the setting starts at.
         #expect(model.current == sampleSimulators[2])
         model.select(sampleSimulators[4])
@@ -31,13 +113,13 @@ struct SimulatorsViewModelTests {
 
         // With none flagged, the first; with none at all, none.
         let fresh = FakeListings(extras: Extras(simulators: [sampleSimulators[0], sampleSimulators[5]]))
-        #expect(SimulatorsViewModel(scan: fresh, preferences: self.preferences).current == sampleSimulators[0])
-        #expect(SimulatorsViewModel(scan: FakeListings(), preferences: self.preferences).current == nil)
+        #expect(self.model(fresh).current == sampleSimulators[0])
+        #expect(self.model(FakeListings()).current == nil)
     }
 
     @Test
     func `how long unused flags a simulator is the setting runtimes use`() {
-        let model = SimulatorsViewModel(scan: FakeListings(extras: sampleExtras), preferences: self.preferences)
+        let model = self.model(FakeListings(extras: sampleExtras))
         self.preferences.staleDays = 30
         #expect(model.staleDays == 30)
         // iPhone 16 Pro, 54 days unused, is now the first flagged.
@@ -48,7 +130,7 @@ struct SimulatorsViewModelTests {
     func `the subtitle sums the simulators, or says they are being listed`() {
         let listings = FakeListings()
         listings.isLoadingExtras = true
-        let model = SimulatorsViewModel(scan: listings, preferences: self.preferences)
+        let model = self.model(listings)
         #expect(model.subtitle == "Listing simulators")
         listings.extras = sampleExtras
         #expect(model.subtitle == SimulatorsSubtitle(simulators: sampleSimulators, staleDays: 90, isLoading: true).text)
@@ -58,7 +140,7 @@ struct SimulatorsViewModelTests {
     func `each card says when it flags, and why it has none`() {
         let listings = FakeListings()
         listings.isLoadingExtras = true
-        let model = SimulatorsViewModel(scan: listings, preferences: self.preferences)
+        let model = self.model(listings)
         #expect(model.noSimulators == "Listing simulators…")
         #expect(model.noPreviewsOrTests == "Listing simulators…")
         listings.isLoadingExtras = false
