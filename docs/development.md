@@ -30,8 +30,9 @@ brew install bats-core swiftformat swiftlint
 against the dotfiles commit pinned in `.github/workflows/ci.yml`.
 
 CI also builds with warnings as errors, in debug and in release, and
-CodeQL scans the Swift code on each push and weekly. Every Action is
-pinned to a commit, with its release in a comment.
+CodeQL scans the Swift code on each push to main, on pull requests that
+change it, and weekly. Every Action is pinned to a commit, with its release
+in a comment.
 
 ## When CI fails
 
