@@ -260,8 +260,9 @@ public struct Engine: Sendable {
         return await self.tools.simctl.deleteRuntime(runtime.id)
     }
 
-    /// Deletes one simulator after simctl confirms it is still shut down in its device set.
-    public func removeSimulator(_ simulator: Simulator) async -> Bool {
+    /// Deletes or erases one simulator after simctl confirms it is still shut
+    /// down in its device set.
+    public func perform(_ action: Simulator.Action, on simulator: Simulator) async -> Bool {
         let simctl = self.tools.simctl
         let set = simulator.deviceSet
         guard let udid = UUID(uuidString: simulator.id),
@@ -274,7 +275,7 @@ public struct Engine: Sendable {
             return false
         }
 
-        return await simctl.deleteSimulator(udid, in: set)
+        return await simctl.perform(action, on: udid, in: set)
     }
 
     /// Removes a git worktree with `git worktree remove`, never forced, the
