@@ -15,8 +15,8 @@ public protocol SimctlClient: Sendable {
     func deleteUnavailable() async -> Bool
     /// `simctl runtime delete <id>`.
     func deleteRuntime(_ id: String) async -> Bool
-    /// `simctl delete <UDID>` in one device set.
-    func deleteSimulator(_ udid: UUID, in set: Simulator.DeviceSet) async -> Bool
+    /// `simctl delete <UDID>` or `simctl erase <UDID>` in one device set.
+    func perform(_ action: Simulator.Action, on udid: UUID, in set: Simulator.DeviceSet) async -> Bool
 }
 
 /// `brew`, which measures and deletes its own leftovers.
@@ -134,8 +134,8 @@ public struct LiveSimctlClient: SimctlClient {
             .succeeded ?? false
     }
 
-    public func deleteSimulator(_ udid: UUID, in set: Simulator.DeviceSet) async -> Bool {
-        await self.runner.run("xcrun", ["simctl"] + set.simctlArguments + ["delete", udid.uuidString])?
+    public func perform(_ action: Simulator.Action, on udid: UUID, in set: Simulator.DeviceSet) async -> Bool {
+        await self.runner.run("xcrun", ["simctl"] + set.simctlArguments + [action.rawValue, udid.uuidString])?
             .succeeded ?? false
     }
 }

@@ -24,7 +24,7 @@ struct SimulatorsViewModelTests {
         #expect(model.removal.pending == simulator)
         #expect(listings.askedToRemove.isEmpty)
         await model.remove(simulator)
-        #expect(listings.askedToRemove == [simulator.id])
+        #expect(listings.askedToRemove == ["delete \(simulator.id)"])
         #expect(model.removal.pending == (succeeds ? nil : simulator))
         #expect((model.removal.error == nil) == succeeds)
         #expect(!model.removal.isRemoving)

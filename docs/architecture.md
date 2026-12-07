@@ -231,7 +231,7 @@ hands it fakes instead, so a view model's test needs no scan.
 | Protocol | What it gives | Who conforms | Who takes it |
 |---|---|---|---|
 | `ScanResults` | The tally, the facts the status lines are written from, whether a clean holds the rows, and paths with a `~`. | `ScanModel` | `OverviewViewModel`, `MarksModel`, `KeptFoldersViewModel` |
-| `Listings` | The Xcodes, runtimes, simulators, worktrees and Android lists; removing one runtime, simulator or worktree. | `ScanModel` | The Xcodes, runtimes, simulators, worktrees and Android view models |
+| `Listings` | The Xcodes, runtimes, simulators, worktrees and Android lists; removing one runtime, simulator or worktree, and erasing a simulator. | `ScanModel` | The Xcodes, runtimes, simulators, worktrees and Android view models |
 | `ScanRows` | The rows as a clean changes them, and the lock that hands over the `Cleaner` when scanning, cleaning and listing removal are idle. | `ScanModel` | `CleaningModel` |
 | `Cleaner` | Cleaning an item or some of its parts, and Put Back. | The kit's `Engine` | `CleaningModel`, only from `ScanRows.beginCleaning()` |
 | `Marking` | The ticked parts, ticking one, and clearing what was cleaned. | `MarksModel` | `CleaningModel`, `KeptFoldersViewModel` |

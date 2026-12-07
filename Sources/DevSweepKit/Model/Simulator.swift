@@ -1,6 +1,12 @@
 /// A simulator, as `simctl list devices -j` lists it: one of those Xcode and
 /// Simulator show, or one Xcode made on its own for previews or tests.
 public struct Simulator: Sendable, Identifiable, Equatable, Codable {
+    /// What simctl does to one simulator, named by its command: delete it, or
+    /// erase its apps, data and settings and keep the device.
+    public enum Action: String, Sendable {
+        case delete, erase
+    }
+
     /// Which of simctl's device sets a simulator is in.
     public enum DeviceSet: String, Sendable, Codable, CaseIterable {
         /// The simulators Xcode and Simulator show.

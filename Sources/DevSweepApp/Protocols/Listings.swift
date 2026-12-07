@@ -1,7 +1,8 @@
 import DevSweepKit
 
 /// What a scan lists besides the items: the Xcodes, runtimes, simulators and
-/// worktrees, and what Android Studio keeps. Removing one lists them again.
+/// worktrees, and what Android Studio keeps. Removing one, or erasing a
+/// simulator, lists them again.
 ///
 /// `ScanModel` conforms. The Xcodes, runtimes, simulators, worktrees and
 /// Android view models take it.
@@ -17,8 +18,8 @@ protocol Listings: AnyObject {
     var policy: PathPolicy? { get }
     /// Removes a runtime through simctl. Whether simctl removed it.
     func removeRuntime(_ runtime: SimulatorRuntime) async -> Bool
-    /// Deletes one simulator through simctl. Whether simctl deleted it.
-    func removeSimulator(_ simulator: Simulator) async -> Bool
+    /// Deletes or erases one simulator through simctl. Whether simctl did.
+    func perform(_ action: Simulator.Action, on simulator: Simulator) async -> Bool
     /// Removes a worktree with git. Whether git removed it.
     func removeWorktree(_ worktree: GitWorktree) async -> Bool
 }

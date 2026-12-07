@@ -122,7 +122,7 @@ final class SimulatorsViewModel {
         let removed = await self.removal.run(
             simulator,
             failure: "Couldn’t delete this simulator. Scan again to check its current state.",
-            remove: self.scan.removeSimulator)
+            remove: { await self.scan.perform(.delete, on: $0) })
         if removed {
             self.selectedID = nil
         }
