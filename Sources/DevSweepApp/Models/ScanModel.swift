@@ -164,6 +164,13 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
         }
     }
 
+    /// Deletes one simulator through simctl, then lists the extras again.
+    func removeSimulator(_ simulator: Simulator) async -> Bool {
+        await self.removeListing { engine in
+            await engine.removeSimulator(simulator)
+        }
+    }
+
     /// Removes a worktree with git, then lists the extras again. Whether git
     /// removed it.
     func removeWorktree(_ worktree: GitWorktree) async -> Bool {
