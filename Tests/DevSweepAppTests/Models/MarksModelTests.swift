@@ -115,4 +115,25 @@ struct MarksModelTests {
         marks.setMarked(.folder("/dd/Atlas-abc"), of: .derivedData, false)
         #expect(marks.markedParts(of: .derivedData).isEmpty)
     }
+
+    @Test
+    func `toggling a part ticks it, unticks it, and waits while a scan or a clean runs`() {
+        let marks = MarksModel(scan: self.scan)
+        #expect(marks.canTickParts)
+        marks.toggle(.compilationCache, of: .derivedData)
+        #expect(marks.markedParts(of: .derivedData) == [.compilationCache])
+        marks.toggle(.compilationCache, of: .derivedData)
+        #expect(marks.markedParts(of: .derivedData).isEmpty)
+
+        self.scan.statusFacts.isScanning = true
+        #expect(!marks.canTickParts)
+        marks.toggle(.compilationCache, of: .derivedData)
+        #expect(marks.markedParts(of: .derivedData).isEmpty)
+
+        self.scan.statusFacts.isScanning = false
+        self.scan.isCleaning = true
+        #expect(!marks.canTickParts)
+        marks.toggle(.compilationCache, of: .derivedData)
+        #expect(marks.markedParts(of: .derivedData).isEmpty)
+    }
 }

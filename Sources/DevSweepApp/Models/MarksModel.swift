@@ -92,6 +92,20 @@ final class MarksModel: Marking {
         }
     }
 
+    /// Parts wait, ticked or not, while a scan or a clean runs.
+    var canTickParts: Bool {
+        !self.scan.statusFacts.isScanning && !self.scan.isCleaning
+    }
+
+    /// Ticks the part, or unticks it if it is ticked: Space on its line in
+    /// the inspector. Waits, as its box does, while a scan or a clean runs.
+    func toggle(_ part: ItemPart, of item: Item) {
+        guard self.canTickParts else {
+            return
+        }
+        self.setMarked(part, of: item, !self.markedParts(of: item).contains(part))
+    }
+
     /// `parts` of `item` were cleaned, so they can't be ticked any more.
     func cleaned(_ parts: Set<ItemPart>, of item: Item) {
         self.partMarks[item]?.subtract(parts)
