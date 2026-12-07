@@ -248,6 +248,15 @@ struct PartsListView: View {
                 .padding(.leading, indent)
         }
         .padding(.vertical, 4)
+        // A stop where the line does something: ticking its part, or opening
+        // the line that sums the rest.
+        .keyboardStop(self.selectable || line.part == nil) {
+            if let part = line.part {
+                self.marks.toggle(part, of: self.result.item)
+            } else {
+                self.toggleAll()
+            }
+        }
     }
 
     @ViewBuilder
@@ -260,7 +269,9 @@ struct PartsListView: View {
             ))
             .toggleStyle(.checkbox)
             .labelsHidden()
-            .disabled(self.scan.isCleaning || self.scan.isScanning)
+            .disabled(!self.marks.canTickParts)
+            // The line is the stop, so the box isn't a second one.
+            .focusable(false)
             .frame(width: Self.checkboxWidth - 8, alignment: .leading)
         } else {
             Color.clear.frame(width: Self.checkboxWidth - 8)
@@ -279,6 +290,8 @@ struct PartsListView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        // The line is the stop, so the button isn't a second one.
+        .focusable(false)
         .help(
             self.isDerivedData
                 ? "Show each project, to clean it on its own"

@@ -15,6 +15,9 @@ shows and the update window leaves out.
   each block gets a darker outline, and quieter text darkens.
 - VoiceOver names the menu bar item, and says when an update waits. An
   Overview row reads as a button, and pressing it selects the row.
+- Tab moves through the Overview's items, largest first, and the
+  inspector follows the one focused; Space marks it. In the inspector, Tab
+  stops at each line you can tick or open, and Space presses it.
 
 ## 0.9.0
 

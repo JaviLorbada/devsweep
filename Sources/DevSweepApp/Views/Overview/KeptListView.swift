@@ -38,6 +38,8 @@ struct KeptListView: View {
                 .toggleStyle(.checkbox)
                 .labelsHidden()
                 .disabled(!self.kept.canTick)
+                // The line is the stop, so the box isn't a second one.
+                .focusable(false)
             }
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 8) {
@@ -65,5 +67,6 @@ struct KeptListView: View {
             }
         }
         .padding(.vertical, 4)
+        .keyboardStop(self.kept.showsTicks(for: self.item)) { self.kept.toggle(line, of: self.item) }
     }
 }
