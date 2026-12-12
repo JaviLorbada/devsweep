@@ -12,8 +12,8 @@ public struct Extras: Sendable, Codable, Equatable {
         xcodes: [InstalledXcode] = [],
         runtimes: [SimulatorRuntime] = [],
         worktrees: [GitWorktree] = [],
-        simulators: [Simulator] = [])
-    {
+        simulators: [Simulator] = []
+    ) {
         self.xcodes = xcodes
         self.runtimes = runtimes
         self.worktrees = worktrees
@@ -66,8 +66,8 @@ public struct GitWorktree: Sendable, Identifiable, Equatable, Codable {
         lastCommit: Date?,
         changes: Int?,
         commitsKept: Bool,
-        isLocked: Bool)
-    {
+        isLocked: Bool
+    ) {
         self.path = path
         self.repository = repository
         self.branch = branch
@@ -229,8 +229,8 @@ public struct SimulatorRuntime: Sendable, Identifiable, Equatable, Codable {
         lastUsedDay: String?,
         daysSinceUsed: Int?,
         simulatorCount: Int,
-        downloadKilobytes: Int64? = nil)
-    {
+        downloadKilobytes: Int64? = nil
+    ) {
         self.id = id
         self.identifier = identifier
         self.platform = platform
@@ -259,7 +259,8 @@ public struct SimulatorRuntime: Sendable, Identifiable, Equatable, Codable {
             lastUsedDay: self.lastUsedDay,
             daysSinceUsed: self.daysSinceUsed,
             simulatorCount: self.simulatorCount,
-            downloadKilobytes: download)
+            downloadKilobytes: download
+        )
     }
 
     /// The command that removes it. DevSweep shows it; it never runs it unasked.

@@ -17,10 +17,12 @@ struct BlocksChartView: View {
                         .font(.largeTitle.weight(.bold))
                         .monospacedDigit()
                         .contentTransition(.numericText())
-                    Text(self.scan
-                        .isScanning ? (self.scan.tally.showsPrevious ? "updating" : "found so far") : "reclaimable")
-                        .font(.callout)
-                        .foregroundStyle(.muted)
+                    Text(
+                        self.scan
+                            .isScanning ? (self.scan.tally.showsPrevious ? "updating" : "found so far") : "reclaimable"
+                    )
+                    .font(.callout)
+                    .foregroundStyle(.muted)
                 }
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(Family.allCases) { family in
@@ -31,12 +33,14 @@ struct BlocksChartView: View {
                                 RoundedRectangle(cornerRadius: 2).fill(Palette.color(family)).frame(width: 8, height: 8)
                                 Text(family.name).lineLimit(1).truncationMode(.tail)
                                 Spacer(minLength: 4)
-                                Text(self.scan
-                                    .tally
-                                    .measuredKilobytes(of: family)
-                                    .map { SizeText.of(kilobytes: $0) } ?? "–")
-                                    .foregroundStyle(.muted)
-                                    .monospacedDigit()
+                                Text(
+                                    self.scan
+                                        .tally
+                                        .measuredKilobytes(of: family)
+                                        .map { SizeText.of(kilobytes: $0) } ?? "–"
+                                )
+                                .foregroundStyle(.muted)
+                                .monospacedDigit()
                             }
                             .font(.callout)
                             .contentShape(Rectangle())
@@ -73,10 +77,12 @@ struct BlocksChartView: View {
     static func label(for size: CGSize, name: String, sizeText: String) -> CellLabel? {
         let nameFont = NSFont.systemFont(
             ofSize: NSFont.preferredFont(forTextStyle: .callout).pointSize,
-            weight: .semibold)
+            weight: .semibold
+        )
         let sizeFont = NSFont.monospacedDigitSystemFont(
             ofSize: NSFont.preferredFont(forTextStyle: .caption1).pointSize,
-            weight: .regular)
+            weight: .regular
+        )
         let shortest = name.count <= 4 ? name : name.prefix(4) + "…"
         let nameWidth = Self.width(of: shortest, in: nameFont)
         let width = size.width - 2 * self.labelPadding.horizontal
@@ -140,7 +146,8 @@ private struct TreemapCellsView: View {
                         row: row,
                         frame: cell.frame,
                         selected: self.overview.selection == cell.id,
-                        contrast: self.contrast)
+                        contrast: self.contrast
+                    )
                 }
             }
         }
@@ -182,19 +189,24 @@ private struct TreemapCellView: View {
             .padding(.vertical, BlocksChartView.labelPadding.vertical)
             .frame(width: max(self.frame.width, 0), height: max(self.frame.height, 0), alignment: .topLeading)
             .background(color.opacity(self.selected ? 0.55 : 0.3), in: RoundedRectangle(cornerRadius: 6))
-            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(
-                self.contrast.blockEdge(self.row.item, selected: self.selected),
-                lineWidth: self.contrast.blockEdgeWidth))
+            .overlay(
+                RoundedRectangle(cornerRadius: 6).strokeBorder(
+                    self.contrast.blockEdge(self.row.item, selected: self.selected),
+                    lineWidth: self.contrast.blockEdgeWidth
+                )
+            )
             .opacity(self.row.isLive ? 1 : self.contrast.pending)
             .contentShape(RoundedRectangle(cornerRadius: 6))
         }
         .buttonStyle(.plain)
         .help(
             "\(self.row.item.name), "
-                + "\(SizeText.of(kilobytes: self.row.shownKilobytes))\(self.row.showsPrevious ? ", last scan" : "")")
+                + "\(SizeText.of(kilobytes: self.row.shownKilobytes))\(self.row.showsPrevious ? ", last scan" : "")"
+        )
         .accessibilityLabel(
             "\(self.row.item.name), "
-                + "\(SizeText.of(kilobytes: self.row.shownKilobytes))\(self.row.showsPrevious ? ", last scan" : "")")
+                + "\(SizeText.of(kilobytes: self.row.shownKilobytes))\(self.row.showsPrevious ? ", last scan" : "")"
+        )
         .accessibilityAddTraits(self.selected ? .isSelected : [])
         .offset(x: self.frame.minX, y: self.frame.minY)
         .transition(.opacity.combined(with: .scale(scale: 0.9)))

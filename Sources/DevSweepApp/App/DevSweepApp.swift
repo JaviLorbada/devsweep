@@ -59,7 +59,8 @@ struct DevSweepApp: App {
                     maxWidth: .infinity,
                     minHeight: WindowLayout.minimumHeight,
                     idealHeight: 860,
-                    maxHeight: .infinity)
+                    maxHeight: .infinity
+                )
         }
         .defaultSize(width: 1280, height: 860)
         .windowResizability(.contentMinSize)
@@ -91,8 +92,8 @@ struct DevSweepApp: App {
 
         MenuBarExtra(isInserted: Binding(
             get: { self.app.preferences.showInMenuBar },
-            set: { self.app.preferences.showInMenuBar = $0 }))
-        {
+            set: { self.app.preferences.showInMenuBar = $0 }
+        )) {
             MenuBarPanelView()
                 .environment(models: self.app)
         } label: {

@@ -23,21 +23,25 @@ struct BackgroundTests {
         #expect(GrowthCheck.derivedData(
             previousKilobytes: nil,
             currentKilobytes: gigabytes(90),
-            thresholdGigabytes: 20) == nil)
+            thresholdGigabytes: 20
+        ) == nil)
         #expect(GrowthCheck.derivedData(
             previousKilobytes: gigabytes(40),
             currentKilobytes: gigabytes(60),
-            thresholdGigabytes: 20) == nil)
+            thresholdGigabytes: 20
+        ) == nil)
         let alert = GrowthCheck.derivedData(
             previousKilobytes: gigabytes(40),
             currentKilobytes: gigabytes(61),
-            thresholdGigabytes: 20)
+            thresholdGigabytes: 20
+        )
         #expect(alert?.title == "DerivedData grew by 21.0 GB")
         #expect(alert?.body == "It holds 61.0 GB now, up from 40.0 GB at the last scan. Open DevSweep to clean it.")
         #expect(GrowthCheck.derivedData(
             previousKilobytes: gigabytes(60),
             currentKilobytes: gigabytes(10),
-            thresholdGigabytes: 1) == nil)
+            thresholdGigabytes: 1
+        ) == nil)
     }
 
     @Test

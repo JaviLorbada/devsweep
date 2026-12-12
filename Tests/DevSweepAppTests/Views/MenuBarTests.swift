@@ -15,7 +15,8 @@ struct MenuBarTests {
             let space = DiskSpace(
                 totalKilobytes: 5_000_000_000,
                 availableKilobytes: kilobytes / 2,
-                availableIncludingPurgeableKilobytes: kilobytes)
+                availableIncludingPurgeableKilobytes: kilobytes
+            )
             let title = MenuBarLabelView.title(space)
             #expect(title == SizeText.of(kilobytes: kilobytes))
             #expect(!title.contains("Image("))
@@ -71,10 +72,12 @@ struct MenuBarTests {
         for scheme in [ColorScheme.light, .dark] {
             // On a material, as the menu bar shows it, where the hierarchical
             // styles turn vibrant: in light, `.secondary` drew darker than `.primary`.
-            let renderer = ImageRenderer(content: MenuBarPanelView()
-                .background(.regularMaterial)
-                .environment(models: app)
-                .environment(\.colorScheme, scheme))
+            let renderer = ImageRenderer(
+                content: MenuBarPanelView()
+                    .background(.regularMaterial)
+                    .environment(models: app)
+                    .environment(\.colorScheme, scheme)
+            )
             renderer.scale = 2
             let image = try NSBitmapImageRep(cgImage: #require(renderer.cgImage))
             let background = image.luminance(atPoint: CGPoint(x: 4, y: 4), scale: 2)
@@ -83,11 +86,13 @@ struct MenuBarTests {
             let name = image.strongestContrast(
                 in: CGRect(x: 16, y: 14, width: 110, height: 24),
                 scale: 2,
-                on: background)
+                on: background
+            )
             let free = image.strongestContrast(
                 in: CGRect(x: 170, y: 14, width: 94, height: 24),
                 scale: 2,
-                on: background)
+                on: background
+            )
             #expect(free > 3, "no free space drawn in \(scheme)")
             #expect(name > free * 1.2, "the name \(name):1, the free space \(free):1 in \(scheme)")
         }
@@ -135,7 +140,8 @@ struct MenuBarTests {
             preferences: Preferences(storage: InMemoryPreferencesStore()),
             notifier: SilentNotificationPoster(),
             updater: updater,
-            dependencies: Dependencies(tools: .unavailable))
+            dependencies: Dependencies(tools: .unavailable)
+        )
     }
 
     private func panelHeight(_ app: AppCoordinator) -> CGFloat {
@@ -147,9 +153,11 @@ struct MenuBarTests {
     /// How many of the panel's pixels, drawn at twice its size, are the
     /// update dot's color. No family's color is that close to it.
     private func updateDotPixels(_ app: AppCoordinator, scheme: ColorScheme) throws -> Int {
-        let renderer = ImageRenderer(content: MenuBarPanelView()
-            .environment(models: app)
-            .environment(\.colorScheme, scheme))
+        let renderer = ImageRenderer(
+            content: MenuBarPanelView()
+                .environment(models: app)
+                .environment(\.colorScheme, scheme)
+        )
         renderer.scale = 2
         let image = try NSBitmapImageRep(cgImage: #require(renderer.cgImage))
         var dotColor: NSColor?
@@ -193,7 +201,8 @@ extension NSImage {
             isPlanar: false,
             colorSpaceName: .deviceRGB,
             bytesPerRow: 0,
-            bitsPerPixel: 0)!
+            bitsPerPixel: 0
+        )!
         rep.size = self.size
         NSGraphicsContext.saveGraphicsState()
         NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)

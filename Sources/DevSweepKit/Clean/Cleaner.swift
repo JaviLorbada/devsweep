@@ -48,8 +48,8 @@ extension Engine {
     public func clean(
         _ result: ItemResult,
         mode: CleanMode,
-        progress: (@Sendable (Int64) -> Void)? = nil) async -> CleanOutcome
-    {
+        progress: (@Sendable (Int64) -> Void)? = nil
+    ) async -> CleanOutcome {
         var outcome = CleanOutcome(item: result.item, mode: mode)
         let tally = Tally(progress)
         switch result.item {
@@ -78,7 +78,8 @@ extension Engine {
                     outcome.skipped.append(path)
                     outcome.warnings.append(
                         "Skipped \(policy.tilde(path)): it changed since the scan and may now lead outside your home "
-                            + "folder.")
+                            + "folder."
+                    )
                     continue
                 }
 

@@ -24,8 +24,10 @@ struct ItemsCardView: View {
         GeometryReader { proxy in
             self.table(rows: rows, showsBar: Self.showsBar(forWidth: proxy.size.width))
         }
-        .frame(height: Self.headerHeight + CGFloat(rows.count) * Self.rowHeight
-            + CGFloat(rows.count { self.kept.warning(for: $0.item) != nil }) * Self.warningHeight)
+        .frame(
+            height: Self.headerHeight + CGFloat(rows.count) * Self.rowHeight
+                + CGFloat(rows.count { self.kept.warning(for: $0.item) != nil }) * Self.warningHeight
+        )
         .card()
         // The last row's selection follows the card's corners.
         .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -94,7 +96,8 @@ struct ItemRowView: View {
         .accessibilityLabel(
             "\(self.row.result?.label ?? self.row.item.name), "
                 + "\(self.sizeText.isEmpty ? RowWords.state(self.row) : self.sizeText)"
-                + (warning.map { ". \($0)" } ?? ""))
+                + (warning.map { ". \($0)" } ?? "")
+        )
         .accessibilityAddTraits(selected ? .isSelected : [])
         .animation(Motion.animation(.easeInOut(duration: 0.4)), value: self.row.kilobytes)
     }
@@ -104,10 +107,11 @@ struct ItemRowView: View {
         HStack(spacing: 12) {
             Toggle("Mark \(self.row.item.name) for cleaning", isOn: Binding(
                 get: { self.marks.marked.contains(self.row.item) && self.row.isLive },
-                set: { self.marks.setMarked(self.row.item, $0) }))
-                .toggleStyle(.checkbox)
-                .labelsHidden()
-                .disabled(!self.row.isLive)
+                set: { self.marks.setMarked(self.row.item, $0) }
+            ))
+            .toggleStyle(.checkbox)
+            .labelsHidden()
+            .disabled(!self.row.isLive)
 
             DotView(color: emphasized ? .white : Palette.color(self.row.item))
 
@@ -138,15 +142,18 @@ struct ItemRowView: View {
                 ThinBarView(
                     fraction: Double(self.row.state == .cleaning ? self.row.leftKilobytes : self.row.shownKilobytes)
                         / self.largest,
-                    color: emphasized ? .white : self.barColor)
-                    .frame(width: 120)
+                    color: emphasized ? .white : self.barColor
+                )
+                .frame(width: 120)
             }
 
             Text(self.sizeText)
                 .font(.callout.weight(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(self.row.isLive ? AnyShapeStyle(.primary) : self.row
-                    .showsPrevious ? AnyShapeStyle(.muted) : AnyShapeStyle(.muted))
+                .foregroundStyle(
+                    self.row.isLive ? AnyShapeStyle(.primary) : self.row
+                        .showsPrevious ? AnyShapeStyle(.muted) : AnyShapeStyle(.muted)
+                )
                 .help(self.row.showsPrevious ? "From the last scan" : "")
                 .lineLimit(1)
                 .frame(width: 64, alignment: .trailing)

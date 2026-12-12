@@ -12,14 +12,16 @@ let sampleExtras = Extras(
             build: "27B48",
             kilobytes: 12_582_912,
             lastOpened: Date(timeIntervalSince1970: 1_792_000_000),
-            isSelected: true),
+            isSelected: true
+        ),
         InstalledXcode(
             path: "/Applications/Xcode-26.4.1-Release-Candidate-For-Testing.app",
             version: "26.4.1",
             build: "17E5170d",
             kilobytes: 11_534_336,
             lastOpened: nil,
-            isSelected: false),
+            isSelected: false
+        ),
     ],
     runtimes: [
         SimulatorRuntime(
@@ -31,7 +33,8 @@ let sampleExtras = Extras(
             kilobytes: 7_689_179,
             lastUsedDay: "2026-10-21",
             daysSinceUsed: 0,
-            simulatorCount: 4),
+            simulatorCount: 4
+        ),
         SimulatorRuntime(
             id: "A058C5C7-2E8A-4B00-9AF5-F0959DFA9C92",
             identifier: "com.apple.CoreSimulator.SimRuntime.iOS-18-5",
@@ -41,7 +44,8 @@ let sampleExtras = Extras(
             kilobytes: 8_295_197,
             lastUsedDay: "2026-03-01",
             daysSinceUsed: 235,
-            simulatorCount: 0),
+            simulatorCount: 0
+        ),
         SimulatorRuntime(
             id: "9E8D7C6B-0000-4000-8000-000000000003",
             identifier: "com.apple.CoreSimulator.SimRuntime.watchOS-26-1",
@@ -51,10 +55,12 @@ let sampleExtras = Extras(
             kilobytes: 4_089_446,
             lastUsedDay: nil,
             daysSinceUsed: nil,
-            simulatorCount: 1),
+            simulatorCount: 1
+        ),
     ],
     worktrees: sampleWorktrees,
-    simulators: sampleSimulators)
+    simulators: sampleSimulators
+)
 
 /// Simulators as the scan lists them, the largest first: booted, unused for
 /// weeks or months, never used, one whose runtime is gone, and two Xcode
@@ -76,8 +82,8 @@ func sampleSimulator(
     kilobytes: Int64,
     daysAgo: Int?,
     set: Simulator.DeviceSet = .default,
-    available: Bool = true) -> Simulator
-{
+    available: Bool = true
+) -> Simulator {
     Simulator(
         id: "UDID-\(name)",
         name: name,
@@ -87,7 +93,8 @@ func sampleSimulator(
         lastUsedDay: daysAgo.map { DayFormat.utc(Date(timeIntervalSince1970: 1_792_000_000 - Double($0) * 86400)) },
         daysSinceUsed: daysAgo,
         deviceSet: set,
-        isAvailable: available)
+        isAvailable: available
+    )
 }
 
 /// Worktrees in each state: kept for changes, with nothing to lose, with
@@ -105,8 +112,8 @@ func sampleWorktree(
     branch: String? = "javi/feature-with-a-long-branch-name",
     changes: Int = 0,
     commitsKept: Bool = true,
-    locked: Bool = false) -> GitWorktree
-{
+    locked: Bool = false
+) -> GitWorktree {
     GitWorktree(
         path: "/Users/someone/Documents/Workspace/portfolio/.tool/worktrees/\(name)",
         repository: "/Users/someone/Documents/Workspace/portfolio",
@@ -115,7 +122,8 @@ func sampleWorktree(
         lastCommit: Date(timeIntervalSince1970: 1_792_000_000),
         changes: changes,
         commitsKept: commitsKept,
-        isLocked: locked)
+        isLocked: locked
+    )
 }
 
 /// Results with every item measured, long labels and a full DerivedData breakdown.
@@ -130,15 +138,18 @@ let sampleResults: [ItemResult] = Item.allCases.enumerated().map { index, item i
                 status: n == 3 ? .gone : .built("2026-10-2\(n % 10)"),
                 kilobytes: Int64(47_000_000 / n),
                 folder: "/dd/P\(n)",
-                workspacePath: "/w/P\(n)")
-        }) : nil
+                workspacePath: "/w/P\(n)"
+            )
+        }
+    ) : nil
     return ItemResult(
         item: item,
         paths: (0..<(index + 1))
             .map { "/Users/someone/Library/Somewhere/Deep/Inside/A/Long/Path/\(item.rawValue)-\($0)" },
         kilobytes: Int64(200_000_000 / (index + 1)),
         location: "~/Library/Containers/com.apple.CoreDevice.CoreDeviceService/Data/Library/Caches/\(item.rawValue)",
-        derivedData: breakdown)
+        derivedData: breakdown
+    )
 }
 
 /// Android Studio with long names in every list, an emulator unused since 2025.
@@ -148,7 +159,8 @@ let sampleAndroid = AndroidReport(
         path: "/Applications/Android Studio Preview With A Long Name.app",
         title: "Android Studio Preview With A Long Name 2025.3",
         detail: "AI-253.1",
-        kilobytes: 3_500_000)],
+        kilobytes: 3_500_000
+    )],
     sdk: "/Users/someone/Library/Android/sdk",
     systemImages: [AndroidEntry(
         kind: .systemImage,
@@ -157,37 +169,44 @@ let sampleAndroid = AndroidReport(
         detail: "arm64-v8a",
         kilobytes: 9_000_000,
         lastUsed: Date(timeIntervalSince1970: 1_740_000_000),
-        emulatorCount: 0)],
+        emulatorCount: 0
+    )],
     platforms: [AndroidEntry(
         kind: .platform,
         path: "/Users/someone/Library/Android/sdk/platforms/android-36",
         title: "Android 16 (API 36)",
         detail: "android-36",
-        kilobytes: 120_000)],
+        kilobytes: 120_000
+    )],
     buildTools: [AndroidEntry(
         kind: .buildTools,
         path: "/Users/someone/Library/Android/sdk/build-tools/36.0.0",
         title: "Build tools 36.0.0",
-        kilobytes: 150_000)],
+        kilobytes: 150_000
+    )],
     otherSDKParts: [AndroidEntry(
         kind: .sdkPart,
         path: "/Users/someone/Library/Android/sdk/emulator",
         title: "Emulator",
         detail: "emulator",
-        kilobytes: 900_000)],
+        kilobytes: 900_000
+    )],
     emulators: [AndroidEntry(
         kind: .emulator,
         path: "/Users/someone/.android/avd/Pixel_10_Pro_With_A_Long_Name.avd",
         title: "Pixel 10 Pro With A Long Name",
         detail: "API 36, Google Play",
         kilobytes: 6_000_000,
-        lastUsed: Date(timeIntervalSince1970: 1_740_000_000))],
+        lastUsed: Date(timeIntervalSince1970: 1_740_000_000)
+    )],
     gradleCaches: [AndroidEntry(
         kind: .gradleCache,
         path: "/Users/someone/.gradle/caches",
         title: "Dependency and build caches",
         detail: "caches",
-        kilobytes: 4_000_000)])
+        kilobytes: 4_000_000
+    )]
+)
 
 /// A measured result for `item`, in one folder.
 func result(_ item: Item, kilobytes: Int64) -> ItemResult {
@@ -203,6 +222,8 @@ extension Tally {
 
 /// `results` as rows, every one measured.
 func measuredRows(_ results: [ItemResult]) -> [Item: ScanRow] {
-    Dictionary(uniqueKeysWithValues: results
-        .map { ($0.item, ScanRow(item: $0.item, state: .measured, result: $0)) })
+    Dictionary(
+        uniqueKeysWithValues: results
+            .map { ($0.item, ScanRow(item: $0.item, state: .measured, result: $0)) }
+    )
 }

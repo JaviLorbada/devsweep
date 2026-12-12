@@ -116,14 +116,16 @@ struct PartsListView: View {
                 detail: self.scan.tilde(folder.path),
                 kilobytes: folder.kilobytes,
                 help: self.scan.tilde(folder.path),
-                part: .folder(folder.path))
+                part: .folder(folder.path)
+            )
         }
         let rest = folders.dropFirst(shown.count)
         if !rest.isEmpty {
             lines.append(Line(
                 id: "rest",
                 name: rest.count == 1 ? "1 more folder" : "\(rest.count) more folders",
-                kilobytes: rest.reduce(0) { $0 + $1.kilobytes }))
+                kilobytes: rest.reduce(0) { $0 + $1.kilobytes }
+            ))
         }
         return lines
     }
@@ -135,7 +137,8 @@ struct PartsListView: View {
                 id: part.listName(in: self.result),
                 name: part.listName(in: self.result),
                 kilobytes: breakdown.kilobytes(of: part),
-                part: part))
+                part: part
+            ))
         }
         let shown = self.showsAll ? breakdown.projects[...] : breakdown.projects.prefix(Self.shown)
         for project in shown {
@@ -152,14 +155,16 @@ struct PartsListView: View {
                 gone: project.status == .gone,
                 kilobytes: project.kilobytes,
                 help: self.scan.tilde(project.workspacePath),
-                part: .folder(project.folder)))
+                part: .folder(project.folder)
+            ))
         }
         let rest = breakdown.projects.dropFirst(shown.count)
         if !rest.isEmpty {
             lines.append(Line(
                 id: "rest",
                 name: rest.count == 1 ? "1 more project" : "\(rest.count) more projects",
-                kilobytes: rest.reduce(0) { $0 + $1.kilobytes }))
+                kilobytes: rest.reduce(0) { $0 + $1.kilobytes }
+            ))
         }
         return Self.ordered(lines)
     }
@@ -238,9 +243,11 @@ struct PartsListView: View {
                 Spacer(minLength: 4)
                 Text(line.status)
                     .font(.caption)
-                    .foregroundStyle(line.gone
-                        ? AnyShapeStyle(Palette.text(.orange, dark: self.colorScheme == .dark))
-                        : AnyShapeStyle(.muted))
+                    .foregroundStyle(
+                        line.gone
+                            ? AnyShapeStyle(Palette.text(.orange, dark: self.colorScheme == .dark))
+                            : AnyShapeStyle(.muted)
+                    )
                     .lineLimit(1)
                 Text(SizeText.of(kilobytes: line.kilobytes))
                     .fontWeight(.semibold)
@@ -268,11 +275,12 @@ struct PartsListView: View {
             let item = self.result.item
             Toggle("Mark \(line.name) for cleaning", isOn: Binding(
                 get: { self.marks.markedParts(of: item).contains(part) },
-                set: { self.marks.setMarked(part, of: item, $0) }))
-                .toggleStyle(.checkbox)
-                .labelsHidden()
-                .disabled(self.scan.isCleaning || self.scan.isScanning)
-                .frame(width: Self.checkboxWidth - 8, alignment: .leading)
+                set: { self.marks.setMarked(part, of: item, $0) }
+            ))
+            .toggleStyle(.checkbox)
+            .labelsHidden()
+            .disabled(self.scan.isCleaning || self.scan.isScanning)
+            .frame(width: Self.checkboxWidth - 8, alignment: .leading)
         } else {
             Color.clear.frame(width: Self.checkboxWidth - 8)
         }
@@ -288,8 +296,11 @@ struct PartsListView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .help(self
-            .isDerivedData ? "Show each project, to clean it on its own" : "Show each folder, to clean it on its own")
+        .help(
+            self.isDerivedData
+                ? "Show each project, to clean it on its own"
+                : "Show each folder, to clean it on its own"
+        )
     }
 
     private func toggleAll() {

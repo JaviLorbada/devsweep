@@ -10,8 +10,8 @@ enum GitTracking {
         environment: [String: String],
         git: any GitClient,
         policy: PathPolicy,
-        warn: (String) -> Void) async -> Bool
-    {
+        warn: (String) -> Void
+    ) async -> Bool {
         let parent = FileSystem.dirname(folder)
 
         // Shortcut: no repository can contain the folder when git isn't pointed

@@ -20,8 +20,8 @@ struct WorktreesContentView: View {
             ExtrasCardView(
                 title: "Worktrees",
                 note: "found through your project folders",
-                rowCount: self.scan.extras?.worktrees.count ?? 0)
-            {
+                rowCount: self.scan.extras?.worktrees.count ?? 0
+            ) {
                 if let worktrees = scan.extras?.worktrees, !worktrees.isEmpty {
                     let largest = Double(worktrees.map(\.kilobytes).max() ?? 1)
                     ForEach(worktrees) { worktree in
@@ -29,16 +29,21 @@ struct WorktreesContentView: View {
                         WorktreeRowView(worktree: worktree, largest: largest)
                     }
                 } else {
-                    EmptyExtrasRowView(text: self.scan.isLoadingExtras ? "Listing worktrees…" : "No worktrees found.")
+                    EmptyExtrasRowView(
+                        text: self.scan
+                            .isLoadingExtras ? "Listing worktrees…" : "No worktrees found."
+                    )
                 }
             }
-            Text(self.isEmpty
-                ? WorktreeWords.whereFound
-                : "Remove keeps the branch and runs only when there's nothing to lose: no changes waiting to be "
-                + "committed, and every commit on a branch.")
-                .font(.callout)
-                .foregroundStyle(.muted)
-                .fixedSize(horizontal: false, vertical: true)
+            Text(
+                self.isEmpty
+                    ? WorktreeWords.whereFound
+                    : "Remove keeps the branch and runs only when there's nothing to lose: no changes waiting to be "
+                    + "committed, and every commit on a branch."
+            )
+            .font(.callout)
+            .foregroundStyle(.muted)
+            .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 22)
         .padding(.vertical, 18)
@@ -107,8 +112,8 @@ private struct WorktreeRowView: View {
         .selectableRow(
             selected: selected,
             label: "\(self.worktree.name), \(SizeText.of(kilobytes: self.worktree.kilobytes))"
-                + (kept.map { ", \($0)" } ?? ""))
-        {
+                + (kept.map { ", \($0)" } ?? "")
+        ) {
             self.worktrees.select(self.worktree)
         }
     }
@@ -134,8 +139,10 @@ struct WorktreeInspectorView: View {
                     .buttonStyle(.prominentAction)
                     .controlSize(.large)
                     .disabled(worktree.keptBecause != nil)
-                    .help(worktree.keptBecause
-                        .map { "\($0), so it stays." } ?? "Removes it with git; the branch stays.")
+                    .help(
+                        worktree.keptBecause
+                            .map { "\($0), so it stays." } ?? "Removes it with git; the branch stays."
+                    )
                     .frame(maxWidth: .infinity)
                     .padding(18)
             }
@@ -143,7 +150,8 @@ struct WorktreeInspectorView: View {
             ContentUnavailableView(
                 "No worktree",
                 systemImage: "arrow.triangle.branch",
-                description: Text(self.scan.isLoadingExtras ? "Listing worktrees…" : "No worktrees found."))
+                description: Text(self.scan.isLoadingExtras ? "Listing worktrees…" : "No worktrees found.")
+            )
         }
     }
 }
@@ -210,9 +218,10 @@ struct RemoveWorktreeSheetView: View {
                 .font(.title3.weight(.semibold))
             Text(
                 "This frees \(SizeText.of(kilobytes: self.worktree.kilobytes)). "
-                    + WorktreeWords.whatHappens(self.worktree))
-                .foregroundStyle(.muted)
-                .fixedSize(horizontal: false, vertical: true)
+                    + WorktreeWords.whatHappens(self.worktree)
+            )
+            .foregroundStyle(.muted)
+            .fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: 5) {
                 EyebrowView(text: "Runs")
                 Text(self.scan.policy.map { self.worktree.removalCommand(policy: $0) } ?? "")

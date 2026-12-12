@@ -66,7 +66,8 @@ struct CompilationCacheScannerTests {
                 environment: home.environment,
                 dependencies: dependencies,
                 terminal: terminal,
-                command: command)
+                command: command
+            )
             let product = command == .product
             #expect(status == 0)
             #expect(terminal.output.contains("  compile-cache    Shared Xcode compilation cache (1) ") == product)
@@ -89,7 +90,8 @@ struct CompilationCacheScannerTests {
             CommandLineOptions(run: true, yes: true, skip: skips),
             environment: home.environment,
             dependencies: Dependencies(tools: tools.tools),
-            terminal: terminal)
+            terminal: terminal
+        )
         #expect(status == 1)
         #expect(terminal.standardError.contains("Quit Xcode first"))
         #expect(home.isDirectory(path))

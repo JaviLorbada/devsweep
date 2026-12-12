@@ -11,7 +11,8 @@ struct ExtrasScanner: ListingScanner {
             xcodes: self.xcodes(in: context),
             runtimes: self.runtimes(in: context, now: now, devices: deviceSets.lists[.default]),
             worktrees: context.config.includeWorktrees ? WorktreeScanner().scan(in: context) : [],
-            simulators: deviceSets.simulators(now: now))
+            simulators: deviceSets.simulators(now: now)
+        )
     }
 
     // MARK: Xcodes
@@ -39,7 +40,8 @@ struct ExtrasScanner: ListingScanner {
                     build: PropertyList.string(at: "\(app)/Contents/version.plist", key: "ProductBuildVersion") ?? "?",
                     kilobytes: context.measurer.measure(app).kilobytes,
                     lastOpened: context.tools.lastUsedDates.lastUsedDate(of: app),
-                    isSelected: isSelected))
+                    isSelected: isSelected
+                ))
             }
         }
         return result
@@ -127,7 +129,8 @@ struct ExtrasScanner: ListingScanner {
                 kilobytes: runtime.kilobytes,
                 lastUsedDay: runtime.lastUsedDay,
                 daysSinceUsed: runtime.daysSinceUsed(now: now),
-                simulatorCount: devices.count(for: identifier))
+                simulatorCount: devices.count(for: identifier)
+            )
         }
         // A stable sort, like JavaScript's.
         return parsed.enumerated()

@@ -34,7 +34,8 @@ struct SimulatorListingTests {
             lastUsedDay: "2026-11-13",
             daysSinceUsed: 0,
             deviceSet: .default,
-            isAvailable: true))
+            isAvailable: true
+        ))
         #expect(simulators[1].runtime == "iOS 26.5")
         #expect(simulators[1].daysSinceUsed == 98)
         #expect(simulators[4].kilobytes == 18020)

@@ -52,7 +52,8 @@ struct CommandLineOptionTests {
             .check(["--skip", "--run"], command: .original) == .options(CommandLineOptions(skip: "--run")))
         #expect(CommandLineOptions.check(
             ["--projects", "-x", "--skip", "a", "--skip", "b", "-y", "--run", "--run"],
-            command: .original)
+            command: .original
+        )
             == .options(CommandLineOptions(run: true, yes: true, skip: "b", projects: "-x")))
         #expect(CommandLineOptions(run: true, yes: true, skip: "b", projects: "-x").arguments
             == ["--run", "--yes", "--skip", "b", "--projects", "-x"])
@@ -203,7 +204,8 @@ struct ToolOutputParsingTests {
         ExtrasScanner().runtimes(
             SimctlRuntimeList(Data(runtimes.utf8)),
             devices: SimctlDeviceList(Data(devices.utf8)),
-            now: Date())
+            now: Date()
+        )
     }
 
     @Test
@@ -217,7 +219,8 @@ struct ToolOutputParsingTests {
     func `a runtime that isn't an object is left out, and a field of another type counts as missing`() {
         let runtimes = self.runtimes(
             #"{ "A": 5, "B": { "version": 27, "build": 0, "sizeBytes": "big", "lastUsedAt": 3 }, "C": [] }"#,
-            devices: #"{ "devices": { "": [ {} ], "other": "x" } }"#)
+            devices: #"{ "devices": { "": [ {} ], "other": "x" } }"#
+        )
         #expect(runtimes.map(\.id) == ["B"])
         #expect(runtimes[0].version == "27")
         #expect(runtimes[0].build == "?")

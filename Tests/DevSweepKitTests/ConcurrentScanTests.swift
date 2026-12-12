@@ -15,7 +15,8 @@ struct ConcurrentScanTests {
             home.makeDerivedData(
                 "\(dd)/P\(n)-x",
                 workspace: "\(p)/P\(n)/P\(n).xcodeproj",
-                lastAccessed: "2026-09-0\(n)T10:00:00Z")
+                lastAccessed: "2026-09-0\(n)T10:00:00Z"
+            )
             home.writeZeros("\(dd)/P\(n)-x/blob", kilobytes: 8 * n)
             home.touch("\(p)/P\(n)/Package.swift")
             home.writeZeros("\(p)/P\(n)/.build/blob", kilobytes: 4 * n)
@@ -102,7 +103,8 @@ struct ConcurrentScanTests {
             dependencies: Dependencies(tools: tools.tools),
             projects: ProjectSearch(roots: [], homeReal: engine.policy.homeReal),
             measurer: SizeMeasurer(progressInterval: 1),
-            warn: { _ in })
+            warn: { _ in }
+        )
         let parallel = ScanContext(
             config: engine.config,
             policy: engine.policy,
@@ -110,7 +112,8 @@ struct ConcurrentScanTests {
             projects: ProjectSearch(roots: [], homeReal: engine.policy.homeReal),
             measurer: SizeMeasurer(progressInterval: 1),
             concurrentFolders: 4,
-            warn: { _ in })
+            warn: { _ in }
+        )
         let one = await base.measure(folders) { _ in }
         let four = await parallel.measure(folders) { _ in }
         #expect(one == four)

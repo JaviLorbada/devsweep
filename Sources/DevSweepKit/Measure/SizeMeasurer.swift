@@ -55,8 +55,8 @@ public struct SizeMeasurer: Sendable {
     func measureOffPool(
         _ path: String,
         search: RepositorySearch?,
-        progress: (@Sendable (Int64) -> Void)?) async -> Measurement
-    {
+        progress: (@Sendable (Int64) -> Void)?
+    ) async -> Measurement {
         let stop = Mutex(false)
         return await withTaskCancellationHandler {
             await withCheckedContinuation { continuation in
@@ -65,7 +65,8 @@ public struct SizeMeasurer: Sendable {
                         path,
                         search: search,
                         shouldStop: { stop.withLock { $0 } },
-                        progress: progress))
+                        progress: progress
+                    ))
                 }
             }
         } onCancel: {
@@ -77,8 +78,8 @@ public struct SizeMeasurer: Sendable {
         _ path: String,
         search: RepositorySearch? = nil,
         shouldStop: () -> Bool,
-        progress: ((Int64) -> Void)?) -> Measurement
-    {
+        progress: ((Int64) -> Void)?
+    ) -> Measurement {
         var blocks: Int64 = 0
         var seenLinks = Set<FileID>()
         var visited = 0

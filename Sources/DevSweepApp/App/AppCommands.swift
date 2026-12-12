@@ -46,8 +46,9 @@ struct AppCommands: Commands {
                         if $0 {
                             self.window.showChart(style)
                         }
-                    }))
-                    .keyboardShortcut(style == .ring ? "1" : "2")
+                    }
+                ))
+                .keyboardShortcut(style == .ring ? "1" : "2")
             }
             Divider()
             Button(Self.inspectorTitle(shown: self.window.inspectorShown)) { self.window.toggleInspector() }

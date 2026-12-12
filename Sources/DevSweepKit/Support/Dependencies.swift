@@ -23,8 +23,8 @@ public struct Dependencies: Sendable {
     public static func live(
         environment: [String: String],
         passthroughOutput: Bool = false,
-        command: CommandName = .product) -> Dependencies
-    {
+        command: CommandName = .product
+    ) -> Dependencies {
         Dependencies(tools: .live(environment: environment, passthroughOutput: passthroughOutput, command: command))
     }
 }
@@ -96,7 +96,8 @@ extension Tools {
             runningApps: UnavailableTool(),
             lastUsedDates: UnavailableTool(),
             trash: UnavailableTool(),
-            freeSpace: UnavailableTool())
+            freeSpace: UnavailableTool()
+        )
     }
 }
 

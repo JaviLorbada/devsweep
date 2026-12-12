@@ -14,11 +14,13 @@ struct ItemPartsTests {
         home.makeDerivedData(
             "\(folder)/Atlas-abc",
             workspace: home.path("Workspace/Atlas/Atlas.xcodeproj"),
-            lastAccessed: nil)
+            lastAccessed: nil
+        )
         home.makeDerivedData(
             "\(folder)/Fieldwork-def",
             workspace: home.path("Workspace/Fieldwork/Fieldwork.xcodeproj"),
-            lastAccessed: nil)
+            lastAccessed: nil
+        )
         let engine = try engine(home, tools)
         return try (engine, #require(await collect(engine).result(.derivedData)))
     }

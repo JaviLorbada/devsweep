@@ -49,7 +49,8 @@ final class OverviewViewModel {
             self.scan.statusFacts,
             runningApps: self.apps.running,
             trashedKilobytes: self.cleaning.trashedThisSession,
-            deletedKilobytes: self.cleaning.deletedThisSession)
+            deletedKilobytes: self.cleaning.deletedThisSession
+        )
     }
 
     /// The status line, and for a development build what it was built

@@ -66,7 +66,8 @@ struct SettingsViewModelTests {
         loginItem.refusal = NSError(
             domain: "SMAppServiceErrorDomain",
             code: 1,
-            userInfo: [NSLocalizedDescriptionKey: "Operation not permitted"])
+            userInfo: [NSLocalizedDescriptionKey: "Operation not permitted"]
+        )
         let settings = SettingsViewModel(loginItem: loginItem)
         settings.setOpensAtLogin(true)
         #expect(loginItem.asked == [true])

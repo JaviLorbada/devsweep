@@ -92,7 +92,8 @@ enum DebugLaunch {
                 tab: tab,
                 height: environment["DEVSWEEP_HEIGHT"].flatMap(Double.init),
                 scroll: environment["DEVSWEEP_SCROLL"].flatMap(Double.init),
-                to: environment["DEVSWEEP_CAPTURE"])
+                to: environment["DEVSWEEP_CAPTURE"]
+            )
         }
         switch environment["DEVSWEEP_MENU"] ?? "" {
         case "":
@@ -111,11 +112,13 @@ enum DebugLaunch {
             await self.waitForSteadyDrawing(of: window)
             self.trace(
                 "capturing; key window \(window.isKeyWindow), on screen \(window.occlusionState.contains(.visible)), "
-                    + "scan button enabled \(app.scan.canScan)")
+                    + "scan button enabled \(app.scan.canScan)"
+            )
             let appName = NSApplication.shared.mainMenu?.items.first?.submenu?.title ?? "-"
             self
                 .trace(
-                    "app menu \(appName), window title \(window.title), process \(ProcessInfo.processInfo.processName)")
+                    "app menu \(appName), window title \(window.title), process \(ProcessInfo.processInfo.processName)"
+                )
             self.trace(self.capture(window, to: output) ? "captured \(output)" : "capture failed")
             if (environment["DEVSWEEP_PROBE"] ?? "").isEmpty {
                 exit(0)
@@ -200,7 +203,8 @@ enum DebugLaunch {
                     Date().timeIntervalSince(start),
                     lastWidth,
                     width,
-                    app.scan.tally.measuringItems.map(\.rawValue).joined(separator: ",")))
+                    app.scan.tally.measuringItems.map(\.rawValue).joined(separator: ",")
+                ))
                 lastWidth = width
             }
         }
@@ -264,7 +268,8 @@ enum DebugLaunch {
             self.trace("windows: \(visible.map { "\"\($0.title)\"" }.joined(separator: ", "))")
             self.trace(
                 "screen \(app.window.screen), chart \(app.window.chartStyle.rawValue), "
-                    + "inspector \(app.window.inspectorPlacement.rawValue), scanning \(app.scan.isScanning)")
+                    + "inspector \(app.window.inspectorPlacement.rawValue), scanning \(app.scan.isScanning)"
+            )
         }
         if let clicks = environment["DEVSWEEP_CLICK"], !clicks.isEmpty, let window = mainWindow {
             for pair in clicks.split(separator: ";") {
@@ -280,7 +285,8 @@ enum DebugLaunch {
                 self.trace(
                     "inspector \(app.window.inspectorPlacement.rawValue) (wanted \(app.window.wantsInspector), "
                         + "room \(app.window.inspectorHasRoom)), window \(Int(window.frame.width)) wide, "
-                        + "scanning \(app.scan.isScanning), chart \(app.window.chartStyle.rawValue)")
+                        + "scanning \(app.scan.isScanning), chart \(app.window.chartStyle.rawValue)"
+                )
             }
         }
         if environment["DEVSWEEP_SIDEBAR_TIMING"] == "1", let window = mainWindow {

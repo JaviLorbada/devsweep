@@ -92,7 +92,8 @@ struct ReportingTests {
         let run = await devclean(
             home: home,
             tools: tools,
-            environment: ["DEVCLEAN_PROJECT_DIRS": "\(home.home)/Workspace:\(home.home)/Missing"])
+            environment: ["DEVCLEAN_PROJECT_DIRS": "\(home.home)/Workspace:\(home.home)/Missing"]
+        )
         #expect(run.status == 0)
         #expect(run.output.contains("Project folders: ~/Workspace (not found: ~/Missing)"))
     }
@@ -557,7 +558,8 @@ struct SafetyRegressionTests {
             "--yes",
             home: home,
             tools: tools,
-            environment: ["GIT_DIR": gitDir, "GIT_WORK_TREE": workTree])
+            environment: ["GIT_DIR": gitDir, "GIT_WORK_TREE": workTree]
+        )
         #expect(run.status == 0)
         // Kept because git answered "tracked", not because the query failed
         #expect(!run.output.contains("couldn't check whether git tracks it"))
@@ -678,11 +680,13 @@ struct DerivedDataBreakdownTests {
         home.makeDerivedData(
             "\(dd)/App-abcdefghijklmnopqrstuvwxyz",
             workspace: "\(home.projects)/App/App.xcodeproj",
-            lastAccessed: "2026-09-30T10:00:00Z")
+            lastAccessed: "2026-09-30T10:00:00Z"
+        )
         home.makeDerivedData(
             "\(dd)/Old-bcdefghijklmnopqrstuvwxyza",
             workspace: "\(home.projects)/Old/Old.xcodeproj",
-            lastAccessed: "2026-03-02T10:00:00Z")
+            lastAccessed: "2026-03-02T10:00:00Z"
+        )
 
         let run = await devclean(home: home, tools: tools)
         #expect(run.status == 0)
@@ -703,7 +707,8 @@ struct DerivedDataBreakdownTests {
             home.makeDerivedData(
                 "\(dd)/P\(n)-abcdefghijklmnopqrstuvwxyz",
                 workspace: "\(home.projects)/P\(n)/P\(n).xcodeproj",
-                lastAccessed: "2026-09-30T10:00:00Z")
+                lastAccessed: "2026-09-30T10:00:00Z"
+            )
         }
         home.writeZeros("\(dd)/P7-abcdefghijklmnopqrstuvwxyz/big", kilobytes: 2048)
 
@@ -742,7 +747,8 @@ struct DefaultProjectFolderTests {
         let run = await devclean(home: home, tools: tools, environment: ["DEVCLEAN_PROJECT_DIRS": nil])
         #expect(run.status == 0)
         #expect(run.output.contains(
-            "Project folders: ~/Development, ~/dev (not found: ~/Developer, ~/Documents/Workspace, ~/Projects)"))
+            "Project folders: ~/Development, ~/dev (not found: ~/Developer, ~/Documents/Workspace, ~/Projects)"
+        ))
         #expect(run.output.contains("SwiftPM .build folders (1)"))
     }
 }

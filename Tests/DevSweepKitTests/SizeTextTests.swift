@@ -30,8 +30,8 @@ struct SizeTextTests {
     ])
     func `kilobytes as du counts them, 1024 bytes each, print as the bash script prints them`(
         kilobytes: Int64,
-        expected: String)
-    {
+        expected: String
+    ) {
         #expect(SizeText.of(kilobytes: kilobytes) == expected)
     }
 }

@@ -13,8 +13,8 @@ struct SidebarView: View {
         _ title: String,
         kilobytes: Int64?,
         screen: Screen,
-        showsZero: Bool = true) -> some View
-    {
+        showsZero: Bool = true
+    ) -> some View {
         HStack {
             Text(title).lineLimit(1)
             Spacer()
@@ -55,7 +55,8 @@ struct SidebarView: View {
                     self.row(
                         "Simulator runtimes",
                         kilobytes: self.scan.extras?.runtimesKilobytes,
-                        screen: .simulatorRuntimes)
+                        screen: .simulatorRuntimes
+                    )
                     self.row("Simulators", kilobytes: self.scan.extras?.simulatorsKilobytes, screen: .simulators)
                 } label: {
                     Label("Xcode", systemImage: "hammer")
@@ -66,7 +67,8 @@ struct SidebarView: View {
                     self.row(
                         "Gradle caches",
                         kilobytes: self.scan.android?.gradleCachesKilobytes,
-                        screen: .gradleCaches)
+                        screen: .gradleCaches
+                    )
                 } label: {
                     Label("Android Studio", systemImage: "iphone.gen3")
                 }
@@ -76,8 +78,9 @@ struct SidebarView: View {
                         "Worktrees",
                         kilobytes: self.scan.extras?.removableWorktreesKilobytes,
                         screen: .worktrees,
-                        showsZero: false)
-                        .help(self.scan.extras.map { WorktreeWords.summary($0.worktrees) } ?? "Listing worktrees…")
+                        showsZero: false
+                    )
+                    .help(self.scan.extras.map { WorktreeWords.summary($0.worktrees) } ?? "Listing worktrees…")
                 } label: {
                     Label("Git", systemImage: "arrow.triangle.branch")
                 }

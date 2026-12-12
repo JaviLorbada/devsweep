@@ -20,8 +20,8 @@ struct RuntimesContentView: View {
             ExtrasCardView(
                 title: "Runtimes",
                 note: "flagged after \(self.runtimes.staleDays) days unused or with no simulators",
-                rowCount: self.scan.extras?.runtimes.count ?? 0)
-            {
+                rowCount: self.scan.extras?.runtimes.count ?? 0
+            ) {
                 if let runtimes = scan.extras?.runtimes, !runtimes.isEmpty {
                     let largest = Double(runtimes.map(\.kilobytes).max() ?? 1)
                     ForEach(runtimes) { runtime in
@@ -29,8 +29,10 @@ struct RuntimesContentView: View {
                         RuntimeRowView(runtime: runtime, largest: largest)
                     }
                 } else {
-                    EmptyExtrasRowView(text: self.scan
-                        .isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found.")
+                    EmptyExtrasRowView(
+                        text: self.scan
+                            .isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found."
+                    )
                 }
             }
             XcodesCardView()
@@ -61,8 +63,9 @@ private struct RuntimeRowView: View {
                 if let reason {
                     BadgeView(
                         text: RuntimeWords.badge(self.runtime, staleDays: self.runtimes.staleDays),
-                        color: .orange)
-                        .help(reason)
+                        color: .orange
+                    )
+                    .help(reason)
                 } else {
                     Text(self.runtime.simulatorCount == 1 ? "1 simulator" : "\(self.runtime.simulatorCount) simulators")
                         .font(.caption)
@@ -111,8 +114,8 @@ private struct RuntimeRowView: View {
         .selectableRow(
             selected: selected,
             label: "\(self.runtime.title), \(SizeText.of(kilobytes: self.runtime.kilobytes))"
-                + (reason.map { ", \($0)" } ?? ""))
-        {
+                + (reason.map { ", \($0)" } ?? "")
+        ) {
             self.runtimes.select(self.runtime)
         }
     }
@@ -143,8 +146,11 @@ struct RuntimeInspectorView: View {
             ContentUnavailableView(
                 "No runtime",
                 systemImage: "iphone",
-                description: Text(self.scan
-                    .isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found."))
+                description: Text(
+                    self.scan
+                        .isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found."
+                )
+            )
         }
     }
 }
@@ -206,9 +212,10 @@ struct RemoveRuntimeSheetView: View {
                 .font(.title3.weight(.semibold))
             Text(
                 "This frees \(SizeText.of(kilobytes: self.runtime.kilobytes)). "
-                    + "\(RuntimeWords.whatHappens(self.runtime))")
-                .foregroundStyle(.muted)
-                .fixedSize(horizontal: false, vertical: true)
+                    + "\(RuntimeWords.whatHappens(self.runtime))"
+            )
+            .foregroundStyle(.muted)
+            .fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: 5) {
                 EyebrowView(text: "Runs")
                 Text(self.runtime.removalCommand)

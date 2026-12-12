@@ -7,8 +7,8 @@ func engine(
     _ tools: FakeTools,
     skipped: Set<Item> = [],
     includeExtras: Bool = true,
-    listsKeptFolders: Bool = false) throws -> Engine
-{
+    listsKeptFolders: Bool = false
+) throws -> Engine {
     var config = ScanConfig.fromEnvironment(home.environment, skipped: skipped, includeExtras: includeExtras)
     config.environment = home.environment
     config.listsKeptFolders = listsKeptFolders

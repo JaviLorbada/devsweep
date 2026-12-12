@@ -40,8 +40,8 @@ struct WindowWidthReader: NSViewRepresentable {
             self.observation = NotificationCenter.default.addObserver(
                 forName: NSWindow.didResizeNotification,
                 object: window,
-                queue: .main)
-            { [weak self] _ in
+                queue: .main
+            ) { [weak self] _ in
                 MainActor.assumeIsolated {
                     self?.report()
                 }
