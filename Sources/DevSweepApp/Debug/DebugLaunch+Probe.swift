@@ -43,7 +43,7 @@ extension DebugLaunch {
                         .width < 1 ? "collapsed" : "\(Int($0.frame.width))"
                 }
             if let controller = split.delegate as? NSSplitViewController {
-                lines.append("split \(index) items: " + controller.splitViewItems
+                let items = controller.splitViewItems
                     .map { item in
                         String(
                             format: "%@ min %.0f max %.0f holding %.0f",
@@ -52,7 +52,8 @@ extension DebugLaunch {
                             item.maximumThickness,
                             item.holdingPriority.rawValue)
                     }
-                    .joined(separator: "; "))
+                    .joined(separator: "; ")
+                lines.append("split \(index) items: " + items)
             }
             lines.append(String(
                 format: "split %d at %.0f,%.0f %.0fx%.0f %@ columns %@",
