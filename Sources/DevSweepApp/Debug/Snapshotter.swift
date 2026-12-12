@@ -228,6 +228,18 @@ private struct SnapshotHeader: View {
     @Environment(XcodesViewModel.self) private var xcodes
     @Environment(RuntimesViewModel.self) private var runtimes
 
+    /// The title of the screen drawn.
+    private var title: String {
+        switch self.window.screen {
+        case .overview:
+            "Overview"
+        case .xcodeVersions:
+            "Xcode versions"
+        default:
+            "Simulator runtimes"
+        }
+    }
+
     /// What the screen drawn says under its title.
     private var subtitle: String {
         switch self.window.screen {
@@ -243,13 +255,8 @@ private struct SnapshotHeader: View {
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(
-                    self.window.screen == .overview
-                        ? "Overview"
-                        : self.window
-                            .screen == .xcodeVersions ? "Xcode versions" : "Simulator runtimes",
-                )
-                .font(.title2.weight(.semibold))
+                Text(self.title)
+                    .font(.title2.weight(.semibold))
                 Text(self.subtitle).font(.callout).foregroundStyle(.muted)
             }
             Spacer()

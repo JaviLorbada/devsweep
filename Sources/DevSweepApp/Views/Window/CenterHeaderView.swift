@@ -179,8 +179,7 @@ struct ScanCapsuleView: View {
 
         return measuring.count == 1
             ? "Measuring \(first.shortName)"
-            : "Measuring \(first.shortName) and "
-                + "\(measuring.count - 1) more"
+            : "Measuring \(first.shortName) and \(measuring.count - 1) more"
     }
 }
 

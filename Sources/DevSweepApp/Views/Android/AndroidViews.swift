@@ -330,10 +330,14 @@ enum AndroidWords {
                 + "Running an emulator changes them, so it is flagged after \(staleDays) days."
         case .systemImage:
             let count = entry.emulatorCount ?? 0
-            let emulators = count == 0
-                ? "No emulator runs on it."
-                : count == 1 ? "1 emulator runs on "
-                    + "it." : "\(count) emulators run on it."
+            let emulators = switch count {
+            case 0:
+                "No emulator runs on it."
+            case 1:
+                "1 emulator runs on it."
+            default:
+                "\(count) emulators run on it."
+            }
             guard let days = entry.daysUnused() else {
                 return emulators
             }
