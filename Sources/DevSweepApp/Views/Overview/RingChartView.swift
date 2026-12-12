@@ -264,8 +264,7 @@ struct FamilyLegendView: View {
                             Spacer(minLength: 4)
                             if self.showsShare {
                                 Text(
-                                    self.scan.tally
-                                        .reclaimableKilobytes > 0 && measured
+                                    self.scan.tally.reclaimableKilobytes > 0 && measured
                                         ? "\(Int((Double(kilobytes) / total * 100).rounded()))%"
                                         : "",
                                 )
