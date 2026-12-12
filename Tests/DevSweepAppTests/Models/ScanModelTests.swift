@@ -14,8 +14,8 @@ private func statusLine(_ scan: ScanModel) -> String {
 struct ScanModelTests {
     @Test
     func `rows go largest first, then the one being measured, then the rest by the last scan's size`() {
-        let home = TemporaryHome()
-        let scan = makeScan(home: home)
+        let fake = FakeApp()
+        let scan = fake.scanModel()
         scan.showResults(sampleResults.filter { scan.scanOrder.contains($0.item) })
         scan.rewindScan(toMeasured: 3)
         let order = scan.scanOrder
@@ -31,8 +31,8 @@ struct ScanModelTests {
 
     @Test
     func `the ring weighs each row by what is known of its size`() throws {
-        let home = TemporaryHome()
-        let scan = makeScan(home: home)
+        let fake = FakeApp()
+        let scan = fake.scanModel()
         scan.showResults(sampleResults.filter { scan.scanOrder.contains($0.item) })
         scan.rewindScan(toMeasured: 3)
         let order = scan.scanOrder
@@ -46,9 +46,9 @@ struct ScanModelTests {
 
     @Test
     func `a stopped scan says how far it got`() async {
-        let home = TemporaryHome()
-        writeFourItems(in: home)
-        let scan = makeScan(home: home)
+        let fake = FakeApp()
+        fake.writeFourItems()
+        let scan = fake.scanModel()
         scan.scan()
         scan.stopScan()
         await waitUntil { !scan.isScanTaskRunning }
@@ -65,9 +65,9 @@ struct ScanModelTests {
 
     @Test
     func `a scan tells the coordinator it started, its items are measured, and it is all in`() async {
-        let home = TemporaryHome()
-        writeFourItems(in: home)
-        let scan = makeScan(home: home)
+        let fake = FakeApp()
+        fake.writeFourItems()
+        let scan = fake.scanModel()
         var heard: [String] = []
         scan.onStart = { heard.append("start") }
         scan.onItemsMeasured = { stopped in heard.append(stopped ? "stopped" : "measured") }
@@ -79,8 +79,8 @@ struct ScanModelTests {
 
     @Test
     func `a clean takes the rows, and a scan waits until it gives them back`() {
-        let home = TemporaryHome()
-        let scan = makeScan(home: home)
+        let fake = FakeApp()
+        let scan = fake.scanModel()
         #expect(scan.beginCleaning() != nil)
         #expect(scan.beginCleaning() == nil, "one clean at a time")
         #expect(!scan.canScanOrStop)
@@ -98,9 +98,9 @@ struct ScanModelTests {
 
     @Test
     func `the preferences apply from the next scan: skipped items leave the rows`() {
-        let home = TemporaryHome()
+        let fake = FakeApp()
         let preferences = Preferences(storage: InMemoryPreferencesStore())
-        let scan = makeScan(home: home, preferences: preferences)
+        let scan = fake.scanModel(preferences: preferences)
         #expect(scan.scanOrder.contains(.homebrew))
         preferences.skippedItems = [.homebrew]
         #expect(scan.scanOrder.contains(.homebrew), "not before the next scan")
@@ -112,9 +112,9 @@ struct ScanModelTests {
 
     @Test(arguments: [true, false])
     func `a removal holds off other operations and refreshes only on success`(succeeds: Bool) async {
-        let home = TemporaryHome()
+        let fake = FakeApp()
         let tool = RuntimeRemovalRunner()
-        let scan = self.removalScan(home: home, tool: tool)
+        let scan = self.removalScan(fake, tool: tool)
         scan.showListings(extras: sampleExtras, android: nil)
         let completion = AsyncStream<Bool>.makeStream()
         tool.remove = {
@@ -146,9 +146,9 @@ struct ScanModelTests {
 
     @Test
     func `a scan or clean keeps removal from reaching the tool`() async {
-        let home = TemporaryHome()
+        let fake = FakeApp()
         let tool = RuntimeRemovalRunner()
-        let scan = self.removalScan(home: home, tool: tool)
+        let scan = self.removalScan(fake, tool: tool)
         let runtime = sampleExtras.runtimes[0]
         #expect(scan.beginCleaning() != nil)
         #expect(await !scan.removeRuntime(runtime))
@@ -161,11 +161,11 @@ struct ScanModelTests {
         await waitUntil { !scan.isScanTaskRunning }
     }
 
-    private func removalScan(home: TemporaryHome, tool: RuntimeRemovalRunner) -> ScanModel {
+    private func removalScan(_ fake: FakeApp, tool: RuntimeRemovalRunner) -> ScanModel {
         var tools = Tools.unavailable
         tools.simctl = LiveSimctlClient(runner: tool)
         return ScanModel(
-            environment: testEnvironment(home: home),
+            environment: fake.environment(),
             store: InMemoryScanStore(),
             preferences: Preferences(storage: InMemoryPreferencesStore()),
             dependencies: Dependencies(tools: tools),
@@ -178,18 +178,18 @@ struct ScanModelTests {
 struct ScanMemoryTests {
     @Test
     func `A finished scan is shown, dimmed, on the next launch until a new one replaces it`() async {
-        let home = TemporaryHome()
-        write(64, to: "\(home.path)/Library/Caches/org.swift.swiftpm")
-        write(32, to: "\(home.path)/.npm/_cacache")
+        let fake = FakeApp()
+        fake.write(64, to: "Library/Caches/org.swift.swiftpm")
+        fake.write(32, to: ".npm/_cacache")
 
-        let first = makeScan(home: home, store: nil)
+        let first = fake.scanModel(store: nil)
         await first.scanAndWait()
         let total = first.tally.reclaimableKilobytes
         #expect(total >= 96)
         #expect(FileManager.default
-            .fileExists(atPath: "\(home.path)/Library/Application Support/DevSweep/last-scan.json"))
+            .fileExists(atPath: "\(fake.home.path)/Library/Application Support/DevSweep/last-scan.json"))
 
-        let next = makeScan(home: home, store: nil)
+        let next = fake.scanModel(store: nil)
         #expect(statusLine(next).hasPrefix("Last scanned"))
         #expect(next.tally.showsPrevious)
         #expect(next.tally.reclaimableKilobytes == total)
@@ -205,19 +205,19 @@ struct ScanMemoryTests {
 
     @Test
     func `A scan of another home is not shown`() async throws {
-        let home = TemporaryHome()
-        let other = TemporaryHome()
-        write(16, to: "\(other.path)/.npm/_cacache")
-        await makeScan(home: other, store: nil).scanAndWait()
-        let saved = "\(other.path)/Library/Application Support/DevSweep/last-scan.json"
-        let copy = "\(home.path)/Library/Application Support/DevSweep/last-scan.json"
+        let fake = FakeApp()
+        let other = FakeApp()
+        other.write(16, to: ".npm/_cacache")
+        await other.scanModel(store: nil).scanAndWait()
+        let saved = "\(other.home.path)/Library/Application Support/DevSweep/last-scan.json"
+        let copy = "\(fake.home.path)/Library/Application Support/DevSweep/last-scan.json"
         try FileManager.default.createDirectory(
             atPath: (copy as NSString).deletingLastPathComponent,
             withIntermediateDirectories: true,
         )
         try FileManager.default.copyItem(atPath: saved, toPath: copy)
 
-        let scan = makeScan(home: home, store: nil)
+        let scan = fake.scanModel(store: nil)
         #expect(!scan.tally.showsPrevious)
         #expect(statusLine(scan) == "Not scanned yet.")
     }

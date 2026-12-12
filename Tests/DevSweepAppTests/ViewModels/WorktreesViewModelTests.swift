@@ -76,8 +76,8 @@ struct WorktreesViewModelTests {
         let worktrees = WorktreesViewModel(scan: listings)
         let worktree = sampleWorktrees[2]
         #expect(worktrees.removalCommand(for: worktree).isEmpty, "no home, no command")
-        let home = TemporaryHome()
-        let policy = try PathPolicy(home: home.path)
+        let fake = FakeApp()
+        let policy = try PathPolicy(home: fake.home.path)
         listings.policy = policy
         #expect(worktrees.removalCommand(for: worktree) == worktree.removalCommand(policy: policy))
         #expect(worktrees.removalCommand(for: worktree).contains(worktree.name))
