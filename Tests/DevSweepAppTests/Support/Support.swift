@@ -72,13 +72,13 @@ func testEnvironment(home: TemporaryHome, projectFolders: String = "") -> [Strin
 func makeScan(
     home: TemporaryHome,
     store: (any ScanMemoryStore)? = InMemoryScanStore(),
-    preferences: Preferences = Preferences(storage: InMemoryPreferencesStore())
+    preferences: Preferences = Preferences(storage: InMemoryPreferencesStore()),
 ) -> ScanModel {
     ScanModel(
         environment: testEnvironment(home: home),
         store: store,
         preferences: preferences,
-        dependencies: Dependencies(tools: .unavailable)
+        dependencies: Dependencies(tools: .unavailable),
     )
 }
 
@@ -102,7 +102,7 @@ func makeApp(home: TemporaryHome, extras: Extras? = nil) -> AppCoordinator {
         store: InMemoryScanStore(),
         preferences: Preferences(storage: InMemoryPreferencesStore()),
         notifier: SilentNotificationPoster(),
-        dependencies: Dependencies(tools: .unavailable)
+        dependencies: Dependencies(tools: .unavailable),
     )
     app.scan.showListings(extras: extras, android: nil)
     return app
@@ -122,7 +122,7 @@ func scannedApp(
     home: TemporaryHome,
     apps: FakeDeveloperApps = FakeDeveloperApps(),
     projectFolders: String = "",
-    files: (any FileSystemAccess)? = nil
+    files: (any FileSystemAccess)? = nil,
 ) async -> AppCoordinator {
     var tools = Tools.unavailable
     tools.trash = FolderTrash(folder: "\(home.root)/Trash")
@@ -133,7 +133,7 @@ func scannedApp(
         preferences: Preferences(storage: InMemoryPreferencesStore()),
         notifier: SilentNotificationPoster(),
         dependencies: files.map { Dependencies(tools: tools, files: $0) } ?? Dependencies(tools: tools),
-        quitter: apps
+        quitter: apps,
     )
     await finishScan(app.scan)
     return app
@@ -147,6 +147,6 @@ func scanningApp(home: TemporaryHome, notifier: NotificationPoster = SilentNotif
         environment: testEnvironment(home: home),
         preferences: Preferences(storage: InMemoryPreferencesStore()),
         notifier: notifier,
-        dependencies: Dependencies(tools: .unavailable)
+        dependencies: Dependencies(tools: .unavailable),
     )
 }

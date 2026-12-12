@@ -47,7 +47,7 @@ extension LayoutTests {
             simulator: sampleSimulators[2],
             largest: Double(sampleSimulators[0].kilobytes),
             staleDays: 90,
-            isSelected: true
+            isSelected: true,
         ) {}
         #expect(NSHostingController(rootView: row).sizeThatFits(in: .zero).height == 40)
     }
@@ -60,7 +60,7 @@ extension LayoutTests {
         let listed = SimulatorsViewModel(
             scan: FakeListings(extras: sampleExtras),
             preferences: preferences,
-            apps: FakeRunningApps()
+            apps: FakeRunningApps(),
         )
         let none = SimulatorsViewModel(scan: FakeListings(), preferences: preferences, apps: FakeRunningApps())
         for model in [listed, none] {

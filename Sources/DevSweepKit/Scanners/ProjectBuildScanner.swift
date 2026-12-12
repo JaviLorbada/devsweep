@@ -27,7 +27,7 @@ public struct ProjectBuildScanner: Scanner {
                 environment: context.config.environment,
                 git: context.tools.git,
                 policy: context.policy,
-                warn: context.warn
+                warn: context.warn,
             ) {
                 result.append(real)
             }
@@ -69,7 +69,7 @@ public struct ProjectBuildScanner: Scanner {
         folderName: ".build",
         describe: ".build next to a Package.swift, in project folders",
         qualifies: beside("Package.swift"),
-        repositories: RepositorySearch(skipsPackageClones: true)
+        repositories: RepositorySearch(skipsPackageClones: true),
     )
 
     public static let xcode = ProjectBuildScanner(
@@ -77,7 +77,7 @@ public struct ProjectBuildScanner: Scanner {
         folderName: "build",
         describe: "build with Xcode output next to a project or Package.swift, in project folders",
         qualifies: isXcodeBuild,
-        repositories: RepositorySearch(skipsPackageClones: true)
+        repositories: RepositorySearch(skipsPackageClones: true),
     )
 
     public static let gradle = ProjectBuildScanner(
@@ -85,7 +85,7 @@ public struct ProjectBuildScanner: Scanner {
         folderName: "build",
         describe: "build next to a Gradle build file, in project folders",
         qualifies: isGradleBuild,
-        repositories: RepositorySearch()
+        repositories: RepositorySearch(),
     )
 
     // Other languages' folders of installed packages and build output, each
@@ -96,7 +96,7 @@ public struct ProjectBuildScanner: Scanner {
         folderName: "Pods",
         describe: "Pods next to a Podfile.lock, in project folders",
         qualifies: beside("Podfile.lock"),
-        repositories: RepositorySearch()
+        repositories: RepositorySearch(),
     )
 
     public static let cargo = ProjectBuildScanner(
@@ -104,7 +104,7 @@ public struct ProjectBuildScanner: Scanner {
         folderName: "target",
         describe: "target next to a Cargo.toml, in project folders",
         qualifies: beside("Cargo.toml"),
-        repositories: RepositorySearch()
+        repositories: RepositorySearch(),
     )
 
     public static let nodeModules = ProjectBuildScanner(
@@ -112,7 +112,7 @@ public struct ProjectBuildScanner: Scanner {
         folderName: "node_modules",
         describe: "node_modules next to a package.json, in project folders",
         qualifies: beside("package.json"),
-        repositories: RepositorySearch()
+        repositories: RepositorySearch(),
     )
 
     /// Whether a file called `name` sits next to the folder.
@@ -139,7 +139,7 @@ public struct ProjectBuildScanner: Scanner {
         return besideProject
             && self.hasChild(
                 folder,
-                matching: ["XCBuildData", "*.build", "EagerLinkingTBDs", "*-iphoneos", "*-iphonesimulator"]
+                matching: ["XCBuildData", "*.build", "EagerLinkingTBDs", "*-iphoneos", "*-iphonesimulator"],
             )
     }
 

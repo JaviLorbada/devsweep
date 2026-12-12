@@ -18,7 +18,7 @@ struct RepositorySearchTests {
 
     @Test(arguments: kinds)
     func `a .git of any kind, at any depth, keeps the folder with a warning`(
-        _ kind: (item: Item, folder: String, file: String)
+        _ kind: (item: Item, folder: String, file: String),
     ) async throws {
         let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
         // The projects' repository tracks nothing in their build folders.
@@ -170,7 +170,7 @@ struct RepositorySearchTests {
             environment: home.environment,
             tools: tools.tools,
             terminal: terminal,
-            command: .product
+            command: .product,
         )
 
         #expect(status == 0)
@@ -178,7 +178,7 @@ struct RepositorySearchTests {
         #expect(home.isFile("\(p)/Cloned/node_modules/dependency/.git/file"))
         let projects = try "\(PathPolicy(home: home.home).homeReal)/Workspace"
         #expect(terminal.standardError.contains(
-            "Skipped \(projects)/Cloned/node_modules: it holds a git repository, dependency.\n"
+            "Skipped \(projects)/Cloned/node_modules: it holds a git repository, dependency.\n",
         ))
     }
 

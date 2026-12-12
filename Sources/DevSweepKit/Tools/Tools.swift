@@ -19,7 +19,7 @@ public struct Tools: Sendable {
         runningApps: any RunningAppsChecking,
         lastUsedDates: any LastUsedDateReading,
         trash: any TrashService,
-        freeSpace: any FreeSpaceReading
+        freeSpace: any FreeSpaceReading,
     ) {
         self.simctl = simctl
         self.brew = brew
@@ -40,7 +40,7 @@ public struct Tools: Sendable {
     public static func live(
         environment: [String: String],
         passthroughOutput: Bool = false,
-        command: CommandName = .product
+        command: CommandName = .product,
     ) -> Tools {
         let runner = LiveProcessRunner(environment: environment)
         return Tools(
@@ -52,7 +52,7 @@ public struct Tools: Sendable {
             runningApps: PgrepRunningApps(runner: runner),
             lastUsedDates: SpotlightLastUsedDates(),
             trash: SystemTrash(),
-            freeSpace: command == .original ? OsascriptFreeSpace(runner: runner) : SystemFreeSpace()
+            freeSpace: command == .original ? OsascriptFreeSpace(runner: runner) : SystemFreeSpace(),
         )
     }
 }

@@ -12,7 +12,7 @@ struct CleanNotice: Identifiable {
     static func notQuit(_ apps: [DeveloperApp]) -> CleanNotice {
         CleanNotice(
             title: "\(apps.map(\.rawValue).joined(separator: " and ")) didn't quit",
-            message: "Nothing was cleaned. Quit them yourself, for example after saving your work, and clean again."
+            message: "Nothing was cleaned. Quit them yourself, for example after saving your work, and clean again.",
         )
     }
 
@@ -26,7 +26,7 @@ struct CleanNotice: Identifiable {
     static var rowsTaken: CleanNotice {
         CleanNotice(
             title: "Nothing was cleaned",
-            message: "A scan started before you answered. Clean again once it's done."
+            message: "A scan started before you answered. Clean again once it's done.",
         )
     }
 
@@ -49,7 +49,7 @@ struct CleanNotice: Identifiable {
             title: "Some folders couldn't be put back",
             message: "Something now stands where they were, or the folder that held them changed. They are still "
                 + "in the Trash:\n"
-                + folders.joined(separator: "\n")
+                + folders.joined(separator: "\n"),
         )
     }
 }

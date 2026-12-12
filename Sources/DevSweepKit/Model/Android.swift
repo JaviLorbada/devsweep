@@ -25,7 +25,7 @@ public struct AndroidReport: Sendable, Codable, Equatable {
         buildTools: [AndroidEntry] = [],
         otherSDKParts: [AndroidEntry] = [],
         emulators: [AndroidEntry] = [],
-        gradleCaches: [AndroidEntry] = []
+        gradleCaches: [AndroidEntry] = [],
     ) {
         self.studios = studios
         self.sdk = sdk
@@ -84,7 +84,7 @@ public struct AndroidEntry: Sendable, Codable, Equatable, Identifiable {
         detail: String = "",
         kilobytes: Int64,
         lastUsed: Date? = nil,
-        emulatorCount: Int? = nil
+        emulatorCount: Int? = nil,
     ) {
         self.kind = kind
         self.path = path

@@ -13,7 +13,7 @@ struct InspectorTests {
                 status: .built("2026-10-20"),
                 kilobytes: 1,
                 folder: "\(name)-abcdefghijklmnop",
-                workspacePath: "/Users/someone/Developer/\(name).xcworkspace"
+                workspacePath: "/Users/someone/Developer/\(name).xcworkspace",
             )
         }
         #expect(DerivedDataParts.displayName(project("atlas-2/Atlas")) == "atlas-2")
@@ -41,7 +41,7 @@ struct InspectorTests {
                 lastUsedDay: nil,
                 daysSinceUsed: nil,
                 simulatorCount: 0,
-                downloadKilobytes: download
+                downloadKilobytes: download,
             )
         }
         let downloaded = runtime(download: 8_886_719)

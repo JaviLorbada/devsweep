@@ -36,7 +36,7 @@ struct ScanStopwatch {
             start: self.start,
             waitsForExtras: self.waitsForExtras,
             waitsForAndroid: self.waitsForAndroid,
-            laps: self.laps.merging([phase: (now - self.start) / .seconds(1)]) { $1 }
+            laps: self.laps.merging([phase: (now - self.start) / .seconds(1)]) { $1 },
         )
     }
 

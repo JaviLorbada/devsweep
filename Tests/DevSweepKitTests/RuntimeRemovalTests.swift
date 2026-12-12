@@ -14,7 +14,7 @@ struct RuntimeRemovalTests {
             kilobytes: 1,
             lastUsedDay: nil,
             daysSinceUsed: nil,
-            simulatorCount: 0
+            simulatorCount: 0,
         )
     }
 

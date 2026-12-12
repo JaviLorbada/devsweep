@@ -46,7 +46,7 @@ public struct ItemResult: Sendable, Identifiable, Codable, Equatable {
         derivedData: DerivedDataBreakdown? = nil,
         sizeKnown: Bool = true,
         folderKilobytes: [String: Int64]? = nil,
-        kept: [KeptFolder]? = nil
+        kept: [KeptFolder]? = nil,
     ) {
         self.item = item
         self.paths = paths
@@ -71,7 +71,7 @@ public struct DerivedDataBreakdown: Sendable, Equatable, Codable {
         compilationCacheKilobytes: Int64 = 0,
         moduleCacheKilobytes: Int64 = 0,
         otherKilobytes: Int64 = 0,
-        projects: [DerivedDataProject] = []
+        projects: [DerivedDataProject] = [],
     ) {
         self.compilationCacheKilobytes = compilationCacheKilobytes
         self.moduleCacheKilobytes = moduleCacheKilobytes

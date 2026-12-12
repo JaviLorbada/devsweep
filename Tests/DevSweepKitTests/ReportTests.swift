@@ -10,7 +10,7 @@ struct ReportFormatTests {
             item: .swiftpmBuilds,
             paths: ["/a", "/b"],
             kilobytes: 8,
-            location: ".build next to a Package.swift, in project folders"
+            location: ".build next to a Package.swift, in project folders",
         )
         #expect(Report.row(result) == """
           swiftpm-builds   SwiftPM .build folders (2)                   8 KB
@@ -37,27 +37,27 @@ struct ReportFormatTests {
                 status: .built("2026-09-0\(n)"),
                 kilobytes: Int64(80 - n),
                 folder: "/dd/P\(n)",
-                workspacePath: "/w"
+                workspacePath: "/w",
             )
         } + [DerivedDataProject(
             name: "AVeryLongProjectFolderName/App",
             status: .gone,
             kilobytes: 1,
             folder: "/dd/L",
-            workspacePath: "/w"
+            workspacePath: "/w",
         )]
         let breakdown = DerivedDataBreakdown(
             compilationCacheKilobytes: 2048,
             moduleCacheKilobytes: 4,
             otherKilobytes: 4,
-            projects: projects
+            projects: projects,
         )
         let result = ItemResult(
             item: .derivedData,
             paths: ["/dd"],
             kilobytes: breakdown.totalKilobytes,
             location: "~/Library/Developer/Xcode/DerivedData",
-            derivedData: breakdown
+            derivedData: breakdown,
         )
         #expect(Report.row(result) == """
           derived-data     Xcode DerivedData                            3 MB
@@ -84,7 +84,7 @@ struct ReportFormatTests {
                 status: .gone,
                 kilobytes: 8,
                 folder: "/\($0)",
-                workspacePath: "/w"
+                workspacePath: "/w",
             )
         }
         let text = Report.derivedData(DerivedDataBreakdown(projects: projects))
@@ -100,10 +100,10 @@ struct ReportFormatTests {
             status: .gone,
             kilobytes: 8,
             folder: "/",
-            workspacePath: "/w"
+            workspacePath: "/w",
         )
         #expect(Report.derivedData(DerivedDataBreakdown(projects: [project])).hasPrefix(
-            "                     AVeryLongProjectFolde project gone         8 KB\n"
+            "                     AVeryLongProjectFolde project gone         8 KB\n",
         ))
     }
 
@@ -125,25 +125,25 @@ struct ReportFormatTests {
         (ProjectFolders(found: ["~/A", "~/B"], missing: ["~/C"]), "Project folders: ~/A, ~/B (not found: ~/C)\n\n"),
         (
             ProjectFolders(found: ["~/A"], outside: ["~/Code"]),
-            "Project folders: ~/A (outside your home folder, skipped: ~/Code)\n\n"
+            "Project folders: ~/A (outside your home folder, skipped: ~/Code)\n\n",
         ),
         (
             ProjectFolders(found: ["~/A"], missing: ["~/M"], outside: ["~/O"]),
-            "Project folders: ~/A (not found: ~/M; outside your home folder, skipped: ~/O)\n\n"
+            "Project folders: ~/A (not found: ~/M; outside your home folder, skipped: ~/O)\n\n",
         ),
         (
             ProjectFolders(),
-            "Project folders: none found.\nUse --projects or DEVSWEEP_PROJECT_DIRS to say where your code lives.\n\n"
+            "Project folders: none found.\nUse --projects or DEVSWEEP_PROJECT_DIRS to say where your code lives.\n\n",
         ),
         (
             ProjectFolders(missing: ["~/Nope"]),
             "Project folders: none found (looked for ~/Nope).\nUse --projects or DEVSWEEP_PROJECT_DIRS to say where "
-                + "your code lives.\n\n"
+                + "your code lives.\n\n",
         ),
         (
             ProjectFolders(outside: ["~/Code"]),
             "Project folders: none found (outside your home folder, skipped: ~/Code).\nUse --projects or "
-                + "DEVSWEEP_PROJECT_DIRS to say where your code lives.\n\n"
+                + "DEVSWEEP_PROJECT_DIRS to say where your code lives.\n\n",
         ),
     ])
     func `project folder lines`(folders: ProjectFolders, expected: String) {
@@ -162,7 +162,7 @@ struct ReportFormatTests {
                     build: "27A266a",
                     kilobytes: 8,
                     lastOpened: Date(timeIntervalSince1970: 1_790_000_000),
-                    isSelected: true
+                    isSelected: true,
                 ),
                 InstalledXcode(
                     path: "/Applications/Xcode-beta.app",
@@ -170,7 +170,7 @@ struct ReportFormatTests {
                     build: "?",
                     kilobytes: 12_000_000,
                     lastOpened: nil,
-                    isSelected: false
+                    isSelected: false,
                 ),
             ],
             runtimes: [
@@ -183,7 +183,7 @@ struct ReportFormatTests {
                     kilobytes: 8_388_608,
                     lastUsedDay: "2026-10-21",
                     daysSinceUsed: 0,
-                    simulatorCount: 1
+                    simulatorCount: 1,
                 ),
                 SimulatorRuntime(
                     id: "B",
@@ -194,7 +194,7 @@ struct ReportFormatTests {
                     kilobytes: 7_340_032,
                     lastUsedDay: "2020-01-01",
                     daysSinceUsed: 2485,
-                    simulatorCount: 3
+                    simulatorCount: 3,
                 ),
                 SimulatorRuntime(
                     id: "C",
@@ -205,9 +205,9 @@ struct ReportFormatTests {
                     kilobytes: 977,
                     lastUsedDay: nil,
                     daysSinceUsed: nil,
-                    simulatorCount: 0
+                    simulatorCount: 0,
                 ),
-            ]
+            ],
         )
         #expect(Report.extras(extras, staleDays: 90, policy: policy, command: .original) == """
         Also worth a look. devclean never deletes these:

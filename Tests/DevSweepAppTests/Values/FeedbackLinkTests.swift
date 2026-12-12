@@ -46,7 +46,7 @@ struct FeedbackLinkTests {
                 // GitHub fills text fields from the query; a dropdown it may not.
                 let line = try #require(
                     lines.firstIndex(of: "    id: \(field.id)"),
-                    "\(form.rawValue) has no field \(field.id)"
+                    "\(form.rawValue) has no field \(field.id)",
                 )
                 #expect(lines[line - 1] == "  - type: input", "\(form.rawValue)'s \(field.id) isn't a text field")
             }

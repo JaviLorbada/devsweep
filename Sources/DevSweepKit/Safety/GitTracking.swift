@@ -10,7 +10,7 @@ enum GitTracking {
         environment: [String: String],
         git: any GitClient,
         policy: PathPolicy,
-        warn: (String) -> Void
+        warn: (String) -> Void,
     ) async -> Bool {
         let parent = FileSystem.dirname(folder)
 

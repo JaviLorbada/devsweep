@@ -53,7 +53,7 @@ struct AndroidScanner: ListingScanner {
             buildTools: largestFirst(.buildTools),
             otherSDKParts: largestFirst(.sdkPart),
             emulators: largestFirst(.emulator),
-            gradleCaches: largestFirst(.gradleCache)
+            gradleCaches: largestFirst(.gradleCache),
         )
     }
 
@@ -77,7 +77,7 @@ struct AndroidScanner: ListingScanner {
                     title: [name.removingSuffix(".app"), version].compactMap(\.self).joined(separator: " "),
                     detail: PropertyList.string(at: info, key: "CFBundleVersion") ?? "",
                     kilobytes: 0,
-                    lastUsed: context.tools.lastUsedDates.lastUsedDate(of: app)
+                    lastUsed: context.tools.lastUsedDates.lastUsedDate(of: app),
                 ))
             }
         }
@@ -109,7 +109,7 @@ struct AndroidScanner: ListingScanner {
                         path: platform,
                         title: title,
                         detail: folder,
-                        kilobytes: 0
+                        kilobytes: 0,
                     ))
                 }
             case "build-tools":
@@ -118,7 +118,7 @@ struct AndroidScanner: ListingScanner {
                         kind: .buildTools,
                         path: tools,
                         title: "Build tools \(FileSystem.basename(tools))",
-                        kilobytes: 0
+                        kilobytes: 0,
                     ))
                 }
             default:
@@ -131,7 +131,7 @@ struct AndroidScanner: ListingScanner {
                     path: part,
                     title: AndroidSDKFolder(name).title,
                     detail: name,
-                    kilobytes: 0
+                    kilobytes: 0,
                 ))
             }
         }
@@ -158,7 +158,7 @@ struct AndroidScanner: ListingScanner {
                         title: "API \(level), \(tagName)",
                         detail: properties["SystemImage.Abi"] ?? FileSystem.basename(abi),
                         kilobytes: 0,
-                        lastUsed: self.date(context.files.modificationTime(abi))
+                        lastUsed: self.date(context.files.modificationTime(abi)),
                     ))
                 }
             }
@@ -180,7 +180,7 @@ struct AndroidScanner: ListingScanner {
                 title: config["avd.ini.displayname"] ?? name.replacingOccurrences(of: "_", with: " "),
                 detail: [target, config["tag.display"]].compactMap(\.self).joined(separator: ", "),
                 kilobytes: 0,
-                lastUsed: self.date(self.newestChange(in: avd, files: context.files))
+                lastUsed: self.date(self.newestChange(in: avd, files: context.files)),
             )
         }
     }
@@ -223,7 +223,7 @@ struct AndroidScanner: ListingScanner {
                 path: folder,
                 title: GradleFolder(name).title,
                 detail: detail,
-                kilobytes: 0
+                kilobytes: 0,
             )
         }
     }

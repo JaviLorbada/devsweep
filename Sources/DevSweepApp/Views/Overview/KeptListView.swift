@@ -19,7 +19,7 @@ struct KeptListView: View {
                 }
                 Text(
                     "Your project's repository ignores a build folder, so it can't see a clone's edits or commits. "
-                        + "Check one before you clean it."
+                        + "Check one before you clean it.",
                 )
                 .font(.caption)
                 .foregroundStyle(.muted)
@@ -33,7 +33,7 @@ struct KeptListView: View {
             if self.kept.showsTicks(for: self.item) {
                 Toggle("Mark \(line.name) for cleaning", isOn: Binding(
                     get: { self.kept.isMarked(line, of: self.item) },
-                    set: { self.kept.setMarked(line, of: self.item, $0) }
+                    set: { self.kept.setMarked(line, of: self.item, $0) },
                 ))
                 .toggleStyle(.checkbox)
                 .labelsHidden()

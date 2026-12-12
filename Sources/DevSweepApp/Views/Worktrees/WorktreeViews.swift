@@ -20,7 +20,7 @@ struct WorktreesContentView: View {
             ExtrasCardView(
                 title: "Worktrees",
                 note: "found through your project folders",
-                rowCount: self.scan.extras?.worktrees.count ?? 0
+                rowCount: self.scan.extras?.worktrees.count ?? 0,
             ) {
                 if let worktrees = scan.extras?.worktrees, !worktrees.isEmpty {
                     let largest = Double(worktrees.map(\.kilobytes).max() ?? 1)
@@ -31,7 +31,7 @@ struct WorktreesContentView: View {
                 } else {
                     EmptyExtrasRowView(
                         text: self.scan
-                            .isLoadingExtras ? "Listing worktrees…" : "No worktrees found."
+                            .isLoadingExtras ? "Listing worktrees…" : "No worktrees found.",
                     )
                 }
             }
@@ -39,7 +39,7 @@ struct WorktreesContentView: View {
                 self.isEmpty
                     ? WorktreeWords.whereFound
                     : "Remove keeps the branch and runs only when there's nothing to lose: no changes waiting to be "
-                    + "committed, and every commit on a branch."
+                    + "committed, and every commit on a branch.",
             )
             .font(.callout)
             .foregroundStyle(.muted)
@@ -112,7 +112,7 @@ private struct WorktreeRowView: View {
         .selectableRow(
             selected: selected,
             label: "\(self.worktree.name), \(SizeText.of(kilobytes: self.worktree.kilobytes))"
-                + (kept.map { ", \($0)" } ?? "")
+                + (kept.map { ", \($0)" } ?? ""),
         ) {
             self.worktrees.select(self.worktree)
         }
@@ -141,7 +141,7 @@ struct WorktreeInspectorView: View {
                     .disabled(worktree.keptBecause != nil)
                     .help(
                         worktree.keptBecause
-                            .map { "\($0), so it stays." } ?? "Removes it with git; the branch stays."
+                            .map { "\($0), so it stays." } ?? "Removes it with git; the branch stays.",
                     )
                     .frame(maxWidth: .infinity)
                     .padding(18)
@@ -150,7 +150,7 @@ struct WorktreeInspectorView: View {
             ContentUnavailableView(
                 "No worktree",
                 systemImage: "arrow.triangle.branch",
-                description: Text(self.scan.isLoadingExtras ? "Listing worktrees…" : "No worktrees found.")
+                description: Text(self.scan.isLoadingExtras ? "Listing worktrees…" : "No worktrees found."),
             )
         }
     }
@@ -218,7 +218,7 @@ struct RemoveWorktreeSheetView: View {
                 .font(.title3.weight(.semibold))
             Text(
                 "This frees \(SizeText.of(kilobytes: self.worktree.kilobytes)). "
-                    + WorktreeWords.whatHappens(self.worktree)
+                    + WorktreeWords.whatHappens(self.worktree),
             )
             .foregroundStyle(.muted)
             .fixedSize(horizontal: false, vertical: true)

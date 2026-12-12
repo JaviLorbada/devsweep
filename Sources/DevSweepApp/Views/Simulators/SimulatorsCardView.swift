@@ -25,7 +25,7 @@ struct SimulatorsCardView: View {
                         simulator: simulator,
                         largest: largest,
                         staleDays: self.staleDays,
-                        isSelected: simulator.id == self.selectedID
+                        isSelected: simulator.id == self.selectedID,
                     ) {
                         self.select(simulator)
                     }

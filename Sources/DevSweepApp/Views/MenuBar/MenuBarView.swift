@@ -76,7 +76,7 @@ struct MenuBarGlyph {
                 radius: Self.radius,
                 startAngle: 90 - segment.from * 360,
                 endAngle: 90 - segment.to * 360,
-                clockwise: true
+                clockwise: true,
             )
             path.lineWidth = Self.lineWidth
             path.lineCapStyle = .butt
@@ -89,7 +89,7 @@ struct MenuBarGlyph {
             x: rect.midX - Self.dotDiameter / 2,
             y: rect.midY - Self.dotDiameter / 2,
             width: Self.dotDiameter,
-            height: Self.dotDiameter
+            height: Self.dotDiameter,
         )
         Palette.updateDotColor.setFill()
         NSBezierPath(ovalIn: dot).fill()

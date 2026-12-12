@@ -40,7 +40,7 @@ struct AppCoordinatorTests {
             store: InMemoryScanStore(),
             preferences: Preferences(storage: storage),
             notifier: SilentNotificationPoster(),
-            dependencies: Dependencies(tools: .unavailable)
+            dependencies: Dependencies(tools: .unavailable),
         )
         #expect(!app.cleaning.moveToTrash)
     }
@@ -57,7 +57,7 @@ struct AppCoordinatorTests {
             preferences: Preferences(storage: InMemoryPreferencesStore()),
             notifier: SilentNotificationPoster(),
             updater: updater,
-            dependencies: Dependencies(tools: .unavailable)
+            dependencies: Dependencies(tools: .unavailable),
         )
         #expect(app.updates.isAvailable)
         app.updates.checkForUpdates()
@@ -76,7 +76,7 @@ struct AppCoordinatorTests {
             preferences: Preferences(storage: storage),
             notifier: SilentNotificationPoster(),
             dependencies: Dependencies(tools: .unavailable),
-            dockIcon: dockIcon
+            dockIcon: dockIcon,
         )
         app.dock.opened(.main)
         app.dock.closed(.main)
@@ -93,7 +93,7 @@ struct AppCoordinatorTests {
             preferences: Preferences(storage: InMemoryPreferencesStore()),
             notifier: SilentNotificationPoster(),
             dependencies: Dependencies(tools: .unavailable),
-            loginItem: loginItem
+            loginItem: loginItem,
         )
         app.settings.setOpensAtLogin(true)
         #expect(loginItem.asked == [true])
@@ -112,7 +112,7 @@ struct AppCoordinatorTests {
             notifier: SilentNotificationPoster(),
             dependencies: Dependencies(tools: .unavailable),
             dockIcon: dockIcon,
-            activator: activator
+            activator: activator,
         )
         app.launched(atLogin: false)
         #expect(dockIcon.changes == [true])
@@ -133,7 +133,7 @@ struct AppCoordinatorTests {
             notifier: SilentNotificationPoster(),
             dependencies: Dependencies(tools: .unavailable),
             dockIcon: dockIcon,
-            activator: activator
+            activator: activator,
         )
         app.launched(atLogin: true)
         #expect(dockIcon.changes == [false])
@@ -150,7 +150,7 @@ struct AppCoordinatorTests {
             preferences: Preferences(storage: InMemoryPreferencesStore()),
             notifier: SilentNotificationPoster(),
             dependencies: Dependencies(tools: .unavailable),
-            activator: activator
+            activator: activator,
         )
         app.menuBar.scanNow()
         #expect(app.scan.isScanning)

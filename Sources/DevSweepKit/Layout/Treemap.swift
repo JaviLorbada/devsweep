@@ -40,7 +40,7 @@ public enum Treemap {
                     let height = cell.area / max(width, 0.001)
                     cells.append(Cell(
                         id: cell.id,
-                        frame: CGRect(x: Double(free.minX), y: y, width: width, height: height)
+                        frame: CGRect(x: Double(free.minX), y: y, width: width, height: height),
                     ))
                     y += height
                 }
@@ -48,7 +48,7 @@ public enum Treemap {
                     x: free.minX + width,
                     y: free.minY,
                     width: max(free.width - width, 0),
-                    height: free.height
+                    height: free.height,
                 )
             } else {
                 let height = sum / max(Double(free.width), 1)
@@ -57,7 +57,7 @@ public enum Treemap {
                     let width = cell.area / max(height, 0.001)
                     cells.append(Cell(
                         id: cell.id,
-                        frame: CGRect(x: x, y: Double(free.minY), width: width, height: height)
+                        frame: CGRect(x: x, y: Double(free.minY), width: width, height: height),
                     ))
                     x += width
                 }
@@ -65,7 +65,7 @@ public enum Treemap {
                     x: free.minX,
                     y: free.minY + height,
                     width: free.width,
-                    height: max(free.height - height, 0)
+                    height: max(free.height - height, 0),
                 )
             }
         }

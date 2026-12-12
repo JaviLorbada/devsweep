@@ -178,7 +178,7 @@ final class CleaningModel: CleaningTotals {
             of: item,
             in: self.scan.rows[item]?.result,
             xcodeOpen: self.apps.running.contains(.xcode),
-            stage: stage
+            stage: stage,
         )
     }
 
@@ -271,7 +271,7 @@ final class CleaningModel: CleaningTotals {
     /// about ten times a second.
     private func countingDown<Outcome>(
         _ item: Item,
-        _ clean: (@escaping @Sendable (Int64) -> Void) async -> Outcome
+        _ clean: (@escaping @Sendable (Int64) -> Void) async -> Outcome,
     ) async -> Outcome {
         let (removed, reporter) = AsyncStream.makeStream(of: Int64.self, bufferingPolicy: .bufferingNewest(1))
         let counter = Task {

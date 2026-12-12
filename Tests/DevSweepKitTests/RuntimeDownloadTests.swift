@@ -72,7 +72,7 @@ struct RuntimeDownloadTests {
     @Test(arguments: [
         (
             "/System/Library/AssetsV2/kind/ios-18-5.asset/AssetData/a.dmg",
-            "/System/Library/AssetsV2/kind/ios-18-5.asset"
+            "/System/Library/AssetsV2/kind/ios-18-5.asset",
         ),
         ("/System/Library/AssetsV2/kind/ios-18-5.asset", "/System/Library/AssetsV2/kind/ios-18-5.asset"),
         ("/Library/Developer/CoreSimulator/Images/a.dmg", nil),

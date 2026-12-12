@@ -25,7 +25,7 @@ struct GitWorktreeList {
                 if line.hasPrefix("branch ") {
                     let reference = line.dropFirst("branch ".count)
                     entries[entries.count - 1].branch = String(
-                        reference.hasPrefix("refs/heads/") ? reference.dropFirst("refs/heads/".count) : reference
+                        reference.hasPrefix("refs/heads/") ? reference.dropFirst("refs/heads/".count) : reference,
                     )
                 } else if line == "locked" || line.hasPrefix("locked ") {
                     entries[entries.count - 1].isLocked = true

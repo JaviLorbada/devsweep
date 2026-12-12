@@ -8,12 +8,12 @@ struct KeptFoldersViewModelTests {
     let ferris = KeptFolder(
         path: "/Users/someone/Developer/ferris/target",
         repository: "/Users/someone/Developer/ferris/target/debug/zlib",
-        kilobytes: 8192
+        kilobytes: 8192,
     )
     let ledger = KeptFolder(
         path: "/Users/someone/Developer/Ledger/target",
         repository: "/Users/someone/Developer/Ledger/target",
-        kilobytes: 1024
+        kilobytes: 1024,
     )
     let marks = FakeMarking()
 

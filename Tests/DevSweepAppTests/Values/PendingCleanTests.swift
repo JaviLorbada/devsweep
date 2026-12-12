@@ -32,7 +32,7 @@ struct PendingCleanTests {
         let pending = PendingClean(
             items: [.derivedData],
             stage: .quitApps([.xcode]),
-            parts: [.compilationCache, self.project]
+            parts: [.compilationCache, self.project],
         )
         #expect(pending.others?.items == [.derivedData])
         #expect(pending.others?.parts == [self.project])

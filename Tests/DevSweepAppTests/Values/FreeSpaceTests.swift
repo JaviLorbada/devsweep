@@ -15,7 +15,7 @@ struct FreeSpaceTests {
         let space = DiskSpace(
             totalKilobytes: self.total,
             availableKilobytes: self.free,
-            availableIncludingPurgeableKilobytes: self.finder
+            availableIncludingPurgeableKilobytes: self.finder,
         )
         #expect(space.freeKilobytes == self.finder)
         #expect(space.freeOfTotal == "337.6 GB free of 995 GB")

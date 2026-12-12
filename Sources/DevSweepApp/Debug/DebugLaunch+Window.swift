@@ -39,7 +39,7 @@ extension DebugLaunch {
             format: "scrolled the %.0f-wide scroll view to y %.0f of %.0f",
             scroll.frame.width,
             clip.bounds.origin.y,
-            document.frame.height
+            document.frame.height,
         )
     }
 
@@ -87,7 +87,7 @@ extension DebugLaunch {
                 let area = screen.visibleFrame
                 settings.setFrameOrigin(NSPoint(
                     x: area.midX - settings.frame.width / 2,
-                    y: area.midY - settings.frame.height / 2
+                    y: area.midY - settings.frame.height / 2,
                 ))
             }
             if let height {
@@ -112,7 +112,7 @@ extension DebugLaunch {
                 "settings \(settings.title) \(Int(settings.frame.width))x\(Int(settings.frame.height)), min "
                     + "\(Int(settings.minSize.width))x\(Int(settings.minSize.height)), "
                     + (settings.styleMask.contains(.resizable) ? "resizable" : "not resizable")
-                    + " by hand, on a \(Int(settings.backingScaleFactor))x screen"
+                    + " by hand, on a \(Int(settings.backingScaleFactor))x screen",
             )
             if let scroll {
                 self.trace(self.scrollCenter(by: scroll, in: settings))
@@ -149,7 +149,7 @@ extension DebugLaunch {
                 context: nil,
                 eventNumber: 0,
                 clickCount: 1,
-                pressure: type == .leftMouseDown ? 1 : 0
+                pressure: type == .leftMouseDown ? 1 : 0,
             )
         }
         guard let down = event(.leftMouseDown), let up = event(.leftMouseUp) else {
@@ -165,7 +165,7 @@ extension DebugLaunch {
             window.isKeyWindow ? "yes" : "no",
             hit.map { String(describing: type(of: $0)) } ?? "nothing",
             hit?.isDescendant(of: content) == true ? "in the content" : "outside the content",
-            hit?.mouseDownCanMoveWindow == true ? "drags the window" : "doesn't drag the window"
+            hit?.mouseDownCanMoveWindow == true ? "drags the window" : "doesn't drag the window",
         )
     }
 
@@ -195,7 +195,7 @@ extension DebugLaunch {
             samples.append(String(
                 format: "%.3f:%.0f",
                 ProcessInfo.processInfo.systemUptime - start,
-                self.sidebarWidth(in: split)
+                self.sidebarWidth(in: split),
             ))
             try? await Task.sleep(for: .milliseconds(8))
         }

@@ -14,7 +14,7 @@ struct SimulatorsContentView: View {
                 empty: self.simulators.noSimulators,
                 selectedID: selectedID,
                 staleDays: self.simulators.staleDays,
-                select: self.simulators.select
+                select: self.simulators.select,
             )
             SimulatorsCardView(
                 title: "Previews and tests",
@@ -23,7 +23,7 @@ struct SimulatorsContentView: View {
                 empty: self.simulators.noPreviewsOrTests,
                 selectedID: selectedID,
                 staleDays: self.simulators.staleDays,
-                select: self.simulators.select
+                select: self.simulators.select,
             )
         }
         .padding(.horizontal, 22)

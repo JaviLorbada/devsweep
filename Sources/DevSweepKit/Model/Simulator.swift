@@ -44,7 +44,7 @@ public struct Simulator: Sendable, Identifiable, Equatable, Codable {
         lastUsedDay: String?,
         daysSinceUsed: Int?,
         deviceSet: DeviceSet,
-        isAvailable: Bool
+        isAvailable: Bool,
     ) {
         self.id = id
         self.name = name
