@@ -258,8 +258,10 @@ public struct Engine: Sendable {
         let set = simulator.deviceSet
         guard let udid = UUID(uuidString: simulator.id),
               let data = await simctl.devicesJSON(in: set),
-              SimctlDeviceSets([set: SimctlDeviceList(data)]).simulators(now: self.dependencies.clock.now())
-                  .first(where: { $0.id == simulator.id })?.isShutdown == true
+              SimctlDeviceSets([set: SimctlDeviceList(data)])
+                  .simulators(now: self.dependencies.clock.now())
+                  .first(where: { $0.id == simulator.id })?
+                  .isShutdown == true
         else {
             return false
         }
@@ -277,7 +279,8 @@ public struct Engine: Sendable {
         let git = self.tools.git
         guard let real = self.policy.safePath(worktree.path), self.policy.safePath(worktree.repository) != nil,
               let listing = await git.worktreeList(in: worktree.repository),
-              let entry = GitWorktreeList(listing).linkedWorktrees
+              let entry = GitWorktreeList(listing)
+                  .linkedWorktrees
                   .first(where: { FileSystem.physicalDirectory($0.path)?.bytesEqual(real) ?? false }),
               !entry.isLocked, !entry.isPrunable,
               let status = await git.status(in: entry.path), status.isEmpty

@@ -178,7 +178,8 @@ struct XcodeDetailsView: View {
                 Text(self.scan.tilde(self.xcode.path))
                     .font(.caption.monospaced())
                     .textSelection(.enabled)
-                Text(self.xcode.lastOpened
+                Text(self.xcode
+                    .lastOpened
                     .map { "Last opened \(DayFormat.utc($0))." } ?? "Spotlight doesn't know when it was last opened.")
             }
             InspectorSectionView("What happens") {

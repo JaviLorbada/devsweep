@@ -40,7 +40,8 @@ struct AndroidScanner: ListingScanner {
 
         func largestFirst(_ kind: AndroidEntry.Kind, _ entries: [AndroidEntry]? = nil) -> [AndroidEntry] {
             (entries ?? found.filter { $0.kind == kind }).sorted {
-                $0.kilobytes != $1.kilobytes ? $0.kilobytes > $1.kilobytes : $0.path.utf8
+                $0.kilobytes != $1.kilobytes ? $0.kilobytes > $1.kilobytes : $0.path
+                    .utf8
                     .lexicographicallyPrecedes($1.path.utf8)
             }
         }
@@ -141,7 +142,9 @@ struct AndroidScanner: ListingScanner {
                         .removingPrefix("android-")
                     // Several tags come as one list: "Google APIs PlayStore,Page Size 16KB".
                     let tagName = (properties["SystemImage.TagDisplay"] ?? FileSystem.basename(tag))
-                        .split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.joined(separator: ", ")
+                        .split(separator: ",")
+                        .map { $0.trimmingCharacters(in: .whitespaces) }
+                        .joined(separator: ", ")
                     result.append(AndroidEntry(
                         kind: .systemImage,
                         path: abi,
@@ -186,7 +189,8 @@ struct AndroidScanner: ListingScanner {
     /// The newest modification time of a folder and what sits directly in it.
     /// Running an emulator rewrites its disk images, so this is when it last ran.
     private func newestChange(in folder: String, files: any FileSystemAccess) -> Int {
-        files.childNames(folder).map { files.modificationTime("\(folder)/\($0)") }
+        files.childNames(folder)
+            .map { files.modificationTime("\(folder)/\($0)") }
             .reduce(files.modificationTime(folder), max)
     }
 

@@ -43,14 +43,16 @@ extension DebugLaunch {
                         .width < 1 ? "collapsed" : "\(Int($0.frame.width))"
                 }
             if let controller = split.delegate as? NSSplitViewController {
-                lines.append("split \(index) items: " + controller.splitViewItems.map { item in
-                    String(
-                        format: "%@ min %.0f max %.0f holding %.0f",
-                        item.behavior == .sidebar ? "sidebar" : "other",
-                        item.minimumThickness,
-                        item.maximumThickness,
-                        item.holdingPriority.rawValue)
-                }.joined(separator: "; "))
+                lines.append("split \(index) items: " + controller.splitViewItems
+                    .map { item in
+                        String(
+                            format: "%@ min %.0f max %.0f holding %.0f",
+                            item.behavior == .sidebar ? "sidebar" : "other",
+                            item.minimumThickness,
+                            item.maximumThickness,
+                            item.holdingPriority.rawValue)
+                    }
+                    .joined(separator: "; "))
             }
             lines.append(String(
                 format: "split %d at %.0f,%.0f %.0fx%.0f %@ columns %@",
@@ -131,7 +133,9 @@ extension DebugLaunch {
                         (.shift, "⇧"),
                         (.command, "⌘"),
                     ]
-                    .filter { flags.contains($0.0) }.map(\.1).joined()
+                    .filter { flags.contains($0.0) }
+                    .map(\.1)
+                    .joined()
                     text += " \(modifiers)\(item.keyEquivalent.uppercased())"
                 }
                 return item.isEnabled ? text : "\(text) (disabled)"

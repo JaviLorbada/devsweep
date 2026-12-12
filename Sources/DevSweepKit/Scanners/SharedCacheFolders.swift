@@ -12,7 +12,8 @@ struct SharedCacheFolders {
         guard context.policy.stillSafe(caches) else {
             return []
         }
-        let candidates = context.files.globNames(caches)
+        let candidates = context.files
+            .globNames(caches)
             .map { "\(caches)/\($0)/\(self.name)" }
             .filter { path in
                 context.policy.stillSafe(path) && self.requiredSubfolders.allSatisfy {

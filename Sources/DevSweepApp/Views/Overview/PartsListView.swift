@@ -95,7 +95,8 @@ struct PartsListView: View {
         if let breakdown = result.derivedData {
             return self.lines(breakdown)
         }
-        let folders = self.result.paths
+        let folders = self.result
+            .paths
             .filter { !self.result.keeps(.folder($0)) }
             .map { (path: $0, kilobytes: self.result.folderKilobytes?[$0] ?? 0) }
             .sorted { $0.kilobytes > $1.kilobytes }

@@ -34,6 +34,8 @@
 # On by default until 0.64.8: if bodies, loop bodies and computed properties
 # go on lines of their own too.
 --enable wrapIfStatementBodies,wrapIfExpressionBodies,wrapLoopBodies,wrapPropertyBodies
+# A chain that wraps puts each call on a line of its own.
+--enable wrapMultilineFunctionChains
 
 # Rules left off
 --disable redundantSendable # Keep explicit concurrency contracts visible

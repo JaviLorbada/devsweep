@@ -145,12 +145,14 @@ public struct PartsCleanOutcome: Sendable {
     /// A folder left alone for not being one of the item's had none to go.
     public var cleaned: Set<ItemPart> {
         let kept = Set(self.outcome.failed + self.outcome.skipped)
-        return Set(self.paths.filter { part, folders in
-            if case .folder = part, folders.isEmpty {
-                return false
+        return Set(self.paths
+            .filter { part, folders in
+                if case .folder = part, folders.isEmpty {
+                    return false
+                }
+                return !folders.contains(where: kept.contains)
             }
-            return !folders.contains(where: kept.contains)
-        }.keys)
+            .keys)
     }
 
     /// The cleaned parts a put back brought back whole.

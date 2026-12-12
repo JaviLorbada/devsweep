@@ -36,7 +36,8 @@ struct TreemapTests {
         }
         for (index, cell) in cells.enumerated() {
             for other in cells[(index + 1)...] {
-                #expect(cell.frame.intersection(other.frame).width < 0.01 || cell.frame.intersection(other.frame)
+                #expect(cell.frame.intersection(other.frame).width < 0.01 || cell.frame
+                    .intersection(other.frame)
                     .height < 0.01)
             }
         }

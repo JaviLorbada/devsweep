@@ -125,17 +125,20 @@ public struct LiveSimctlClient: SimctlClient {
     }
 
     public func deleteUnavailable() async -> Bool {
-        await self.runner.run("xcrun", ["simctl", "delete", "unavailable"], passthrough: self.passthroughDeletes)?
+        await self.runner
+            .run("xcrun", ["simctl", "delete", "unavailable"], passthrough: self.passthroughDeletes)?
             .succeeded ?? false
     }
 
     public func deleteRuntime(_ id: String) async -> Bool {
-        await self.runner.run("xcrun", ["simctl", "runtime", "delete", id], passthrough: self.passthroughDeletes)?
+        await self.runner
+            .run("xcrun", ["simctl", "runtime", "delete", id], passthrough: self.passthroughDeletes)?
             .succeeded ?? false
     }
 
     public func deleteSimulator(_ udid: UUID, in set: Simulator.DeviceSet) async -> Bool {
-        await self.runner.run("xcrun", ["simctl"] + set.simctlArguments + ["delete", udid.uuidString])?
+        await self.runner
+            .run("xcrun", ["simctl"] + set.simctlArguments + ["delete", udid.uuidString])?
             .succeeded ?? false
     }
 }

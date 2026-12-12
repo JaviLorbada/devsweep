@@ -152,7 +152,8 @@ struct MenuBarPanelView: View {
                 HStack {
                     Text("Reclaimable").fontWeight(.semibold)
                     Spacer()
-                    Text(SizeText.of(kilobytes: self.scan.tally.reclaimableKilobytes)).fontWeight(.semibold)
+                    Text(SizeText.of(kilobytes: self.scan.tally.reclaimableKilobytes))
+                        .fontWeight(.semibold)
                         .monospacedDigit()
                 }
                 .font(.callout)

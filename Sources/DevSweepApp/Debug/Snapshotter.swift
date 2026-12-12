@@ -266,7 +266,8 @@ private struct SnapshotSidebar: View {
                     Text(family.name)
                     Spacer()
                     Text(self.scan.tally.measuredKilobytes(of: family).map { SizeText.of(kilobytes: $0) } ?? "–")
-                        .foregroundStyle(.muted).monospacedDigit()
+                        .foregroundStyle(.muted)
+                        .monospacedDigit()
                 }
             }
             self.heading("Also worth a look")
@@ -293,7 +294,11 @@ private struct SnapshotSidebar: View {
     }
 
     private func heading(_ text: String) -> some View {
-        Text(text).font(.caption.weight(.semibold)).foregroundStyle(.muted).padding(.horizontal, 10).padding(.top, 16)
+        Text(text)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(.muted)
+            .padding(.horizontal, 10)
+            .padding(.top, 16)
             .padding(
                 .bottom,
                 4)
@@ -313,7 +318,9 @@ extension AppCoordinator {
     func select(snapshotID id: String) {
         if let item = Item(rawValue: id) {
             self.overview.select(item)
-        } else if let xcode = self.scan.extras?.xcodes
+        } else if let xcode = self.scan
+            .extras?
+            .xcodes
             .first(where: { ($0.path as NSString).lastPathComponent == id })
         {
             self.xcodes.select(xcode)

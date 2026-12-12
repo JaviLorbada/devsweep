@@ -70,7 +70,8 @@ struct ScanTests {
             case .extras: "extras"
             case .android: "android"
             }
-        }.filter { $0 != "progress" }
+        }
+        .filter { $0 != "progress" }
         let expected = ["folders"] + Item.allCases.filter { $0 != .homebrew }.flatMap { [
             "start \($0.rawValue)",
             "finish \($0.rawValue)",

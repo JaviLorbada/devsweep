@@ -31,7 +31,9 @@ struct BlocksChartView: View {
                                 RoundedRectangle(cornerRadius: 2).fill(Palette.color(family)).frame(width: 8, height: 8)
                                 Text(family.name).lineLimit(1).truncationMode(.tail)
                                 Spacer(minLength: 4)
-                                Text(self.scan.tally.measuredKilobytes(of: family)
+                                Text(self.scan
+                                    .tally
+                                    .measuredKilobytes(of: family)
                                     .map { SizeText.of(kilobytes: $0) } ?? "–")
                                     .foregroundStyle(.muted)
                                     .monospacedDigit()
@@ -116,7 +118,9 @@ private struct TreemapCellsView: View {
     let contrast: ChartContrast
 
     var body: some View {
-        let rows = self.scan.tally.ordered
+        let rows = self.scan
+            .tally
+            .ordered
             .filter { $0.isLive || $0.isCounting || ($0.showsPrevious && $0.shownKilobytes > 0) }
         // Small items are drawn larger so they stay visible (`ChartScale`).
         let shares = ChartScale.shares(rows.map { Double($0.shownKilobytes) })

@@ -6,7 +6,9 @@ import Testing
 struct ProductInfoTests {
     /// `version.env` at the package root, as `KEY=value` lines.
     func versionFile() throws -> [String: String] {
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
             .deletingLastPathComponent()
         let text = try String(contentsOf: root.appending(path: "version.env"), encoding: .utf8)
         var values: [String: String] = [:]
@@ -49,7 +51,9 @@ struct ProductInfoTests {
     }
 
     @Test func `the About window and Help menu link to the repository the README names`() throws {
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
             .deletingLastPathComponent()
         let readme = try String(contentsOf: root.appending(path: "README.md"), encoding: .utf8)
         #expect(readme.contains(ProductInfo.repository.absoluteString))
@@ -58,7 +62,9 @@ struct ProductInfoTests {
     }
 
     @Test func `About, the Help menu and the README name the same places to sponsor and tip`() throws {
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
             .deletingLastPathComponent()
         let readme = try String(contentsOf: root.appending(path: "README.md"), encoding: .utf8)
         #expect(ProductInfo.sponsor.absoluteString == "https://github.com/sponsors/JaviLorbada")
