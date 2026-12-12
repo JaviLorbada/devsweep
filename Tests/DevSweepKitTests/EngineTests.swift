@@ -119,7 +119,7 @@ struct ScanTests {
     @Test
     func `homebrew that isn't installed says so and costs nothing`() async throws {
         let mac = FakeMac()
-        mac.tools.brewInstalled = false
+        mac.tools.brew.installed = false
         let events = try await mac.engine().scan().collected()
         #expect(events.result(.homebrew)?.location == "Homebrew not installed")
         #expect(!mac.tools.log.calls.contains { $0.hasPrefix("brew") })
@@ -129,8 +129,8 @@ struct ScanTests {
     func `simulators aren't asked for when xcrun is missing`() async throws {
         let mac = FakeMac()
         let home = mac.home
-        mac.tools.simctlInstalled = false
-        mac.tools.unavailableListing = "x (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D)"
+        mac.tools.simctl.installed = false
+        mac.tools.simctl.listing = "x (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D)"
         home.fill(home.path("Library/Developer/CoreSimulator/Devices/F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D"))
         let events = try await mac.engine().scan().collected()
         #expect(events.result(.simulators)?.paths == [])

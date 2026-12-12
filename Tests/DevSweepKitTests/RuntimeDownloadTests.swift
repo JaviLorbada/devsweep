@@ -11,7 +11,7 @@ struct RuntimeDownloadTests {
         let assets = home.outside("AssetsV2/com_apple_MobileAsset_iOSSimulatorRuntime")
         let download = "\(assets)/ios-18-5.asset"
         home.writeZeros("\(download)/AssetData/download.dmg", kilobytes: 2048)
-        mac.tools.runtimesJSON = Data("""
+        mac.tools.simctl.runtimes = Data("""
         {
           "WITH-DOWNLOAD": { "version": "18.5", "build": "22F77", "sizeBytes": 1048576,
             "runtimeIdentifier": "com.apple.CoreSimulator.SimRuntime.iOS-18-5",

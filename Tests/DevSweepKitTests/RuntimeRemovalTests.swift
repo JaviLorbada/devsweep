@@ -32,7 +32,7 @@ struct RuntimeRemovalTests {
     @Test
     func `A failing simctl is reported`() async throws {
         let mac = FakeMac()
-        mac.tools.simctlDeleteSucceeds = false
+        mac.tools.simctl.deleteSucceeds = false
         #expect(try await !mac.engine().removeRuntime(self.runtime("ABC")))
     }
 

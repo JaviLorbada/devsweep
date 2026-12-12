@@ -112,8 +112,8 @@ struct CleanTests {
     @Test
     func `simulators and Homebrew go through their tools in either mode, and failures warn`() async throws {
         let mac = FakeMac()
-        mac.tools.simctlDeleteSucceeds = false
-        mac.tools.brewCleanupSucceeds = false
+        mac.tools.simctl.deleteSucceeds = false
+        mac.tools.brew.cleanupSucceeds = false
         let engine = try mac.engine()
         let simulators = ItemResult(item: .simulators, paths: [], kilobytes: 4, location: "")
         let homebrew = ItemResult(item: .homebrew, paths: [], kilobytes: 4, location: "")
