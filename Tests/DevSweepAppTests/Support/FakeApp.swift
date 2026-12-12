@@ -2,10 +2,19 @@ import DevSweepKit
 import Foundation
 @testable import DevSweepApp
 
-/// A temp home for one test, and the app's models built on it with none of
-/// the tools, so nothing outside the temp folder runs.
+/// A fake Mac for one app test: a home of its own in a temp folder, the
+/// preferences in memory, and macOS as the app's seams show it: the Dock, the
+/// app itself, Login Items, the browser and Notification Center. The models
+/// built on it have none of the tools, so nothing outside the temp folder runs.
+@MainActor
 struct FakeApp {
     let home = TemporaryHome()
+    let storage = InMemoryPreferencesStore()
+    let dockIcon = FakeDockIcon()
+    let activator = FakeActivator()
+    let loginItem = FakeLoginItem()
+    let links = RecordingLinkOpener()
+    let notifier = RecordingPoster()
 
     /// The environment the app's tests scan in: everything inside the fake
     /// home, so no test measures the Xcodes in the Mac's own /Applications.
@@ -39,7 +48,6 @@ struct FakeApp {
 
     /// A scan on its own. Its last scan is kept in memory unless `store` is
     /// nil, which keeps it in the home's own file.
-    @MainActor
     func scanModel(
         store: (any ScanMemoryStore)? = InMemoryScanStore(),
         preferences: Preferences = Preferences(storage: InMemoryPreferencesStore()),
@@ -53,23 +61,16 @@ struct FakeApp {
     }
 
     /// The whole app on the empty home, never scanned, holding the given
-    /// extras: what the views and the menus read.
-    @MainActor
-    func app(extras: Extras? = nil) -> AppCoordinator {
-        let app = AppCoordinator(
-            environment: self.environment(),
-            store: InMemoryScanStore(),
-            preferences: Preferences(storage: InMemoryPreferencesStore()),
-            notifier: SilentNotificationPoster(),
-            dependencies: Dependencies(tools: .unavailable),
-        )
+    /// extras: what the views and the menus read. It updates itself only with
+    /// the updater it is handed.
+    func app(extras: Extras? = nil, updater: (any AppUpdating)? = nil) -> AppCoordinator {
+        let app = self.coordinator(updater: updater)
         app.scan.showListings(extras: extras, android: nil)
         return app
     }
 
     /// The whole app with its Trash a folder in the temp folder and its Xcode
     /// and Simulator `apps`, scanned once.
-    @MainActor
     func scannedApp(
         apps: FakeDeveloperApps = FakeDeveloperApps(),
         projectFolders: String = "",
@@ -78,11 +79,8 @@ struct FakeApp {
         var tools = Tools.unavailable
         tools.trash = FolderTrash(folder: "\(self.home.root)/Trash")
         tools.runningApps = apps
-        let app = AppCoordinator(
-            environment: self.environment(projectFolders: projectFolders),
-            store: InMemoryScanStore(),
-            preferences: Preferences(storage: InMemoryPreferencesStore()),
-            notifier: SilentNotificationPoster(),
+        let app = self.coordinator(
+            projectFolders: projectFolders,
             dependencies: files.map { Dependencies(tools: tools, files: $0) } ?? Dependencies(tools: tools),
             quitter: apps,
         )
@@ -92,13 +90,29 @@ struct FakeApp {
 
     /// The whole app, never scanned; its last scan is kept in the home's own
     /// file.
-    @MainActor
-    func scanningApp(notifier: NotificationPoster = SilentNotificationPoster()) -> AppCoordinator {
+    func scanningApp() -> AppCoordinator {
+        self.coordinator(store: nil)
+    }
+
+    private func coordinator(
+        store: (any ScanMemoryStore)? = InMemoryScanStore(),
+        projectFolders: String = "",
+        updater: (any AppUpdating)? = nil,
+        dependencies: Dependencies = Dependencies(tools: .unavailable),
+        quitter: (any AppQuitting)? = nil,
+    ) -> AppCoordinator {
         AppCoordinator(
-            environment: self.environment(),
-            preferences: Preferences(storage: InMemoryPreferencesStore()),
-            notifier: notifier,
-            dependencies: Dependencies(tools: .unavailable),
+            environment: self.environment(projectFolders: projectFolders),
+            store: store,
+            preferences: Preferences(storage: self.storage),
+            notifier: self.notifier,
+            updater: updater,
+            dependencies: dependencies,
+            quitter: quitter,
+            links: self.links,
+            dockIcon: self.dockIcon,
+            activator: self.activator,
+            loginItem: self.loginItem,
         )
     }
 }
