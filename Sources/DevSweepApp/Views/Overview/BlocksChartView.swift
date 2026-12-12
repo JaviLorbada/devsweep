@@ -118,10 +118,9 @@ private struct TreemapCellsView: View {
     let contrast: ChartContrast
 
     var body: some View {
-        let rows = self.scan
-            .tally
-            .ordered
-            .filter { $0.isLive || $0.isCounting || ($0.showsPrevious && $0.shownKilobytes > 0) }
+        let rows = self.scan.tally.ordered.filter { row in
+            row.isLive || row.isCounting || (row.showsPrevious && row.shownKilobytes > 0)
+        }
         // Small items are drawn larger so they stay visible (`ChartScale`).
         let shares = ChartScale.shares(rows.map { Double($0.shownKilobytes) })
         let cells = Treemap.squarify(zip(rows, shares).map { (id: $0.item, weight: $1) }, in: self.size)

@@ -40,9 +40,9 @@ struct AndroidScanner: ListingScanner {
 
         func largestFirst(_ kind: AndroidEntry.Kind, _ entries: [AndroidEntry]? = nil) -> [AndroidEntry] {
             (entries ?? found.filter { $0.kind == kind }).sorted {
-                $0.kilobytes != $1.kilobytes ? $0.kilobytes > $1.kilobytes : $0.path
-                    .utf8
-                    .lexicographicallyPrecedes($1.path.utf8)
+                $0.kilobytes != $1.kilobytes
+                    ? $0.kilobytes > $1.kilobytes
+                    : $0.path.utf8.lexicographicallyPrecedes($1.path.utf8)
             }
         }
         return AndroidReport(
