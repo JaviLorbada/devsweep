@@ -2,19 +2,6 @@ import Foundation
 import Testing
 @testable import DevSweepKit
 
-func engine(
-    _ home: FakeHome,
-    _ tools: FakeTools,
-    skipped: Set<Item> = [],
-    includeExtras: Bool = true,
-    listsKeptFolders: Bool = false,
-) throws -> Engine {
-    var config = ScanConfig.fromEnvironment(home.environment, skipped: skipped, includeExtras: includeExtras)
-    config.environment = home.environment
-    config.listsKeptFolders = listsKeptFolders
-    return try Engine(config: config, tools: tools.tools, measurer: SizeMeasurer(progressInterval: 2))
-}
-
 func collect(_ engine: Engine) async -> [ScanEvent] {
     var events: [ScanEvent] = []
     for await event in engine.scan() {
@@ -51,10 +38,10 @@ extension [ScanEvent] {
 struct ScanTests {
     @Test
     func `events arrive in order: folders, each item, done, extras`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         home.fill(home.path("Library/Caches/org.swift.swiftpm"))
-        let events = try await collect(engine(home, tools, skipped: [.homebrew]))
+        let events = try await collect(mac.engine(skipped: [.homebrew]))
 
         guard case let .projectFolders(folders) = events.first else {
             Issue.record("no project folders first"); return
@@ -104,25 +91,24 @@ struct ScanTests {
 
     @Test
     func `without extras the scan ends at done`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
-        let events = try await collect(engine(home, tools, includeExtras: false))
+        let mac = FakeMac()
+        let events = try await collect(mac.engine(includeExtras: false))
         guard case .done = events.last else {
             Issue.record("last event is not done"); return
         }
 
-        #expect(!tools.log.contains("xcrun simctl runtime list -j"))
-        #expect(!tools.log.contains("xcode-select -p"))
+        #expect(!mac.tools.log.contains("xcrun simctl runtime list -j"))
+        #expect(!mac.tools.log.contains("xcode-select -p"))
     }
 
     @Test
     func `results hold resolved, sorted paths and the breakdown`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         home.fill(home.path("Library/Caches/JetBrains/Toolbox/download"))
         home.fill(home.path("Library/Caches/CocoaPods"))
         home.fill(home.path("\(FakeHome.derivedData)/ModuleCache.noindex"))
-        let engine = try engine(home, tools)
+        let engine = try mac.engine()
         let events = await collect(engine)
 
         let caches = try #require(events.result(.toolCaches))
@@ -140,34 +126,33 @@ struct ScanTests {
 
     @Test
     func `homebrew that isn't installed says so and costs nothing`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
-        tools.brewInstalled = false
-        let events = try await collect(engine(home, tools))
+        let mac = FakeMac()
+        mac.tools.brewInstalled = false
+        let events = try await collect(mac.engine())
         #expect(events.result(.homebrew)?.location == "Homebrew not installed")
-        #expect(!tools.log.calls.contains { $0.hasPrefix("brew") })
+        #expect(!mac.tools.log.calls.contains { $0.hasPrefix("brew") })
     }
 
     @Test
     func `simulators aren't asked for when xcrun is missing`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
-        tools.simctlInstalled = false
-        tools.unavailableListing = "x (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D)"
+        let mac = FakeMac()
+        let home = mac.home
+        mac.tools.simctlInstalled = false
+        mac.tools.unavailableListing = "x (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D)"
         home.fill(home.path("Library/Developer/CoreSimulator/Devices/F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D"))
-        let events = try await collect(engine(home, tools))
+        let events = try await collect(mac.engine())
         #expect(events.result(.simulators)?.paths == [])
-        #expect(!tools.log.calls.contains { $0.hasPrefix("xcrun") })
+        #expect(!mac.tools.log.calls.contains { $0.hasPrefix("xcrun") })
     }
 
     @Test
     func `A folder that can't be read is listed with an unknown size`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         home.fill(home.path(FakeHome.deviceInstalls))
         chmod(home.path(FakeHome.deviceInstalls), 0o100)
         defer { chmod(home.path(FakeHome.deviceInstalls), 0o755) }
-        let events = try await collect(engine(home, tools))
+        let events = try await collect(mac.engine())
         let result = try #require(events.result(.deviceInstalls))
         #expect(result.paths.count == 1)
         #expect(!result.sizeKnown)
@@ -176,8 +161,8 @@ struct ScanTests {
 
     @Test
     func `the build folder search prunes .git, node_modules, Pods, DerivedData and ~/Library`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         for folder in ["node_modules/x", "Pods/x", "DerivedData/x", "nested/.git/x", "ok"] {
             home.touch("\(home.projects)/\(folder)/Package.swift")
             home.fill("\(home.projects)/\(folder)/.build")
@@ -188,31 +173,30 @@ struct ScanTests {
         home.fill(home.path("Other/.build"))
         var config = ScanConfig.fromEnvironment(home.environment, projects: "\(home.projects):~")
         config.environment = home.environment
-        let engine = try Engine(config: config, tools: tools.tools)
+        let engine = try Engine(config: config, tools: mac.tools.tools)
         let paths = await collect(engine).result(.swiftpmBuilds)?.paths ?? []
         #expect(paths == ["\(engine.policy.homeReal)/Other/.build", "\(engine.policy.homeReal)/Workspace/ok/.build"])
     }
 
     @Test
     func `running apps block cleaning only when an Xcode item would be cleaned`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
-        tools.running = [.simulator]
-        #expect(try await engine(home, tools).runningAppsBlockingClean() == [.simulator])
+        let mac = FakeMac()
+        mac.tools.running = [.simulator]
+        #expect(try await mac.engine().runningAppsBlockingClean() == [.simulator])
         let skips: Set<Item> = [
             .derivedData, .compilationCache, .sourcePackages, .simulators, .deviceInstalls, .deviceSupport,
         ]
-        #expect(try await engine(home, tools, skipped: skips).runningAppsBlockingClean() == [])
+        #expect(try await mac.engine(skipped: skips).runningAppsBlockingClean() == [])
     }
 
     @Test
     func `cancelling the consumer stops the scan`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         for n in 0..<200 {
             home.fill(home.path("\(FakeHome.derivedData)/P\(n)"))
         }
-        let engine = try engine(home, tools)
+        let engine = try mac.engine()
         let task = Task {
             var count = 0
             for await event in engine.scan() {

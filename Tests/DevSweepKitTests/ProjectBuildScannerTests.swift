@@ -18,8 +18,8 @@ struct ProjectBuildScannerTests {
     func `a folder is found next to its project's file, and ignored without one`(
         _ kind: (item: Item, folder: String, file: String),
     ) async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         home.touch("\(p)/App/\(kind.file)")
         home.fill("\(p)/App/\(kind.folder)")
@@ -27,7 +27,7 @@ struct ProjectBuildScannerTests {
         home.mkdir("\(p)/Odd/\(kind.file)")
         home.fill("\(p)/Odd/\(kind.folder)")
 
-        let engine = try engine(home, tools)
+        let engine = try mac.engine()
         let result = try #require(await collect(engine).result(kind.item))
         #expect(result.paths == ["\(engine.policy.homeReal)/Workspace/App/\(kind.folder)"])
         #expect(result.label == "\(kind.item.name) (1)")
@@ -38,8 +38,8 @@ struct ProjectBuildScannerTests {
     func `a folder inside another build folder belongs to it, and isn't listed`(
         _ kind: (item: Item, folder: String, file: String),
     ) async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         home.touch("\(p)/App/\(kind.file)")
         home.fill("\(p)/App/\(kind.folder)")
@@ -50,15 +50,15 @@ struct ProjectBuildScannerTests {
             home.fill("\(p)/Tool/\(outer)/lib/dependency/\(kind.folder)")
         }
 
-        let engine = try engine(home, tools)
+        let engine = try mac.engine()
         let result = try #require(await collect(engine).result(kind.item))
         #expect(result.paths == ["\(engine.policy.homeReal)/Workspace/App/\(kind.folder)"])
     }
 
     @Test
     func `devsweep counts a build folder inside another item's once, as part of the outer one`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         // Kotlin Multiplatform: npm installs into Gradle's build folder.
         home.touch("\(p)/kmp/build.gradle.kts")
@@ -71,7 +71,7 @@ struct ProjectBuildScannerTests {
         home.touch("\(p)/rust/target/swift/Package.swift")
         home.fill("\(p)/rust/target/swift/.build")
 
-        let engine = try engine(home, tools)
+        let engine = try mac.engine()
         let events = await collect(engine)
         let projects = "\(engine.policy.homeReal)/Workspace"
         #expect(events.result(.gradleBuilds)?.paths == ["\(projects)/kmp/build"])
@@ -82,8 +82,8 @@ struct ProjectBuildScannerTests {
 
     @Test(arguments: kinds)
     func `a folder git tracks is left alone`(_ kind: (item: Item, folder: String, file: String)) async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         home.touch("\(p)/Tracked/\(kind.file)")
         home.fill("\(p)/Tracked/\(kind.folder)")
@@ -93,29 +93,29 @@ struct ProjectBuildScannerTests {
         home.fill("\(p)/Ignored/\(kind.folder)")
         home.git(["-C", "\(p)/Ignored", "init", "-q"])
 
-        let engine = try engine(home, tools)
+        let engine = try mac.engine()
         let result = try #require(await collect(engine).result(kind.item))
         #expect(result.paths == ["\(engine.policy.homeReal)/Workspace/Ignored/\(kind.folder)"])
     }
 
     @Test(arguments: kinds)
     func `a symlinked folder is never followed`(_ kind: (item: Item, folder: String, file: String)) async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         home.fill(home.outside("outside"))
         home.touch("\(p)/Linked/\(kind.file)")
         home.symlink(home.outside("outside"), at: "\(p)/Linked/\(kind.folder)")
 
-        let result = try #require(await collect(engine(home, tools)).result(kind.item))
+        let result = try #require(await collect(mac.engine()).result(kind.item))
         #expect(result.paths.isEmpty)
         #expect(home.isFile(home.outside("outside/file")))
     }
 
     @Test
     func `devsweep's report lists them, and its help names them`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         for kind in Self.kinds {
             home.touch("\(p)/App/\(kind.file)")
@@ -125,7 +125,7 @@ struct ProjectBuildScannerTests {
         let status = await CommandLineSession.run(
             CommandLineOptions(),
             environment: home.environment,
-            tools: tools.tools,
+            tools: mac.tools.tools,
             terminal: terminal,
             command: .product,
         )
@@ -154,8 +154,8 @@ struct ProjectBuildScannerTests {
 
     @Test
     func `devclean doesn't know them: its report, --skip and help stay the script's`() async {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         for kind in Self.kinds {
             home.touch("\(p)/App/\(kind.file)")
@@ -167,14 +167,14 @@ struct ProjectBuildScannerTests {
         home.touch("\(p)/Tool/.venv/Swift/Package.swift")
         home.fill("\(p)/Tool/.venv/Swift/.build")
 
-        let run = await devclean(home: home, tools: tools)
+        let run = await mac.devclean()
         #expect(run.status == 0)
         for kind in Self.kinds {
             #expect(!run.output.contains(kind.item.rawValue))
         }
         #expect(run.output.contains("SwiftPM .build folders (2)"))
 
-        let skip = await devclean("--skip", "node-modules", home: home, tools: tools)
+        let skip = await mac.devclean("--skip", "node-modules")
         #expect(skip.status == 1)
         #expect(skip.standardError == "devclean: Unknown item 'node-modules'. Items: derived-data simulators "
             + "device-installs device-support swiftpm-cache swiftpm-builds xcode-builds gradle-builds npm-cache "

@@ -334,44 +334,6 @@ struct SessionResult {
     }
 }
 
-/// Runs the command line session as the original script, devclean, against
-/// the fake home: the Swift
-/// equivalent of the bats suite's `run "$DEVCLEAN" ...`.
-func devclean(
-    _ arguments: String...,
-    home: FakeHome,
-    tools: FakeTools,
-    environment overrides: [String: String?] = [:],
-    input: [String]? = nil,
-    effectiveUserID: uid_t = geteuid(),
-) async -> SessionResult {
-    var environment = home.environment
-    for (key, value) in overrides {
-        environment[key] = value
-    }
-    let terminal = BufferTerminal(input: input)
-    switch CommandLineOptions.check(arguments, command: .original) {
-    case .help:
-        terminal.write(CommandLineOptions.usage(.original))
-        return SessionResult(status: 0, terminal: terminal)
-    case .version:
-        terminal.write(CommandLineOptions.versionText)
-        return SessionResult(status: 0, terminal: terminal)
-    case let .failure(message):
-        terminal.warn(message)
-        return SessionResult(status: 1, terminal: terminal)
-    case let .options(options):
-        let status = await CommandLineSession.run(
-            options,
-            environment: environment,
-            tools: tools.tools,
-            terminal: terminal,
-            effectiveUserID: effectiveUserID,
-        )
-        return SessionResult(status: status, terminal: terminal)
-    }
-}
-
 extension String {
     /// Like the bats glob `*"a"*"b"*`: each part appears after the previous one.
     func containsInOrder(_ parts: String...) -> Bool {

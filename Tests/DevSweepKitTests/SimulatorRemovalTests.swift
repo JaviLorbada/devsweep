@@ -16,10 +16,9 @@ struct SimulatorRemovalTests {
     func `deletes only a shut-down device in its own set`(
         set: Simulator.DeviceSet, id: String, setArguments: [String]?,
     ) async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
-        tools.stubRuntimes()
-        tools.stubDeviceSets()
+        let mac = FakeMac()
+        mac.tools.stubRuntimes()
+        mac.tools.stubDeviceSets()
         let simulator = Simulator(
             id: id,
             name: "iPhone",
@@ -31,16 +30,16 @@ struct SimulatorRemovalTests {
             deviceSet: set,
             isAvailable: true,
         )
-        let removed = try await engine(home, tools).removeSimulator(simulator)
+        let removed = try await mac.engine().removeSimulator(simulator)
         #expect(removed == (setArguments != nil))
         guard let setArguments else {
-            #expect(!tools.log.calls.contains { $0.contains(" delete ") })
+            #expect(!mac.tools.log.calls.contains { $0.contains(" delete ") })
             return
         }
 
         let prefix = ["xcrun", "simctl"] + setArguments
         let command = prefix + ["delete", id]
-        #expect(tools.log.calls == [
+        #expect(mac.tools.log.calls == [
             (prefix + ["list", "devices", "-j"]).joined(separator: " "),
             command.joined(separator: " "),
         ])

@@ -93,12 +93,12 @@ struct TreeRemoverTests {
 
     @Test
     func `cleaning reports the bytes deleted across an item's folders, never going back`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         home.writeZeros(home.path("Library/Caches/CocoaPods/a"), kilobytes: 256)
         home.writeZeros(home.path("Library/Caches/Sourcery/b"), kilobytes: 128)
         let expected = self.allocatedBytes(under: home.path("Library/Caches"))
-        let engine = try engine(home, tools)
+        let engine = try mac.engine()
         let result = try #require(await collect(engine).result(.toolCaches))
         let reports = Mutex<[Int64]>([])
 

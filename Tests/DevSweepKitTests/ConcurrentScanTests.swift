@@ -4,10 +4,10 @@ import Testing
 
 @Suite("Interactive scan")
 struct ConcurrentScanTests {
-    /// A home with something in every item, several folders per item.
-    func richHome() -> (FakeHome, FakeTools) {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+    /// A Mac whose home has something in every item, several folders per item.
+    func richMac() -> FakeMac {
+        let mac = FakeMac()
+        let home = mac.home
         let dd = home.path(FakeHome.derivedData)
         let p = home.projects
         home.fill("\(dd)/CompilationCache.noindex")
@@ -27,7 +27,7 @@ struct ConcurrentScanTests {
         home.touch("\(p)/android/build.gradle")
         home.fill("\(p)/android/build")
         home.fill(home.path("Library/Developer/CoreSimulator/Devices/F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D"))
-        tools.unavailableListing = "x (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D) (Shutdown)\n"
+        mac.tools.unavailableListing = "x (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D) (Shutdown)\n"
         home.makeDeviceSupport(home.path("\(FakeHome.iosDeviceSupport)/iPhone15,2 27.0 (24A435)"))
         home.makeDeviceSupport(home.path("\(FakeHome.iosDeviceSupport)/iPhone15,2 26.0 (23A100)"))
         home.fill(home.path(FakeHome.deviceInstalls))
@@ -36,16 +36,16 @@ struct ConcurrentScanTests {
         home.fill(home.path(".npm/_npx"))
         home.fill(home.path("Library/Caches/CocoaPods"))
         home.fill(home.path("Library/Caches/Sourcery"))
-        tools.brewDryRun = "would free approximately 12MB\n"
-        tools.stubRuntimes()
+        mac.tools.brewDryRun = "would free approximately 12MB\n"
+        mac.tools.stubRuntimes()
         home.makeXcode(home.path("Applications/Xcode.app"), version: "27.0", build: "27A266a")
-        return (home, tools)
+        return mac
     }
 
     @Test
     func `finds exactly what the report finds`() async throws {
-        let (home, tools) = self.richHome()
-        let engine = try engine(home, tools)
+        let mac = self.richMac()
+        let engine = try mac.engine()
         let report = await collect(engine)
         var concurrent: [ScanEvent] = []
         for await event in engine.scan(.interactive) {
@@ -82,9 +82,9 @@ struct ConcurrentScanTests {
 
     @Test
     func `starts the quick items first and DerivedData last`() async throws {
-        let (home, tools) = self.richHome()
+        let mac = self.richMac()
         var started: [Item] = []
-        for await event in try engine(home, tools).scan(.interactive) {
+        for await event in try mac.engine().scan(.interactive) {
             if case let .started(item) = event {
                 started.append(item)
             }
@@ -97,13 +97,13 @@ struct ConcurrentScanTests {
 
     @Test
     func `measuring several folders at once gives the same sizes`() async throws {
-        let (home, tools) = self.richHome()
-        let engine = try engine(home, tools)
+        let mac = self.richMac()
+        let engine = try mac.engine()
         let folders = (1...6).map { "\(engine.policy.homeReal)/Workspace/P\($0)/.build" }
         let base = ScanContext(
             config: engine.config,
             policy: engine.policy,
-            dependencies: Dependencies(tools: tools.tools),
+            dependencies: Dependencies(tools: mac.tools.tools),
             projects: ProjectSearch(roots: [], homeReal: engine.policy.homeReal),
             measurer: SizeMeasurer(progressInterval: 1),
             warn: { _ in },
@@ -111,7 +111,7 @@ struct ConcurrentScanTests {
         let parallel = ScanContext(
             config: engine.config,
             policy: engine.policy,
-            dependencies: Dependencies(tools: tools.tools),
+            dependencies: Dependencies(tools: mac.tools.tools),
             projects: ProjectSearch(roots: [], homeReal: engine.policy.homeReal),
             measurer: SizeMeasurer(progressInterval: 1),
             concurrentFolders: 4,
@@ -125,8 +125,8 @@ struct ConcurrentScanTests {
 
     @Test
     func `cancelling stops an interactive scan`() async throws {
-        let (home, tools) = self.richHome()
-        let engine = try engine(home, tools)
+        let mac = self.richMac()
+        let engine = try mac.engine()
         let task = Task {
             var count = 0
             for await _ in engine.scan(.interactive) {

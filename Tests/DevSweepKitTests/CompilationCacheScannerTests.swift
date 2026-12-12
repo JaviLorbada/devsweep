@@ -4,8 +4,8 @@ import Testing
 struct CompilationCacheScannerTests {
     @Test
     func `lists shared caches separately from the cache in DerivedData`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let acme = "Library/Caches/Acme/CompilationCache.noindex"
         let atlas = "Library/Caches/Atlas Tools/CompilationCache.noindex"
         home.fill(home.path(acme))
@@ -13,7 +13,7 @@ struct CompilationCacheScannerTests {
         home.fill(home.path("\(FakeHome.derivedData)/CompilationCache.noindex"))
         home.fill(home.path("Library/Caches/Acme/SourcePackages"))
 
-        let engine = try engine(home, tools, includeExtras: false)
+        let engine = try mac.engine(includeExtras: false)
         let events = await collect(engine)
         let result = try #require(events.result(.compilationCache))
         let expected = [acme, atlas].map { "\(engine.policy.homeReal)/\($0)" }
@@ -32,11 +32,11 @@ struct CompilationCacheScannerTests {
 
     @Test
     func `looks one namespace deep and leaves links, files and other items' caches alone`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let root = "Library/Caches"
         let custom = home.fill(home.path("\(root)/Custom/CompilationCache.noindex"))
-        tools.customDerivedData = home.path("\(root)/Custom")
+        mac.tools.customDerivedData = home.path("\(root)/Custom")
         let outside = home.fill(home.outside("CompilationCache.noindex"))
         home.symlink(outside, at: home.path("\(root)/External/CompilationCache.noindex"))
         home.fill(home.path("BuildCache/CompilationCache.noindex"))
@@ -47,7 +47,7 @@ struct CompilationCacheScannerTests {
         home.touch(home.path("\(root)/Loose/CompilationCache.noindex"))
 
         let keep = home.fill(home.path("\(root)/Acme/CompilationCache.noindex"))
-        let engine = try engine(home, tools, includeExtras: false)
+        let engine = try mac.engine(includeExtras: false)
         let events = await collect(engine)
         let expected = try #require(engine.policy.safePath(keep))
         #expect(events.result(.compilationCache)?.paths == [expected])
@@ -57,10 +57,10 @@ struct CompilationCacheScannerTests {
 
     @Test
     func `devsweep reports the cache in its own row while devclean leaves it out`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         home.fill(home.path("Library/Caches/Acme/CompilationCache.noindex"))
-        let dependencies = Dependencies(tools: tools.tools)
+        let dependencies = Dependencies(tools: mac.tools.tools)
 
         for command in [CommandName.product, .original] {
             let terminal = BufferTerminal()
@@ -84,16 +84,16 @@ struct CompilationCacheScannerTests {
 
     @Test
     func `cleaning it waits for Xcode to quit`() async {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let path = home.fill(home.path("Library/Caches/Acme/CompilationCache.noindex"))
-        tools.running = [.xcode]
+        mac.tools.running = [.xcode]
         let terminal = BufferTerminal()
         let skips = Item.allCases.filter { $0 != .compilationCache }.map(\.id).joined(separator: ",")
         let status = await CommandLineSession.run(
             CommandLineOptions(run: true, yes: true, skip: skips),
             environment: home.environment,
-            dependencies: Dependencies(tools: tools.tools),
+            dependencies: Dependencies(tools: mac.tools.tools),
             terminal: terminal,
         )
         #expect(status == 1)

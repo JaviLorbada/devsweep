@@ -4,8 +4,8 @@ import Testing
 struct SourcePackagesScannerTests {
     @Test
     func `counts package caches with checkouts, repositories and artifacts`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let acme = home.path("Library/Caches/Acme/SourcePackages")
         let atlas = home.path("Library/Caches/Atlas Tools/SourcePackages")
         self.fillCache(acme, in: home)
@@ -22,7 +22,7 @@ struct SourcePackagesScannerTests {
         home.mkdir("\(linked)/repositories")
         home.symlink("\(acme)/artifacts", at: "\(linked)/artifacts")
 
-        let engine = try engine(home, tools, includeExtras: false)
+        let engine = try mac.engine(includeExtras: false)
         let events = await collect(engine)
         let result = try #require(events.result(.sourcePackages))
         let acmePath = try #require(engine.policy.safePath(acme))
@@ -43,16 +43,16 @@ struct SourcePackagesScannerTests {
 
     @Test
     func `keeps shared package checkouts already counted by other items`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
-        tools.customDerivedData = home.path("Library/Caches/Acme")
+        let mac = FakeMac()
+        let home = mac.home
+        mac.tools.customDerivedData = home.path("Library/Caches/Acme")
         self.fillCache(home.path("Library/Caches/Acme/SourcePackages"), in: home)
         self.fillCache(home.path("Library/Caches/org.swift.swiftpm/SourcePackages"), in: home)
         self.fillCache(home.path("Library/Caches/CocoaPods/SourcePackages"), in: home)
         self.fillCache(home.path("PackageCache/SourcePackages"), in: home)
         home.symlink(home.path("PackageCache"), at: home.path("Library/Caches/Alias"))
 
-        let events = try await collect(engine(home, tools, includeExtras: false))
+        let events = try await collect(mac.engine(includeExtras: false))
         #expect(events.result(.sourcePackages)?.paths == [])
         #expect(events.result(.derivedData)?.paths.count == 1)
         #expect(events.result(.swiftpmCache)?.paths.count == 1)
@@ -61,15 +61,15 @@ struct SourcePackagesScannerTests {
 
     @Test
     func `devsweep reports package checkouts and devclean leaves them out`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         self.fillCache(home.path("Library/Caches/Acme/SourcePackages"), in: home)
         for command in [CommandName.product, .original] {
             let terminal = BufferTerminal()
             let status = await CommandLineSession.run(
                 CommandLineOptions(),
                 environment: home.environment,
-                dependencies: Dependencies(tools: tools.tools),
+                dependencies: Dependencies(tools: mac.tools.tools),
                 terminal: terminal,
                 command: command,
             )

@@ -48,8 +48,8 @@ struct WorktreeFixture {
 struct WorktreeTests {
     @Test
     func `worktrees are found through git wherever they live, with what would be lost`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let fixture = WorktreeFixture(home)
         // Kept by a tool in a hidden folder of its own, outside the project folder.
         let clean = fixture.add(home.path(".tool/worktrees/clean"), branch: "clean")
@@ -62,7 +62,7 @@ struct WorktreeTests {
         let locked = fixture.add(home.path(".tool/worktrees/locked"), branch: "locked")
         fixture.git(["-C", fixture.repository, "worktree", "lock", locked])
 
-        let worktrees = try await engine(home, tools).extras().worktrees
+        let worktrees = try await mac.engine().extras().worktrees
         let byName = Dictionary(uniqueKeysWithValues: worktrees.map { ($0.name, $0) })
         #expect(Set(byName.keys) == ["clean", "changed", "detached", "detached-at-main", "locked"])
         #expect(worktrees.allSatisfy { FileSystem.basename($0.repository) == "App" })
@@ -83,32 +83,32 @@ struct WorktreeTests {
 
     @Test
     func `under the original script's name no worktrees are listed and git isn't asked`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let fixture = WorktreeFixture(home)
         fixture.add(home.path(".tool/worktrees/clean"), branch: "clean")
         var config = ScanConfig.fromEnvironment(home.environment, command: .original)
         config.environment = home.environment
         #expect(!config.includeWorktrees)
-        let extras = try await Engine(config: config, tools: tools.tools).extras()
+        let extras = try await Engine(config: config, tools: mac.tools.tools).extras()
         #expect(extras.worktrees.isEmpty)
-        #expect(!tools.log.calls.contains { $0.contains("worktree") })
+        #expect(!mac.tools.log.calls.contains { $0.contains("worktree") })
     }
 
     @Test
     func `removing a worktree with nothing to lose runs git's own command and keeps its branch`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let fixture = WorktreeFixture(home)
         let clean = fixture.add(home.path(".tool/worktrees/clean"), branch: "clean")
         home.fill("\(clean)/build/output")
-        let engine = try engine(home, tools)
+        let engine = try mac.engine()
         let worktree = try #require(await engine.extras().worktrees.first)
 
         #expect(await engine.removeWorktree(worktree))
         #expect(!home.exists(clean))
         // With the path as git lists it, which may resolve symlinks HOME goes through.
-        #expect(tools.log.calls.contains {
+        #expect(mac.tools.log.calls.contains {
             $0.hasPrefix("git -C \(worktree.repository) worktree remove /") && $0.hasSuffix("/.tool/worktrees/clean")
         })
         #expect(home.exists("\(fixture.repository)/.git/refs/heads/clean"))
@@ -117,8 +117,8 @@ struct WorktreeTests {
 
     @Test
     func `a worktree with changes, commits on no branch or a lock stays, and git is never asked`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let fixture = WorktreeFixture(home)
         let changed = fixture.add(home.path(".tool/worktrees/changed"), branch: "changed")
         home.write("\(changed)/notes.txt", "draft\n")
@@ -126,7 +126,7 @@ struct WorktreeTests {
         fixture.commit(in: detached, "Only here")
         let locked = fixture.add(home.path(".tool/worktrees/locked"), branch: "locked")
         fixture.git(["-C", fixture.repository, "worktree", "lock", locked])
-        let engine = try engine(home, tools)
+        let engine = try mac.engine()
 
         let worktrees = await engine.extras().worktrees
         #expect(worktrees.count == 3)
@@ -134,16 +134,16 @@ struct WorktreeTests {
             #expect(await !engine.removeWorktree(worktree), "\(worktree.name)")
             #expect(home.exists(worktree.path))
         }
-        #expect(!tools.log.calls.contains { $0.contains("worktree remove") })
+        #expect(!mac.tools.log.calls.contains { $0.contains("worktree remove") })
     }
 
     @Test
     func `a worktree that changed since it was listed is checked again, and kept`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let fixture = WorktreeFixture(home)
         let clean = fixture.add(home.path(".tool/worktrees/clean"), branch: "clean")
-        let engine = try engine(home, tools)
+        let engine = try mac.engine()
         let worktree = try #require(await engine.extras().worktrees.first)
         #expect(worktree.keptBecause == nil)
 
@@ -159,52 +159,52 @@ struct WorktreeTests {
 
     @Test
     func `worktrees outside the home folder aren't listed`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let fixture = WorktreeFixture(home)
         fixture.add(home.outside("elsewhere"), branch: "elsewhere")
-        #expect(try await engine(home, tools).extras().worktrees.isEmpty)
+        #expect(try await mac.engine().extras().worktrees.isEmpty)
     }
 
     @Test
     func `a project folder of worktrees leads to their repository, wherever it is`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         // Only the folder a tool keeps its worktrees in is a project folder.
         let fixture = WorktreeFixture(home, at: home.path("Elsewhere/Tool"))
         fixture.add(home.path(".tool/worktrees/ab12/Tool"), branch: nil)
         fixture.add(home.path(".tool/worktrees/cd34/Tool"), branch: "fix")
-        let engine = try engine(home, tools, projects: [home.path(".tool/worktrees")])
+        let engine = try mac.engine(projects: [home.path(".tool/worktrees")])
 
         let worktrees = await engine.extras().worktrees
         #expect(Set(worktrees.map(\.name)) == ["ab12/Tool", "cd34/Tool"])
         #expect(worktrees.allSatisfy { engine.policy.tilde($0.repository) == "~/Elsewhere/Tool" })
         // Git is asked of the repository, once, not of each worktree.
-        #expect(tools.log.calls.filter { $0.hasSuffix(" worktree list --porcelain") }.count == 1)
+        #expect(mac.tools.log.calls.filter { $0.hasSuffix(" worktree list --porcelain") }.count == 1)
     }
 
     @Test
     func `a repository found in a project folder and through its worktrees is asked once`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let fixture = WorktreeFixture(home)
         fixture.add(home.path(".tool/worktrees/one"), branch: "one")
         fixture.add(home.path(".tool/worktrees/two"), branch: "two")
-        let engine = try engine(home, tools, projects: [home.projects, home.path(".tool/worktrees")])
+        let engine = try mac.engine(projects: [home.projects, home.path(".tool/worktrees")])
 
         #expect(await engine.extras().worktrees.map(\.name).sorted() == ["one", "two"])
-        #expect(tools.log.calls.filter { $0.hasSuffix(" worktree list --porcelain") }.count == 1)
+        #expect(mac.tools.log.calls.filter { $0.hasSuffix(" worktree list --porcelain") }.count == 1)
     }
 
     @Test
     func `worktrees of a bare repository lead back to it`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let fixture = WorktreeFixture(home, at: home.path("Elsewhere/Source"))
         let bare = home.path("Elsewhere/App.git")
         fixture.git(["clone", "-q", "--bare", fixture.repository, bare])
         fixture.git(["-C", bare, "worktree", "add", "-q", "-b", "feature", home.path(".tool/worktrees/feature")])
-        let engine = try engine(home, tools, projects: [home.path(".tool/worktrees")])
+        let engine = try mac.engine(projects: [home.path(".tool/worktrees")])
 
         let worktree = try #require(await engine.extras().worktrees.first)
         #expect(worktree.name == "feature" && worktree.branch == "feature")
@@ -213,13 +213,13 @@ struct WorktreeTests {
 
     @Test
     func `a worktree whose repository is outside the home folder isn't listed`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let fixture = WorktreeFixture(home, at: home.outside("Outside/App"))
         fixture.add(home.path(".tool/worktrees/away"), branch: "away")
 
-        #expect(try await engine(home, tools, projects: [home.path(".tool/worktrees")]).extras().worktrees.isEmpty)
-        #expect(!tools.log.calls.contains { $0.contains(" worktree list") })
+        #expect(try await mac.engine(projects: [home.path(".tool/worktrees")]).extras().worktrees.isEmpty)
+        #expect(!mac.tools.log.calls.contains { $0.contains(" worktree list") })
     }
 
     @Test
@@ -335,11 +335,11 @@ struct WorktreeTests {
 extension WorktreeTests {
     @Test
     func `worktree paths read from HOME as given, so they shorten to the tilde`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let fixture = WorktreeFixture(home)
         fixture.add(home.path(".tool/worktrees/clean"), branch: "clean")
-        let engine = try engine(home, tools)
+        let engine = try mac.engine()
         let worktree = try #require(await engine.extras().worktrees.first)
         // The temp folder the fake home is in goes through a symlink, as /var does.
         #expect(engine.policy.tilde(worktree.path) == "~/.tool/worktrees/clean")
@@ -357,13 +357,4 @@ extension WorktreeTests {
         #expect(WorktreeScanner().fromHome("\(policy.homeReal)/Workspace/App", policy: policy) ==
             "\(policy.home)/Workspace/App")
     }
-}
-
-/// An engine whose project folders are `projects`, in place of the fake
-/// home's Workspace.
-private func engine(_ home: FakeHome, _ tools: FakeTools, projects: [String]) throws -> Engine {
-    var config = ScanConfig.fromEnvironment(home.environment)
-    config.environment = home.environment
-    config.projectDirectories = projects
-    return try Engine(config: config, tools: tools.tools, measurer: SizeMeasurer(progressInterval: 2))
 }
