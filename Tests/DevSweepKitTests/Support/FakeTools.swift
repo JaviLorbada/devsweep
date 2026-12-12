@@ -22,17 +22,8 @@ final class CallLog: Sendable {
 /// the bats suite runs it.
 final class FakeTools: @unchecked Sendable {
     let log = CallLog()
-    var simctlInstalled = true
-    var unavailableListing = ""
-    var runtimesJSON: Data?
-    /// What `simctl list devices -j` prints for each device set.
-    var devicesJSON: [Simulator.DeviceSet: Data] = [:]
-    var simctlDeleteSucceeds = true
-    /// Runs when `simctl delete unavailable` is called.
-    var onDeleteUnavailable: @Sendable () -> Void = {}
-    var brewInstalled = true
-    var brewDryRun = ""
-    var brewCleanupSucceeds = true
+    var simctl: FakeSimctl
+    var brew: FakeBrew
     var customDerivedData = ""
     var selectedDeveloperDirectory = ""
     var running: Set<DeveloperApp> = []
@@ -45,6 +36,8 @@ final class FakeTools: @unchecked Sendable {
     let trashFolder: String
 
     init(home: FakeHome) {
+        self.simctl = FakeSimctl(log: self.log)
+        self.brew = FakeBrew(log: self.log)
         self.gitEnvironment = home.environment
         self.trashFolder = home.path(".Trash")
     }
@@ -56,21 +49,8 @@ final class FakeTools: @unchecked Sendable {
                 live: LiveGitClient(runner: LiveProcessRunner(environment: self.gitEnvironment)),
             )
         return Tools(
-            simctl: FakeSimctl(
-                log: self.log,
-                installed: self.simctlInstalled,
-                listing: self.unavailableListing,
-                runtimes: self.runtimesJSON,
-                devices: self.devicesJSON,
-                deleteSucceeds: self.simctlDeleteSucceeds,
-                onDelete: self.onDeleteUnavailable,
-            ),
-            brew: FakeBrew(
-                log: self.log,
-                installed: self.brewInstalled,
-                dryRun: self.brewDryRun,
-                cleanupSucceeds: self.brewCleanupSucceeds,
-            ),
+            simctl: self.simctl,
+            brew: self.brew,
             xcodeDefaults: FakeDefaults(log: self.log, value: self.customDerivedData),
             xcodeSelect: FakeXcodeSelect(log: self.log, value: self.selectedDeveloperDirectory),
             git: gitClient,
@@ -86,25 +66,28 @@ final class FakeTools: @unchecked Sendable {
     func stubRuntimes(now: Date = Date()) {
         let today = ISO8601DateFormatter().string(from: now)
         let runtimes = Fixture("simctl-runtimes.json").text.replacingOccurrences(of: "$TODAY", with: today)
-        self.runtimesJSON = Data(runtimes.utf8)
-        self.devicesJSON[.default] = Fixture("simctl-devices.json").data
+        self.simctl.runtimes = Data(runtimes.utf8)
+        self.simctl.devices[.default] = Fixture("simctl-devices.json").data
     }
 
     /// Makes simctl list a preview device and a test clone in its other sets.
     func stubDeviceSets() {
-        self.devicesJSON[.previews] = Fixture("simctl-devices-previews.json").data
-        self.devicesJSON[.testing] = Fixture("simctl-devices-testing.json").data
+        self.simctl.devices[.previews] = Fixture("simctl-devices-previews.json").data
+        self.simctl.devices[.testing] = Fixture("simctl-devices-testing.json").data
     }
 }
 
 struct FakeSimctl: SimctlClient {
     let log: CallLog
-    let installed: Bool
-    let listing: String
-    let runtimes: Data?
-    let devices: [Simulator.DeviceSet: Data]
-    let deleteSucceeds: Bool
-    let onDelete: @Sendable () -> Void
+    var installed = true
+    /// What `simctl list devices unavailable` prints.
+    var listing = ""
+    var runtimes: Data?
+    /// What `simctl list devices -j` prints for each device set.
+    var devices: [Simulator.DeviceSet: Data] = [:]
+    var deleteSucceeds = true
+    /// Runs when `simctl delete unavailable` is called.
+    var onDelete: @Sendable () -> Void = {}
 
     var isAvailable: Bool {
         self.installed
@@ -145,9 +128,9 @@ struct FakeSimctl: SimctlClient {
 
 struct FakeBrew: BrewClient {
     let log: CallLog
-    let installed: Bool
-    let dryRun: String
-    let cleanupSucceeds: Bool
+    var installed = true
+    var dryRun = ""
+    var cleanupSucceeds = true
 
     var isAvailable: Bool {
         self.installed

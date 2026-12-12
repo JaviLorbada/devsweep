@@ -27,7 +27,7 @@ struct ConcurrentScanTests {
         home.touch("\(p)/android/build.gradle")
         home.fill("\(p)/android/build")
         home.fill(home.path("Library/Developer/CoreSimulator/Devices/F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D"))
-        mac.tools.unavailableListing = "x (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D) (Shutdown)\n"
+        mac.tools.simctl.listing = "x (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D) (Shutdown)\n"
         home.makeDeviceSupport(home.path("\(FakeHome.iosDeviceSupport)/iPhone15,2 27.0 (24A435)"))
         home.makeDeviceSupport(home.path("\(FakeHome.iosDeviceSupport)/iPhone15,2 26.0 (23A100)"))
         home.fill(home.path(FakeHome.deviceInstalls))
@@ -36,7 +36,7 @@ struct ConcurrentScanTests {
         home.fill(home.path(".npm/_npx"))
         home.fill(home.path("Library/Caches/CocoaPods"))
         home.fill(home.path("Library/Caches/Sourcery"))
-        mac.tools.brewDryRun = "would free approximately 12MB\n"
+        mac.tools.brew.dryRun = "would free approximately 12MB\n"
         mac.tools.stubRuntimes()
         home.makeXcode(home.path("Applications/Xcode.app"), version: "27.0", build: "27A266a")
         return mac

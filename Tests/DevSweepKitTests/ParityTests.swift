@@ -369,7 +369,7 @@ struct XcodeAndToolsTests {
     func `devclean deletes unavailable simulators through simctl`() async {
         let mac = FakeMac()
         let home = mac.home
-        mac.tools.unavailableListing = """
+        mac.tools.simctl.listing = """
         -- Unavailable: com.apple.CoreSimulator.SimRuntime.iOS-26-2 --
             iPad Pro (M5) (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D) (Shutdown) (unavailable, runtime profile not found)
 
@@ -385,7 +385,7 @@ struct XcodeAndToolsTests {
     @Test
     func `devclean reports and runs Homebrew cleanup`() async {
         let mac = FakeMac()
-        mac.tools.brewDryRun = "==> This operation would free approximately 1.5GB of disk space.\n"
+        mac.tools.brew.dryRun = "==> This operation would free approximately 1.5GB of disk space.\n"
 
         let run = await mac.devclean("--run", "--yes")
         #expect(run.status == 0)
@@ -444,7 +444,7 @@ struct ExtrasListingTests {
     func `devclean says when no runtime looks unused`() async {
         let mac = FakeMac()
         mac.tools.stubRuntimes()
-        mac.tools.runtimesJSON = Data("""
+        mac.tools.simctl.runtimes = Data("""
         { "RECENT-RUNTIME": { "build": "24A434", "version": "27.0", "sizeBytes": 1024,
           "runtimeIdentifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
           "lastUsedAt": "\(ISO8601DateFormatter().string(from: Date()))" } }
@@ -534,13 +534,13 @@ struct SafetyRegressionTests {
         let home = mac.home
         home.fill(home.path("Library/Developer/CoreSimulator/Devices/F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D"))
         home.fill(home.path("Library/Caches/org.swift.swiftpm"))
-        mac.tools.unavailableListing =
+        mac.tools.simctl.listing =
             "    Old (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D) (Shutdown) (unavailable, runtime profile not found)\n"
         // Deleting simulators runs before the SwiftPM cache. Use that moment to
         // swap ~/Library/Caches for a symlink to a folder outside home.
         let caches = home.path("Library/Caches")
         let moved = home.outside("moved-caches")
-        mac.tools.onDeleteUnavailable = {
+        mac.tools.simctl.onDelete = {
             must { try FileManager.default.moveItem(atPath: caches, toPath: moved) }
             must { try FileManager.default.createSymbolicLink(atPath: caches, withDestinationPath: moved) }
         }
@@ -783,7 +783,7 @@ struct LocaleTests {
     @Test
     func `devclean reads and prints sizes the same in a comma-decimal locale`() async {
         let mac = FakeMac()
-        mac.tools.brewDryRun = "==> This operation would free approximately 1.5GB of disk space.\n"
+        mac.tools.brew.dryRun = "==> This operation would free approximately 1.5GB of disk space.\n"
 
         let run = await mac.devclean(environment: ["LC_ALL": "es_ES.UTF-8"])
         #expect(run.status == 0)

@@ -139,7 +139,7 @@ struct SimulatorListingTests {
     @Test
     func `without simctl the app's scan lists no simulators and asks simctl nothing`() async throws {
         let mac = FakeMac()
-        mac.tools.simctlInstalled = false
+        mac.tools.simctl.installed = false
         mac.tools.stubRuntimes()
         mac.tools.stubDeviceSets()
         var config = try mac.engine().config
