@@ -72,7 +72,7 @@ struct ScanModelTests {
         scan.onStart = { heard.append("start") }
         scan.onItemsMeasured = { stopped in heard.append(stopped ? "stopped" : "measured") }
         scan.onFinished = { heard.append("finished") }
-        await finishScan(scan)
+        await scan.scanAndWait()
         await waitUntil { heard.count == 3 }
         #expect(heard == ["start", "measured", "finished"])
     }
@@ -183,7 +183,7 @@ struct ScanMemoryTests {
         write(32, to: "\(home.path)/.npm/_cacache")
 
         let first = makeScan(home: home, store: nil)
-        await finishScan(first)
+        await first.scanAndWait()
         let total = first.tally.reclaimableKilobytes
         #expect(total >= 96)
         #expect(FileManager.default
@@ -197,7 +197,7 @@ struct ScanMemoryTests {
         #expect(next.rows[.swiftpmCache]?.shownKilobytes == first.rows[.swiftpmCache]?.kilobytes)
         #expect(next.tally.live.isEmpty, "nothing from the last scan can be cleaned")
 
-        await finishScan(next)
+        await next.scanAndWait()
         #expect(!next.tally.showsPrevious)
         #expect(next.rows[.swiftpmCache]?.state == .measured)
         #expect(statusLine(next).hasPrefix("Scanned just now"))
@@ -208,7 +208,7 @@ struct ScanMemoryTests {
         let home = TemporaryHome()
         let other = TemporaryHome()
         write(16, to: "\(other.path)/.npm/_cacache")
-        await finishScan(makeScan(home: other, store: nil))
+        await makeScan(home: other, store: nil).scanAndWait()
         let saved = "\(other.path)/Library/Application Support/DevSweep/last-scan.json"
         let copy = "\(home.path)/Library/Application Support/DevSweep/last-scan.json"
         try FileManager.default.createDirectory(
