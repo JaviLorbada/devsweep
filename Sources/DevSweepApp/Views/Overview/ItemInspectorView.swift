@@ -24,7 +24,8 @@ struct ItemInspectorView: View {
             ContentUnavailableView(
                 "Nothing selected",
                 systemImage: "sidebar.trailing",
-                description: Text("Select an item to see what it holds."))
+                description: Text("Select an item to see what it holds.")
+            )
         }
     }
 }
@@ -59,7 +60,8 @@ struct ItemDetailsView: View {
                 PartsListView(
                     result: result,
                     color: Palette.color(item),
-                    selectable: self.row.result != nil && [.measured, .cleaning].contains(self.row.state))
+                    selectable: self.row.result != nil && [.measured, .cleaning].contains(self.row.state)
+                )
             }
             KeptListView(item: item)
         }
@@ -117,8 +119,10 @@ struct ItemDetailsView: View {
                         }
                         .buttonStyle(.link)
                         .font(.caption2)
-                        .accessibilityHint(self
-                            .showsAllPaths ? "Hides all but the first \(Self.pathsShown) paths" : "Shows every path")
+                        .accessibilityHint(
+                            self
+                                .showsAllPaths ? "Hides all but the first \(Self.pathsShown) paths" : "Shows every path"
+                        )
                     }
                 }
             }
@@ -188,32 +192,38 @@ struct InspectorActionView: View {
             let marked = self.marks.markedParts(of: item)
             let parts = "\(CleanPrompt.partsSummary(marked, in: item)), "
                 + SizeText.of(kilobytes: self.scan.kilobytes(of: marked, in: item))
-            self.wide(Button("Clean \(parts)") {
-                Task {
-                    await self.cleaning.requestCleanParts(of: item)
+            self.wide(
+                Button("Clean \(parts)") {
+                    Task {
+                        await self.cleaning.requestCleanParts(of: item)
+                    }
                 }
-            }
-            .buttonStyle(.prominentAction)
-            .disabled(self.scan.isScanning || self.scan.isCleaning))
+                .buttonStyle(.prominentAction)
+                .disabled(self.scan.isScanning || self.scan.isCleaning)
+            )
         case .measured where self.row.isLive:
-            self.wide(Button("Clean \(self.row.item.shortName)") {
-                Task {
-                    await self.cleaning.requestClean([self.row.item])
+            self.wide(
+                Button("Clean \(self.row.item.shortName)") {
+                    Task {
+                        await self.cleaning.requestClean([self.row.item])
+                    }
                 }
-            }
-            .buttonStyle(.prominentAction)
-            .disabled(self.scan.isScanning || self.scan.isCleaning))
+                .buttonStyle(.prominentAction)
+                .disabled(self.scan.isScanning || self.scan.isCleaning)
+            )
         case .cleaning:
             self.wide(Button("Cleaning") {}.buttonStyle(.glass).disabled(true))
         case .cleaned where self.row.canPutBack:
-            self.wide(Button("Put Back") {
-                Task {
-                    await self.cleaning.putBack(self.row.item)
+            self.wide(
+                Button("Put Back") {
+                    Task {
+                        await self.cleaning.putBack(self.row.item)
+                    }
                 }
-            }
-            .buttonStyle(.glass)
-            .disabled(self.scan.isCleaning)
-            .help("Move it from the Trash back where it was"))
+                .buttonStyle(.glass)
+                .disabled(self.scan.isCleaning)
+                .help("Move it from the Trash back where it was")
+            )
         default:
             EmptyView()
         }

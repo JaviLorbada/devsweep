@@ -8,7 +8,8 @@ struct DevSweepCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: ProductInfo.cliName,
         abstract: "Shows how much space developer caches take up. With --run, deletes them.",
-        helpNames: [])
+        helpNames: []
+    )
 
     @Flag(name: .customLong("run"), help: "Delete the items in the report (asks first)")
     var run = false
@@ -22,7 +23,8 @@ struct DevSweepCommand: AsyncParsableCommand {
     @Option(
         name: .customLong("projects"),
         parsing: .unconditional,
-        help: "Colon-separated folders to search for build folders")
+        help: "Colon-separated folders to search for build folders"
+    )
     var projects: String?
 
     /// The bash script's argument rules run first, so its exact errors, help
@@ -62,7 +64,8 @@ struct DevSweepCommand: AsyncParsableCommand {
             environment: environment,
             dependencies: .live(environment: environment, passthroughOutput: true, command: Self.commandName),
             terminal: StandardTerminal(command: Self.commandName),
-            command: Self.commandName)
+            command: Self.commandName
+        )
         Darwin.exit(status)
     }
 

@@ -32,7 +32,8 @@ struct SimulatorInspectorView: View {
             ContentUnavailableView(
                 "No simulator",
                 systemImage: "iphone",
-                description: Text(self.simulators.noSimulators))
+                description: Text(self.simulators.noSimulators)
+            )
         }
     }
 }

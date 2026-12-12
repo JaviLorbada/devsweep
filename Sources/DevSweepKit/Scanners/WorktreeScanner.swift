@@ -29,7 +29,8 @@ struct WorktreeScanner: ListingScanner {
                     entry,
                     real: real,
                     repository: self.fromHome(repository, policy: context.policy),
-                    in: context))
+                    in: context
+                ))
             }
         }
         return worktrees.sorted { $0.kilobytes > $1.kilobytes }
@@ -137,8 +138,8 @@ struct WorktreeScanner: ListingScanner {
         _ entry: GitWorktreeList.Entry,
         real: String,
         repository: String,
-        in context: ScanContext) async -> GitWorktree
-    {
+        in context: ScanContext
+    ) async -> GitWorktree {
         let git = context.tools.git
         let status = await git.status(in: entry.path)
         let refs = await git.refsContainingHead(in: entry.path)
@@ -151,6 +152,7 @@ struct WorktreeScanner: ListingScanner {
             lastCommit: time.flatMap { TimeInterval($0) }.map { Date(timeIntervalSince1970: $0) },
             changes: status.map { $0.split(separator: "\n").count },
             commitsKept: entry.branch != nil || !(refs ?? "").isEmpty,
-            isLocked: entry.isLocked)
+            isLocked: entry.isLocked
+        )
     }
 }

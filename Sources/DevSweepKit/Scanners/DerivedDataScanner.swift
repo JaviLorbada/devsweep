@@ -38,7 +38,8 @@ public struct DerivedDataScanner: Scanner {
             kilobytes: breakdown.totalKilobytes,
             location: location,
             derivedData: breakdown,
-            sizeKnown: known)
+            sizeKnown: known
+        )
     }
 
     /// One part per entry in the folder: the shared compilation and module
@@ -47,8 +48,8 @@ public struct DerivedDataScanner: Scanner {
     static func breakdown(
         of folder: String,
         context: ScanContext,
-        progress: @escaping @Sendable (Int64) -> Void) async -> (DerivedDataBreakdown, Bool)
-    {
+        progress: @escaping @Sendable (Int64) -> Void
+    ) async -> (DerivedDataBreakdown, Bool) {
         // The glob `* .[!.]*`: every entry except names starting with "..".
         let names = context.files.childNames(folder).filter { !$0.hasPrefix("..") }
         let measured = await context.measure(names.map { "\(folder)/\($0)" }, progress: progress)
@@ -97,8 +98,8 @@ public struct DerivedDataScanner: Scanner {
     static func project(
         at entry: String,
         kilobytes: Int64,
-        files: any FileSystemAccess = LiveFileSystem()) -> DerivedDataProject?
-    {
+        files: any FileSystemAccess = LiveFileSystem()
+    ) -> DerivedDataProject? {
         let plist = PropertyList.dictionary(at: "\(entry)/info.plist")
         guard let workspace = plist?["WorkspacePath"] as? String, !workspace.isEmpty else {
             return nil
@@ -116,7 +117,8 @@ public struct DerivedDataScanner: Scanner {
             status: status,
             kilobytes: kilobytes,
             folder: entry,
-            workspacePath: workspace)
+            workspacePath: workspace
+        )
     }
 
     /// `Folder/Project` from a workspace path such as `.../Folder/Project.xcodeproj`.

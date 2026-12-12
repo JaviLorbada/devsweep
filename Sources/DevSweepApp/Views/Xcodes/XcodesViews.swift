@@ -37,11 +37,13 @@ struct XcodesCardView: View {
         ExtrasCardView(
             title: "Xcode versions",
             note: xcodes.count > 1 ? "each keeps its own compilation cache in DerivedData" : "",
-            rowCount: xcodes.count)
-        {
+            rowCount: xcodes.count
+        ) {
             if xcodes.isEmpty {
-                EmptyExtrasRowView(text: self.scan
-                    .isLoadingExtras ? "Listing Xcodes…" : "No Xcode found in the applications folders.")
+                EmptyExtrasRowView(
+                    text: self.scan
+                        .isLoadingExtras ? "Listing Xcodes…" : "No Xcode found in the applications folders."
+                )
             } else {
                 let largest = Double(xcodes.map(\.kilobytes).max() ?? 1)
                 ForEach(xcodes) { xcode in
@@ -92,8 +94,9 @@ private struct XcodeRowView: View {
             if self.columns.showsBar {
                 ThinBarView(
                     fraction: Double(self.xcode.kilobytes) / max(self.largest, 1),
-                    color: .secondary.opacity(0.6))
-                    .frame(width: 100)
+                    color: .secondary.opacity(0.6)
+                )
+                .frame(width: 100)
             }
             Text(SizeText.of(kilobytes: self.xcode.kilobytes))
                 .font(.callout.weight(.semibold))
@@ -116,8 +119,8 @@ private struct XcodeRowView: View {
         }
         .selectableRow(
             selected: selected,
-            label: "\(self.xcode.title), \(SizeText.of(kilobytes: self.xcode.kilobytes))")
-        {
+            label: "\(self.xcode.title), \(SizeText.of(kilobytes: self.xcode.kilobytes))"
+        ) {
             self.xcodes.select(self.xcode)
         }
     }
@@ -146,9 +149,12 @@ struct XcodeInspectorView: View {
             ContentUnavailableView(
                 "No Xcode",
                 systemImage: "hammer",
-                description: Text(self.scan
-                    .isLoadingExtras ? "Listing Xcodes…" :
-                    "No Xcode found in the applications folders."))
+                description: Text(
+                    self.scan
+                        .isLoadingExtras ? "Listing Xcodes…" :
+                        "No Xcode found in the applications folders."
+                )
+            )
         }
     }
 }
@@ -178,9 +184,10 @@ struct XcodeDetailsView: View {
                 Text(self.scan.tilde(self.xcode.path))
                     .font(.caption.monospaced())
                     .textSelection(.enabled)
-                Text(self.xcode
-                    .lastOpened
-                    .map { "Last opened \(DayFormat.utc($0))." } ?? "Spotlight doesn't know when it was last opened.")
+                Text(
+                    self.xcode.lastOpened.map { "Last opened \(DayFormat.utc($0))." }
+                        ?? "Spotlight doesn't know when it was last opened."
+                )
             }
             InspectorSectionView("What happens") {
                 Text(XcodeWords.note(self.xcode, installedCount: self.installedCount))

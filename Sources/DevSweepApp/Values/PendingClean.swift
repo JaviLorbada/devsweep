@@ -41,8 +41,8 @@ struct PendingClean: Identifiable {
         blockedPartNames: [String] = [],
         xcodeOpen: Bool = false,
         xcodeName: String = "",
-        keptNote: String = "")
-    {
+        keptNote: String = ""
+    ) {
         self.items = items
         self.stage = stage
         self.kilobytes = kilobytes
@@ -79,6 +79,7 @@ extension PendingClean {
             items: items,
             stage: stage,
             kilobytes: items.compactMap { rows[$0]?.kilobytes }.reduce(0, +),
-            keptNote: KeptNote(wholes: items.compactMap { rows[$0]?.result }).text)
+            keptNote: KeptNote(wholes: items.compactMap { rows[$0]?.result }).text
+        )
     }
 }

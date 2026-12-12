@@ -94,8 +94,8 @@ enum CleanPrompt {
         of item: Item,
         in result: ItemResult?,
         xcodeOpen: Bool,
-        stage: PendingClean.Stage) -> PendingClean
-    {
+        stage: PendingClean.Stage
+    ) -> PendingClean {
         guard let result else {
             return PendingClean(items: [item], stage: stage, parts: parts)
         }
@@ -115,7 +115,8 @@ enum CleanPrompt {
             blockedPartNames: sorted.filter { $0.needsXcodeClosed(in: item) }.map { $0.sentenceName(in: result) },
             xcodeOpen: item.xcodeBuildsInto && xcodeOpen,
             xcodeName: parts.count == 1 ? sorted[0].listName(in: result) : "",
-            keptNote: KeptNote(sorted, of: result).text)
+            keptNote: KeptNote(sorted, of: result).text
+        )
     }
 
     /// What the question calls `sorted`, the parts largest first, and
@@ -123,8 +124,8 @@ enum CleanPrompt {
     private static func partsSubject(
         _ sorted: [ItemPart],
         of item: Item,
-        in result: ItemResult) -> (text: String, plural: Bool)
-    {
+        in result: ItemResult
+    ) -> (text: String, plural: Bool) {
         if item == .derivedData, self.allProjects(sorted) {
             let names = sorted.map { $0.listName(in: result) }
             let which = names.count <= 3 ? self.names(names) : "\(names.count) projects"

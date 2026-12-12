@@ -31,8 +31,8 @@ public struct ScanContext: Sendable {
         projects: ProjectSearch,
         measurer: SizeMeasurer,
         concurrentFolders: Int = 1,
-        warn: @escaping @Sendable (String) -> Void)
-    {
+        warn: @escaping @Sendable (String) -> Void
+    ) {
         self.config = config
         self.policy = policy
         self.dependencies = dependencies
@@ -48,8 +48,8 @@ public struct ScanContext: Sendable {
     func measure(
         _ paths: [String],
         search: RepositorySearch? = nil,
-        progress: @escaping @Sendable (Int64) -> Void) async -> [Measurement]
-    {
+        progress: @escaping @Sendable (Int64) -> Void
+    ) async -> [Measurement] {
         if self.concurrentFolders <= 1 || paths.count <= 1 {
             var results: [Measurement] = []
             var done: Int64 = 0
@@ -124,8 +124,8 @@ extension Scanner {
         _ paths: [String],
         measured: [Measurement],
         kept: [KeptFolder]? = nil,
-        in context: ScanContext) async -> ItemResult
-    {
+        in context: ScanContext
+    ) async -> ItemResult {
         let kilobytes = measured.reduce(0) { $0 + $1.kilobytes }
         let known = measured.allSatisfy(\.readable)
         return await ItemResult(
@@ -135,7 +135,8 @@ extension Scanner {
             location: location(in: context),
             sizeKnown: known,
             folderKilobytes: Dictionary(uniqueKeysWithValues: zip(paths, measured.map(\.kilobytes))),
-            kept: kept)
+            kept: kept
+        )
     }
 }
 

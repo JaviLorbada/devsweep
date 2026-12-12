@@ -64,15 +64,16 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
         environment: [String: String],
         store: (any ScanMemoryStore)?,
         preferences: Preferences,
-        dependencies: Dependencies)
-    {
+        dependencies: Dependencies
+    ) {
         self.environment = environment
         self.dependencies = dependencies
         self.preferences = preferences
         let (engine, startupError) = Self.makeEngine(
             preferences: preferences,
             environment: environment,
-            dependencies: dependencies)
+            dependencies: dependencies
+        )
         self.engine = engine
         self.startupError = startupError
         self.store = store ?? engine.map { ScanStore.standard(home: $0.config.home) }
@@ -87,8 +88,8 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
     private static func makeEngine(
         preferences: Preferences,
         environment: [String: String],
-        dependencies: Dependencies) -> (Engine?, String?)
-    {
+        dependencies: Dependencies
+    ) -> (Engine?, String?) {
         var config = preferences.scanConfig(environment: environment)
         #if DEBUG
         if let skip = environment["DEVSWEEP_SKIP"], let items = try? ScanConfig.parseSkip(skip) {
@@ -113,7 +114,8 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
         (self.engine, self.startupError) = Self.makeEngine(
             preferences: self.preferences,
             environment: self.environment,
-            dependencies: self.dependencies)
+            dependencies: self.dependencies
+        )
         guard let engine else {
             return
         }
@@ -134,7 +136,8 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
         self.isLoadingAndroid = engine.config.includeAndroid
         self.stopwatch = ScanStopwatch(
             waitsForExtras: engine.config.includeExtras,
-            waitsForAndroid: engine.config.includeAndroid)
+            waitsForAndroid: engine.config.includeAndroid
+        )
         self.scanTiming = nil
         self.onStart?()
 
@@ -307,7 +310,8 @@ extension ScanModel {
             showsPrevious: tally.showsPrevious,
             lastScan: self.lastScan,
             previousScanDate: self.previousScanDate,
-            now: self.now)
+            now: self.now
+        )
     }
 
     /// Whether there is a home to scan.
@@ -395,7 +399,8 @@ extension ScanModel {
             home: engine.policy.homeReal,
             results: results,
             extras: self.extras,
-            android: self.android)
+            android: self.android
+        )
         try? store.save(scan)
     }
 }

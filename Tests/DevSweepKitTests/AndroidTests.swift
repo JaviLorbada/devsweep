@@ -11,7 +11,8 @@ struct AndroidTests {
         let app = home.path("Applications/Android Studio.app")
         home.write(
             "\(app)/Contents/Info.plist",
-            self.plist(["CFBundleShortVersionString": "2025.1", "CFBundleVersion": "AI-251.1"]))
+            self.plist(["CFBundleShortVersionString": "2025.1", "CFBundleVersion": "AI-251.1"])
+        )
         home.writeZeros("\(app)/Contents/MacOS/studio", kilobytes: 32)
 
         let sdk = home.path("Library/Android/sdk")
@@ -19,7 +20,8 @@ struct AndroidTests {
         home.write(
             "\(current)/source.properties",
             "AndroidVersion.ApiLevel=35\nSystemImage.TagDisplay=Google APIs,Page Size "
-                + "16KB\nSystemImage.Abi=arm64-v8a\n")
+                + "16KB\nSystemImage.Abi=arm64-v8a\n"
+        )
         home.writeZeros("\(current)/system.img", kilobytes: 64)
         let old = "\(sdk)/system-images/android-30/default/x86_64"
         home.writeZeros("\(old)/system.img", kilobytes: 48)
@@ -41,7 +43,8 @@ struct AndroidTests {
         home.writeZeros("\(avd)/Pixel_8.avd/userdata-qemu.img", kilobytes: 24)
         home.write(
             "\(avd)/Old_Tablet.avd/config.ini",
-            "image.sysdir.1=system-images/android-30/default/x86_64/\ntarget=android-30\n")
+            "image.sysdir.1=system-images/android-30/default/x86_64/\ntarget=android-30\n"
+        )
         home.writeZeros("\(avd)/Old_Tablet.avd/userdata-qemu.img", kilobytes: 8)
         for file in ["config.ini", "userdata-qemu.img", ""] {
             home.setModified("\(avd)/Old_Tablet.avd/\(file)", "202501011200")

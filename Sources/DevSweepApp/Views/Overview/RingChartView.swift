@@ -45,10 +45,12 @@ struct RingChartView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                         .contentTransition(.numericText())
-                    Text(self.scan
-                        .isScanning ? (self.scan.tally.showsPrevious ? "updating" : "found so far") : "reclaimable")
-                        .font(diameter < 200 ? .caption : .callout)
-                        .foregroundStyle(.muted)
+                    Text(
+                        self.scan
+                            .isScanning ? (self.scan.tally.showsPrevious ? "updating" : "found so far") : "reclaimable"
+                    )
+                    .font(diameter < 200 ? .caption : .callout)
+                    .foregroundStyle(.muted)
                 }
                 .frame(width: diameter * 0.5)
                 .allowsHitTesting(false)
@@ -191,9 +193,10 @@ struct RingView: View {
             SectorMark(
                 angle: .value("Size", segment.weight),
                 innerRadius: .ratio(self.innerRatio),
-                angularInset: self.contrast.ringGap)
-                .foregroundStyle(segment.color)
-                .cornerRadius(2)
+                angularInset: self.contrast.ringGap
+            )
+            .foregroundStyle(segment.color)
+            .cornerRadius(2)
         }
         .chartLegend(.hidden)
         .chartAngleSelection(value: self.$selectedValue)
@@ -259,12 +262,14 @@ struct FamilyLegendView: View {
                             Text(family.name).fontWeight(.medium).lineLimit(1)
                             Spacer(minLength: 4)
                             if self.showsShare {
-                                Text(self.scan.tally
-                                    .reclaimableKilobytes > 0 && measured ?
-                                    "\(Int((Double(kilobytes) / total * 100).rounded()))%" : "")
-                                    .font(.callout)
-                                    .foregroundStyle(.muted)
-                                    .frame(width: 44, alignment: .trailing)
+                                Text(
+                                    self.scan.tally
+                                        .reclaimableKilobytes > 0 && measured ?
+                                        "\(Int((Double(kilobytes) / total * 100).rounded()))%" : ""
+                                )
+                                .font(.callout)
+                                .foregroundStyle(.muted)
+                                .frame(width: 44, alignment: .trailing)
                             }
                             Text(measured ? SizeText.of(kilobytes: kilobytes) : "–")
                                 .fontWeight(.semibold)

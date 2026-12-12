@@ -130,7 +130,8 @@ struct CleanTests {
             item: .npmCache,
             paths: [engine.policy.homeReal + "/.npm/_cacache"],
             kilobytes: 4,
-            location: "")
+            location: ""
+        )
         let outcome = await engine.clean(result, mode: .delete)
         #expect(outcome.removed.isEmpty && outcome.skipped.isEmpty && outcome.warnings.isEmpty)
     }
@@ -192,7 +193,8 @@ struct SessionTests {
             "--skip",
             "derived-data,simulators,device-installs,device-support",
             home: home,
-            tools: tools)
+            tools: tools
+        )
         #expect(allowed.status == 0)
         #expect(!home.exists(home.path("Library/Caches/org.swift.swiftpm")))
     }
@@ -227,7 +229,8 @@ struct SessionTests {
             CommandLineOptions(),
             environment: home.environment,
             tools: tools.tools,
-            terminal: terminal)
+            terminal: terminal
+        )
         #expect(terminal.standardOutput.contains("\u{1B}[2m~/Library/Developer/Xcode/DerivedData\u{1B}[0m"))
 
         let plain = BufferTerminal(outputIsInteractive: true)
@@ -237,7 +240,8 @@ struct SessionTests {
             CommandLineOptions(),
             environment: environment,
             tools: tools.tools,
-            terminal: plain)
+            terminal: plain
+        )
         #expect(!plain.standardOutput.contains("\u{1B}"))
     }
 
@@ -248,7 +252,8 @@ struct SessionTests {
         home.fill(home.path("Library/Caches/CocoaPods"))
         let run = await devclean("--run", "--yes", home: home, tools: tools)
         #expect(run.standardOutput.containsInOrder(
-            "  Deleting SwiftPM package cache...\n", "  Deleting Tool caches (1)...\n", "\nDone. Free space: ", " -> "))
+            "  Deleting SwiftPM package cache...\n", "  Deleting Tool caches (1)...\n", "\nDone. Free space: ", " -> "
+        ))
         #expect(!run.output.contains("Deleting Homebrew"))
     }
 }

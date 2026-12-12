@@ -48,7 +48,8 @@ final class KeptFoldersViewModel {
                 name: names[folder.path] ?? folder.path,
                 path: self.scan.tilde(folder.path),
                 size: SizeText.of(kilobytes: folder.kilobytes),
-                reason: folder.reason)
+                reason: folder.reason
+            )
         }
     }
 

@@ -48,7 +48,8 @@ final class SparkleUpdater: NSObject, AppUpdating {
     private lazy var controller = SPUStandardUpdaterController(
         startingUpdater: true,
         updaterDelegate: self,
-        userDriverDelegate: self)
+        userDriverDelegate: self
+    )
     private var observations: [NSKeyValueObservation] = []
 
     /// The updater for this build, started; nil in a build without a feed,
@@ -140,16 +141,16 @@ extension SparkleUpdater: @MainActor SPUStandardUserDriverDelegate {
 
     func standardUserDriverShouldHandleShowingScheduledUpdate(
         _ update: SUAppcastItem,
-        andInImmediateFocus _: Bool) -> Bool
-    {
+        andInImmediateFocus _: Bool
+    ) -> Bool {
         self.canRemindGently?() != true
     }
 
     func standardUserDriverWillHandleShowingUpdate(
         _ handleShowingUpdate: Bool,
         forUpdate update: SUAppcastItem,
-        state: SPUUserUpdateState)
-    {
+        state: SPUUserUpdateState
+    ) {
         // One the person checked for is in front of them already. Whatever
         // its stage, Sparkle's window says whether it is downloaded, and
         // offers what comes next.
@@ -175,8 +176,8 @@ extension SparkleUpdater: SPUUpdaterDelegate {
     func updater(
         _ updater: SPUUpdater,
         willInstallUpdateOnQuit item: SUAppcastItem,
-        immediateInstallationBlock immediateInstallHandler: @escaping () -> Void) -> Bool
-    {
+        immediateInstallationBlock immediateInstallHandler: @escaping () -> Void
+    ) -> Bool {
         guard self.canRemindGently?() == true else {
             return false
         }

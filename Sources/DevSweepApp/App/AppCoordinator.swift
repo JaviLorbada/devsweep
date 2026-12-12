@@ -67,8 +67,8 @@ final class AppCoordinator {
         links: (any LinkOpening)? = nil,
         dockIcon: (any DockIconShowing)? = nil,
         activator: (any AppActivating)? = nil,
-        loginItem: (any LoginItemRegistering)? = nil)
-    {
+        loginItem: (any LoginItemRegistering)? = nil
+    ) {
         let preferences = preferences ?? Preferences()
         self.preferences = preferences
         self.notifier = notifier
@@ -82,16 +82,19 @@ final class AppCoordinator {
             environment: environment,
             store: store,
             preferences: preferences,
-            dependencies: dependencies)
+            dependencies: dependencies
+        )
         let marks = MarksModel(scan: scan)
         let runningApps = RunningAppsModel(
             checker: dependencies.tools.runningApps,
-            quitter: quitter ?? WorkspaceAppQuitter())
+            quitter: quitter ?? WorkspaceAppQuitter()
+        )
         let cleaning = CleaningModel(
             scan: scan,
             marks: marks,
             apps: runningApps,
-            moveToTrash: preferences.moveToTrash)
+            moveToTrash: preferences.moveToTrash
+        )
         self.scan = scan
         self.marks = marks
         self.runningApps = runningApps
@@ -215,7 +218,8 @@ final class AppCoordinator {
         guard let alert = GrowthCheck.derivedData(
             previousKilobytes: derivedData?.previous?.kilobytes,
             currentKilobytes: derivedData?.result?.kilobytes,
-            thresholdGigabytes: self.preferences.derivedDataGrowthGigabytes)
+            thresholdGigabytes: self.preferences.derivedDataGrowthGigabytes
+        )
         else {
             return
         }

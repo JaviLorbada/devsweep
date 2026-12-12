@@ -27,8 +27,8 @@ enum StatusText {
         _ facts: Facts,
         runningApps: Set<DeveloperApp>,
         trashedKilobytes: Int64,
-        deletedKilobytes: Int64) -> String
-    {
+        deletedKilobytes: Int64
+    ) -> String {
         if let startupError = facts.startupError {
             return startupError
         }

@@ -127,7 +127,8 @@ final class SimulatorsViewModel {
         let removed = await self.removal.run(
             simulator,
             failure: "Couldn’t delete this simulator. Scan again to check its current state.",
-            remove: self.scan.removeSimulator)
+            remove: self.scan.removeSimulator
+        )
         if removed {
             self.selectedID = nil
         }
@@ -137,7 +138,8 @@ final class SimulatorsViewModel {
         SimulatorsSubtitle(
             simulators: self.scan.extras?.simulators,
             staleDays: self.staleDays,
-            isLoading: self.scan.isLoadingExtras).text
+            isLoading: self.scan.isLoadingExtras
+        ).text
     }
 
     private var all: [Simulator] {

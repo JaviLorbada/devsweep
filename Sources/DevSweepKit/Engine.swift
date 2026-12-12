@@ -17,8 +17,8 @@ public struct Engine: Sendable {
         config: ScanConfig,
         dependencies: Dependencies,
         measurer: SizeMeasurer = SizeMeasurer(),
-        effectiveUserID: uid_t = geteuid()) throws(PreflightError)
-    {
+        effectiveUserID: uid_t = geteuid()
+    ) throws(PreflightError) {
         self.config = config
         self.dependencies = dependencies
         self.policy = try PathPolicy.preflight(home: config.home, effectiveUserID: effectiveUserID)
@@ -30,13 +30,14 @@ public struct Engine: Sendable {
         config: ScanConfig,
         tools: Tools,
         measurer: SizeMeasurer = SizeMeasurer(),
-        effectiveUserID: uid_t = geteuid()) throws(PreflightError)
-    {
+        effectiveUserID: uid_t = geteuid()
+    ) throws(PreflightError) {
         try self.init(
             config: config,
             dependencies: Dependencies(tools: tools),
             measurer: measurer,
-            effectiveUserID: effectiveUserID)
+            effectiveUserID: effectiveUserID
+        )
     }
 
     /// The items a scan covers, in report order.
@@ -89,10 +90,12 @@ public struct Engine: Sendable {
             projects: ProjectSearch(
                 roots: folders.roots,
                 homeReal: self.policy.homeReal,
-                outermostBuildFolders: self.config.outermostBuildFolders),
+                outermostBuildFolders: self.config.outermostBuildFolders
+            ),
             measurer: self.measurer,
             concurrentFolders: options.concurrentFolders,
-            warn: { continuation.yield(.warning($0)) })
+            warn: { continuation.yield(.warning($0)) }
+        )
     }
 
     /// The order items run in: the options' order, without skipped items,
@@ -242,7 +245,8 @@ public struct Engine: Sendable {
             projects: ProjectSearch(roots: [], homeReal: self.policy.homeReal),
             measurer: self.measurer,
             concurrentFolders: 1,
-            warn: { _ in })
+            warn: { _ in }
+        )
     }
 
     /// Removes a simulator runtime with `xcrun simctl runtime delete <id>`,

@@ -35,7 +35,8 @@ struct ContentView: View {
                 .navigationSplitViewColumnWidth(
                     min: WindowLayout.sidebar.min,
                     ideal: WindowLayout.sidebar.ideal,
-                    max: self.windowWidth.map(WindowLayout.sidebarMaximum(forWindowWidth:)) ?? WindowLayout.sidebar.max)
+                    max: self.windowWidth.map(WindowLayout.sidebarMaximum(forWindowWidth:)) ?? WindowLayout.sidebar.max
+                )
         } detail: {
             // The inspector is a column inside the detail area, not SwiftUI's
             // inspector: showing or hiding that one resizes the window, and with
@@ -100,7 +101,8 @@ struct ContentView: View {
                         .padding(.top, CenterHeaderView.height(sidebarHidden: self.sidebarHidden))
                         .padding(
                             .bottom,
-                            (self.window.screen == .overview ? self.window.overviewFooterHeight : 0) + WindowLayout.gap)
+                            (self.window.screen == .overview ? self.window.overviewFooterHeight : 0) + WindowLayout.gap
+                        )
                         .padding(.trailing, WindowLayout.gap)
                         .transition(InspectorMotion.transition(reduceMotion: self.reduceMotion))
                 }
@@ -114,7 +116,8 @@ struct ContentView: View {
             // window gets too narrow for it beside the center, it floats at once.
             .animation(
                 InspectorMotion.layoutAnimation(reduceMotion: self.reduceMotion),
-                value: self.window.wantsInspector)
+                value: self.window.wantsInspector
+            )
             // No title bar strip above the panels: they start at the window's
             // top, level with the sidebar, the traffic lights in its corner.
             .padding(WindowLayout.gap)
@@ -148,9 +151,10 @@ struct ContentView: View {
                     if !$0 {
                         self.cleaning.dismissPendingClean()
                     }
-                }),
-            presenting: self.cleaning.pendingClean)
-        { pending in
+                }
+            ),
+            presenting: self.cleaning.pendingClean
+        ) { pending in
             switch pending.stage {
             case .quitApps:
                 Button("Quit and Clean") {
@@ -165,8 +169,8 @@ struct ContentView: View {
             case .confirm:
                 Button(
                     self.cleaning.moveToTrash ? "Clean" : "Delete",
-                    role: self.cleaning.moveToTrash ? nil : .destructive)
-                {
+                    role: self.cleaning.moveToTrash ? nil : .destructive
+                ) {
                     Task {
                         await self.cleaning.confirmClean(pending)
                     }
@@ -197,9 +201,10 @@ struct ContentView: View {
                     if !$0 {
                         self.cleaning.dismissCleanNotice()
                     }
-                }),
-            presenting: self.cleaning.cleanNotice)
-        { _ in
+                }
+            ),
+            presenting: self.cleaning.cleanNotice
+        ) { _ in
             Button("OK") {}
         } message: { notice in
             Text(notice.message)
@@ -327,7 +332,8 @@ struct PanelModifier: ViewModifier {
     func body(content: Content) -> some View {
         let shape = ConcentricRectangle(
             corners: .concentric(minimum: .fixed(WindowLayout.panelCornerRadius)),
-            isUniform: false)
+            isUniform: false
+        )
         // The shape can't be inset, so the border is a stroke twice as wide
         // with its outer half clipped off.
         content
@@ -350,9 +356,11 @@ struct TableRowSelection: ViewModifier {
             .background {
                 if self.selected {
                     Rectangle()
-                        .fill(Color(nsColor: self
+                        .fill(Color(
+                            nsColor: self
                                 .appearsActive ? .selectedContentBackgroundColor :
-                                .unemphasizedSelectedContentBackgroundColor))
+                                .unemphasizedSelectedContentBackgroundColor
+                        ))
                 }
             }
     }
@@ -456,6 +464,7 @@ struct BadgeView: View {
             .padding(.vertical, 1)
             .background(
                 onSelection ? Color.black.opacity(0.2) : self.color.opacity(0.14),
-                in: RoundedRectangle(cornerRadius: 4))
+                in: RoundedRectangle(cornerRadius: 4)
+            )
     }
 }

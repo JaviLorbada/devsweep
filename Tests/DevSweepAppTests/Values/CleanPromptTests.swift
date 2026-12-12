@@ -18,13 +18,16 @@ struct CleanPromptTests {
                 Self.project("Kite", 200),
                 Self.project("Orbit", 30),
                 Self.project("Vega", 10),
-            ]))
+            ]
+        )
+    )
     let builds = ItemResult(
         item: .swiftpmBuilds,
         paths: ["/code/A/.build", "/code/B/.build", "/code/C/.build", "/code/D/.build"],
         kilobytes: 100,
         location: "~/code",
-        folderKilobytes: ["/code/A/.build": 40, "/code/B/.build": 30, "/code/C/.build": 20, "/code/D/.build": 10])
+        folderKilobytes: ["/code/A/.build": 40, "/code/B/.build": 30, "/code/C/.build": 20, "/code/D/.build": 10]
+    )
 
     static func project(_ name: String, _ kilobytes: Int64) -> DerivedDataProject {
         DerivedDataProject(
@@ -32,7 +35,8 @@ struct CleanPromptTests {
             status: .built("2026-11-14"),
             kilobytes: kilobytes,
             folder: "/dd/\(name)-abc",
-            workspacePath: "/code/\(name)/\(name).xcodeproj")
+            workspacePath: "/code/\(name)/\(name).xcodeproj"
+        )
     }
 
     func question(_ parts: Set<ItemPart>, in result: ItemResult, xcodeOpen: Bool = false) -> PendingClean {
@@ -65,7 +69,8 @@ struct CleanPromptTests {
     func `past three, parts are counted by what the item's folders are called`() {
         let caches = self.question(
             [.compilationCache, .moduleCache, .other, .folder("/dd/Atlas-abc")],
-            in: self.derivedData)
+            in: self.derivedData
+        )
         #expect(caches.partsSubject == "4 parts of DerivedData")
         #expect(caches.partsPlural)
 
@@ -87,7 +92,8 @@ struct CleanPromptTests {
             kilobytes: 95,
             location: "~/code",
             folderKilobytes: ["/code/A/.build": 40, "/code/E/.build": 50, "/code/F/.build": 5],
-            kept: kept)
+            kept: kept
+        )
         let one = self.question([.folder("/code/A/.build"), .folder("/code/E/.build")], in: builds)
         #expect(one.kilobytes == 90)
         #expect(one.keptNote == "E/.build holds a git repository, Tool: its edits and commits go too.")
@@ -123,7 +129,8 @@ struct CleanPromptTests {
             of: .derivedData,
             in: nil,
             xcodeOpen: true,
-            stage: .confirm)
+            stage: .confirm
+        )
         #expect(pending.parts == [.compilationCache])
         #expect(pending.partsSubject.isEmpty)
         #expect(pending.kilobytes == 0)

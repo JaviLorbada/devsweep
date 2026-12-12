@@ -20,13 +20,15 @@ extension DebugLaunch {
         lines
             .append(
                 "window \(Int(window.frame.width))x\(Int(window.frame.height)) min "
-                    + "\(Int(window.minSize.width))x\(Int(window.minSize.height))")
+                    + "\(Int(window.minSize.width))x\(Int(window.minSize.height))"
+            )
         lines.append("screen \(app.window.screen), inspector \(app.window.inspectorPlacement.rawValue)")
         if let timing = app.scan.scanTiming {
             lines.append(String(
                 format: "scan: items measured after %.1fs, everything after %.1fs",
                 timing.items,
-                timing.total))
+                timing.total
+            ))
         }
         var problems = 0
         var splits: [NSSplitView] = []
@@ -51,7 +53,8 @@ extension DebugLaunch {
                             item.behavior == .sidebar ? "sidebar" : "other",
                             item.minimumThickness,
                             item.maximumThickness,
-                            item.holdingPriority.rawValue)
+                            item.holdingPriority.rawValue
+                        )
                     }
                     .joined(separator: "; ")
                 lines.append("split \(index) items: " + items)
@@ -64,7 +67,8 @@ extension DebugLaunch {
                 frame.width,
                 frame.height,
                 fits ? "fits" : "OVERFLOWS",
-                columns.joined(separator: " | ")))
+                columns.joined(separator: " | ")
+            ))
         }
         // The traffic lights, which the content runs under with no title bar strip.
         if let zoom = window.standardWindowButton(.zoomButton) {
@@ -72,7 +76,8 @@ extension DebugLaunch {
             lines.append(String(
                 format: "window buttons end at %.0f, centered %.1f from the top",
                 frame.maxX,
-                size.height - frame.midY))
+                size.height - frame.midY
+            ))
         }
         var hosts: [NSView] = []
         self.collectHosts(content, depth: 0, into: &hosts)
@@ -86,7 +91,8 @@ extension DebugLaunch {
                 frame.height,
                 host.fittingSize.width,
                 host.fittingSize.height,
-                String(name)))
+                String(name)
+            ))
         }
         var scrolls: [NSScrollView] = []
         self.collect(content, into: &scrolls)
@@ -109,7 +115,8 @@ extension DebugLaunch {
                 frame.height,
                 document.frame.width,
                 document.frame.height,
-                clipped ? " CLIPPED" : ""))
+                clipped ? " CLIPPED" : ""
+            ))
         }
         lines.insert(problems == 0 ? "result: fits" : "result: \(problems) problem(s)", at: 2)
         lines += self.menuLines()

@@ -40,7 +40,8 @@ struct DependenciesTests {
         #expect(files.removed.withLock { $0 } == result.paths)
         #expect(
             FileManager.default.fileExists(atPath: home.path("Library/Caches/org.swift.swiftpm")),
-            "the fake removed nothing")
+            "the fake removed nothing"
+        )
     }
 
     @Test
@@ -51,7 +52,8 @@ struct DependenciesTests {
         let config = ScanConfig.fromEnvironment(home.environment)
         let engine = try Engine(
             config: config,
-            dependencies: Dependencies(tools: tools.tools, clock: FixedClock(date: later)))
+            dependencies: Dependencies(tools: tools.tools, clock: FixedClock(date: later))
+        )
         let runtimes = await engine.extras().runtimes
         let current = try #require(runtimes.first { $0.version == "27.0" })
         #expect(current.daysSinceUsed ?? 0 >= 399)

@@ -24,7 +24,8 @@ public struct DeviceSupportScanner: Scanner {
                     system: system,
                     name: name,
                     modified: context.files.modificationTime(path),
-                    path: path))
+                    path: path
+                ))
             }
         }
         return context.existing(Self.old(entries))
@@ -83,7 +84,8 @@ public struct DeviceSupportScanner: Scanner {
             func part(_ index: Int) -> Int { index < parts.count ? parts[index] : 0 }
             let rank = "v" + self.padded(part(0), 6) + self.padded(part(1), 6) + self.padded(part(2), 6) + self.padded(
                 part(3),
-                6)
+                6
+            )
                 + self.padded(entry.modified, 12)
             let group = entry.system + "\u{1C}" + device
             let id = "\(version) \(build)"

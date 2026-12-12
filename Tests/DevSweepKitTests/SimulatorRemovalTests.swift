@@ -14,8 +14,8 @@ struct SimulatorRemovalTests {
         (.default, "8E6A4C2B-7D5F-4E3A-B1C9-2F4D6E8A0B1C", nil), // In previews.
     ])
     func `deletes only a shut-down device in its own set`(
-        set: Simulator.DeviceSet, id: String, setArguments: [String]?) async throws
-    {
+        set: Simulator.DeviceSet, id: String, setArguments: [String]?
+    ) async throws {
         let home = FakeHome(), tools = FakeTools(home: home)
         tools.stubRuntimes()
         tools.stubDeviceSets()
@@ -28,7 +28,8 @@ struct SimulatorRemovalTests {
             lastUsedDay: nil,
             daysSinceUsed: nil,
             deviceSet: set,
-            isAvailable: true)
+            isAvailable: true
+        )
         let removed = try await engine(home, tools).removeSimulator(simulator)
         #expect(removed == (setArguments != nil))
         guard let setArguments else {

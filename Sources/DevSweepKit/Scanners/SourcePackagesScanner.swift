@@ -3,7 +3,8 @@ struct SourcePackagesScanner: Scanner {
     let item = Item.sourcePackages
     private let folders = SharedCacheFolders(
         name: "SourcePackages",
-        requiredSubfolders: ["checkouts", "repositories", "artifacts"])
+        requiredSubfolders: ["checkouts", "repositories", "artifacts"]
+    )
 
     func location(in context: ScanContext) async -> String {
         self.folders.location

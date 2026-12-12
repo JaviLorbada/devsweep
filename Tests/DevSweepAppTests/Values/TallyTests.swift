@@ -83,7 +83,8 @@ struct TallyTests {
         #expect(tally([row(.derivedData, .waiting, kilobytes: 0)]).chartWeight(row(
             .derivedData,
             .waiting,
-            kilobytes: 0))
+            kilobytes: 0
+        ))
             == 1)
     }
 

@@ -53,21 +53,25 @@ struct AboutView: View {
                     links: [
                         (
                             "Apache License 2.0",
-                            URL(string: "https://github.com/apple/swift-argument-parser/blob/main/LICENSE.txt")!),
+                            URL(string: "https://github.com/apple/swift-argument-parser/blob/main/LICENSE.txt")!
+                        ),
                         ("Source", URL(string: "https://github.com/apple/swift-argument-parser")!),
-                    ])
+                    ]
+                )
                 AcknowledgementView(
                     name: "Sparkle",
                     note: "Updates the app.",
                     links: [
                         ("MIT License", URL(string: "https://github.com/sparkle-project/Sparkle/blob/2.x/LICENSE")!),
                         ("Source", URL(string: "https://github.com/sparkle-project/Sparkle")!),
-                    ])
+                    ]
+                )
                 AcknowledgementView(
                     name: "devclean",
                     note: "The bash script in \(Self.author)'s dotfiles that the command line tool grew "
                         + "from, and still matches word for word.",
-                    links: [("Source", URL(string: "https://github.com/JaviLorbada/dotfiles")!)])
+                    links: [("Source", URL(string: "https://github.com/JaviLorbada/dotfiles")!)]
+                )
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 

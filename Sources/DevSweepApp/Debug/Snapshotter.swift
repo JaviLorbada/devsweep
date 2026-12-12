@@ -51,7 +51,8 @@ enum Snapshotter {
             // ask the real Xcode to quit.
             await app.cleaning.confirmClean(PendingClean(
                 items: app.marks.markedRows.map(\.item),
-                stage: .confirm))
+                stage: .confirm
+            ))
             app.cleaning.dismissCleanNotice()
             if environment["DEVSWEEP_SNAPSHOT_SCREEN"] == "putback" {
                 await app.cleaning.putBack(.swiftpmCache)
@@ -82,9 +83,11 @@ enum Snapshotter {
         default:
             AnyView(SnapshotLayout(width: width))
         }
-        let renderer = ImageRenderer(content: content
-            .environment(models: app)
-            .environment(\.colorScheme, dark ? .dark : .light))
+        let renderer = ImageRenderer(
+            content: content
+                .environment(models: app)
+                .environment(\.colorScheme, dark ? .dark : .light)
+        )
         renderer.scale = 2
         // An image that draws itself, as the menu bar glyph with the update
         // dot does, picks its colors from the appearance it draws in.
@@ -240,9 +243,11 @@ private struct SnapshotHeader: View {
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(self.window.screen == .overview ? "Overview" : self.window
-                    .screen == .xcodeVersions ? "Xcode versions" : "Simulator runtimes")
-                    .font(.title2.weight(.semibold))
+                Text(
+                    self.window.screen == .overview ? "Overview" : self.window
+                        .screen == .xcodeVersions ? "Xcode versions" : "Simulator runtimes"
+                )
+                .font(.title2.weight(.semibold))
                 Text(self.subtitle).font(.callout).foregroundStyle(.muted)
             }
             Spacer()
@@ -255,7 +260,8 @@ private struct SnapshotHeader: View {
                             .padding(.vertical, 4)
                             .background(
                                 style == self.window.chartStyle ? Color.primary.opacity(0.14) : .clear,
-                                in: RoundedRectangle(cornerRadius: 6))
+                                in: RoundedRectangle(cornerRadius: 6)
+                            )
                     }
                 }
                 .padding(2)
@@ -323,7 +329,8 @@ private struct SnapshotSidebar: View {
             .padding(.top, 16)
             .padding(
                 .bottom,
-                4)
+                4
+            )
     }
 
     private func row(highlighted: Bool = false, @ViewBuilder _ content: () -> some View) -> some View {

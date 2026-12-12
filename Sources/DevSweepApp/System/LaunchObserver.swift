@@ -15,8 +15,8 @@ final class LaunchObserver {
         self.observer = NotificationCenter.default.addObserver(
             forName: NSApplication.didFinishLaunchingNotification,
             object: nil,
-            queue: nil)
-        { [weak self] _ in
+            queue: nil
+        ) { [weak self] _ in
             MainActor.assumeIsolated {
                 self?.onLaunch?(LaunchEvent.isAtLogin(NSAppleEventManager.shared().currentAppleEvent))
             }

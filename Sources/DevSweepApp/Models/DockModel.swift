@@ -59,7 +59,8 @@ final class DockModel {
         DockIcon.isShown(
             showInDock: self.preferences.showInDock,
             showInMenuBar: self.preferences.showInMenuBar,
-            windowOpen: windowOpen)
+            windowOpen: windowOpen
+        )
     }
 
     /// Updates whenever either setting changes, in Settings or not: the

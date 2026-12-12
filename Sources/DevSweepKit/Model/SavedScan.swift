@@ -58,12 +58,15 @@ public struct ScanStore: ScanMemoryStore {
     /// `<home>/Library/Application Support/DevSweep/last-scan.json`, inside the
     /// home folder the scan describes, so a fake home keeps its own.
     public static func standard(home: String) -> ScanStore {
-        ScanStore(url: URL(fileURLWithPath: home)
-            .appending(
-                components: "Library",
-                "Application Support",
-                ProductInfo.applicationSupportFolder,
-                "last-scan.json"))
+        ScanStore(
+            url: URL(fileURLWithPath: home)
+                .appending(
+                    components: "Library",
+                    "Application Support",
+                    ProductInfo.applicationSupportFolder,
+                    "last-scan.json"
+                )
+        )
     }
 
     /// The saved scan of `home`, or nil when there is none, it can't be read,
@@ -83,7 +86,8 @@ public struct ScanStore: ScanMemoryStore {
     public func save(_ scan: SavedScan) throws {
         try FileManager.default.createDirectory(
             at: self.url.deletingLastPathComponent(),
-            withIntermediateDirectories: true)
+            withIntermediateDirectories: true
+        )
         try Self.encoder.encode(scan).write(to: self.url, options: .atomic)
     }
 

@@ -102,8 +102,8 @@ public enum Report {
         staleDays: Int,
         policy: PathPolicy,
         style: ReportStyle = .plain,
-        command: CommandName = .product) -> String
-    {
+        command: CommandName = .product
+    ) -> String {
         var text = "Also worth a look. \(command.name) never deletes these:\n\n"
 
         text += "Xcode versions\n"
