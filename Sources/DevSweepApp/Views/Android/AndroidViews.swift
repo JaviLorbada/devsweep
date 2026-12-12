@@ -267,32 +267,45 @@ struct AndroidDetailsView: View {
 enum AndroidWords {
     static func kind(_ kind: AndroidEntry.Kind) -> String {
         switch kind {
-        case .studio: "Android Studio"
-        case .systemImage: "System image"
-        case .platform: "SDK platform"
-        case .buildTools: "Build tools"
-        case .sdkPart: "SDK"
-        case .emulator: "Emulator"
-        case .gradleCache: "Gradle cache"
+        case .studio:
+            "Android Studio"
+        case .systemImage:
+            "System image"
+        case .platform:
+            "SDK platform"
+        case .buildTools:
+            "Build tools"
+        case .sdkPart:
+            "SDK"
+        case .emulator:
+            "Emulator"
+        case .gradleCache:
+            "Gradle cache"
         }
     }
 
     static func state(_ entry: AndroidEntry) -> String {
         switch entry.kind {
-        case .studio: "installed"
+        case .studio:
+            "installed"
         case .systemImage,
-             .emulator: "in use"
-        default: "on disk"
+             .emulator:
+            "in use"
+        default:
+            "on disk"
         }
     }
 
     /// "used 2026-10-20" for what is flagged by date, "opened ..." for an install.
     static func lastUse(_ entry: AndroidEntry) -> String? {
         switch entry.kind {
-        case .studio: entry.lastUsed.map { "opened \(DayFormat.utc($0))" } ?? "last opened unknown"
+        case .studio:
+            entry.lastUsed.map { "opened \(DayFormat.utc($0))" } ?? "last opened unknown"
         case .systemImage,
-             .emulator: entry.lastUsed.map { "used \(DayFormat.utc($0))" }
-        default: nil
+             .emulator:
+            entry.lastUsed.map { "used \(DayFormat.utc($0))" }
+        default:
+            nil
         }
     }
 

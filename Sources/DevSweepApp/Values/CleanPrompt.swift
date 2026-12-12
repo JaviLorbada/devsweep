@@ -157,9 +157,12 @@ enum CleanPrompt {
     /// "A", "A and B", "A, B and C".
     static func names(_ list: [String]) -> String {
         switch list.count {
-        case 0: ""
-        case 1: list[0]
-        default: list.dropLast().joined(separator: ", ") + " and " + list[list.count - 1]
+        case 0:
+            ""
+        case 1:
+            list[0]
+        default:
+            list.dropLast().joined(separator: ", ") + " and " + list[list.count - 1]
         }
     }
 }

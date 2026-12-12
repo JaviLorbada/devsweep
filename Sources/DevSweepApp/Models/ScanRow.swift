@@ -56,10 +56,14 @@ struct ScanRow: Identifiable {
         switch self.state {
         case .measured,
              .cleaning,
-             .cleaned: self.result?.kilobytes ?? 0
-        case .measuring: self.progressBytes / 1024
-        case .waiting: self.previous.map { $0.isEmpty ? 0 : $0.kilobytes } ?? 0
-        case .notMeasured: 0
+             .cleaned:
+            self.result?.kilobytes ?? 0
+        case .measuring:
+            self.progressBytes / 1024
+        case .waiting:
+            self.previous.map { $0.isEmpty ? 0 : $0.kilobytes } ?? 0
+        case .notMeasured:
+            0
         }
     }
 

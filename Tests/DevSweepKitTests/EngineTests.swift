@@ -61,14 +61,22 @@ struct ScanTests {
         #expect(folders.found == ["~/Workspace"])
         let kinds = events.map { event -> String in
             switch event {
-            case .projectFolders: "folders"
-            case let .started(item): "start \(item.rawValue)"
-            case .progress: "progress"
-            case .warning: "warning"
-            case let .finished(result): "finish \(result.item.rawValue)"
-            case .done: "done"
-            case .extras: "extras"
-            case .android: "android"
+            case .projectFolders:
+                "folders"
+            case let .started(item):
+                "start \(item.rawValue)"
+            case .progress:
+                "progress"
+            case .warning:
+                "warning"
+            case let .finished(result):
+                "finish \(result.item.rawValue)"
+            case .done:
+                "done"
+            case .extras:
+                "extras"
+            case .android:
+                "android"
             }
         }
         .filter { $0 != "progress" }

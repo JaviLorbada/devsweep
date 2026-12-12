@@ -19,22 +19,38 @@ enum Palette {
     /// An item's color in each appearance, as sRGB hex.
     static func hex(_ item: Item) -> (light: UInt32, dark: UInt32) {
         switch item {
-        case .compilationCache: (0x0B3063, 0x16458B)
-        case .derivedData: (0x104281, 0x1C5CAB)
-        case .deviceSupport: (0x1C5CAB, 0x3987E5)
-        case .simulators: (0x2A78D6, 0x6DA7EC)
-        case .xcodeBuilds: (0x5598E7, 0x9EC5F4)
-        case .deviceInstalls: (0x86B6EF, 0xCDE2FB)
-        case .swiftpmCache: (0xC94A1C, 0xD95926)
-        case .sourcePackages: (0xA83D18, 0xC44D23)
-        case .swiftpmBuilds: (0xEB6834, 0xEE9A74)
-        case .homebrew: (0x1BAF7A, 0x199E70)
-        case .nodeModules: (0xC68206, 0xA46B04)
-        case .npmCache: (0xEDA100, 0xC98500)
-        case .cargoBuilds: (0x792247, 0x99335A)
-        case .cocoapodsPods: (0xA03361, 0xB73F6E)
-        case .toolCaches: (0xC9497C, 0xD55181)
-        case .gradleBuilds: (0xE87BA4, 0xEA9DBD)
+        case .compilationCache:
+            (0x0B3063, 0x16458B)
+        case .derivedData:
+            (0x104281, 0x1C5CAB)
+        case .deviceSupport:
+            (0x1C5CAB, 0x3987E5)
+        case .simulators:
+            (0x2A78D6, 0x6DA7EC)
+        case .xcodeBuilds:
+            (0x5598E7, 0x9EC5F4)
+        case .deviceInstalls:
+            (0x86B6EF, 0xCDE2FB)
+        case .swiftpmCache:
+            (0xC94A1C, 0xD95926)
+        case .sourcePackages:
+            (0xA83D18, 0xC44D23)
+        case .swiftpmBuilds:
+            (0xEB6834, 0xEE9A74)
+        case .homebrew:
+            (0x1BAF7A, 0x199E70)
+        case .nodeModules:
+            (0xC68206, 0xA46B04)
+        case .npmCache:
+            (0xEDA100, 0xC98500)
+        case .cargoBuilds:
+            (0x792247, 0x99335A)
+        case .cocoapodsPods:
+            (0xA03361, 0xB73F6E)
+        case .toolCaches:
+            (0xC9497C, 0xD55181)
+        case .gradleBuilds:
+            (0xE87BA4, 0xEA9DBD)
         }
     }
 
@@ -61,11 +77,16 @@ enum Palette {
     /// A family's color in each appearance, as sRGB hex.
     static func hex(_ family: Family) -> (light: UInt32, dark: UInt32) {
         switch family {
-        case .xcode: (0x2A78D6, 0x3987E5)
-        case .swiftPackages: (0xEB6834, 0xD95926)
-        case .homebrew: (0x1BAF7A, 0x199E70)
-        case .npm: (0xEDA100, 0xC98500)
-        case .otherTools: (0xE87BA4, 0xD55181)
+        case .xcode:
+            (0x2A78D6, 0x3987E5)
+        case .swiftPackages:
+            (0xEB6834, 0xD95926)
+        case .homebrew:
+            (0x1BAF7A, 0x199E70)
+        case .npm:
+            (0xEDA100, 0xC98500)
+        case .otherTools:
+            (0xE87BA4, 0xD55181)
         }
     }
 
@@ -168,10 +189,14 @@ struct MutedStyle: ShapeStyle {
     /// The gray in each appearance, as sRGB hex.
     static func rgb(dark: Bool, increasedContrast: Bool) -> UInt32 {
         switch (dark, increasedContrast) {
-        case (false, false): 0x636368
-        case (true, false): 0x9A9AA0
-        case (false, true): 0x4A4A4F
-        case (true, true): 0xBDBDC2
+        case (false, false):
+            0x636368
+        case (true, false):
+            0x9A9AA0
+        case (false, true):
+            0x4A4A4F
+        case (true, true):
+            0xBDBDC2
         }
     }
 }

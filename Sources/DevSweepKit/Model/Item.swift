@@ -24,22 +24,38 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
     /// The name the report prints.
     public var name: String {
         switch self {
-        case .derivedData: "Xcode DerivedData"
-        case .compilationCache: "Shared Xcode compilation cache"
-        case .simulators: "Simulators without a runtime"
-        case .deviceInstalls: "Device install cache"
-        case .deviceSupport: "Old Device Support"
-        case .swiftpmCache: "SwiftPM package cache"
-        case .sourcePackages: "Shared package checkouts"
-        case .swiftpmBuilds: "SwiftPM .build folders"
-        case .xcodeBuilds: "Xcode build folders"
-        case .gradleBuilds: "Gradle build folders"
-        case .cocoapodsPods: "CocoaPods Pods folders"
-        case .cargoBuilds: "Cargo target folders"
-        case .nodeModules: "node_modules folders"
-        case .npmCache: "npm cache"
-        case .homebrew: "Homebrew old versions and downloads"
-        case .toolCaches: "Tool caches"
+        case .derivedData:
+            "Xcode DerivedData"
+        case .compilationCache:
+            "Shared Xcode compilation cache"
+        case .simulators:
+            "Simulators without a runtime"
+        case .deviceInstalls:
+            "Device install cache"
+        case .deviceSupport:
+            "Old Device Support"
+        case .swiftpmCache:
+            "SwiftPM package cache"
+        case .sourcePackages:
+            "Shared package checkouts"
+        case .swiftpmBuilds:
+            "SwiftPM .build folders"
+        case .xcodeBuilds:
+            "Xcode build folders"
+        case .gradleBuilds:
+            "Gradle build folders"
+        case .cocoapodsPods:
+            "CocoaPods Pods folders"
+        case .cargoBuilds:
+            "Cargo target folders"
+        case .nodeModules:
+            "node_modules folders"
+        case .npmCache:
+            "npm cache"
+        case .homebrew:
+            "Homebrew old versions and downloads"
+        case .toolCaches:
+            "Tool caches"
         }
     }
 
@@ -56,8 +72,10 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
              .cocoapodsPods,
              .cargoBuilds,
              .nodeModules,
-             .toolCaches: true
-        default: false
+             .toolCaches:
+            true
+        default:
+            false
         }
     }
 
@@ -74,8 +92,10 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
              .sourcePackages,
              .simulators,
              .deviceInstalls,
-             .deviceSupport: true
-        default: false
+             .deviceSupport:
+            true
+        default:
+            false
         }
     }
 
@@ -86,17 +106,22 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
              .deviceSupport,
              .simulators,
              .xcodeBuilds,
-             .deviceInstalls: .xcode
+             .deviceInstalls:
+            .xcode
         case .swiftpmCache,
              .sourcePackages,
-             .swiftpmBuilds: .swiftPackages
-        case .homebrew: .homebrew
+             .swiftpmBuilds:
+            .swiftPackages
+        case .homebrew:
+            .homebrew
         case .npmCache,
-             .nodeModules: .npm
+             .nodeModules:
+            .npm
         case .toolCaches,
              .gradleBuilds,
              .cocoapodsPods,
-             .cargoBuilds: .otherTools
+             .cargoBuilds:
+            .otherTools
         }
     }
 
@@ -114,12 +139,14 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
              .gradleBuilds,
              .npmCache,
              .homebrew,
-             .toolCaches: true
+             .toolCaches:
+            true
         case .compilationCache,
              .sourcePackages,
              .cocoapodsPods,
              .cargoBuilds,
-             .nodeModules: false
+             .nodeModules:
+            false
         }
     }
 
@@ -148,11 +175,16 @@ public enum Family: String, CaseIterable, Sendable, Identifiable, Hashable, Coda
 
     public var name: String {
         switch self {
-        case .xcode: "Xcode"
-        case .swiftPackages: "Swift packages"
-        case .homebrew: "Homebrew"
-        case .npm: "npm"
-        case .otherTools: "Other tools"
+        case .xcode:
+            "Xcode"
+        case .swiftPackages:
+            "Swift packages"
+        case .homebrew:
+            "Homebrew"
+        case .npm:
+            "npm"
+        case .otherTools:
+            "Other tools"
         }
     }
 
@@ -162,11 +194,16 @@ public enum Family: String, CaseIterable, Sendable, Identifiable, Hashable, Coda
     /// colors.
     public var items: [Item] {
         switch self {
-        case .xcode: [.compilationCache, .derivedData, .deviceSupport, .simulators, .xcodeBuilds, .deviceInstalls]
-        case .swiftPackages: [.sourcePackages, .swiftpmCache, .swiftpmBuilds]
-        case .homebrew: [.homebrew]
-        case .npm: [.nodeModules, .npmCache]
-        case .otherTools: [.cargoBuilds, .cocoapodsPods, .toolCaches, .gradleBuilds]
+        case .xcode:
+            [.compilationCache, .derivedData, .deviceSupport, .simulators, .xcodeBuilds, .deviceInstalls]
+        case .swiftPackages:
+            [.sourcePackages, .swiftpmCache, .swiftpmBuilds]
+        case .homebrew:
+            [.homebrew]
+        case .npm:
+            [.nodeModules, .npmCache]
+        case .otherTools:
+            [.cargoBuilds, .cocoapodsPods, .toolCaches, .gradleBuilds]
         }
     }
 }

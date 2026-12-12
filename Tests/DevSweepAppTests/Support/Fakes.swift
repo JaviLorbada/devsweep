@@ -177,8 +177,10 @@ final class FakeCleaner: Cleaner, @unchecked Sendable {
         var paths: [ItemPart: [String]] = [:]
         for part in parts {
             switch part {
-            case let .folder(folder): paths[part] = [folder]
-            default: paths[part] = ["/fake/\(result.item.rawValue)/\(part)"]
+            case let .folder(folder):
+                paths[part] = [folder]
+            default:
+                paths[part] = ["/fake/\(result.item.rawValue)/\(part)"]
             }
         }
         return PartsCleanOutcome(

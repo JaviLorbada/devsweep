@@ -184,22 +184,31 @@ struct ItemRowView: View {
     private var barColor: Color {
         switch self.row.state {
         case .cleaned,
-             .cleaning: self.contrast.cleaned
-        case .measuring: Palette.color(self.row.item).opacity(self.contrast.measuring)
+             .cleaning:
+            self.contrast.cleaned
+        case .measuring:
+            Palette.color(self.row.item).opacity(self.contrast.measuring)
         case .waiting,
-             .notMeasured: Palette.color(self.row.item).opacity(self.contrast.lastScan)
-        case .measured: Palette.color(self.row.item)
+             .notMeasured:
+            Palette.color(self.row.item).opacity(self.contrast.lastScan)
+        case .measured:
+            Palette.color(self.row.item)
         }
     }
 
     private var sizeText: String {
         switch self.row.state {
-        case .waiting: self.row.showsPrevious && self.row.shownKilobytes > 0 ? SizeText
-            .of(kilobytes: self.row.shownKilobytes) : ""
-        case .notMeasured: ""
-        case .measuring: self.row.progressBytes > 0 ? SizeText.of(bytes: self.row.progressBytes) : ""
-        case .cleaning: SizeText.of(kilobytes: self.row.leftKilobytes)
-        case .cleaned: SizeText.of(kilobytes: self.row.kilobytes)
+        case .waiting:
+            self.row.showsPrevious && self.row.shownKilobytes > 0 ? SizeText
+                .of(kilobytes: self.row.shownKilobytes) : ""
+        case .notMeasured:
+            ""
+        case .measuring:
+            self.row.progressBytes > 0 ? SizeText.of(bytes: self.row.progressBytes) : ""
+        case .cleaning:
+            SizeText.of(kilobytes: self.row.leftKilobytes)
+        case .cleaned:
+            SizeText.of(kilobytes: self.row.kilobytes)
         case .measured:
             if !self.row.sizeKnown, self.row.kilobytes == 0 {
                 "Unknown"
@@ -216,10 +225,14 @@ enum RowWords {
     /// What VoiceOver says for a row with no size yet.
     static func state(_ row: ScanRow) -> String {
         switch row.state {
-        case .waiting: "waiting"
-        case .measuring: "measuring"
-        case .notMeasured: "not measured"
-        default: ""
+        case .waiting:
+            "waiting"
+        case .measuring:
+            "measuring"
+        case .notMeasured:
+            "not measured"
+        default:
+            ""
         }
     }
 }

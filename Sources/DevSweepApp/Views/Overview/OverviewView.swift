@@ -36,8 +36,10 @@ struct OverviewContentView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Group {
                     switch self.window.chartStyle {
-                    case .ring: RingChartView(contrast: contrast)
-                    case .blocks: BlocksChartView(contrast: contrast)
+                    case .ring:
+                        RingChartView(contrast: contrast)
+                    case .blocks:
+                        BlocksChartView(contrast: contrast)
                     }
                 }
                 .padding(.horizontal, 20)

@@ -46,14 +46,22 @@ struct ContentView: View {
                 // scrolls under it, softened by the scroll edge effect.
                 Group {
                     switch self.window.screen {
-                    case .overview: OverviewView()
-                    case .xcodeVersions: XcodeVersionsView()
-                    case .simulatorRuntimes: SimulatorRuntimesView()
-                    case .simulators: SimulatorsView()
-                    case .androidStudios: AndroidStudiosView()
-                    case .androidSDK: AndroidSDKView()
-                    case .gradleCaches: GradleCachesView()
-                    case .worktrees: WorktreesView()
+                    case .overview:
+                        OverviewView()
+                    case .xcodeVersions:
+                        XcodeVersionsView()
+                    case .simulatorRuntimes:
+                        SimulatorRuntimesView()
+                    case .simulators:
+                        SimulatorsView()
+                    case .androidStudios:
+                        AndroidStudiosView()
+                    case .androidSDK:
+                        AndroidSDKView()
+                    case .gradleCaches:
+                        GradleCachesView()
+                    case .worktrees:
+                        WorktreesView()
                     }
                 }
                 .scrollEdgeEffectStyle(.soft, for: .top)
@@ -218,14 +226,20 @@ struct ContentView: View {
     @ViewBuilder
     private var inspector: some View {
         switch self.window.screen {
-        case .overview: ItemInspectorView()
-        case .xcodeVersions: XcodeInspectorView()
-        case .simulatorRuntimes: RuntimeInspectorView()
-        case .simulators: SimulatorInspectorView()
+        case .overview:
+            ItemInspectorView()
+        case .xcodeVersions:
+            XcodeInspectorView()
+        case .simulatorRuntimes:
+            RuntimeInspectorView()
+        case .simulators:
+            SimulatorInspectorView()
         case .androidStudios,
              .androidSDK,
-             .gradleCaches: AndroidInspectorView()
-        case .worktrees: WorktreeInspectorView()
+             .gradleCaches:
+            AndroidInspectorView()
+        case .worktrees:
+            WorktreeInspectorView()
         }
     }
 
@@ -236,27 +250,41 @@ struct ContentView: View {
     /// What the screen showing says under its title.
     private var subtitle: String {
         switch self.window.screen {
-        case .overview: self.overview.subtitle
-        case .xcodeVersions: self.xcodes.subtitle
-        case .simulatorRuntimes: self.runtimes.subtitle
-        case .simulators: self.simulators.subtitle
+        case .overview:
+            self.overview.subtitle
+        case .xcodeVersions:
+            self.xcodes.subtitle
+        case .simulatorRuntimes:
+            self.runtimes.subtitle
+        case .simulators:
+            self.simulators.subtitle
         case .androidStudios,
              .androidSDK,
-             .gradleCaches: self.android.subtitle
-        case .worktrees: self.worktrees.subtitle
+             .gradleCaches:
+            self.android.subtitle
+        case .worktrees:
+            self.worktrees.subtitle
         }
     }
 
     private var title: String {
         switch self.window.screen {
-        case .overview: "Overview"
-        case .xcodeVersions: "Xcode versions"
-        case .simulatorRuntimes: "Simulator runtimes"
-        case .simulators: "Simulators"
-        case .androidStudios: "Android Studio versions"
-        case .androidSDK: "SDK and emulators"
-        case .gradleCaches: "Gradle caches"
-        case .worktrees: "Worktrees"
+        case .overview:
+            "Overview"
+        case .xcodeVersions:
+            "Xcode versions"
+        case .simulatorRuntimes:
+            "Simulator runtimes"
+        case .simulators:
+            "Simulators"
+        case .androidStudios:
+            "Android Studio versions"
+        case .androidSDK:
+            "SDK and emulators"
+        case .gradleCaches:
+            "Gradle caches"
+        case .worktrees:
+            "Worktrees"
         }
     }
 }

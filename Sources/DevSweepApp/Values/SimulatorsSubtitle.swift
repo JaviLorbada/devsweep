@@ -18,9 +18,12 @@ struct SimulatorsSubtitle {
         let staleSize = SizeText.of(kilobytes: stale.reduce(0) { $0 + $1.kilobytes })
         let unused = "unused for \(self.staleDays) days"
         let held = switch stale.count {
-        case 0: ""
-        case 1: "; the one \(unused) holds \(staleSize)"
-        default: "; the \(stale.count) \(unused) hold \(staleSize)"
+        case 0:
+            ""
+        case 1:
+            "; the one \(unused) holds \(staleSize)"
+        default:
+            "; the \(stale.count) \(unused) hold \(staleSize)"
         }
         return "\(total) in \(count)\(held). \(ProductInfo.name) never removes these on its own."
     }

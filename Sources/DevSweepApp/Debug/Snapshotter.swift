@@ -33,13 +33,17 @@ enum Snapshotter {
             try? await Task.sleep(for: .milliseconds(200))
         }
         switch environment["DEVSWEEP_SNAPSHOT_SCREEN"] {
-        case "blocks": app.window.chartStyle = .blocks
-        case "runtimes": app.window.screen = .simulatorRuntimes
+        case "blocks":
+            app.window.chartStyle = .blocks
+        case "runtimes":
+            app.window.screen = .simulatorRuntimes
         case "remove-runtime":
             // Shows the sheet only; nothing here presses Remove.
             app.window.screen = .simulatorRuntimes
-        case "xcodes": app.window.screen = .xcodeVersions
-        case "scanning": app.rewindScan(toMeasured: 5)
+        case "xcodes":
+            app.window.screen = .xcodeVersions
+        case "scanning":
+            app.rewindScan(toMeasured: 5)
         case "cleaned",
              "putback":
             // The confirmed step directly: never the quit prompt, which would
@@ -52,7 +56,8 @@ enum Snapshotter {
                 await app.cleaning.putBack(.swiftpmCache)
                 app.overview.select(.swiftpmCache)
             }
-        default: break
+        default:
+            break
         }
         if let id = environment["DEVSWEEP_SNAPSHOT_SELECT"], !id.isEmpty {
             app.select(snapshotID: id)
@@ -69,9 +74,12 @@ enum Snapshotter {
         // `about` and `menubar` draw the About window's content and the menu
         // bar item's panel instead of the main window.
         let content = switch environment["DEVSWEEP_SNAPSHOT_SCREEN"] {
-        case "about": AnyView(AboutView().background(Color(nsColor: .windowBackgroundColor)))
-        case "menubar": AnyView(MenuBarSnapshot())
-        default: AnyView(SnapshotLayout(width: width))
+        case "about":
+            AnyView(AboutView().background(Color(nsColor: .windowBackgroundColor)))
+        case "menubar":
+            AnyView(MenuBarSnapshot())
+        default:
+            AnyView(SnapshotLayout(width: width))
         }
         let renderer = ImageRenderer(content: content
             .environment(models: app)
@@ -190,13 +198,18 @@ private struct SnapshotLayout: View {
                         InspectorActionView(row: row).padding(18)
                     }
                 }
-            case .simulatorRuntimes: RuntimeInspectorView()
-            case .simulators: SimulatorInspectorView()
-            case .xcodeVersions: XcodeInspectorView()
+            case .simulatorRuntimes:
+                RuntimeInspectorView()
+            case .simulators:
+                SimulatorInspectorView()
+            case .xcodeVersions:
+                XcodeInspectorView()
             case .androidStudios,
                  .androidSDK,
-                 .gradleCaches: AndroidInspectorView()
-            case .worktrees: WorktreeInspectorView()
+                 .gradleCaches:
+                AndroidInspectorView()
+            case .worktrees:
+                WorktreeInspectorView()
             }
         }
         .frame(width: 300)
@@ -214,9 +227,12 @@ private struct SnapshotHeader: View {
     /// What the screen drawn says under its title.
     private var subtitle: String {
         switch self.window.screen {
-        case .xcodeVersions: self.xcodes.subtitle
-        case .simulatorRuntimes: self.runtimes.subtitle
-        default: self.overview.subtitle
+        case .xcodeVersions:
+            self.xcodes.subtitle
+        case .simulatorRuntimes:
+            self.runtimes.subtitle
+        default:
+            self.overview.subtitle
         }
     }
 

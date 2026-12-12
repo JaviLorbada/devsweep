@@ -147,9 +147,12 @@ enum PropertyList {
     static func dayPrefix(_ value: Any?) -> String? {
         let text: String
         switch value {
-        case let date as Date: text = DayFormat.utc(date)
-        case let string as String: text = string.prefixBytes(10)
-        default: return nil
+        case let date as Date:
+            text = DayFormat.utc(date)
+        case let string as String:
+            text = string.prefixBytes(10)
+        default:
+            return nil
         }
         return text.isEmpty ? nil : text
     }

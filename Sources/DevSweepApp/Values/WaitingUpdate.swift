@@ -13,8 +13,10 @@ enum WaitingUpdate: String {
     /// window asks what to do next; none where the row does it.
     var title: String {
         switch self {
-        case .available: "Update Available…"
-        case .ready: "Install Update and Relaunch"
+        case .available:
+            "Update Available…"
+        case .ready:
+            "Install Update and Relaunch"
         }
     }
 }

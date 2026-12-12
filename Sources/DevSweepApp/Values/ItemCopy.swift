@@ -6,22 +6,38 @@ extension Item {
     /// Short enough for "Clean ..." buttons, the scan capsule and treemap cells.
     var shortName: String {
         switch self {
-        case .derivedData: "DerivedData"
-        case .compilationCache: "Compilation cache"
-        case .sourcePackages: "Package checkouts"
-        case .simulators: "Simulators"
-        case .deviceInstalls: "Device install cache"
-        case .deviceSupport: "Device Support"
-        case .swiftpmCache: "SwiftPM cache"
-        case .swiftpmBuilds: ".build folders"
-        case .xcodeBuilds: "Xcode build folders"
-        case .gradleBuilds: "Gradle build folders"
-        case .cocoapodsPods: "Pods folders"
-        case .cargoBuilds: "Cargo target folders"
-        case .nodeModules: "node_modules folders"
-        case .npmCache: "npm cache"
-        case .homebrew: "Homebrew"
-        case .toolCaches: "Tool caches"
+        case .derivedData:
+            "DerivedData"
+        case .compilationCache:
+            "Compilation cache"
+        case .sourcePackages:
+            "Package checkouts"
+        case .simulators:
+            "Simulators"
+        case .deviceInstalls:
+            "Device install cache"
+        case .deviceSupport:
+            "Device Support"
+        case .swiftpmCache:
+            "SwiftPM cache"
+        case .swiftpmBuilds:
+            ".build folders"
+        case .xcodeBuilds:
+            "Xcode build folders"
+        case .gradleBuilds:
+            "Gradle build folders"
+        case .cocoapodsPods:
+            "Pods folders"
+        case .cargoBuilds:
+            "Cargo target folders"
+        case .nodeModules:
+            "node_modules folders"
+        case .npmCache:
+            "npm cache"
+        case .homebrew:
+            "Homebrew"
+        case .toolCaches:
+            "Tool caches"
         }
     }
 
@@ -90,8 +106,10 @@ extension Item {
              .gradleBuilds,
              .cocoapodsPods,
              .cargoBuilds,
-             .nodeModules: true
-        default: false
+             .nodeModules:
+            true
+        default:
+            false
         }
     }
 
@@ -102,8 +120,10 @@ extension Item {
         switch self {
         case .cocoapodsPods,
              .cargoBuilds,
-             .nodeModules: false
-        default: true
+             .nodeModules:
+            false
+        default:
+            true
         }
     }
 

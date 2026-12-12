@@ -27,9 +27,12 @@ struct KeptNote {
     /// too."; empty when the clean takes none.
     var text: String {
         switch self.folders.count {
-        case 0: ""
-        case 1: "\(self.folders[0]): its edits and commits go too."
-        default: "\(self.folders.count) folders hold a git repository: their edits and commits go too."
+        case 0:
+            ""
+        case 1:
+            "\(self.folders[0]): its edits and commits go too."
+        default:
+            "\(self.folders.count) folders hold a git repository: their edits and commits go too."
         }
     }
 }

@@ -115,8 +115,10 @@ public struct DerivedDataProject: Sendable, Equatable, Identifiable, Codable {
 
     public var statusText: String {
         switch self.status {
-        case let .built(day): "built \(day)"
-        case .gone: "project gone"
+        case let .built(day):
+            "built \(day)"
+        case .gone:
+            "project gone"
         }
     }
 }

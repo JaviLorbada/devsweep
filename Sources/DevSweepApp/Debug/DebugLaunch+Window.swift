@@ -141,9 +141,12 @@ extension DebugLaunch {
             {
                 self.trace("menu bar appearance \(button.effectiveAppearance.name.rawValue)")
                 switch ProcessInfo.processInfo.environment["DEVSWEEP_APPEARANCE"] {
-                case "light": button.appearance = NSAppearance(named: .vibrantLight)
-                case "dark": button.appearance = NSAppearance(named: .vibrantDark)
-                default: break
+                case "light":
+                    button.appearance = NSAppearance(named: .vibrantLight)
+                case "dark":
+                    button.appearance = NSAppearance(named: .vibrantDark)
+                default:
+                    break
                 }
                 button.cacheDisplay(in: button.bounds, to: rep)
                 let written = (try? rep.representation(using: .png, properties: [:])?

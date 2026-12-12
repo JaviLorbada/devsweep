@@ -133,7 +133,8 @@ private final class Removal: Sendable {
         let fd = openat(base, directory.path, Self.openFlags)
         guard fd >= 0 else {
             switch errno {
-            case ENOENT: break
+            case ENOENT:
+                break
             // A file or a symlink now, not a directory: it goes itself. A
             // symlink further up makes this fail too, and is left alone.
             case ENOTDIR,
@@ -141,7 +142,8 @@ private final class Removal: Sendable {
                 if unlinkat(self.base, directory.path, AT_SYMLINK_NOFOLLOW_ANY) != 0, errno != ENOENT {
                     self.fail()
                 }
-            default: self.fail()
+            default:
+                self.fail()
             }
             directory.parent.map(self.childFinished)
             return

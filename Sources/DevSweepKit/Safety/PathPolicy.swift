@@ -119,8 +119,10 @@ public struct PathPolicy: Sendable {
         for entry in entries where !entry.isEmpty {
             let shown = tilde(expandTilde(entry))
             switch resolveProjectFolder(entry) {
-            case .missing: folders.missing.append(shown)
-            case .outside: folders.outside.append(shown)
+            case .missing:
+                folders.missing.append(shown)
+            case .outside:
+                folders.outside.append(shown)
             case let .inside(real):
                 folders.found.append(shown)
                 folders.roots.append(real)

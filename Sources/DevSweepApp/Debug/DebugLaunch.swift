@@ -93,10 +93,14 @@ enum DebugLaunch {
                 to: environment["DEVSWEEP_CAPTURE"])
         }
         switch environment["DEVSWEEP_MENU"] ?? "" {
-        case "": break
-        case "1": await self.captureMenuBarPanel(itemOnly: false, to: environment["DEVSWEEP_CAPTURE"])
-        case "item": await self.captureMenuBarPanel(itemOnly: true, to: environment["DEVSWEEP_CAPTURE"])
-        case let title: self.captureMenu(title, to: environment["DEVSWEEP_CAPTURE"])
+        case "":
+            break
+        case "1":
+            await self.captureMenuBarPanel(itemOnly: false, to: environment["DEVSWEEP_CAPTURE"])
+        case "item":
+            await self.captureMenuBarPanel(itemOnly: true, to: environment["DEVSWEEP_CAPTURE"])
+        case let title:
+            self.captureMenu(title, to: environment["DEVSWEEP_CAPTURE"])
         }
         if let output = environment["DEVSWEEP_CAPTURE"], let window = self.opened ?? mainWindow {
             // Drawn as the key window, so controls don't show their inactive look.
@@ -127,9 +131,12 @@ enum DebugLaunch {
     @MainActor
     static func setUpWindow(_ environment: [String: String]) async {
         switch environment["DEVSWEEP_APPEARANCE"] {
-        case "light": NSApplication.shared.appearance = NSAppearance(named: .aqua)
-        case "dark": NSApplication.shared.appearance = NSAppearance(named: .darkAqua)
-        default: break
+        case "light":
+            NSApplication.shared.appearance = NSAppearance(named: .aqua)
+        case "dark":
+            NSApplication.shared.appearance = NSAppearance(named: .darkAqua)
+        default:
+            break
         }
         // SwiftUI animates the window to its restored size at launch; resize
         // only once that has settled, then check the new width holds.
@@ -214,18 +221,25 @@ enum DebugLaunch {
     static func applyScreen(_ app: AppCoordinator, _ environment: [String: String]) async {
         self.trace("scan done; switching to \(environment["DEVSWEEP_SCREEN"] ?? "-")")
         switch environment["DEVSWEEP_SCREEN"] {
-        case let name? where self.screens[name] != nil: app.window.screen = self.screens[name] ?? .overview
-        case "blocks": app.window.chartStyle = .blocks
-        case "scanning": app.rewindScan(toMeasured: 5)
-        default: break
+        case let name? where self.screens[name] != nil:
+            app.window.screen = self.screens[name] ?? .overview
+        case "blocks":
+            app.window.chartStyle = .blocks
+        case "scanning":
+            app.rewindScan(toMeasured: 5)
+        default:
+            break
         }
         if let id = environment["DEVSWEEP_SELECT"], !id.isEmpty {
             app.select(snapshotID: id)
         }
         switch environment["DEVSWEEP_CHART"] {
-        case "blocks": app.window.chartStyle = .blocks
-        case "ring": app.window.chartStyle = .ring
-        default: break
+        case "blocks":
+            app.window.chartStyle = .blocks
+        case "ring":
+            app.window.chartStyle = .ring
+        default:
+            break
         }
         // snapshot.sh makes the app active once the scan is done, as a Dock
         // click would: macOS won't let it activate itself while the person

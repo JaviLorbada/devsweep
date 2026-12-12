@@ -19,8 +19,10 @@ struct FeedbackLink: Equatable {
         /// written, with an ellipsis: the form asks for more.
         var title: String {
             switch self {
-            case .problem: "Report a Problem…"
-            case .idea: "Suggest an Idea…"
+            case .problem:
+                "Report a Problem…"
+            case .idea:
+                "Suggest an Idea…"
             }
         }
     }

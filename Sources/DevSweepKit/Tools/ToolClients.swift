@@ -72,8 +72,10 @@ public enum DeveloperApp: String, Sendable, CaseIterable {
 
     public var bundleIdentifier: String {
         switch self {
-        case .xcode: "com.apple.dt.Xcode"
-        case .simulator: "com.apple.iphonesimulator"
+        case .xcode:
+            "com.apple.dt.Xcode"
+        case .simulator:
+            "com.apple.iphonesimulator"
         }
     }
 }

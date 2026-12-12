@@ -34,12 +34,18 @@ public struct HomebrewScanner: Scanner {
             }
             let unit = String(value.drop(while: { $0.isASCII && ($0.isNumber || $0 == ".") }))
             let bytes: Double = switch unit {
-            case "B": 1
-            case "KB": 1e3
-            case "MB": 1e6
-            case "GB": 1e9
-            case "TB": 1e12
-            default: 0
+            case "B":
+                1
+            case "KB":
+                1e3
+            case "MB":
+                1e6
+            case "GB":
+                1e9
+            case "TB":
+                1e12
+            default:
+                0
             }
             result = leadingNumber(value) * bytes / 1024
         }

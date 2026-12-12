@@ -10,16 +10,26 @@ struct GradleFolder {
     /// doesn't know.
     var title: String {
         switch self.name {
-        case "caches": "Dependency and build caches"
-        case "wrapper": "Gradle versions"
-        case "daemon": "Daemon logs"
-        case "jdks": "Downloaded JDKs"
-        case "native": "Native libraries"
-        case "build-scan-data": "Build scan data"
-        case "kotlin-profile": "Kotlin build reports"
-        case "nodejs": "Node.js downloads"
-        case "android": "Android caches, old"
-        default: self.name
+        case "caches":
+            "Dependency and build caches"
+        case "wrapper":
+            "Gradle versions"
+        case "daemon":
+            "Daemon logs"
+        case "jdks":
+            "Downloaded JDKs"
+        case "native":
+            "Native libraries"
+        case "build-scan-data":
+            "Build scan data"
+        case "kotlin-profile":
+            "Kotlin build reports"
+        case "nodejs":
+            "Node.js downloads"
+        case "android":
+            "Android caches, old"
+        default:
+            self.name
         }
     }
 }
