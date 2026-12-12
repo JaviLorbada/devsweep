@@ -80,15 +80,6 @@ func makeScan(
     )
 }
 
-/// Scans and waits for the items, the extras and Android Studio.
-@MainActor
-func finishScan(_ scan: ScanModel) async {
-    scan.scan()
-    for _ in 0..<200 where scan.isScanning || scan.isLoadingExtras || scan.isLoadingAndroid {
-        try? await Task.sleep(for: .milliseconds(50))
-    }
-}
-
 // MARK: The whole app, for the coordinator, the views and the flows
 
 /// The whole app on an empty fake home, never scanned, holding the given
@@ -126,7 +117,7 @@ func scannedApp(
         dependencies: files.map { Dependencies(tools: tools, files: $0) } ?? Dependencies(tools: tools),
         quitter: apps,
     )
-    await finishScan(app.scan)
+    await app.scan.scanAndWait()
     return app
 }
 

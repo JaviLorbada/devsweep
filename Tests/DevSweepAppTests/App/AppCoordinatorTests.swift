@@ -182,7 +182,7 @@ struct AppCoordinatorTests {
         write(64, to: "\(home.path)/Library/Developer/Xcode/DerivedData/App-abc")
         let poster = RecordingPoster()
         let app = scanningApp(home: home, notifier: poster)
-        await finishScan(app.scan)
+        await app.scan.scanAndWait()
         #expect(!app.scan.isScanning)
 
         app.tick(now: Date().addingTimeInterval(3600))
