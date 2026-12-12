@@ -1,7 +1,5 @@
-import AppKit
 import DevSweepKit
 import Foundation
-import SwiftUI
 @testable import DevSweepApp
 
 /// A temp folder standing in for HOME, removed when the test lets go of it.
@@ -106,13 +104,6 @@ func makeApp(home: TemporaryHome, extras: Extras? = nil) -> AppCoordinator {
     )
     app.scan.showListings(extras: extras, android: nil)
     return app
-}
-
-/// The smallest size a view accepts: what AppKit asks the window's columns
-/// for when it decides how wide and tall they must be.
-@MainActor
-func minimumSize(of view: some View, app: AppCoordinator) -> CGSize {
-    NSHostingController(rootView: view.environment(models: app)).sizeThatFits(in: .zero)
 }
 
 /// The whole app on a fake home whose Trash is a folder in the temp folder

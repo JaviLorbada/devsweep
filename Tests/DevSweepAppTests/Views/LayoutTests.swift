@@ -17,7 +17,7 @@ struct LayoutTests {
         let home = TemporaryHome()
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .xcodeVersions
-        let size = minimumSize(of: XcodesContentView(), app: app)
+        let size = XcodesContentView().minimumSize(in: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
     }
 
@@ -26,7 +26,7 @@ struct LayoutTests {
         let home = TemporaryHome()
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .xcodeVersions
-        let size = minimumSize(of: XcodeInspectorView(), app: app)
+        let size = XcodeInspectorView().minimumSize(in: app)
         #expect(size.height <= WindowLayout.minimumHeight, "needs \(size.height) points")
     }
 }
@@ -37,7 +37,7 @@ extension LayoutTests {
         let home = TemporaryHome()
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .simulators
-        let size = minimumSize(of: SimulatorsContentView(), app: app)
+        let size = SimulatorsContentView().minimumSize(in: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
     }
 
@@ -77,7 +77,7 @@ extension LayoutTests {
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .simulators
         app.simulators.select(sampleSimulators[3])
-        let size = minimumSize(of: SimulatorInspectorView(), app: app)
+        let size = SimulatorInspectorView().minimumSize(in: app)
         #expect(size.height <= WindowLayout.minimumHeight, "needs \(size.height) points")
     }
 }
@@ -88,7 +88,7 @@ extension LayoutTests {
         let home = TemporaryHome()
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .simulatorRuntimes
-        let size = minimumSize(of: RuntimesContentView(), app: app)
+        let size = RuntimesContentView().minimumSize(in: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
     }
 
@@ -98,7 +98,7 @@ extension LayoutTests {
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .simulatorRuntimes
         app.runtimes.select(sampleExtras.runtimes[1])
-        let size = minimumSize(of: RuntimeInspectorView(), app: app)
+        let size = RuntimeInspectorView().minimumSize(in: app)
         #expect(size.height <= WindowLayout.minimumHeight, "needs \(size.height) points")
     }
 }
@@ -111,10 +111,10 @@ extension LayoutTests {
         app.showResults(sampleResults)
         for style in WindowViewModel.ChartStyle.allCases {
             app.window.chartStyle = style
-            let size = minimumSize(of: OverviewContentView(), app: app)
+            let size = OverviewContentView().minimumSize(in: app)
             #expect(size.width <= WindowLayout.centerMinimumWidth, "\(style.rawValue) needs \(size.width) points")
         }
-        let footer = minimumSize(of: OverviewFooterView().padding(.horizontal, 22), app: app)
+        let footer = OverviewFooterView().padding(.horizontal, 22).minimumSize(in: app)
         #expect(footer.width <= WindowLayout.centerMinimumWidth, "the footer needs \(footer.width) points")
     }
 
@@ -124,7 +124,7 @@ extension LayoutTests {
         let app = makeApp(home: home)
         app.showResults(sampleResults)
         app.overview.select(.derivedData)
-        let size = minimumSize(of: ItemInspectorView(), app: app)
+        let size = ItemInspectorView().minimumSize(in: app)
         #expect(size.height <= WindowLayout.minimumHeight, "needs \(size.height) points")
     }
 
@@ -199,7 +199,7 @@ extension LayoutTests {
         let home = TemporaryHome()
         let app = makeApp(home: home, extras: sampleExtras)
         app.window.screen = .worktrees
-        let size = minimumSize(of: WorktreesContentView(), app: app)
+        let size = WorktreesContentView().minimumSize(in: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
     }
 
@@ -210,7 +210,7 @@ extension LayoutTests {
         app.window.screen = .worktrees
         for worktree in sampleWorktrees {
             app.worktrees.select(worktree)
-            let size = minimumSize(of: WorktreeInspectorView(), app: app)
+            let size = WorktreeInspectorView().minimumSize(in: app)
             #expect(size.height <= WindowLayout.minimumHeight, "\(worktree.name) needs \(size.height) points")
         }
     }
@@ -221,9 +221,9 @@ extension LayoutTests {
         let app = makeApp(home: home)
         app.scan.showListings(extras: nil, android: sampleAndroid)
         for (screen, size) in [
-            (Screen.androidStudios, minimumSize(of: AndroidStudiosContentView(), app: app)),
-            (.androidSDK, minimumSize(of: AndroidSDKContentView(), app: app)),
-            (.gradleCaches, minimumSize(of: GradleCachesContentView(), app: app)),
+            (Screen.androidStudios, AndroidStudiosContentView().minimumSize(in: app)),
+            (.androidSDK, AndroidSDKContentView().minimumSize(in: app)),
+            (.gradleCaches, GradleCachesContentView().minimumSize(in: app)),
         ] {
             #expect(size.width <= WindowLayout.centerMinimumWidth, "\(screen) needs \(size.width) points")
         }
@@ -236,7 +236,7 @@ extension LayoutTests {
         app.scan.showListings(extras: nil, android: sampleAndroid)
         for screen in [Screen.androidStudios, .androidSDK, .gradleCaches] {
             app.window.screen = screen
-            let size = minimumSize(of: AndroidInspectorView(), app: app)
+            let size = AndroidInspectorView().minimumSize(in: app)
             #expect(size.height <= WindowLayout.minimumHeight, "\(screen) needs \(size.height) points")
         }
     }
