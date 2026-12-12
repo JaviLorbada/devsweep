@@ -265,8 +265,9 @@ struct FamilyLegendView: View {
                             if self.showsShare {
                                 Text(
                                     self.scan.tally
-                                        .reclaimableKilobytes > 0 && measured ?
-                                        "\(Int((Double(kilobytes) / total * 100).rounded()))%" : "",
+                                        .reclaimableKilobytes > 0 && measured
+                                        ? "\(Int((Double(kilobytes) / total * 100).rounded()))%"
+                                        : "",
                                 )
                                 .font(.callout)
                                 .foregroundStyle(.muted)

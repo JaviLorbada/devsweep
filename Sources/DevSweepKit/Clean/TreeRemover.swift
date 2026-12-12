@@ -212,7 +212,8 @@ private final class Removal: Sendable {
                     subdirectories.append(name)
                 } else {
                     let bytes = returned.fileattr & attrgroup_t(ATTR_FILE_ALLOCSIZE) != 0
-                        ? field.loadUnaligned(as: off_t.self) : 0
+                        ? field.loadUnaligned(as: off_t.self)
+                        : 0
                     files.append((File(name: name, bytes: bytes), inode))
                 }
                 entry += Int(entry.loadUnaligned(as: UInt32.self))

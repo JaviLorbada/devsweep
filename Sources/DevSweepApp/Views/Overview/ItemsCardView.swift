@@ -60,8 +60,10 @@ struct ItemsCardView: View {
 
     private var note: String {
         let count = self.scan.scanOrder.count
-        return self.scan.isScanning ? "\(self.scan.tally.measuredCount) of \(count) measured, largest "
-            + "first" : "\(count), largest first"
+        return self.scan.isScanning
+            ? "\(self.scan.tally.measuredCount) of \(count) measured, largest "
+                + "first"
+            : "\(count), largest first"
     }
 }
 
@@ -203,8 +205,10 @@ struct ItemRowView: View {
     private var sizeText: String {
         switch self.row.state {
         case .waiting:
-            self.row.showsPrevious && self.row.shownKilobytes > 0 ? SizeText
-                .of(kilobytes: self.row.shownKilobytes) : ""
+            self.row.showsPrevious && self.row.shownKilobytes > 0
+                ? SizeText
+                    .of(kilobytes: self.row.shownKilobytes)
+                : ""
         case .notMeasured:
             ""
         case .measuring:

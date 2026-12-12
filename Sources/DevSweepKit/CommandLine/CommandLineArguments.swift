@@ -98,8 +98,8 @@ public struct CommandLineOptions: Sendable, Equatable {
             : ""
         let otherLanguages = command == .product
             ? "\n  cocoapods-pods   Pods folders next to a Podfile.lock"
-            + "\n  cargo-builds     target folders next to a Cargo.toml"
-            + "\n  node-modules     node_modules folders next to a package.json"
+                + "\n  cargo-builds     target folders next to a Cargo.toml"
+                + "\n  node-modules     node_modules folders next to a package.json"
             : ""
         return """
         Usage: \(command.name) [--run [--yes]] [--skip ITEMS] [--projects DIRS]

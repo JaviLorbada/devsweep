@@ -244,8 +244,10 @@ private struct SnapshotHeader: View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(
-                    self.window.screen == .overview ? "Overview" : self.window
-                        .screen == .xcodeVersions ? "Xcode versions" : "Simulator runtimes",
+                    self.window.screen == .overview
+                        ? "Overview"
+                        : self.window
+                            .screen == .xcodeVersions ? "Xcode versions" : "Simulator runtimes",
                 )
                 .font(.title2.weight(.semibold))
                 Text(self.subtitle).font(.callout).foregroundStyle(.muted)
