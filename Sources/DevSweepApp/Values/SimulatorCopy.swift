@@ -95,7 +95,8 @@ extension Simulator.DeviceSet {
         let gone = "Its runtime is gone, so it can't run."
         return switch self {
         case .default: "\(gone) The Overview's Simulators item removes it, with xcrun simctl delete unavailable."
-        case .previews, .testing:
+        case .previews,
+             .testing:
             "\(gone) You can delete it here. The Overview cleans only the default device set."
         }
     }

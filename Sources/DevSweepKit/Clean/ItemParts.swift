@@ -198,7 +198,9 @@ extension Engine {
             case .moduleCache where isDerivedData: paths[part] = ["\(first)/ModuleCache.noindex"]
             case .other where isDerivedData:
                 paths[part] = DerivedDataScanner.otherEntries(of: first, files: dependencies.files)
-            case .compilationCache, .moduleCache, .other: paths[part] = []
+            case .compilationCache,
+                 .moduleCache,
+                 .other: paths[part] = []
             }
         }
         return paths

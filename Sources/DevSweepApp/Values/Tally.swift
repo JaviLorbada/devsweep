@@ -105,13 +105,16 @@ struct Tally {
     /// it took last time or the average so far, so the ring is whole from the start.
     func chartWeight(_ row: ScanRow) -> Double {
         switch row.state {
-        case .measured, .cleaning, .cleaned:
+        case .measured,
+             .cleaning,
+             .cleaned:
             return Double(max(row.kilobytes, 0))
         case .notMeasured:
             return 0
         case .measuring where row.progressBytes > 0:
             return Double(row.progressBytes / 1024)
-        case .waiting, .measuring:
+        case .waiting,
+             .measuring:
             if let previous = row.previous {
                 return Double(max(previous.kilobytes, 1))
             }

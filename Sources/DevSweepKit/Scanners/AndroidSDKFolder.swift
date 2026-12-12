@@ -14,7 +14,8 @@ struct AndroidSDKFolder {
         case "platform-tools": "Platform tools"
         case "cmdline-tools": "Command-line tools"
         case "sources": "Sources"
-        case "ndk", "ndk-bundle": "NDK"
+        case "ndk",
+             "ndk-bundle": "NDK"
         case "cmake": "CMake"
         case "extras": "Extras"
         case "skins": "Device skins"

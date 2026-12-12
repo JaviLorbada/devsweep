@@ -15,10 +15,12 @@ struct JSONKeyOrder {
         while index < bytes.count {
             let byte = bytes[index]
             switch byte {
-            case UInt8(ascii: "{"), UInt8(ascii: "["):
+            case UInt8(ascii: "{"),
+                 UInt8(ascii: "["):
                 depth += 1
                 expectingKey = byte == UInt8(ascii: "{") && depth == 1
-            case UInt8(ascii: "}"), UInt8(ascii: "]"):
+            case UInt8(ascii: "}"),
+                 UInt8(ascii: "]"):
                 depth -= 1
             case UInt8(ascii: ","):
                 expectingKey = depth == 1

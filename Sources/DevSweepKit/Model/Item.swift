@@ -46,8 +46,17 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
     /// Whether the report shows how many folders it found.
     public var showsCount: Bool {
         switch self {
-        case .compilationCache, .sourcePackages, .simulators, .deviceSupport, .swiftpmBuilds, .xcodeBuilds,
-             .gradleBuilds, .cocoapodsPods, .cargoBuilds, .nodeModules, .toolCaches: true
+        case .compilationCache,
+             .sourcePackages,
+             .simulators,
+             .deviceSupport,
+             .swiftpmBuilds,
+             .xcodeBuilds,
+             .gradleBuilds,
+             .cocoapodsPods,
+             .cargoBuilds,
+             .nodeModules,
+             .toolCaches: true
         default: false
         }
     }
@@ -60,18 +69,34 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
     /// Items that Xcode or Simulator may be using while they run.
     public var needsXcodeClosed: Bool {
         switch self {
-        case .derivedData, .compilationCache, .sourcePackages, .simulators, .deviceInstalls, .deviceSupport: true
+        case .derivedData,
+             .compilationCache,
+             .sourcePackages,
+             .simulators,
+             .deviceInstalls,
+             .deviceSupport: true
         default: false
         }
     }
 
     public var family: Family {
         switch self {
-        case .derivedData, .compilationCache, .deviceSupport, .simulators, .xcodeBuilds, .deviceInstalls: .xcode
-        case .swiftpmCache, .sourcePackages, .swiftpmBuilds: .swiftPackages
+        case .derivedData,
+             .compilationCache,
+             .deviceSupport,
+             .simulators,
+             .xcodeBuilds,
+             .deviceInstalls: .xcode
+        case .swiftpmCache,
+             .sourcePackages,
+             .swiftpmBuilds: .swiftPackages
         case .homebrew: .homebrew
-        case .npmCache, .nodeModules: .npm
-        case .toolCaches, .gradleBuilds, .cocoapodsPods, .cargoBuilds: .otherTools
+        case .npmCache,
+             .nodeModules: .npm
+        case .toolCaches,
+             .gradleBuilds,
+             .cocoapodsPods,
+             .cargoBuilds: .otherTools
         }
     }
 
@@ -79,9 +104,22 @@ public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codabl
     /// knows only these, so its report, `--skip` and errors stay the script's.
     public var isInOriginalScript: Bool {
         switch self {
-        case .derivedData, .simulators, .deviceInstalls, .deviceSupport, .swiftpmCache, .swiftpmBuilds, .xcodeBuilds,
-             .gradleBuilds, .npmCache, .homebrew, .toolCaches: true
-        case .compilationCache, .sourcePackages, .cocoapodsPods, .cargoBuilds, .nodeModules: false
+        case .derivedData,
+             .simulators,
+             .deviceInstalls,
+             .deviceSupport,
+             .swiftpmCache,
+             .swiftpmBuilds,
+             .xcodeBuilds,
+             .gradleBuilds,
+             .npmCache,
+             .homebrew,
+             .toolCaches: true
+        case .compilationCache,
+             .sourcePackages,
+             .cocoapodsPods,
+             .cargoBuilds,
+             .nodeModules: false
         }
     }
 

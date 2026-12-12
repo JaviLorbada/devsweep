@@ -54,7 +54,9 @@ struct ScanRow: Identifiable {
     /// while measuring, the last scan's size before that.
     var shownKilobytes: Int64 {
         switch self.state {
-        case .measured, .cleaning, .cleaned: self.result?.kilobytes ?? 0
+        case .measured,
+             .cleaning,
+             .cleaned: self.result?.kilobytes ?? 0
         case .measuring: self.progressBytes / 1024
         case .waiting: self.previous.map { $0.isEmpty ? 0 : $0.kilobytes } ?? 0
         case .notMeasured: 0

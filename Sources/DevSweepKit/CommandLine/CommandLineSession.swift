@@ -95,7 +95,9 @@ public enum CommandLineSession {
                     policy: engine.policy,
                     style: style,
                     command: command))
-            case .started, .progress, .android:
+            case .started,
+                 .progress,
+                 .android:
                 break
             }
         }

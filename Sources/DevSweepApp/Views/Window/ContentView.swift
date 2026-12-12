@@ -222,7 +222,9 @@ struct ContentView: View {
         case .xcodeVersions: XcodeInspectorView()
         case .simulatorRuntimes: RuntimeInspectorView()
         case .simulators: SimulatorInspectorView()
-        case .androidStudios, .androidSDK, .gradleCaches: AndroidInspectorView()
+        case .androidStudios,
+             .androidSDK,
+             .gradleCaches: AndroidInspectorView()
         case .worktrees: WorktreeInspectorView()
         }
     }
@@ -238,7 +240,9 @@ struct ContentView: View {
         case .xcodeVersions: self.xcodes.subtitle
         case .simulatorRuntimes: self.runtimes.subtitle
         case .simulators: self.simulators.subtitle
-        case .androidStudios, .androidSDK, .gradleCaches: self.android.subtitle
+        case .androidStudios,
+             .androidSDK,
+             .gradleCaches: self.android.subtitle
         case .worktrees: self.worktrees.subtitle
         }
     }

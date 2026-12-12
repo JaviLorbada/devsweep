@@ -36,6 +36,8 @@
 --enable wrapIfStatementBodies,wrapIfExpressionBodies,wrapLoopBodies,wrapPropertyBodies
 # A chain that wraps puts each call on a line of its own.
 --enable wrapMultilineFunctionChains
+# A switch case that matches several patterns puts each on a line of its own.
+--enable wrapSwitchCases
 
 # Rules left off
 --disable redundantSendable # Keep explicit concurrency contracts visible

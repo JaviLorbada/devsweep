@@ -136,7 +136,8 @@ private final class Removal: Sendable {
             case ENOENT: break
             // A file or a symlink now, not a directory: it goes itself. A
             // symlink further up makes this fail too, and is left alone.
-            case ENOTDIR, ELOOP:
+            case ENOTDIR,
+                 ELOOP:
                 if unlinkat(self.base, directory.path, AT_SYMLINK_NOFOLLOW_ANY) != 0, errno != ENOENT {
                     self.fail()
                 }

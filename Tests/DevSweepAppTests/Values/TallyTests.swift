@@ -12,9 +12,12 @@ func row(_ item: Item, _ state: ScanRow.State, kilobytes: Int64, previous: Int64
         ItemResult(item: item, paths: kilobytes > 0 ? ["/\(item.rawValue)"] : [], kilobytes: kilobytes, location: "")
     }
     switch state {
-    case .measured, .cleaning, .cleaned: row.result = result(kilobytes)
+    case .measured,
+         .cleaning,
+         .cleaned: row.result = result(kilobytes)
     case .measuring: row.progressBytes = kilobytes * 1024
-    case .waiting, .notMeasured: break
+    case .waiting,
+         .notMeasured: break
     }
     row.previous = previous.map(result)
     return row
