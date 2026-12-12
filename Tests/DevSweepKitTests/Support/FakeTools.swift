@@ -85,14 +85,15 @@ final class FakeTools: @unchecked Sendable {
     /// simulators, and iOS 17.5 last used in 2020 with none.
     func stubRuntimes(now: Date = Date()) {
         let today = ISO8601DateFormatter().string(from: now)
-        self.runtimesJSON = Data(fixture("simctl-runtimes.json").replacingOccurrences(of: "$TODAY", with: today).utf8)
-        self.devicesJSON[.default] = Data(fixture("simctl-devices.json").utf8)
+        let runtimes = Fixture("simctl-runtimes.json").text.replacingOccurrences(of: "$TODAY", with: today)
+        self.runtimesJSON = Data(runtimes.utf8)
+        self.devicesJSON[.default] = Fixture("simctl-devices.json").data
     }
 
     /// Makes simctl list a preview device and a test clone in its other sets.
     func stubDeviceSets() {
-        self.devicesJSON[.previews] = Data(fixture("simctl-devices-previews.json").utf8)
-        self.devicesJSON[.testing] = Data(fixture("simctl-devices-testing.json").utf8)
+        self.devicesJSON[.previews] = Fixture("simctl-devices-previews.json").data
+        self.devicesJSON[.testing] = Fixture("simctl-devices-testing.json").data
     }
 }
 
@@ -347,10 +348,4 @@ extension String {
         }
         return true
     }
-}
-
-/// A file from the test target's Fixtures folder, a package resource.
-func fixture(_ name: String) -> String {
-    let url = Bundle.module.url(forResource: name, withExtension: nil, subdirectory: "Fixtures")!
-    return must { try String(contentsOf: url, encoding: .utf8) }
 }

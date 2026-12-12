@@ -11,9 +11,9 @@ struct SimulatorListingTests {
     /// preview device and a test clone.
     var sets: SimctlDeviceSets {
         SimctlDeviceSets([
-            .default: SimctlDeviceList(Data(fixture("simctl-devices.json").utf8)),
-            .previews: SimctlDeviceList(Data(fixture("simctl-devices-previews.json").utf8)),
-            .testing: SimctlDeviceList(Data(fixture("simctl-devices-testing.json").utf8)),
+            .default: SimctlDeviceList(Fixture("simctl-devices.json").data),
+            .previews: SimctlDeviceList(Fixture("simctl-devices-previews.json").data),
+            .testing: SimctlDeviceList(Fixture("simctl-devices-testing.json").data),
         ])
     }
 
