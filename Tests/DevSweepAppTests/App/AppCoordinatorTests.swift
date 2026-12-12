@@ -32,33 +32,18 @@ struct AppCoordinatorTests {
 
     @Test
     func `cleaning starts out the way the preferences say`() {
-        let storage = InMemoryPreferencesStore()
-        storage.set(false, forKey: Preferences.Key.moveToTrash)
         let fake = FakeApp()
-        let app = AppCoordinator(
-            environment: fake.environment(),
-            store: InMemoryScanStore(),
-            preferences: Preferences(storage: storage),
-            notifier: SilentNotificationPoster(),
-            dependencies: Dependencies(tools: .unavailable),
-        )
-        #expect(!app.cleaning.moveToTrash)
+        fake.storage.set(false, forKey: Preferences.Key.moveToTrash)
+        #expect(!fake.app().cleaning.moveToTrash)
     }
 
     @Test
     func `the app updates itself only with the updater it is handed, and a test's never checks`() {
         let fake = FakeApp()
-        #expect(!fake.scanningApp().updates.isAvailable)
+        #expect(!fake.app().updates.isAvailable)
 
         let updater = FakeUpdater()
-        let app = AppCoordinator(
-            environment: fake.environment(),
-            store: InMemoryScanStore(),
-            preferences: Preferences(storage: InMemoryPreferencesStore()),
-            notifier: SilentNotificationPoster(),
-            updater: updater,
-            dependencies: Dependencies(tools: .unavailable),
-        )
+        let app = fake.app(updater: updater)
         #expect(app.updates.isAvailable)
         app.updates.checkForUpdates()
         #expect(updater.checks == 1)
@@ -66,97 +51,49 @@ struct AppCoordinatorTests {
 
     @Test
     func `the Dock icon follows the windows and the preferences, through the Dock it is handed`() {
-        let storage = InMemoryPreferencesStore()
-        storage.set(false, forKey: Preferences.Key.showInDock)
         let fake = FakeApp()
-        let dockIcon = FakeDockIcon()
-        let app = AppCoordinator(
-            environment: fake.environment(),
-            store: InMemoryScanStore(),
-            preferences: Preferences(storage: storage),
-            notifier: SilentNotificationPoster(),
-            dependencies: Dependencies(tools: .unavailable),
-            dockIcon: dockIcon,
-        )
+        fake.storage.set(false, forKey: Preferences.Key.showInDock)
+        let app = fake.app()
         app.dock.opened(.main)
         app.dock.closed(.main)
-        #expect(dockIcon.changes == [false])
+        #expect(fake.dockIcon.changes == [false])
     }
 
     @Test
     func `Settings turns Open at login on through the login item it is handed`() {
         let fake = FakeApp()
-        let loginItem = FakeLoginItem()
-        let app = AppCoordinator(
-            environment: fake.environment(),
-            store: InMemoryScanStore(),
-            preferences: Preferences(storage: InMemoryPreferencesStore()),
-            notifier: SilentNotificationPoster(),
-            dependencies: Dependencies(tools: .unavailable),
-            loginItem: loginItem,
-        )
+        let app = fake.app()
         app.settings.setOpensAtLogin(true)
-        #expect(loginItem.asked == [true])
+        #expect(fake.loginItem.asked == [true])
         #expect(app.settings.opensAtLogin)
     }
 
     @Test
     func `a launch the person started brings the app to the front, in the Dock`() {
         let fake = FakeApp()
-        let dockIcon = FakeDockIcon()
-        let activator = FakeActivator()
-        let app = AppCoordinator(
-            environment: fake.environment(),
-            store: InMemoryScanStore(),
-            preferences: Preferences(storage: InMemoryPreferencesStore()),
-            notifier: SilentNotificationPoster(),
-            dependencies: Dependencies(tools: .unavailable),
-            dockIcon: dockIcon,
-            activator: activator,
-        )
-        app.launched(atLogin: false)
-        #expect(dockIcon.changes == [true])
-        #expect(activator.activations == 1)
+        fake.app().launched(atLogin: false)
+        #expect(fake.dockIcon.changes == [true])
+        #expect(fake.activator.activations == 1)
     }
 
     @Test
     func `a launch at login leaves the front to the app in use, and the Dock with Show in Dock off`() {
-        let storage = InMemoryPreferencesStore()
-        storage.set(false, forKey: Preferences.Key.showInDock)
         let fake = FakeApp()
-        let dockIcon = FakeDockIcon()
-        let activator = FakeActivator()
-        let app = AppCoordinator(
-            environment: fake.environment(),
-            store: InMemoryScanStore(),
-            preferences: Preferences(storage: storage),
-            notifier: SilentNotificationPoster(),
-            dependencies: Dependencies(tools: .unavailable),
-            dockIcon: dockIcon,
-            activator: activator,
-        )
-        app.launched(atLogin: true)
-        #expect(dockIcon.changes == [false])
-        #expect(activator.activations == 0)
+        fake.storage.set(false, forKey: Preferences.Key.showInDock)
+        fake.app().launched(atLogin: true)
+        #expect(fake.dockIcon.changes == [false])
+        #expect(fake.activator.activations == 0)
     }
 
     @Test
     func `the menu bar panel scans the app's scan, and quits through the activator it is handed`() {
         let fake = FakeApp()
-        let activator = FakeActivator()
-        let app = AppCoordinator(
-            environment: fake.environment(),
-            store: InMemoryScanStore(),
-            preferences: Preferences(storage: InMemoryPreferencesStore()),
-            notifier: SilentNotificationPoster(),
-            dependencies: Dependencies(tools: .unavailable),
-            activator: activator,
-        )
+        let app = fake.app()
         app.menuBar.scanNow()
         #expect(app.scan.isScanning)
         app.scan.stopScan()
         app.menuBar.quit()
-        #expect(activator.terminated)
+        #expect(fake.activator.terminated)
     }
 
     @Test
@@ -180,8 +117,7 @@ struct AppCoordinatorTests {
     func `A tick a day after the last scan starts the next one, and a small change posts nothing`() async {
         let fake = FakeApp()
         fake.write(64, to: "Library/Developer/Xcode/DerivedData/App-abc")
-        let poster = RecordingPoster()
-        let app = fake.scanningApp(notifier: poster)
+        let app = fake.scanningApp()
         await app.scan.scanAndWait()
         #expect(!app.scan.isScanning)
 
@@ -190,6 +126,6 @@ struct AppCoordinatorTests {
         app.tick(now: Date().addingTimeInterval(25 * 3600))
         #expect(app.scan.isScanning)
         app.scan.stopScan()
-        #expect(poster.posted.withLock { $0 }.isEmpty)
+        #expect(fake.notifier.posted.withLock { $0 }.isEmpty)
     }
 }

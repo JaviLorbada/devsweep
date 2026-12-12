@@ -103,14 +103,14 @@ struct MenuBarTests {
         let fake = FakeApp()
         // Without an updater the list has About, Settings… and Quit; with one,
         // Check for Updates… takes a row of its own.
-        #expect(self.panelHeight(self.updatingApp(fake, updater: FakeUpdater()))
+        #expect(self.panelHeight(fake.app(updater: FakeUpdater()))
             >= self.panelHeight(fake.app()) + 20)
     }
 
     @Test
     func `while an update waits, its row heads the panel's items in a group of its own`() {
         let updater = FakeUpdater()
-        let app = self.updatingApp(FakeApp(), updater: updater)
+        let app = FakeApp().app(updater: updater)
         let height = self.panelHeight(app)
         updater.setWaitingUpdate(.available)
         // A row, and a separator under it.
@@ -120,7 +120,7 @@ struct MenuBarTests {
     @Test
     func `while an update waits, its row leads with the menu bar item's orange dot, light and dark`() throws {
         let updater = FakeUpdater()
-        let app = self.updatingApp(FakeApp(), updater: updater)
+        let app = FakeApp().app(updater: updater)
         for scheme in [ColorScheme.light, .dark] {
             #expect(try self.updateDotPixels(app, scheme: scheme) == 0, "\(scheme)")
         }
@@ -131,17 +131,6 @@ struct MenuBarTests {
                 #expect(try self.updateDotPixels(app, scheme: scheme) > 100, "\(update) in \(scheme)")
             }
         }
-    }
-
-    private func updatingApp(_ fake: FakeApp, updater: FakeUpdater) -> AppCoordinator {
-        AppCoordinator(
-            environment: fake.environment(),
-            store: InMemoryScanStore(),
-            preferences: Preferences(storage: InMemoryPreferencesStore()),
-            notifier: SilentNotificationPoster(),
-            updater: updater,
-            dependencies: Dependencies(tools: .unavailable),
-        )
     }
 
     private func panelHeight(_ app: AppCoordinator) -> CGFloat {
