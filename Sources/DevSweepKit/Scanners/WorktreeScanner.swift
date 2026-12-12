@@ -108,7 +108,8 @@ struct WorktreeScanner: ListingScanner {
         else {
             return nil
         }
-        return text.split(separator: "\n", maxSplits: 1, omittingEmptySubsequences: false).first
+        return text.split(separator: "\n", maxSplits: 1, omittingEmptySubsequences: false)
+            .first
             .map { String($0.hasSuffix("\r") ? $0.dropLast() : $0) }
     }
 

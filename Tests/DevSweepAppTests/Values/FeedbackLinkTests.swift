@@ -34,8 +34,11 @@ struct FeedbackLinkTests {
 
     @Test
     func `the forms on GitHub have a text field for each value a link fills in`() throws {
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent().deletingLastPathComponent()
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
         for form in FeedbackLink.Form.allCases {
             let file = root.appending(path: ".github/ISSUE_TEMPLATE/\(form.rawValue)")
             let lines = try String(contentsOf: file, encoding: .utf8).split(separator: "\n").map(String.init)

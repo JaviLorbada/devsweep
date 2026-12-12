@@ -245,8 +245,11 @@ extension DebugLaunch {
     static func perform(menuPath path: String) -> Bool {
         let parts = path.split(separator: "/", maxSplits: 1).map(String.init)
         guard parts.count == 2,
-              let menu = NSApplication.shared.mainMenu?.items
-                  .first(where: { $0.title == parts[0] || $0.submenu?.title == parts[0] })?.submenu,
+              let menu = NSApplication.shared
+                  .mainMenu?
+                  .items
+                  .first(where: { $0.title == parts[0] || $0.submenu?.title == parts[0] })?
+                  .submenu,
               let index = menu.items.firstIndex(where: { $0.title == parts[1] }),
               menu.items[index].isEnabled
         else {

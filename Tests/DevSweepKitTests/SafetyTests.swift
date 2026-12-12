@@ -146,17 +146,20 @@ struct GitTrackingTests {
             home.path("Workspace/App/.build"),
             home: home,
             environment: ["GIT_DIR": "/x"],
-            git: git).0)
+            git: git)
+            .0)
         #expect(try await !self.check(
             home.path("Workspace/App/.build"),
             home: home,
             environment: ["GIT_WORK_TREE": "/x"],
-            git: git).0)
+            git: git)
+            .0)
         #expect(try await self.check(
             home.path("Workspace/App/.build"),
             home: home,
             environment: ["GIT_DIR": ""],
-            git: git).0)
+            git: git)
+            .0)
     }
 
     @Test

@@ -37,7 +37,9 @@ struct BuildIdentityTests {
 
     @Test
     func `package_app.sh writes the keys the app reads`() throws {
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
             .deletingLastPathComponent()
         let script = try String(contentsOf: root.appending(path: "Scripts/package_app.sh"), encoding: .utf8)
         for key in ["DevSweepCommit", "DevSweepTreeDirty", "DevSweepReleaseSigned", "DevSweepDevelopment"] {

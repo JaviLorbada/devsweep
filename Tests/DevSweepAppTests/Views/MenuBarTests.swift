@@ -140,7 +140,8 @@ struct MenuBarTests {
 
     private func panelHeight(_ app: AppCoordinator) -> CGFloat {
         NSHostingController(rootView: MenuBarPanelView().environment(models: app))
-            .sizeThatFits(in: CGSize(width: 280, height: 2000)).height
+            .sizeThatFits(in: CGSize(width: 280, height: 2000))
+            .height
     }
 
     /// How many of the panel's pixels, drawn at twice its size, are the

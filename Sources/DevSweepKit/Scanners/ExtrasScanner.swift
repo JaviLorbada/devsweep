@@ -127,16 +127,18 @@ struct ExtrasScanner: ListingScanner {
                 simulatorCount: devices.count(for: identifier))
         }
         // A stable sort, like JavaScript's.
-        return parsed.enumerated().sorted { a, b in
-            let platform = a.element.platform.caseInsensitiveCompare(b.element.platform)
-            if platform != .orderedSame {
-                return platform == .orderedAscending
+        return parsed.enumerated()
+            .sorted { a, b in
+                let platform = a.element.platform.caseInsensitiveCompare(b.element.platform)
+                if platform != .orderedSame {
+                    return platform == .orderedAscending
+                }
+                let version = b.element.version.compare(a.element.version, options: .numeric)
+                if version != .orderedSame {
+                    return version == .orderedAscending
+                }
+                return a.offset < b.offset
             }
-            let version = b.element.version.compare(a.element.version, options: .numeric)
-            if version != .orderedSame {
-                return version == .orderedAscending
-            }
-            return a.offset < b.offset
-        }.map(\.element)
+            .map(\.element)
     }
 }

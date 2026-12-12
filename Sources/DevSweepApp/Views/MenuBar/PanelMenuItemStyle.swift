@@ -18,7 +18,8 @@ struct PanelMenuItemStyle: ButtonStyle {
 
         var body: some View {
             let highlighted = self.isEnabled && (self.isHovered || self.configuration.isPressed)
-            self.configuration.label
+            self.configuration
+                .label
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, PanelMenuItemStyle.inset)
                 .padding(.vertical, 4)
