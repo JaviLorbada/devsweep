@@ -21,7 +21,13 @@ struct SimctlRuntimeList: Sendable {
         let parentImagePath: String?
 
         private enum Field: String, CodingKey {
-            case runtimeIdentifier, version, build, sizeBytes, lastUsedAt, path, parentImagePath
+            case runtimeIdentifier
+            case version
+            case build
+            case sizeBytes
+            case lastUsedAt
+            case path
+            case parentImagePath
         }
 
         init(from decoder: any Decoder) throws {
@@ -61,7 +67,12 @@ struct SimctlDeviceList: Sendable {
         let isAvailable: Bool?
 
         private enum Field: String, CodingKey {
-            case udid, name, state, dataPathSize, lastUsedAt, isAvailable
+            case udid
+            case name
+            case state
+            case dataPathSize
+            case lastUsedAt
+            case isAvailable
         }
 
         init(from decoder: any Decoder) throws {

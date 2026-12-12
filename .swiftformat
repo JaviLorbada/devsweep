@@ -38,6 +38,8 @@
 --enable wrapMultilineFunctionChains
 # A switch case that matches several patterns puts each on a line of its own.
 --enable wrapSwitchCases
+# An enum declares one case per line.
+--enable wrapEnumCases
 
 # Rules left off
 --disable redundantSendable # Keep explicit concurrency contracts visible

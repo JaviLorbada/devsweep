@@ -21,7 +21,10 @@ public struct Extras: Sendable, Codable, Equatable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case xcodes, runtimes, worktrees, simulators
+        case xcodes
+        case runtimes
+        case worktrees
+        case simulators
     }
 
     /// Scans saved before worktrees or simulators were listed have none.
