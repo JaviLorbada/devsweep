@@ -224,8 +224,7 @@ struct AndroidInspectorView: View {
                 "Nothing here",
                 systemImage: "shippingbox",
                 description: Text(
-                    self.scan
-                        .isLoadingAndroid ? "Listing…" : "Android Studio keeps nothing here.",
+                    self.scan.isLoadingAndroid ? "Listing…" : "Android Studio keeps nothing here.",
                 ),
             )
         }

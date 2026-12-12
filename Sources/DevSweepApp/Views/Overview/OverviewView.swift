@@ -120,9 +120,9 @@ struct OverviewFooterView: View {
                 .help("Off deletes for good, after asking")
             Spacer(minLength: 0)
             Text(
-                self.marks.markedRows
-                    .isEmpty ? "Nothing marked" :
-                    "\(self.marks.markedRows.count) marked, \(SizeText.of(kilobytes: self.marks.markedKilobytes))",
+                self.marks.markedRows.isEmpty
+                    ? "Nothing marked"
+                    : "\(self.marks.markedRows.count) marked, \(SizeText.of(kilobytes: self.marks.markedKilobytes))",
             )
             .font(.callout)
             .monospacedDigit()
@@ -130,8 +130,9 @@ struct OverviewFooterView: View {
             .lineLimit(1)
             .contentTransition(.numericText())
             Button(
-                self.marks.markedRows
-                    .isEmpty ? "Clean marked" : "Clean \(SizeText.of(kilobytes: self.marks.markedKilobytes))",
+                self.marks.markedRows.isEmpty
+                    ? "Clean marked"
+                    : "Clean \(SizeText.of(kilobytes: self.marks.markedKilobytes))",
             ) {
                 Task {
                     await cleaning.requestClean(self.marks.markedRows.map(\.item))

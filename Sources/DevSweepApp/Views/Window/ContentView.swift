@@ -357,9 +357,9 @@ struct TableRowSelection: ViewModifier {
                 if self.selected {
                     Rectangle()
                         .fill(Color(
-                            nsColor: self
-                                .appearsActive ? .selectedContentBackgroundColor :
-                                .unemphasizedSelectedContentBackgroundColor,
+                            nsColor: self.appearsActive
+                                ? .selectedContentBackgroundColor
+                                : .unemphasizedSelectedContentBackgroundColor,
                         ))
                 }
             }

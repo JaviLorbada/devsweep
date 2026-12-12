@@ -41,8 +41,9 @@ struct XcodesCardView: View {
         ) {
             if xcodes.isEmpty {
                 EmptyExtrasRowView(
-                    text: self.scan
-                        .isLoadingExtras ? "Listing Xcodes…" : "No Xcode found in the applications folders.",
+                    text: self.scan.isLoadingExtras
+                        ? "Listing Xcodes…"
+                        : "No Xcode found in the applications folders.",
                 )
             } else {
                 let largest = Double(xcodes.map(\.kilobytes).max() ?? 1)
@@ -150,9 +151,9 @@ struct XcodeInspectorView: View {
                 "No Xcode",
                 systemImage: "hammer",
                 description: Text(
-                    self.scan
-                        .isLoadingExtras ? "Listing Xcodes…" :
-                        "No Xcode found in the applications folders.",
+                    self.scan.isLoadingExtras
+                        ? "Listing Xcodes…"
+                        : "No Xcode found in the applications folders.",
                 ),
             )
         }
