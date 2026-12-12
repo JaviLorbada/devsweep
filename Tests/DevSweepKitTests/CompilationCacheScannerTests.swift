@@ -14,7 +14,7 @@ struct CompilationCacheScannerTests {
         home.fill(home.path("Library/Caches/Acme/SourcePackages"))
 
         let engine = try mac.engine(includeExtras: false)
-        let events = await collect(engine)
+        let events = await engine.scan().collected()
         let result = try #require(events.result(.compilationCache))
         let expected = [acme, atlas].map { "\(engine.policy.homeReal)/\($0)" }
         #expect(result.paths == expected)
@@ -48,7 +48,7 @@ struct CompilationCacheScannerTests {
 
         let keep = home.fill(home.path("\(root)/Acme/CompilationCache.noindex"))
         let engine = try mac.engine(includeExtras: false)
-        let events = await collect(engine)
+        let events = await engine.scan().collected()
         let expected = try #require(engine.policy.safePath(keep))
         #expect(events.result(.compilationCache)?.paths == [expected])
         #expect((events.result(.derivedData)?.derivedData?.compilationCacheKilobytes ?? 0) > 0)

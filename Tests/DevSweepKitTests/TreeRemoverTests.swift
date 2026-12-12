@@ -99,7 +99,7 @@ struct TreeRemoverTests {
         home.writeZeros(home.path("Library/Caches/Sourcery/b"), kilobytes: 128)
         let expected = self.allocatedBytes(under: home.path("Library/Caches"))
         let engine = try mac.engine()
-        let result = try #require(await collect(engine).result(.toolCaches))
+        let result = try #require(await engine.scan().collected().result(.toolCaches))
         let reports = Mutex<[Int64]>([])
 
         let outcome = await engine.clean(result, mode: .delete) { bytes in reports.withLock { $0.append(bytes) } }

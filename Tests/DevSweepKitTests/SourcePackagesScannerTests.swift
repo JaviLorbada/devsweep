@@ -23,7 +23,7 @@ struct SourcePackagesScannerTests {
         home.symlink("\(acme)/artifacts", at: "\(linked)/artifacts")
 
         let engine = try mac.engine(includeExtras: false)
-        let events = await collect(engine)
+        let events = await engine.scan().collected()
         let result = try #require(events.result(.sourcePackages))
         let acmePath = try #require(engine.policy.safePath(acme))
         let atlasPath = try #require(engine.policy.safePath(atlas))
@@ -52,7 +52,7 @@ struct SourcePackagesScannerTests {
         self.fillCache(home.path("PackageCache/SourcePackages"), in: home)
         home.symlink(home.path("PackageCache"), at: home.path("Library/Caches/Alias"))
 
-        let events = try await collect(mac.engine(includeExtras: false))
+        let events = try await mac.engine(includeExtras: false).scan().collected()
         #expect(events.result(.sourcePackages)?.paths == [])
         #expect(events.result(.derivedData)?.paths.count == 1)
         #expect(events.result(.swiftpmCache)?.paths.count == 1)

@@ -5,7 +5,7 @@ import Testing
 @Suite("Cleaning")
 struct CleanTests {
     func scanned(_ item: Item, _ engine: Engine) async throws -> ItemResult {
-        try #require(await collect(engine).result(item))
+        try #require(await engine.scan().collected().result(item))
     }
 
     @Test

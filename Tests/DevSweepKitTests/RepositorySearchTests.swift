@@ -35,7 +35,7 @@ struct RepositorySearchTests {
         home.write("\(p)/Worktree/\(kind.folder)/dependency/.git", "gitdir: /elsewhere\n")
 
         let engine = try mac.engine(includeExtras: false)
-        let events = await collect(engine)
+        let events = await engine.scan().collected()
         let result = try #require(events.result(kind.item))
         let projects = "\(engine.policy.homeReal)/Workspace"
         let clean = "\(projects)/Clean/\(kind.folder)"
@@ -73,7 +73,7 @@ struct RepositorySearchTests {
         home.mkdir("\(p)/App/build/Tool/.git")
 
         let engine = try mac.engine(includeExtras: false)
-        let events = await collect(engine)
+        let events = await engine.scan().collected()
         let build = "\(engine.policy.homeReal)/Workspace/App/build"
         #expect(events.result(.xcodeBuilds)?.paths == [])
         let kilobytes = SizeMeasurer().measure(build).kilobytes
@@ -106,7 +106,7 @@ struct RepositorySearchTests {
         home.touch("\(p)/Xcode/build/SourcePackages/repositories/swift-nio-1a2b3c/HEAD")
 
         let engine = try mac.engine(includeExtras: false)
-        let events = await collect(engine)
+        let events = await engine.scan().collected()
         let projects = "\(engine.policy.homeReal)/Workspace"
         #expect(events.result(.swiftpmBuilds)?.paths == ["\(projects)/Resolved/.build"])
         #expect(events.result(.xcodeBuilds)?.paths == ["\(projects)/Xcode/build"])
@@ -130,7 +130,7 @@ struct RepositorySearchTests {
         home.write("\(p)/Worktree/.build/worktrees/before/.git", "gitdir: /elsewhere\n")
 
         let engine = try mac.engine(includeExtras: false)
-        let events = await collect(engine)
+        let events = await engine.scan().collected()
         let projects = "\(engine.policy.homeReal)/Workspace"
         #expect(events.result(.swiftpmBuilds)?.paths == ["\(projects)/Derived/.build"])
         #expect(events.warnings == [
@@ -159,7 +159,7 @@ struct RepositorySearchTests {
         }
 
         let engine = try mac.engine(includeExtras: false)
-        let events = await collect(engine)
+        let events = await engine.scan().collected()
         let projects = "\(engine.policy.homeReal)/Workspace"
         #expect(events.result(.swiftpmBuilds)?.paths == ["\(projects)/Package/.build"])
         #expect(events.result(.xcodeBuilds)?.paths == ["\(projects)/Xcode/build"])
@@ -239,7 +239,7 @@ struct RepositorySearchTests {
         home.fill("\(p)/Cloned/node_modules/dependency/.git")
 
         let engine = try mac.engine(includeExtras: false, listsKeptFolders: true)
-        let events = await collect(engine)
+        let events = await engine.scan().collected()
         let result = try #require(events.result(.nodeModules))
         let projects = "\(engine.policy.homeReal)/Workspace"
         let cloned = "\(projects)/Cloned/node_modules"
