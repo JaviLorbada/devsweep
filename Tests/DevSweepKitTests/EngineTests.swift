@@ -2,14 +2,6 @@ import Foundation
 import Testing
 @testable import DevSweepKit
 
-func collect(_ engine: Engine) async -> [ScanEvent] {
-    var events: [ScanEvent] = []
-    for await event in engine.scan() {
-        events.append(event)
-    }
-    return events
-}
-
 extension [ScanEvent] {
     var results: [ItemResult] {
         compactMap {
@@ -41,7 +33,7 @@ struct ScanTests {
         let mac = FakeMac()
         let home = mac.home
         home.fill(home.path("Library/Caches/org.swift.swiftpm"))
-        let events = try await collect(mac.engine(skipped: [.homebrew]))
+        let events = try await mac.engine(skipped: [.homebrew]).scan().collected()
 
         guard case let .projectFolders(folders) = events.first else {
             Issue.record("no project folders first"); return
@@ -92,7 +84,7 @@ struct ScanTests {
     @Test
     func `without extras the scan ends at done`() async throws {
         let mac = FakeMac()
-        let events = try await collect(mac.engine(includeExtras: false))
+        let events = try await mac.engine(includeExtras: false).scan().collected()
         guard case .done = events.last else {
             Issue.record("last event is not done"); return
         }
@@ -109,7 +101,7 @@ struct ScanTests {
         home.fill(home.path("Library/Caches/CocoaPods"))
         home.fill(home.path("\(FakeHome.derivedData)/ModuleCache.noindex"))
         let engine = try mac.engine()
-        let events = await collect(engine)
+        let events = await engine.scan().collected()
 
         let caches = try #require(events.result(.toolCaches))
         #expect(caches.paths == [
@@ -128,7 +120,7 @@ struct ScanTests {
     func `homebrew that isn't installed says so and costs nothing`() async throws {
         let mac = FakeMac()
         mac.tools.brewInstalled = false
-        let events = try await collect(mac.engine())
+        let events = try await mac.engine().scan().collected()
         #expect(events.result(.homebrew)?.location == "Homebrew not installed")
         #expect(!mac.tools.log.calls.contains { $0.hasPrefix("brew") })
     }
@@ -140,7 +132,7 @@ struct ScanTests {
         mac.tools.simctlInstalled = false
         mac.tools.unavailableListing = "x (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D)"
         home.fill(home.path("Library/Developer/CoreSimulator/Devices/F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D"))
-        let events = try await collect(mac.engine())
+        let events = try await mac.engine().scan().collected()
         #expect(events.result(.simulators)?.paths == [])
         #expect(!mac.tools.log.calls.contains { $0.hasPrefix("xcrun") })
     }
@@ -152,7 +144,7 @@ struct ScanTests {
         home.fill(home.path(FakeHome.deviceInstalls))
         chmod(home.path(FakeHome.deviceInstalls), 0o100)
         defer { chmod(home.path(FakeHome.deviceInstalls), 0o755) }
-        let events = try await collect(mac.engine())
+        let events = try await mac.engine().scan().collected()
         let result = try #require(events.result(.deviceInstalls))
         #expect(result.paths.count == 1)
         #expect(!result.sizeKnown)
@@ -174,7 +166,7 @@ struct ScanTests {
         var config = ScanConfig.fromEnvironment(home.environment, projects: "\(home.projects):~")
         config.environment = home.environment
         let engine = try Engine(config: config, tools: mac.tools.tools)
-        let paths = await collect(engine).result(.swiftpmBuilds)?.paths ?? []
+        let paths = await engine.scan().collected().result(.swiftpmBuilds)?.paths ?? []
         #expect(paths == ["\(engine.policy.homeReal)/Other/.build", "\(engine.policy.homeReal)/Workspace/ok/.build"])
     }
 

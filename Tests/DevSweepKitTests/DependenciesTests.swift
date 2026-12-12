@@ -34,7 +34,7 @@ struct DependenciesTests {
         let files = RecordingFileSystem()
         let config = ScanConfig.fromEnvironment(home.environment)
         let engine = try Engine(config: config, dependencies: Dependencies(tools: mac.tools.tools, files: files))
-        let result = try #require(await collect(engine).result(.swiftpmCache))
+        let result = try #require(await engine.scan().collected().result(.swiftpmCache))
 
         let outcome = await engine.clean(result, mode: .delete)
         #expect(outcome.removed.map(\.original) == result.paths)

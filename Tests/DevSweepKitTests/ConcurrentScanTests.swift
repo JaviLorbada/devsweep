@@ -46,7 +46,7 @@ struct ConcurrentScanTests {
     func `finds exactly what the report finds`() async throws {
         let mac = self.richMac()
         let engine = try mac.engine()
-        let report = await collect(engine)
+        let report = await engine.scan().collected()
         var concurrent: [ScanEvent] = []
         for await event in engine.scan(.interactive) {
             concurrent.append(event)

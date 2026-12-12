@@ -135,7 +135,7 @@ struct AndroidTests {
         let mac = self.androidMac()
         let commandLine = try mac.engine()
         #expect(!commandLine.config.includeAndroid)
-        let events = await collect(commandLine)
+        let events = await commandLine.scan().collected()
         #expect(!events.contains {
             if case .android = $0 {
                 true

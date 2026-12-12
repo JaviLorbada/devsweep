@@ -50,7 +50,7 @@ struct RuntimeRemovalTests {
         mac.tools.stubRuntimes()
         home.makeXcode(home.path("Applications/Xcode.app"), version: "27.0", build: "27A266a")
         let engine = try mac.engine()
-        _ = await collect(engine)
+        _ = await engine.scan().collected()
         let extras = await engine.extras()
         #expect(extras.runtimes.map(\.id) == ["RECENT-RUNTIME", "OLD-RUNTIME"])
         #expect(extras.xcodes.map(\.title) == ["Xcode 27.0 (27A266a)"])

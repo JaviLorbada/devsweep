@@ -23,7 +23,7 @@ struct ItemPartsTests {
             lastAccessed: nil,
         )
         let engine = try mac.engine()
-        return try (engine, #require(await collect(engine).result(.derivedData)))
+        return try (engine, #require(await engine.scan().collected().result(.derivedData)))
     }
 
     func project(_ name: String, in result: ItemResult) throws -> String {
@@ -121,7 +121,7 @@ struct ItemPartsTests {
         home.writeZeros("\(atlas)/debug/blob", kilobytes: 256)
         home.writeZeros("\(fieldwork)/debug/blob", kilobytes: 64)
         let engine = try mac.engine()
-        let result = try #require(await collect(engine).result(.swiftpmBuilds))
+        let result = try #require(await engine.scan().collected().result(.swiftpmBuilds))
         let resolved = { (path: String) in try #require(result.paths.first { $0.hasSuffix(path) }) }
         return try (engine, result, resolved("/Atlas/.build"), resolved("/Fieldwork/.build"))
     }
@@ -164,7 +164,7 @@ struct ItemPartsTests {
         home.writeZeros("\(home.projects)/Ledger/.build/debug/blob", kilobytes: 128)
         home.fill("\(home.projects)/Ledger/.build/Tool/.git")
         let engine = try mac.engine(listsKeptFolders: true)
-        let result = try #require(await collect(engine).result(.swiftpmBuilds))
+        let result = try #require(await engine.scan().collected().result(.swiftpmBuilds))
         let kept = try #require(result.kept?.first)
         #expect(result.paths == [kept.path])
         #expect(result.kilobytes == kept.kilobytes)

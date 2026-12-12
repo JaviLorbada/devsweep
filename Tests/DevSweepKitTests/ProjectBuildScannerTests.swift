@@ -28,7 +28,7 @@ struct ProjectBuildScannerTests {
         home.fill("\(p)/Odd/\(kind.folder)")
 
         let engine = try mac.engine()
-        let result = try #require(await collect(engine).result(kind.item))
+        let result = try #require(await engine.scan().collected().result(kind.item))
         #expect(result.paths == ["\(engine.policy.homeReal)/Workspace/App/\(kind.folder)"])
         #expect(result.label == "\(kind.item.name) (1)")
         #expect(result.kilobytes > 0)
@@ -51,7 +51,7 @@ struct ProjectBuildScannerTests {
         }
 
         let engine = try mac.engine()
-        let result = try #require(await collect(engine).result(kind.item))
+        let result = try #require(await engine.scan().collected().result(kind.item))
         #expect(result.paths == ["\(engine.policy.homeReal)/Workspace/App/\(kind.folder)"])
     }
 
@@ -72,7 +72,7 @@ struct ProjectBuildScannerTests {
         home.fill("\(p)/rust/target/swift/.build")
 
         let engine = try mac.engine()
-        let events = await collect(engine)
+        let events = await engine.scan().collected()
         let projects = "\(engine.policy.homeReal)/Workspace"
         #expect(events.result(.gradleBuilds)?.paths == ["\(projects)/kmp/build"])
         #expect(events.result(.nodeModules)?.paths == [])
@@ -94,7 +94,7 @@ struct ProjectBuildScannerTests {
         home.git(["-C", "\(p)/Ignored", "init", "-q"])
 
         let engine = try mac.engine()
-        let result = try #require(await collect(engine).result(kind.item))
+        let result = try #require(await engine.scan().collected().result(kind.item))
         #expect(result.paths == ["\(engine.policy.homeReal)/Workspace/Ignored/\(kind.folder)"])
     }
 
@@ -107,7 +107,7 @@ struct ProjectBuildScannerTests {
         home.touch("\(p)/Linked/\(kind.file)")
         home.symlink(home.outside("outside"), at: "\(p)/Linked/\(kind.folder)")
 
-        let result = try #require(await collect(mac.engine()).result(kind.item))
+        let result = try #require(await mac.engine().scan().collected().result(kind.item))
         #expect(result.paths.isEmpty)
         #expect(home.isFile(home.outside("outside/file")))
     }
