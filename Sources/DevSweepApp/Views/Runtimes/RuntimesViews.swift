@@ -30,8 +30,7 @@ struct RuntimesContentView: View {
                     }
                 } else {
                     EmptyExtrasRowView(
-                        text: self.scan
-                            .isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found.",
+                        text: self.scan.isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found.",
                     )
                 }
             }
@@ -147,8 +146,7 @@ struct RuntimeInspectorView: View {
                 "No runtime",
                 systemImage: "iphone",
                 description: Text(
-                    self.scan
-                        .isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found.",
+                    self.scan.isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found.",
                 ),
             )
         }

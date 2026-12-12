@@ -46,8 +46,9 @@ struct RingChartView: View {
                         .minimumScaleFactor(0.7)
                         .contentTransition(.numericText())
                     Text(
-                        self.scan
-                            .isScanning ? (self.scan.tally.showsPrevious ? "updating" : "found so far") : "reclaimable",
+                        self.scan.isScanning
+                            ? (self.scan.tally.showsPrevious ? "updating" : "found so far")
+                            : "reclaimable",
                     )
                     .font(diameter < 200 ? .caption : .callout)
                     .foregroundStyle(.muted)

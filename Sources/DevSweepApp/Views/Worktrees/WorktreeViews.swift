@@ -30,8 +30,7 @@ struct WorktreesContentView: View {
                     }
                 } else {
                     EmptyExtrasRowView(
-                        text: self.scan
-                            .isLoadingExtras ? "Listing worktrees…" : "No worktrees found.",
+                        text: self.scan.isLoadingExtras ? "Listing worktrees…" : "No worktrees found.",
                     )
                 }
             }

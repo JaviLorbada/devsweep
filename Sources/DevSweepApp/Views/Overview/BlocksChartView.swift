@@ -18,8 +18,9 @@ struct BlocksChartView: View {
                         .monospacedDigit()
                         .contentTransition(.numericText())
                     Text(
-                        self.scan
-                            .isScanning ? (self.scan.tally.showsPrevious ? "updating" : "found so far") : "reclaimable",
+                        self.scan.isScanning
+                            ? (self.scan.tally.showsPrevious ? "updating" : "found so far")
+                            : "reclaimable",
                     )
                     .font(.callout)
                     .foregroundStyle(.muted)
