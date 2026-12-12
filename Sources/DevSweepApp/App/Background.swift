@@ -60,7 +60,9 @@ struct UserNotificationPoster: NotificationPoster {
             guard await (try? center.requestAuthorization(options: [.alert, .sound])) == true else {
                 return
             }
-        case .authorized, .provisional, .ephemeral:
+        case .authorized,
+             .provisional,
+             .ephemeral:
             break
         default:
             return

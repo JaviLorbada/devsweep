@@ -50,7 +50,9 @@ enum FileTree {
             case FTS_D: .directory
             case FTS_DP: .directoryPost
             case FTS_DNR: .unreadable
-            case FTS_ERR, FTS_NS, FTS_DC: .error
+            case FTS_ERR,
+                 FTS_NS,
+                 FTS_DC: .error
             default: .other
             }
             let path = String(cString: node.pointee.fts_path)

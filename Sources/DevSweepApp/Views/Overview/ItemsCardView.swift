@@ -183,9 +183,11 @@ struct ItemRowView: View {
 
     private var barColor: Color {
         switch self.row.state {
-        case .cleaned, .cleaning: self.contrast.cleaned
+        case .cleaned,
+             .cleaning: self.contrast.cleaned
         case .measuring: Palette.color(self.row.item).opacity(self.contrast.measuring)
-        case .waiting, .notMeasured: Palette.color(self.row.item).opacity(self.contrast.lastScan)
+        case .waiting,
+             .notMeasured: Palette.color(self.row.item).opacity(self.contrast.lastScan)
         case .measured: Palette.color(self.row.item)
         }
     }

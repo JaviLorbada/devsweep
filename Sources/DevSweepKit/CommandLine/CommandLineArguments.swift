@@ -32,9 +32,11 @@ public struct CommandLineOptions: Sendable, Equatable {
             switch argument {
             case "--run":
                 options.run = true
-            case "-y", "--yes":
+            case "-y",
+                 "--yes":
                 options.yes = true
-            case "--skip", "--projects":
+            case "--skip",
+                 "--projects":
                 guard index + 1 < arguments.count else {
                     return .failure("Missing value for \(argument)")
                 }
@@ -44,7 +46,8 @@ public struct CommandLineOptions: Sendable, Equatable {
                 } else {
                     options.projects = arguments[index]
                 }
-            case "-h", "--help":
+            case "-h",
+                 "--help":
                 return .help
             case "--version" where command == .product:
                 return .version

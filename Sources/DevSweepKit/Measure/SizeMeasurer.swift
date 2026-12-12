@@ -104,7 +104,8 @@ public struct SizeMeasurer: Sendable {
                 return .proceed
             case .directoryPost:
                 blocks += Int64(entry.status?.st_blocks ?? 0)
-            case .unreadable, .error:
+            case .unreadable,
+                 .error:
                 if entry.level == 0 {
                     readable = false
                 }

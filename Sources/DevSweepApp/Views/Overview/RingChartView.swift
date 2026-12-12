@@ -152,9 +152,12 @@ struct RingChartView: View {
             return Palette.color(row.item).opacity(self.contrast.measuring)
         case .waiting where row.showsPrevious:
             return Palette.color(row.item).opacity(self.contrast.lastScan)
-        case .waiting, .measuring, .notMeasured:
+        case .waiting,
+             .measuring,
+             .notMeasured:
             return self.contrast.placeholder
-        case .cleaning, .cleaned:
+        case .cleaning,
+             .cleaned:
             return self.contrast.cleaned
         case .measured:
             if self.overview.selection == nil || self.overview.selection == row.item {

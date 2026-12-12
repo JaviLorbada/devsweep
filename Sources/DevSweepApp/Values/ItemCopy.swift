@@ -83,8 +83,14 @@ extension Item {
     /// does DerivedData's parts.
     var cleansByFolder: Bool {
         switch self {
-        case .compilationCache, .sourcePackages, .swiftpmBuilds, .xcodeBuilds, .gradleBuilds, .cocoapodsPods,
-             .cargoBuilds, .nodeModules: true
+        case .compilationCache,
+             .sourcePackages,
+             .swiftpmBuilds,
+             .xcodeBuilds,
+             .gradleBuilds,
+             .cocoapodsPods,
+             .cargoBuilds,
+             .nodeModules: true
         default: false
         }
     }
@@ -94,7 +100,9 @@ extension Item {
     /// before it runs, so cleaning them is a choice to make.
     var canStartTicked: Bool {
         switch self {
-        case .cocoapodsPods, .cargoBuilds, .nodeModules: false
+        case .cocoapodsPods,
+             .cargoBuilds,
+             .nodeModules: false
         default: true
         }
     }

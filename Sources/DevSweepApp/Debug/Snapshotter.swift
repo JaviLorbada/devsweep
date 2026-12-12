@@ -40,7 +40,8 @@ enum Snapshotter {
             app.window.screen = .simulatorRuntimes
         case "xcodes": app.window.screen = .xcodeVersions
         case "scanning": app.rewindScan(toMeasured: 5)
-        case "cleaned", "putback":
+        case "cleaned",
+             "putback":
             // The confirmed step directly: never the quit prompt, which would
             // ask the real Xcode to quit.
             await app.cleaning.confirmClean(PendingClean(
@@ -152,7 +153,9 @@ private struct SnapshotLayout: View {
                 case .worktrees:
                     WorktreesContentView()
                     Spacer(minLength: 0)
-                case .androidStudios, .androidSDK, .gradleCaches:
+                case .androidStudios,
+                     .androidSDK,
+                     .gradleCaches:
                     Spacer(minLength: 0)
                 }
             }
@@ -190,7 +193,9 @@ private struct SnapshotLayout: View {
             case .simulatorRuntimes: RuntimeInspectorView()
             case .simulators: SimulatorInspectorView()
             case .xcodeVersions: XcodeInspectorView()
-            case .androidStudios, .androidSDK, .gradleCaches: AndroidInspectorView()
+            case .androidStudios,
+                 .androidSDK,
+                 .gradleCaches: AndroidInspectorView()
             case .worktrees: WorktreeInspectorView()
             }
         }

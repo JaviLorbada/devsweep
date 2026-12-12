@@ -280,7 +280,8 @@ enum AndroidWords {
     static func state(_ entry: AndroidEntry) -> String {
         switch entry.kind {
         case .studio: "installed"
-        case .systemImage, .emulator: "in use"
+        case .systemImage,
+             .emulator: "in use"
         default: "on disk"
         }
     }
@@ -289,7 +290,8 @@ enum AndroidWords {
     static func lastUse(_ entry: AndroidEntry) -> String? {
         switch entry.kind {
         case .studio: entry.lastUsed.map { "opened \(DayFormat.utc($0))" } ?? "last opened unknown"
-        case .systemImage, .emulator: entry.lastUsed.map { "used \(DayFormat.utc($0))" }
+        case .systemImage,
+             .emulator: entry.lastUsed.map { "used \(DayFormat.utc($0))" }
         default: nil
         }
     }
@@ -323,7 +325,10 @@ enum AndroidWords {
         switch kind {
         case .studio:
             "Move the app to the Trash. Its settings and caches in your Library stay until you remove them."
-        case .systemImage, .platform, .buildTools, .sdkPart:
+        case .systemImage,
+             .platform,
+             .buildTools,
+             .sdkPart:
             "In Android Studio, Settings > Languages & Frameworks > Android SDK: uncheck it and apply. Projects that "
                 + "need it download it again."
         case .emulator:
