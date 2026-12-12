@@ -4,7 +4,8 @@ import Testing
 struct CompilationCacheScannerTests {
     @Test
     func `lists shared caches separately from the cache in DerivedData`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let acme = "Library/Caches/Acme/CompilationCache.noindex"
         let atlas = "Library/Caches/Atlas Tools/CompilationCache.noindex"
         home.fill(home.path(acme))
@@ -31,7 +32,8 @@ struct CompilationCacheScannerTests {
 
     @Test
     func `looks one namespace deep and leaves links, files and other items' caches alone`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let root = "Library/Caches"
         let custom = home.fill(home.path("\(root)/Custom/CompilationCache.noindex"))
         tools.customDerivedData = home.path("\(root)/Custom")
@@ -55,7 +57,8 @@ struct CompilationCacheScannerTests {
 
     @Test
     func `devsweep reports the cache in its own row while devclean leaves it out`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("Library/Caches/Acme/CompilationCache.noindex"))
         let dependencies = Dependencies(tools: tools.tools)
 
@@ -81,7 +84,8 @@ struct CompilationCacheScannerTests {
 
     @Test
     func `cleaning it waits for Xcode to quit`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let path = home.fill(home.path("Library/Caches/Acme/CompilationCache.noindex"))
         tools.running = [.xcode]
         let terminal = BufferTerminal()

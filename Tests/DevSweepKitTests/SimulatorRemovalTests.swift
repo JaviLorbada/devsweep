@@ -16,7 +16,8 @@ struct SimulatorRemovalTests {
     func `deletes only a shut-down device in its own set`(
         set: Simulator.DeviceSet, id: String, setArguments: [String]?,
     ) async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.stubRuntimes()
         tools.stubDeviceSets()
         let simulator = Simulator(

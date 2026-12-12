@@ -93,7 +93,8 @@ struct TreeRemoverTests {
 
     @Test
     func `cleaning reports the bytes deleted across an item's folders, never going back`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.writeZeros(home.path("Library/Caches/CocoaPods/a"), kilobytes: 256)
         home.writeZeros(home.path("Library/Caches/Sourcery/b"), kilobytes: 128)
         let expected = self.allocatedBytes(under: home.path("Library/Caches"))

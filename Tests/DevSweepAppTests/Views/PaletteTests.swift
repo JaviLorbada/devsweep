@@ -52,7 +52,8 @@ extension PaletteTests {
     }
 
     func contrast(_ one: NSColor, _ other: NSColor) -> Double {
-        let (a, b) = (self.luminance(one), self.luminance(other))
+        let a = self.luminance(one)
+        let b = self.luminance(other)
         return (max(a, b) + 0.05) / (min(a, b) + 0.05)
     }
 

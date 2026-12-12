@@ -6,7 +6,8 @@ import Testing
 struct FreeSpaceTests {
     @Test
     func `the report shows free space as Finder does, before and after a run`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.freeBytes = 123_456_789_012
         home.fill(home.path("\(FakeHome.derivedData)/CompilationCache.noindex"))
 
@@ -19,7 +20,8 @@ struct FreeSpaceTests {
 
     @Test
     func `without Finder's figure the report falls back to df's`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let report = await devclean(home: home, tools: tools)
         #expect(report.output.contains(/(?m)^  Free space now +[0-9.]+ (GB|MB|KB)$/))
     }

@@ -26,7 +26,8 @@ struct RuntimeDownloadTests {
 
     @Test
     func `a runtime's own download counts in its size, which removing it frees`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let download = self.stubRuntimes(home, tools)
         let runtimes = try await engine(home, tools).extras().runtimes
         let downloaded = try #require(runtimes.first { $0.id == "WITH-DOWNLOAD" })
@@ -41,7 +42,8 @@ struct RuntimeDownloadTests {
 
     @Test
     func `under the original script's name the download counts too, as the script counts it`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let download = self.stubRuntimes(home, tools)
         var config = ScanConfig.fromEnvironment(home.environment, command: .original)
         config.environment = home.environment

@@ -101,7 +101,8 @@ enum CleanPrompt {
         }
 
         let sorted = parts.sorted { a, b in
-            let (sizeA, sizeB) = (result.kilobytes(of: a), result.kilobytes(of: b))
+            let sizeA = result.kilobytes(of: a)
+            let sizeB = result.kilobytes(of: b)
             return sizeA != sizeB ? sizeA > sizeB : a.sentenceName(in: result) < b.sentenceName(in: result)
         }
         let subject = self.partsSubject(sorted, of: item, in: result)

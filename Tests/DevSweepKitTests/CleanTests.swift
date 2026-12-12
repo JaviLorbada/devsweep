@@ -10,7 +10,8 @@ struct CleanTests {
 
     @Test
     func `trash mode moves each folder to the Trash and Put back restores it`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("Library/Caches/CocoaPods"))
         home.fill(home.path("Library/Caches/Sourcery"))
         let engine = try engine(home, tools)
@@ -34,7 +35,8 @@ struct CleanTests {
 
     @Test
     func `Playwright MCP's browser profiles stay, and only the browsers go`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("Library/Caches/ms-playwright/chromium-1243"))
         home.fill(home.path("Library/Caches/ms-playwright/ffmpeg-1011"))
         home.fill(home.path("Library/Caches/ms-playwright/mcp-chrome-profile"))
@@ -50,7 +52,8 @@ struct CleanTests {
 
     @Test
     func `without a Playwright MCP profile the whole Playwright folder goes, as the script's does`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("Library/Caches/ms-playwright/chromium-1243"))
         let engine = try engine(home, tools)
         let result = try await scanned(.toolCaches, engine)
@@ -59,7 +62,8 @@ struct CleanTests {
 
     @Test
     func `put back never replaces something that took the folder's place`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path(".npm/_cacache"))
         let engine = try engine(home, tools)
         let outcome = try await engine.clean(self.scanned(.npmCache, engine), mode: .trash)
@@ -74,7 +78,8 @@ struct CleanTests {
 
     @Test
     func `put back refuses when the parent now leads outside home`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("Library/Caches/CocoaPods"))
         let engine = try engine(home, tools)
         let outcome = try await engine.clean(self.scanned(.toolCaches, engine), mode: .trash)
@@ -88,7 +93,8 @@ struct CleanTests {
 
     @Test
     func `trash mode rechecks each path like delete mode`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("Library/Caches/org.swift.swiftpm"))
         let engine = try engine(home, tools)
         let result = try await scanned(.swiftpmCache, engine)
@@ -105,7 +111,8 @@ struct CleanTests {
 
     @Test
     func `simulators and Homebrew go through their tools in either mode, and failures warn`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.simctlDeleteSucceeds = false
         tools.brewCleanupSucceeds = false
         let engine = try engine(home, tools)
@@ -124,7 +131,8 @@ struct CleanTests {
 
     @Test
     func `paths already gone are skipped quietly`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let engine = try engine(home, tools)
         let result = ItemResult(
             item: .npmCache,
@@ -149,7 +157,8 @@ struct SessionTests {
             ("n", false),
             ("", false),
         ] {
-            let home = FakeHome(), tools = FakeTools(home: home)
+            let home = FakeHome()
+            let tools = FakeTools(home: home)
             home.fill(home.path("Library/Caches/org.swift.swiftpm"))
             let run = await devclean("--run", home: home, tools: tools, input: [answer])
             #expect(run.status == 0)
@@ -161,7 +170,8 @@ struct SessionTests {
 
     @Test
     func `closing input at the prompt deletes nothing`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("Library/Caches/org.swift.swiftpm"))
         let run = await devclean("--run", home: home, tools: tools, input: [])
         #expect(run.status == 0)
@@ -171,7 +181,8 @@ struct SessionTests {
 
     @Test
     func `--run with nothing found says so without asking`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let run = await devclean("--run", home: home, tools: tools, input: nil)
         #expect(run.status == 0)
         #expect(run.standardOutput.hasSuffix("\nNothing to clean.\n"))
@@ -180,7 +191,8 @@ struct SessionTests {
 
     @Test
     func `simulator running blocks --run too, unless the Xcode items are skipped`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.running = [.simulator]
         home.fill(home.path("Library/Caches/org.swift.swiftpm"))
         let blocked = await devclean("--run", "--yes", home: home, tools: tools)
@@ -201,7 +213,8 @@ struct SessionTests {
 
     @Test
     func `report mode never asks about running apps`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.running = [.xcode]
         let run = await devclean(home: home, tools: tools)
         #expect(run.status == 0)
@@ -210,7 +223,8 @@ struct SessionTests {
 
     @Test
     func `refuses to run as root or without a usable HOME`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let root = await devclean(home: home, tools: tools, effectiveUserID: 0)
         #expect(root.status == 1)
         #expect(root
@@ -223,7 +237,8 @@ struct SessionTests {
 
     @Test
     func `dim text only on a terminal, and never with NO_COLOR`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let terminal = BufferTerminal(outputIsInteractive: true)
         _ = await CommandLineSession.run(
             CommandLineOptions(),
@@ -247,7 +262,8 @@ struct SessionTests {
 
     @Test
     func `deleting prints each item, then the free space before and after`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("Library/Caches/org.swift.swiftpm"))
         home.fill(home.path("Library/Caches/CocoaPods"))
         let run = await devclean("--run", "--yes", home: home, tools: tools)

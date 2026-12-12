@@ -31,7 +31,8 @@ struct ItemPartsTests {
 
     @Test
     func `cleaning one project leaves the other projects and the caches`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let (engine, result) = try await scanned(home, tools)
         let atlas = try project("Atlas-abc", in: result)
 
@@ -50,7 +51,8 @@ struct ItemPartsTests {
 
     @Test
     func `other is everything that is neither a shared cache nor a project`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let (engine, result) = try await scanned(home, tools)
 
         let outcome = await engine.clean([.other], of: result, mode: .delete)
@@ -64,7 +66,8 @@ struct ItemPartsTests {
 
     @Test
     func `a project path that isn't directly in the scanned folder is left alone`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let (engine, result) = try await scanned(home, tools)
         let elsewhere = home.fill(home.path("Library/Caches/Keep"))
         let inside = try "\(project("Atlas-abc", in: result))/Build"
@@ -79,7 +82,8 @@ struct ItemPartsTests {
 
     @Test
     func `parts moved to the Trash come back with Put Back, and the breakdown with them`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let (engine, result) = try await scanned(home, tools)
         let atlas = try project("Atlas-abc", in: result)
         let breakdown = try #require(result.derivedData)
@@ -108,7 +112,8 @@ struct ItemPartsTests {
 
     /// Two packages with a `.build` folder each, of different sizes.
     func scannedBuilds(_ home: FakeHome, _ tools: FakeTools) async throws -> (Engine, ItemResult, String, String) {
-        let atlas = "\(home.projects)/Atlas/.build", fieldwork = "\(home.projects)/Fieldwork/.build"
+        let atlas = "\(home.projects)/Atlas/.build"
+        let fieldwork = "\(home.projects)/Fieldwork/.build"
         home.touch("\(home.projects)/Atlas/Package.swift")
         home.touch("\(home.projects)/Fieldwork/Package.swift")
         home.writeZeros("\(atlas)/debug/blob", kilobytes: 256)
@@ -121,7 +126,8 @@ struct ItemPartsTests {
 
     @Test
     func `the scan keeps each folder's size, and they add up to the item's`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let (_, result, atlas, fieldwork) = try await scannedBuilds(home, tools)
         let sizes = try #require(result.folderKilobytes)
         #expect(Set(sizes.keys) == Set(result.paths))
@@ -131,7 +137,8 @@ struct ItemPartsTests {
 
     @Test
     func `cleaning one build folder leaves the others, and Put Back brings it back`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let (engine, result, atlas, fieldwork) = try await scannedBuilds(home, tools)
 
         let outcome = await engine.clean([.folder(atlas)], of: result, mode: .trash)
@@ -150,7 +157,8 @@ struct ItemPartsTests {
 
     @Test
     func `the app's kept folder is one of the item's, goes on its own, and comes back flagged`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.touch("\(home.projects)/Ledger/Package.swift")
         home.writeZeros("\(home.projects)/Ledger/.build/debug/blob", kilobytes: 128)
         home.fill("\(home.projects)/Ledger/.build/Tool/.git")
@@ -175,7 +183,8 @@ struct ItemPartsTests {
 
     @Test
     func `a folder that isn't one of the item's is left alone`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let (engine, result, atlas, _) = try await scannedBuilds(home, tools)
         let source = "\(FileSystem.dirname(atlas))/Sources"
         home.fill(source)

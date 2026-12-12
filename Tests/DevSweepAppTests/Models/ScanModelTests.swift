@@ -112,7 +112,8 @@ struct ScanModelTests {
 
     @Test(arguments: [true, false])
     func `a removal holds off other operations and refreshes only on success`(succeeds: Bool) async {
-        let home = TemporaryHome(), tool = RuntimeRemovalRunner()
+        let home = TemporaryHome()
+        let tool = RuntimeRemovalRunner()
         let scan = self.removalScan(home: home, tool: tool)
         scan.showListings(extras: sampleExtras, android: nil)
         let completion = AsyncStream<Bool>.makeStream()
@@ -145,7 +146,8 @@ struct ScanModelTests {
 
     @Test
     func `a scan or clean keeps removal from reaching the tool`() async {
-        let home = TemporaryHome(), tool = RuntimeRemovalRunner()
+        let home = TemporaryHome()
+        let tool = RuntimeRemovalRunner()
         let scan = self.removalScan(home: home, tool: tool)
         let runtime = sampleExtras.runtimes[0]
         #expect(scan.beginCleaning() != nil)
@@ -203,7 +205,8 @@ struct ScanMemoryTests {
 
     @Test
     func `A scan of another home is not shown`() async throws {
-        let home = TemporaryHome(), other = TemporaryHome()
+        let home = TemporaryHome()
+        let other = TemporaryHome()
         write(16, to: "\(other.path)/.npm/_cacache")
         await finishScan(makeScan(home: other, store: nil))
         let saved = "\(other.path)/Library/Application Support/DevSweep/last-scan.json"

@@ -32,7 +32,9 @@ actor ProjectSearch {
 
     func folders(named name: String) async -> [String] {
         let search = self.searches[name] ?? {
-            let roots = roots, library = library, pruned = pruned
+            let roots = roots
+            let library = library
+            let pruned = pruned
             let search = Task {
                 Self.walk(roots: roots, library: library, pruned: pruned, name: name)
             }

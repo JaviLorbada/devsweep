@@ -48,7 +48,8 @@ struct WorktreeFixture {
 struct WorktreeTests {
     @Test
     func `worktrees are found through git wherever they live, with what would be lost`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let fixture = WorktreeFixture(home)
         // Kept by a tool in a hidden folder of its own, outside the project folder.
         let clean = fixture.add(home.path(".tool/worktrees/clean"), branch: "clean")
@@ -82,7 +83,8 @@ struct WorktreeTests {
 
     @Test
     func `under the original script's name no worktrees are listed and git isn't asked`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let fixture = WorktreeFixture(home)
         fixture.add(home.path(".tool/worktrees/clean"), branch: "clean")
         var config = ScanConfig.fromEnvironment(home.environment, command: .original)
@@ -95,7 +97,8 @@ struct WorktreeTests {
 
     @Test
     func `removing a worktree with nothing to lose runs git's own command and keeps its branch`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let fixture = WorktreeFixture(home)
         let clean = fixture.add(home.path(".tool/worktrees/clean"), branch: "clean")
         home.fill("\(clean)/build/output")
@@ -114,7 +117,8 @@ struct WorktreeTests {
 
     @Test
     func `a worktree with changes, commits on no branch or a lock stays, and git is never asked`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let fixture = WorktreeFixture(home)
         let changed = fixture.add(home.path(".tool/worktrees/changed"), branch: "changed")
         home.write("\(changed)/notes.txt", "draft\n")
@@ -135,7 +139,8 @@ struct WorktreeTests {
 
     @Test
     func `a worktree that changed since it was listed is checked again, and kept`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let fixture = WorktreeFixture(home)
         let clean = fixture.add(home.path(".tool/worktrees/clean"), branch: "clean")
         let engine = try engine(home, tools)
@@ -154,7 +159,8 @@ struct WorktreeTests {
 
     @Test
     func `worktrees outside the home folder aren't listed`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let fixture = WorktreeFixture(home)
         fixture.add(home.outside("elsewhere"), branch: "elsewhere")
         #expect(try await engine(home, tools).extras().worktrees.isEmpty)
@@ -162,7 +168,8 @@ struct WorktreeTests {
 
     @Test
     func `a project folder of worktrees leads to their repository, wherever it is`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         // Only the folder a tool keeps its worktrees in is a project folder.
         let fixture = WorktreeFixture(home, at: home.path("Elsewhere/Tool"))
         fixture.add(home.path(".tool/worktrees/ab12/Tool"), branch: nil)
@@ -178,7 +185,8 @@ struct WorktreeTests {
 
     @Test
     func `a repository found in a project folder and through its worktrees is asked once`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let fixture = WorktreeFixture(home)
         fixture.add(home.path(".tool/worktrees/one"), branch: "one")
         fixture.add(home.path(".tool/worktrees/two"), branch: "two")
@@ -190,7 +198,8 @@ struct WorktreeTests {
 
     @Test
     func `worktrees of a bare repository lead back to it`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let fixture = WorktreeFixture(home, at: home.path("Elsewhere/Source"))
         let bare = home.path("Elsewhere/App.git")
         fixture.git(["clone", "-q", "--bare", fixture.repository, bare])
@@ -204,7 +213,8 @@ struct WorktreeTests {
 
     @Test
     func `a worktree whose repository is outside the home folder isn't listed`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let fixture = WorktreeFixture(home, at: home.outside("Outside/App"))
         fixture.add(home.path(".tool/worktrees/away"), branch: "away")
 
@@ -325,7 +335,8 @@ struct WorktreeTests {
 extension WorktreeTests {
     @Test
     func `worktree paths read from HOME as given, so they shorten to the tilde`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let fixture = WorktreeFixture(home)
         fixture.add(home.path(".tool/worktrees/clean"), branch: "clean")
         let engine = try engine(home, tools)

@@ -14,7 +14,8 @@ import Testing
 struct OptionsTests {
     @Test
     func `devclean --help explains usage`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let run = await devclean("--help", home: home, tools: tools)
         #expect(run.status == 0)
         #expect(run.output.contains("Usage: devclean"))
@@ -22,7 +23,8 @@ struct OptionsTests {
 
     @Test
     func `devclean rejects unknown options`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let run = await devclean("--nope", home: home, tools: tools)
         #expect(run.status != 0)
         #expect(run.output.contains("Unknown option: --nope"))
@@ -30,7 +32,8 @@ struct OptionsTests {
 
     @Test
     func `devclean rejects unknown --skip items`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let run = await devclean("--skip", "derived-data,nope", home: home, tools: tools)
         #expect(run.status != 0)
         #expect(run.output.contains("Unknown item 'nope'"))
@@ -41,7 +44,8 @@ struct OptionsTests {
 struct ReportingTests {
     @Test
     func `devclean reports without deleting by default`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("\(FakeHome.derivedData)/CompilationCache.noindex"))
         home.fill(home.path("Library/Caches/org.swift.swiftpm/repositories"))
 
@@ -56,7 +60,8 @@ struct ReportingTests {
 
     @Test
     func `devclean says so when there is nothing to clean`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let run = await devclean(home: home, tools: tools)
         #expect(run.status == 0)
         #expect(run.output.contains("Nothing to clean"))
@@ -64,7 +69,8 @@ struct ReportingTests {
 
     @Test
     func `devclean lists every item and where it looks, even when empty`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let run = await devclean(home: home, tools: tools)
         #expect(run.status == 0)
         for id in [
@@ -88,7 +94,8 @@ struct ReportingTests {
 
     @Test
     func `devclean shows which project folders it searches`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let run = await devclean(
             home: home,
             tools: tools,
@@ -100,7 +107,8 @@ struct ReportingTests {
 
     @Test
     func `devclean says when no project folder exists`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let run = await devclean("--projects", home.path("Nope"), home: home, tools: tools)
         #expect(run.status == 0)
         #expect(run.output.contains("Project folders: none found (looked for ~/Nope)"))
@@ -109,7 +117,8 @@ struct ReportingTests {
 
     @Test
     func `devclean skips items with --skip in the report too`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let run = await devclean("--skip", "homebrew", home: home, tools: tools)
         #expect(run.status == 0)
         #expect(!run.output.contains("homebrew"))
@@ -117,7 +126,8 @@ struct ReportingTests {
 
     @Test
     func `devclean expands ~ in DEVCLEAN_PROJECT_DIRS`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.touch("\(home.projects)/Package.swift")
         home.fill("\(home.projects)/.build")
 
@@ -129,7 +139,8 @@ struct ReportingTests {
 
     @Test
     func `devclean --projects overrides the project folders`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.touch(home.path("Code/Package.swift"))
         home.fill(home.path("Code/.build"))
 
@@ -143,7 +154,8 @@ struct ReportingTests {
 struct DeletingTests {
     @Test
     func `devclean --run --yes deletes caches`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("\(FakeHome.derivedData)/CompilationCache.noindex"))
         home.fill(home.path(FakeHome.deviceInstalls))
         home.fill(home.path("Library/Caches/org.swift.swiftpm"))
@@ -163,7 +175,8 @@ struct DeletingTests {
 
     @Test
     func `devclean --run refuses to delete without a terminal or --yes`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path(FakeHome.derivedData))
 
         let run = await devclean("--run", home: home, tools: tools, input: nil)
@@ -174,7 +187,8 @@ struct DeletingTests {
 
     @Test
     func `devclean --run refuses while Xcode is running`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.running = [.xcode]
         home.fill(home.path(FakeHome.derivedData))
 
@@ -186,7 +200,8 @@ struct DeletingTests {
 
     @Test
     func `devclean --skip leaves items alone`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path(FakeHome.derivedData))
         home.fill(home.path("Library/Caches/org.swift.swiftpm"))
 
@@ -201,7 +216,9 @@ struct DeletingTests {
 struct BuildFolderTests {
     @Test
     func `devclean only deletes .build folders next to a Package.swift`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.touch("\(p)/App/Packages/Core/Package.swift")
         home.fill("\(p)/App/Packages/Core/.build")
         home.fill("\(p)/Other/.build")
@@ -214,7 +231,9 @@ struct BuildFolderTests {
 
     @Test
     func `devclean only deletes build folders next to a Gradle file`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.touch("\(p)/android/app/build.gradle.kts")
         home.fill("\(p)/android/app/build")
         home.fill("\(p)/website/build")
@@ -227,7 +246,9 @@ struct BuildFolderTests {
 
     @Test
     func `devclean deletes Xcode build folders next to a project or package`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.mkdir("\(p)/App/App.xcodeproj")
         home.mkdir("\(p)/App/Packages/Domain")
         home.fillXcodeBuild("\(p)/App/build")
@@ -244,7 +265,9 @@ struct BuildFolderTests {
 
     @Test
     func `devclean keeps build folders next to a package that hold no Xcode output`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.touch("\(p)/Worksheets/Package.swift")
         home.write("\(p)/Worksheets/build/worksheet.pdf", "pdf\n")
 
@@ -255,7 +278,9 @@ struct BuildFolderTests {
 
     @Test
     func `devclean keeps Xcode output that isn't next to a project or package`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.fillXcodeBuild("\(p)/Loose/build")
 
         let run = await devclean("--run", "--yes", home: home, tools: tools)
@@ -265,7 +290,9 @@ struct BuildFolderTests {
 
     @Test
     func `devclean counts a build folder next to both Gradle and Xcode files once`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.touch("\(p)/Multiplatform/build.gradle.kts")
         home.touch("\(p)/Multiplatform/Package.swift")
         home.fillXcodeBuild("\(p)/Multiplatform/build")
@@ -278,7 +305,9 @@ struct BuildFolderTests {
 
     @Test
     func `devclean keeps build folders tracked in git`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.touch("\(p)/Tracked/Package.swift")
         home.fill("\(p)/Tracked/.build")
         home.git(["-C", "\(p)/Tracked", "init", "-q"])
@@ -291,7 +320,9 @@ struct BuildFolderTests {
 
     @Test
     func `devclean handles folder names with spaces`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.touch("\(p)/My App/Package.swift")
         home.fill("\(p)/My App/.build")
 
@@ -303,7 +334,9 @@ struct BuildFolderTests {
 
     @Test
     func `devclean does not follow symlinked build folders`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.fill(home.outside("outside"))
         home.touch("\(p)/Linked/Package.swift")
         home.symlink(home.outside("outside"), at: "\(p)/Linked/.build")
@@ -318,7 +351,8 @@ struct BuildFolderTests {
 struct XcodeAndToolsTests {
     @Test
     func `devclean uses a custom DerivedData folder inside the home folder`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("Custom/DerivedData"))
         tools.customDerivedData = home.path("Custom/DerivedData")
 
@@ -329,7 +363,8 @@ struct XcodeAndToolsTests {
 
     @Test
     func `devclean ignores a custom DerivedData folder outside the home folder`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.outside("elsewhere/DerivedData"))
         tools.customDerivedData = home.outside("elsewhere/DerivedData")
 
@@ -340,7 +375,8 @@ struct XcodeAndToolsTests {
 
     @Test
     func `devclean deletes unavailable simulators through simctl`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.unavailableListing = """
         -- Unavailable: com.apple.CoreSimulator.SimRuntime.iOS-26-2 --
             iPad Pro (M5) (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D) (Shutdown) (unavailable, runtime profile not found)
@@ -356,7 +392,8 @@ struct XcodeAndToolsTests {
 
     @Test
     func `devclean reports and runs Homebrew cleanup`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.brewDryRun = "==> This operation would free approximately 1.5GB of disk space.\n"
 
         let run = await devclean("--run", "--yes", home: home, tools: tools)
@@ -370,7 +407,8 @@ struct XcodeAndToolsTests {
 struct ExtrasListingTests {
     @Test
     func `devclean lists installed Xcodes and marks the selected one`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.makeXcode(home.path("Applications/Xcode.app"), version: "27.0", build: "27A266a")
         home.makeXcode(home.path("Applications/Xcode-27.1.app"), version: "27.1", build: "27A9269")
         tools.selectedDeveloperDirectory = home.path("Applications/Xcode.app/Contents/Developer")
@@ -386,7 +424,8 @@ struct ExtrasListingTests {
 
     @Test
     func `devclean only mentions the compilation cache with more than one Xcode`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.makeXcode(home.path("Applications/Xcode.app"), version: "27.0", build: "27A266a")
 
         let run = await devclean(home: home, tools: tools)
@@ -397,7 +436,8 @@ struct ExtrasListingTests {
 
     @Test
     func `devclean lists simulator runtimes and flags unused ones`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let now = Date()
         tools.stubRuntimes(now: now)
         let today = DayFormat.utc(now)
@@ -412,7 +452,8 @@ struct ExtrasListingTests {
 
     @Test
     func `devclean says when no runtime looks unused`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.stubRuntimes()
         tools.runtimesJSON = Data("""
         { "RECENT-RUNTIME": { "build": "24A434", "version": "27.0", "sizeBytes": 1024,
@@ -427,7 +468,8 @@ struct ExtrasListingTests {
 
     @Test
     func `devclean never deletes Xcodes or runtimes`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.makeXcode(home.path("Applications/Xcode.app"), version: "27.0", build: "27A266a")
         home.makeXcode(home.path("Applications/Xcode-27.1.app"), version: "27.1", build: "27A9269")
         tools.stubRuntimes()
@@ -446,7 +488,8 @@ struct ExtrasListingTests {
 struct SafetyRegressionTests {
     @Test
     func `devclean never deletes through a symlinked parent folder that leads outside home`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.outside("outside-caches/org.swift.swiftpm"))
         home.mkdir(home.path("Library"))
         home.symlink(home.outside("outside-caches"), at: home.path("Library/Caches"))
@@ -458,7 +501,8 @@ struct SafetyRegressionTests {
 
     @Test
     func `devclean ignores a custom DerivedData path that climbs out of home with ..`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.outside("victim/DerivedData"))
         tools.customDerivedData = "\(home.home)/../victim/DerivedData"
 
@@ -469,7 +513,8 @@ struct SafetyRegressionTests {
 
     @Test
     func `devclean leaves a DerivedData folder that is itself a symlink alone`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.outside("external/DerivedData"))
         home.mkdir(home.path("Library/Developer/Xcode"))
         home.symlink(home.outside("external/DerivedData"), at: home.path(FakeHome.derivedData))
@@ -482,7 +527,8 @@ struct SafetyRegressionTests {
 
     @Test
     func `devclean skips project folders that lead outside home`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.touch(home.outside("external-code/App/Package.swift"))
         home.fill(home.outside("external-code/App/.build"))
         home.symlink(home.outside("external-code"), at: home.path("Code"))
@@ -495,14 +541,16 @@ struct SafetyRegressionTests {
 
     @Test
     func `devclean checks each path again right before deleting it`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("Library/Developer/CoreSimulator/Devices/F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D"))
         home.fill(home.path("Library/Caches/org.swift.swiftpm"))
         tools.unavailableListing =
             "    Old (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D) (Shutdown) (unavailable, runtime profile not found)\n"
         // Deleting simulators runs before the SwiftPM cache. Use that moment to
         // swap ~/Library/Caches for a symlink to a folder outside home.
-        let caches = home.path("Library/Caches"), moved = home.outside("moved-caches")
+        let caches = home.path("Library/Caches")
+        let moved = home.outside("moved-caches")
         tools.onDeleteUnavailable = {
             must { try FileManager.default.moveItem(atPath: caches, toPath: moved) }
             must { try FileManager.default.createSymbolicLink(atPath: caches, withDestinationPath: moved) }
@@ -516,7 +564,9 @@ struct SafetyRegressionTests {
 
     @Test
     func `devclean keeps build folders when git can't tell whether they're tracked`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.touch("\(p)/Broken/Package.swift")
         home.fill("\(p)/Broken/.build")
         home.git(["-C", "\(p)/Broken", "init", "-q"])
@@ -531,7 +581,9 @@ struct SafetyRegressionTests {
 
     @Test
     func `devclean still deletes untracked build folders inside a healthy git repo`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.touch("\(p)/Healthy/Package.swift")
         home.fill("\(p)/Healthy/.build")
         home.git(["-C", "\(p)/Healthy", "init", "-q"])
@@ -543,8 +595,10 @@ struct SafetyRegressionTests {
 
     @Test
     func `devclean asks git about build folders when GIT_DIR and GIT_WORK_TREE are set`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
-        let workTree = "\(home.projects)/Detached", gitDir = home.outside("metadata.git")
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let workTree = "\(home.projects)/Detached"
+        let gitDir = home.outside("metadata.git")
         home.touch("\(workTree)/Package.swift")
         home.fill("\(workTree)/.build")
         home.git(["--git-dir=\(gitDir)", "--work-tree=\(workTree)", "init", "-q"])
@@ -568,7 +622,9 @@ struct SafetyRegressionTests {
 
     @Test
     func `devclean keeps build folders when .git is a symlink to a missing disk`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.touch("\(p)/External/Package.swift")
         home.fill("\(p)/External/.build")
         home.symlink(home.outside("unplugged-disk/External.git"), at: "\(p)/External/.git")
@@ -581,7 +637,8 @@ struct SafetyRegressionTests {
 
     @Test
     func `devclean --skip accepts spaces after the commas`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path(FakeHome.derivedData))
         home.fill(home.path("Library/Caches/org.swift.swiftpm"))
 
@@ -596,7 +653,9 @@ struct SafetyRegressionTests {
 struct DeviceSupportTests {
     @Test
     func `devclean deletes older Device Support but keeps the newest per device model`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), ds = home.path(FakeHome.iosDeviceSupport)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let ds = home.path(FakeHome.iosDeviceSupport)
         home.makeDeviceSupport("\(ds)/iPhone15,2 27.0 (24A435)")
         home.makeDeviceSupport("\(ds)/iPhone15,2 26.6.1 (23G80)")
         home.makeDeviceSupport("\(ds)/iPhone17,1 26.4 (23E244)")
@@ -611,7 +670,9 @@ struct DeviceSupportTests {
 
     @Test
     func `devclean compares Device Support versions as numbers`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), ds = home.path(FakeHome.iosDeviceSupport)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let ds = home.path(FakeHome.iosDeviceSupport)
         home.makeDeviceSupport("\(ds)/iPhone9,1 9.3 (13E233)")
         home.makeDeviceSupport("\(ds)/iPhone9,1 10.0 (14A346)")
 
@@ -623,7 +684,9 @@ struct DeviceSupportTests {
 
     @Test
     func `devclean handles Device Support names without a device and arch copies`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), ds = home.path(FakeHome.iosDeviceSupport)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let ds = home.path(FakeHome.iosDeviceSupport)
         home.makeDeviceSupport("\(ds)/16.4 (20E247) arm64e")
         home.makeDeviceSupport("\(ds)/16.4 (20E247)")
         home.makeDeviceSupport("\(ds)/15.5 (19F77)")
@@ -637,7 +700,9 @@ struct DeviceSupportTests {
 
     @Test
     func `devclean keeps Device Support it can't parse and handles each OS separately`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), xcode = home.path("Library/Developer/Xcode")
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let xcode = home.path("Library/Developer/Xcode")
         home.makeDeviceSupport("\(xcode)/iOS DeviceSupport/Some Folder")
         home.makeDeviceSupport("\(xcode)/iOS DeviceSupport/iPhone15,2 Beta")
         home.makeDeviceSupport("\(xcode)/watchOS DeviceSupport/Watch6,1 11.0 (22R349)")
@@ -657,7 +722,9 @@ struct DeviceSupportTests {
 
     @Test
     func `devclean keeps the most recently used build when a version has several`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), ds = home.path(FakeHome.iosDeviceSupport)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let ds = home.path(FakeHome.iosDeviceSupport)
         home.makeDeviceSupport("\(ds)/iPhone15,2 27.0 (24A5264n)", modified: "202609010000")
         home.makeDeviceSupport("\(ds)/iPhone15,2 27.0 (24A435)", modified: "202609200000")
 
@@ -672,7 +739,9 @@ struct DeviceSupportTests {
 struct DerivedDataBreakdownTests {
     @Test
     func `devclean breaks DerivedData down into shared caches and projects`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), dd = home.path(FakeHome.derivedData)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let dd = home.path(FakeHome.derivedData)
         home.fill("\(dd)/CompilationCache.noindex")
         home.fill("\(dd)/ModuleCache.noindex")
         home.fill("\(dd)/SymbolCache.noindex")
@@ -701,7 +770,9 @@ struct DerivedDataBreakdownTests {
 
     @Test
     func `devclean shows the five biggest DerivedData projects and sums the rest`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), dd = home.path(FakeHome.derivedData)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let dd = home.path(FakeHome.derivedData)
         for n in 1...7 {
             home.mkdir("\(home.projects)/P\(n)/P\(n).xcodeproj")
             home.makeDerivedData(
@@ -724,7 +795,8 @@ struct DerivedDataBreakdownTests {
 struct LocaleTests {
     @Test
     func `devclean reads and prints sizes the same in a comma-decimal locale`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.brewDryRun = "==> This operation would free approximately 1.5GB of disk space.\n"
 
         let run = await devclean(home: home, tools: tools, environment: ["LC_ALL": "es_ES.UTF-8"])
@@ -737,7 +809,8 @@ struct LocaleTests {
 struct DefaultProjectFolderTests {
     @Test
     func `devclean looks in ~/Development and ~/dev by default`() async {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.mkdir(home.path("Development"))
         home.touch(home.path("dev/App/Package.swift"))
         home.fill(home.path("dev/App/.build"))

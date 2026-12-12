@@ -271,7 +271,9 @@ struct FolderCleaningFlowTests {
         #expect(!app.marks.marked.contains(.nodeModules), "never ticked by default")
         #expect(PartsListView.listsFolders(before))
         let folder = { (name: String) in try #require(before.paths.first { $0.hasSuffix("/\(name)/node_modules") }) }
-        let web = try folder("web"), docs = try folder("docs"), site = try folder("site")
+        let web = try folder("web")
+        let docs = try folder("docs")
+        let site = try folder("site")
         #expect(PartsListView.folderNames(before.paths)[web] == "web")
 
         app.cleaning.moveToTrash = moveToTrash

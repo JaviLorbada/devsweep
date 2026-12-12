@@ -112,7 +112,8 @@ struct GitTrackingTests {
 
     @Test
     func `without any .git up the tree, git is never asked`() async throws {
-        let home = FakeHome(), log = CallLog()
+        let home = FakeHome()
+        let log = CallLog()
         home.fill(home.path("Workspace/App/.build"))
         let (untracked, warnings) = try await check(
             home.path("Workspace/App/.build"),
@@ -126,7 +127,8 @@ struct GitTrackingTests {
 
     @Test
     func `git's answer decides when a .git exists, and any failure keeps the folder`() async throws {
-        let home = FakeHome(), log = CallLog()
+        let home = FakeHome()
+        let log = CallLog()
         home.fill(home.path("Workspace/App/.build"))
         home.mkdir(home.path("Workspace/.git"))
         let folder = home.path("Workspace/App/.build")
@@ -141,7 +143,8 @@ struct GitTrackingTests {
 
     @Test
     func `GIT_DIR or GIT_WORK_TREE alone is enough to ask git`() async throws {
-        let home = FakeHome(), log = CallLog()
+        let home = FakeHome()
+        let log = CallLog()
         let folder = home.path("Workspace/App/.build")
         home.fill(folder)
         let git = FakeGit(log: log) { _, _ in nil }
