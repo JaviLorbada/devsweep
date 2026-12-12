@@ -316,15 +316,12 @@ extension AppCoordinator {
     /// Selects an item, an Xcode by its folder's name, or a runtime by id,
     /// for snapshots.
     func select(snapshotID id: String) {
+        let extras = self.scan.extras
         if let item = Item(rawValue: id) {
             self.overview.select(item)
-        } else if let xcode = self.scan
-            .extras?
-            .xcodes
-            .first(where: { ($0.path as NSString).lastPathComponent == id })
-        {
+        } else if let xcode = extras?.xcodes.first(where: { ($0.path as NSString).lastPathComponent == id }) {
             self.xcodes.select(xcode)
-        } else if let worktree = self.scan.extras?.worktrees.first(where: { $0.name == id }) {
+        } else if let worktree = extras?.worktrees.first(where: { $0.name == id }) {
             self.worktrees.select(worktree)
         } else if let runtime = self.runtimes.runtimes.first(where: { $0.id == id }) {
             self.runtimes.select(runtime)

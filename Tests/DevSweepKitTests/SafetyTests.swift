@@ -140,26 +140,12 @@ struct GitTrackingTests {
     @Test
     func `GIT_DIR or GIT_WORK_TREE alone is enough to ask git`() async throws {
         let home = FakeHome(), log = CallLog()
-        home.fill(home.path("Workspace/App/.build"))
+        let folder = home.path("Workspace/App/.build")
+        home.fill(folder)
         let git = FakeGit(log: log) { _, _ in nil }
-        #expect(try await !self.check(
-            home.path("Workspace/App/.build"),
-            home: home,
-            environment: ["GIT_DIR": "/x"],
-            git: git)
-            .0)
-        #expect(try await !self.check(
-            home.path("Workspace/App/.build"),
-            home: home,
-            environment: ["GIT_WORK_TREE": "/x"],
-            git: git)
-            .0)
-        #expect(try await self.check(
-            home.path("Workspace/App/.build"),
-            home: home,
-            environment: ["GIT_DIR": ""],
-            git: git)
-            .0)
+        #expect(try await !self.check(folder, home: home, environment: ["GIT_DIR": "/x"], git: git).0)
+        #expect(try await !self.check(folder, home: home, environment: ["GIT_WORK_TREE": "/x"], git: git).0)
+        #expect(try await self.check(folder, home: home, environment: ["GIT_DIR": ""], git: git).0)
     }
 
     @Test
