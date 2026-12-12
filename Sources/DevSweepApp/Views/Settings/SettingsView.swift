@@ -173,6 +173,7 @@ private struct FolderSettingsView: View {
         guard panel.runModal() == .OK else {
             return
         }
+
         for url in panel.urls {
             self.preferences.addProjectFolder(url.path(percentEncoded: false).removingTrailingSlash, home: home)
         }

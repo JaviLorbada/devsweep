@@ -71,6 +71,7 @@ extension Engine {
                 guard FileSystem.existsOrIsSymlink(path) else {
                     continue
                 }
+
                 // The list holds resolved paths, so any change since the scan
                 // (like a folder swapped for a symlink) makes this check fail.
                 guard policy.stillSafe(path) else {
@@ -80,6 +81,7 @@ extension Engine {
                             + "folder.")
                     continue
                 }
+
                 switch mode {
                 case .delete:
                     do {
@@ -125,6 +127,7 @@ extension Engine {
             guard let trashed = removed.trashed else {
                 continue
             }
+
             let parent = FileSystem.dirname(removed.original)
             let parentIntact = FileSystem.physicalDirectory(parent)
                 .map { $0.bytesEqual(parent) && policy.isInsideOrHome($0) } ?? false
@@ -134,6 +137,7 @@ extension Engine {
                 result.failed.append(removed.original)
                 continue
             }
+
             do {
                 try tools.trash.putBack(trashed, to: removed.original)
                 result.restored.append(removed.original)
@@ -158,6 +162,7 @@ private final class Tally: Sendable {
         guard let progress else {
             return
         }
+
         // Threads report out of order now and then; the total only grows,
         // and goes out under the lock so it arrives in order too.
         self.bytes.withLock {

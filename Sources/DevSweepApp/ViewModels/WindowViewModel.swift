@@ -54,6 +54,7 @@ final class WindowViewModel: Navigation {
         guard self.wantsInspector else {
             return .hidden
         }
+
         return self.inspectorHasRoom ? .docked : .floating
     }
 

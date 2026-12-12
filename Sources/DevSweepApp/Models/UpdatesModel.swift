@@ -46,6 +46,7 @@ final class UpdatesModel: UpdateChecking {
         guard self.canCheck else {
             return
         }
+
         self.updater?.checkForUpdates()
     }
 
@@ -55,6 +56,7 @@ final class UpdatesModel: UpdateChecking {
         guard self.waitingUpdate == .ready else {
             return
         }
+
         self.updater?.installUpdate()
     }
 
@@ -74,6 +76,7 @@ final class UpdatesModel: UpdateChecking {
         guard let updater = self.updater else {
             return
         }
+
         self.canCheck = updater.canCheckForUpdates
         self.checksAutomatically = updater.checksAutomatically
         self.downloadsAutomatically = updater.checksAutomatically && updater.downloadsAutomatically

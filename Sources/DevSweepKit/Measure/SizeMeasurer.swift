@@ -113,6 +113,7 @@ public struct SizeMeasurer: Sendable {
                 guard let status = entry.status else {
                     break
                 }
+
                 if status.st_nlink > 1 {
                     let id = FileID(device: status.st_dev, inode: status.st_ino)
                     if !seenLinks.insert(id).inserted {

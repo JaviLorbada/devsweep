@@ -44,6 +44,7 @@ enum StatusText {
             return facts.previousScanDate
                 .map { "Last scanned \(self.relative($0, to: facts.now))." } ?? "Not scanned yet."
         }
+
         let scanned = facts.notMeasured > 0
             ? "Stopped after \(facts.measured) of \(facts.items) items."
             : "Scanned \(self.relative(lastScan, to: facts.now)), \(facts.items) items."
@@ -103,6 +104,7 @@ enum StatusText {
         guard let runtimes else {
             return isLoading ? "Listing runtimes" : ""
         }
+
         let count = runtimes.count == 1 ? "1 runtime" : "\(runtimes.count) runtimes"
         let kilobytes = runtimes.reduce(0) { $0 + $1.kilobytes }
         return "\(SizeText.of(kilobytes: kilobytes)) in \(count). \(ProductInfo.name) never removes these on its own."
@@ -112,6 +114,7 @@ enum StatusText {
         guard let xcodes else {
             return isLoading ? "Listing Xcodes" : ""
         }
+
         let count = xcodes.count == 1 ? "1 Xcode" : "\(xcodes.count) Xcodes"
         let kilobytes = xcodes.reduce(0) { $0 + $1.kilobytes }
         return "\(SizeText.of(kilobytes: kilobytes)) in \(count). \(ProductInfo.name) never removes these."
@@ -121,6 +124,7 @@ enum StatusText {
         guard let android else {
             return isLoading ? "Listing Android Studio" : ""
         }
+
         let count = android.studios.count == 1 ? "1 install" : "\(android.studios.count) installs"
         return "\(SizeText.of(kilobytes: android.studiosKilobytes)) in \(count). \(ProductInfo.name) never "
             + "removes these."
@@ -130,6 +134,7 @@ enum StatusText {
         guard let android else {
             return isLoading ? "Listing the SDK and emulators" : ""
         }
+
         return "\(SizeText.of(kilobytes: android.sdkKilobytes)) in the SDK and emulators. "
             + "\(ProductInfo.name) never removes these."
     }
@@ -138,6 +143,7 @@ enum StatusText {
         guard let android else {
             return isLoading ? "Listing Gradle's caches" : ""
         }
+
         return "\(SizeText.of(kilobytes: android.gradleCachesKilobytes)) in ~/.gradle. \(ProductInfo.name) "
             + "never removes these."
     }
@@ -146,6 +152,7 @@ enum StatusText {
         guard let worktrees else {
             return isLoading ? "Listing worktrees" : ""
         }
+
         return WorktreeWords.summary(worktrees)
     }
 }

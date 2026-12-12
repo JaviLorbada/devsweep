@@ -36,6 +36,7 @@ struct WindowWidthReader: NSViewRepresentable {
             guard let window else {
                 return
             }
+
             self.observation = NotificationCenter.default.addObserver(
                 forName: NSWindow.didResizeNotification,
                 object: window,

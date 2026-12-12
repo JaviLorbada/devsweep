@@ -105,6 +105,7 @@ public struct LiveSimctlClient: SimctlClient {
         guard let output = await runner.run("xcrun", ["simctl", "list", "devices", "unavailable"]) else {
             return ""
         }
+
         return String(decoding: output.standardOutput, as: UTF8.self)
     }
 
@@ -114,6 +115,7 @@ public struct LiveSimctlClient: SimctlClient {
         else {
             return nil
         }
+
         return output.standardOutput
     }
 
@@ -123,6 +125,7 @@ public struct LiveSimctlClient: SimctlClient {
         else {
             return nil
         }
+
         return output.standardOutput
     }
 
@@ -160,6 +163,7 @@ public struct LiveBrewClient: BrewClient {
         guard let output = await runner.run("brew", ["cleanup", "--prune=all", "--dry-run"]) else {
             return ""
         }
+
         return String(decoding: output.standardOutput, as: UTF8.self)
     }
 
@@ -229,6 +233,7 @@ public struct LiveGitClient: GitClient {
         guard let output = await runner.run("git", arguments), output.succeeded else {
             return nil
         }
+
         return output.text
     }
 }
@@ -255,6 +260,7 @@ public struct SpotlightLastUsedDates: LastUsedDateReading {
         else {
             return nil
         }
+
         return value as? Date
     }
 }

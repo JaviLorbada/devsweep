@@ -45,6 +45,7 @@ enum DerivedDataParts {
         guard let slash = project.name.lastIndex(of: "/") else {
             return project.name
         }
+
         let folder = project.name[..<slash]
         return folder.isEmpty ? String(project.name[project.name.index(after: slash)...]) : String(folder)
     }

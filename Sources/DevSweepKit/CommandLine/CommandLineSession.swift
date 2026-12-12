@@ -116,6 +116,7 @@ public enum CommandLineSession {
                 terminal.warn("Not deleting without confirmation. Add --yes to confirm.")
                 return 1
             }
+
             terminal.write(Report.confirmation(totalKilobytes: found.reduce(0) { $0 + $1.kilobytes }))
             let answer = (terminal.readLine() ?? "").trimmingIFSWhitespace()
             guard ["y", "Y", "yes", "YES"].contains(answer) else {

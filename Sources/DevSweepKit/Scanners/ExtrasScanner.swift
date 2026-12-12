@@ -29,6 +29,7 @@ struct ExtrasScanner: ListingScanner {
                 guard context.files.isDirectory(app), !context.files.isSymlink(app) else {
                     continue
                 }
+
                 let isSelected = selectedReal
                     .map { FileSystem.physicalDirectory(app)?.bytesEqual($0) ?? false } ?? false
                 result.append(InstalledXcode(
@@ -55,6 +56,7 @@ struct ExtrasScanner: ListingScanner {
         else {
             return []
         }
+
         let list = SimctlRuntimeList(runtimesData)
         let devices = if let devices {
             devices
@@ -66,6 +68,7 @@ struct ExtrasScanner: ListingScanner {
             guard let folder = downloads[runtime.id] else {
                 return runtime
             }
+
             let kilobytes = context.measurer.measure(folder).kilobytes
             return kilobytes > 0 ? runtime.counting(downloadKilobytes: kilobytes) : runtime
         }

@@ -37,11 +37,13 @@ enum FileTree {
         guard let rootCopy = strdup(root) else {
             return
         }
+
         defer { free(rootCopy) }
         var arguments: [UnsafeMutablePointer<CChar>?] = [rootCopy, nil]
         guard let stream = fts_open(&arguments, FTS_PHYSICAL | FTS_NOCHDIR, nil) else {
             return
         }
+
         defer { fts_close(stream) }
 
         while let node = fts_read(stream) {

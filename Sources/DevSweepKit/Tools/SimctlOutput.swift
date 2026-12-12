@@ -50,6 +50,7 @@ struct SimctlRuntimeList: Sendable {
             self.runtimes = []
             return
         }
+
         let order = JSONKeyOrder(data).topLevelKeys
         let ids = order.filter { decoded[$0] != nil } + decoded.keys.filter { !order.contains($0) }.sortedBytewise()
         self.runtimes = ids.compactMap { id in decoded[id]?.value.map { (id, $0) } }

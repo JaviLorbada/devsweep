@@ -45,6 +45,7 @@ public struct BuildIdentity: Equatable, Sendable {
         guard !self.releaseSigned else {
             return nil
         }
+
         return self.commitDescription.map { "Built from \($0)." }
     }
 }

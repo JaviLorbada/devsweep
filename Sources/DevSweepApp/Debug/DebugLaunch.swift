@@ -72,6 +72,7 @@ enum DebugLaunch {
         guard self.isRequested else {
             return
         }
+
         // Without the zoom macOS opens windows with, which says nothing when
         // it ends: captured during it, a window comes out a little small.
         // Registered, so not kept.
@@ -80,6 +81,7 @@ enum DebugLaunch {
         guard await self.waitForScan(app) else {
             return
         }
+
         await self.applyScreen(app, environment)
         await self.resizeInTurn(environment)
         if let window = self.mainWindow {
@@ -123,6 +125,7 @@ enum DebugLaunch {
         guard let output = environment["DEVSWEEP_PROBE"], !output.isEmpty else {
             return
         }
+
         try? self.probe(app).write(toFile: output, atomically: true, encoding: .utf8)
         exit(0)
     }
@@ -269,6 +272,7 @@ enum DebugLaunch {
                 guard numbers.count == 2 else {
                     continue
                 }
+
                 await self.waitForSteadyDrawing(of: window)
                 self.trace(self.click(at: CGPoint(x: numbers[0], y: numbers[1]), in: window))
                 // Traced once the click has done what it does.

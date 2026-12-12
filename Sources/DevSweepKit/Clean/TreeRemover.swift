@@ -24,6 +24,7 @@ enum TreeRemover {
         guard base >= 0 else {
             return false
         }
+
         defer { close(base) }
         let removal = Removal(base: base, progress: progress)
         removal.push([.list(Removal.Directory(path: FileSystem.basename(path), parent: nil))])
@@ -100,6 +101,7 @@ private final class Removal: Sendable {
             guard let next = queue.withLock({ $0.stack.popLast() }) else {
                 return
             }
+
             self.run(next)
             let over = self.queue.withLock {
                 $0.outstanding -= 1
@@ -148,6 +150,7 @@ private final class Removal: Sendable {
             directory.parent.map(self.childFinished)
             return
         }
+
         let (files, subdirectories) = self.entries(fd)
         var work: [Work] = []
         if files.count <= Self.chunk {
@@ -190,6 +193,7 @@ private final class Removal: Sendable {
             guard count > 0 else {
                 break
             }
+
             // Each entry: its length, the attributes returned, then each
             // attribute in order. The name's offset counts from its own field.
             var entry = buffer

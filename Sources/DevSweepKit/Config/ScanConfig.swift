@@ -118,6 +118,7 @@ public struct ScanConfig: Sendable {
             guard let item = Item(rawValue: String(id)), Item.known(by: command).contains(item) else {
                 throw .unknownItem(String(id))
             }
+
             items.insert(item)
         }
         return items

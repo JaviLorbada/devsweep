@@ -31,6 +31,7 @@ enum GitTracking {
             warn("Skipped \(policy.tilde(folder)): couldn't check whether git tracks it.")
             return false
         }
+
         return tracked.isEmpty
     }
 }

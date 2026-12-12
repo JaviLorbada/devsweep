@@ -16,6 +16,7 @@ struct SimctlDeviceSets: Sendable {
             self.init()
             return
         }
+
         var lists: [Simulator.DeviceSet: SimctlDeviceList] = [:]
         for set in Simulator.DeviceSet.allCases {
             lists[set] = await SimctlDeviceList(simctl.devicesJSON(in: set) ?? Data())
@@ -30,6 +31,7 @@ struct SimctlDeviceSets: Sendable {
                 guard let udid = device.udid else {
                     return nil
                 }
+
                 return Simulator(
                     id: udid,
                     name: device.name ?? "?",

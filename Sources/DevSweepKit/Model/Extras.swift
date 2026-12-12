@@ -90,6 +90,7 @@ public struct GitWorktree: Sendable, Identifiable, Equatable, Codable {
         guard folder == self.repositoryName else {
             return folder
         }
+
         return "\(FileSystem.basename(FileSystem.dirname(self.path)))/\(folder)"
     }
 
@@ -106,6 +107,7 @@ public struct GitWorktree: Sendable, Identifiable, Equatable, Codable {
         guard let changes else {
             return "Couldn't check it for changes"
         }
+
         if changes == 1 {
             return "1 change not committed"
         }

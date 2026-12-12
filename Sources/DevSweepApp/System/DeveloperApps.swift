@@ -42,6 +42,7 @@ final class WorkspaceRunningApps: RunningAppsChecking, @unchecked Sendable {
                 else {
                     return
                 }
+
                 MainActor.assumeIsolated {
                     self?.onChange?()
                 }

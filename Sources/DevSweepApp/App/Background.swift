@@ -10,6 +10,7 @@ enum ScanSchedule {
         guard let lastScan else {
             return false
         }
+
         return now.timeIntervalSince(lastScan) >= self.interval
     }
 }
@@ -28,10 +29,12 @@ enum GrowthCheck {
         guard let previous = previousKilobytes, let current = currentKilobytes else {
             return nil
         }
+
         let growth = current - previous
         guard growth * 1024 > Int64(thresholdGigabytes) * 1_000_000_000 else {
             return nil
         }
+
         return Alert(
             title: "DerivedData grew by \(SizeText.of(kilobytes: growth))",
             body: "It holds \(SizeText.of(kilobytes: current)) now, up from \(SizeText.of(kilobytes: previous)) at "
@@ -54,16 +57,19 @@ struct UserNotificationPoster: NotificationPoster {
         guard Bundle.main.bundleIdentifier != nil else {
             return
         }
+
         let center = UNUserNotificationCenter.current()
         switch await center.notificationSettings().authorizationStatus {
         case .notDetermined:
             guard await (try? center.requestAuthorization(options: [.alert, .sound])) == true else {
                 return
             }
+
         case .authorized,
              .provisional,
              .ephemeral:
             break
+
         default:
             return
         }

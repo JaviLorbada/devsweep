@@ -14,6 +14,7 @@ extension DebugLaunch {
         guard let content = window.contentView else {
             return "no content to scroll"
         }
+
         var scrolls: [NSScrollView] = []
         self.collect(content, into: &scrolls)
         guard let scroll = scrolls.filter({ !$0.isHidden }).max(by: { $0.frame.width < $1.frame.width }),
@@ -21,6 +22,7 @@ extension DebugLaunch {
         else {
             return "no scroll view"
         }
+
         let clip = scroll.contentView
         let insets = clip.contentInsets
         var origin = clip.bounds.origin
@@ -47,6 +49,7 @@ extension DebugLaunch {
             guard let window = mainWindow else {
                 break
             }
+
             var frame = window.frame
             frame.size.width = width
             window.setFrame(frame, display: true)
@@ -185,6 +188,7 @@ extension DebugLaunch {
             self.trace("no menu \(title)")
             exit(0)
         }
+
         // An open menu runs a loop of its own until it closes, so the capture
         // waits on a timer that runs in that loop too.
         let timer = Timer(timeInterval: 1, repeats: false) { _ in
@@ -224,6 +228,7 @@ extension DebugLaunch {
         else {
             return false
         }
+
         // The bounds hold its shadow, so the window shows around it.
         return self.capture(windowNumber: number, over: bounds, to: path)
     }
@@ -233,6 +238,7 @@ extension DebugLaunch {
         guard let view else {
             return nil
         }
+
         if let button = view as? NSButton {
             return button
         }
@@ -258,6 +264,7 @@ extension DebugLaunch {
         else {
             return false
         }
+
         menu.performActionForItem(at: index)
         return true
     }
@@ -270,6 +277,7 @@ extension DebugLaunch {
         guard let content = window.contentView, let frameView = content.superview else {
             return "no window to click"
         }
+
         let location = NSPoint(x: point.x, y: window.frame.height - point.y)
         let hit = frameView.hitTest(frameView.convert(location, from: nil))
         func event(_ type: NSEvent.EventType) -> NSEvent? {
@@ -287,6 +295,7 @@ extension DebugLaunch {
         guard let down = event(.leftMouseDown), let up = event(.leftMouseUp) else {
             return "could not make a click"
         }
+
         NSApplication.shared.postEvent(up, atStart: false)
         window.sendEvent(down)
         return String(
@@ -307,16 +316,19 @@ extension DebugLaunch {
         guard let content = window.contentView else {
             return "no window"
         }
+
         var splits: [NSSplitView] = []
         self.collect(content, into: &splits)
         guard let split = splits.first, !split.arrangedSubviews.isEmpty else {
             return "no split view"
         }
+
         let toggle = #selector(NSSplitViewController.toggleSidebar(_:))
         let start = ProcessInfo.processInfo.systemUptime
         guard NSApplication.shared.sendAction(toggle, to: nil, from: nil) else {
             return "nothing toggles the sidebar"
         }
+
         var samples: [String] = []
         while ProcessInfo.processInfo.systemUptime - start < 0.6 {
             samples.append(String(
@@ -342,6 +354,7 @@ extension DebugLaunch {
             guard let element = element as? NSAccessibilityElementProtocol & NSObjectProtocol else {
                 continue
             }
+
             let object = element as AnyObject
             let title = object.accessibilityLabel?() ?? object.accessibilityTitle?()
             if title == label, object.accessibilityPerformPress?() == true {
@@ -376,6 +389,7 @@ extension DebugLaunch {
         guard let image = self.image(ofWindow: number, over: area) else {
             return false
         }
+
         let bitmap = NSBitmapImageRep(cgImage: image)
         if self.isEmpty(bitmap) {
             self.trace("the window server gave an empty image: the window isn't drawn while the screen is locked")
@@ -384,6 +398,7 @@ extension DebugLaunch {
         guard let png = bitmap.representation(using: .png, properties: [:]) else {
             return false
         }
+
         return (try? png.write(to: URL(fileURLWithPath: path))) != nil
     }
 
@@ -397,6 +412,7 @@ extension DebugLaunch {
         else {
             return nil
         }
+
         let createImage = unsafeBitCast(symbol, to: CreateImage.self)
         // Just this window, or it and those below it; ignoring its shadow,
         // at full resolution.
@@ -472,6 +488,7 @@ extension DebugLaunch {
         guard let column = split.arrangedSubviews.first else {
             return 0
         }
+
         return split.isSubviewCollapsed(column) && column.isHidden ? 0 : column.frame.width
     }
 

@@ -290,6 +290,7 @@ enum RuntimeWords {
         guard let download = runtime.downloadKilobytes else {
             return nil
         }
+
         return "\(SizeText.of(kilobytes: runtime.kilobytes - download)) runtime and "
             + "\(SizeText.of(kilobytes: download)) download"
     }
@@ -300,6 +301,7 @@ enum RuntimeWords {
         guard let download = runtime.downloadKilobytes else {
             return nil
         }
+
         return "\(SizeText.of(kilobytes: runtime.kilobytes - download)) is the runtime, and "
             + "\(SizeText.of(kilobytes: download)) a download macOS keeps for it in /System/Library/AssetsV2, "
             + "which simctl leaves out of its size. Removing the runtime removes both."

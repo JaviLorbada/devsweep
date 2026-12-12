@@ -106,6 +106,7 @@ struct BlocksChartView: View {
             guard !drawn.frame.isNull, drawn.frame.width >= 1, drawn.frame.height >= 1 else {
                 return nil
             }
+
             return drawn
         }
     }

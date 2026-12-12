@@ -299,6 +299,7 @@ enum WorktreeWords {
         guard let changes = worktree.changes else {
             return "Git couldn't say whether it has changes, so it stays."
         }
+
         if changes > 0 {
             let count = changes == 1 ? "a change" : "\(changes) changes"
             let them = changes == 1 ? "it" : "them"

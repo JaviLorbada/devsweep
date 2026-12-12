@@ -58,6 +58,7 @@ struct ScanTests {
         guard case let .projectFolders(folders) = events.first else {
             Issue.record("no project folders first"); return
         }
+
         #expect(folders.found == ["~/Workspace"])
         let kinds = events.map { event -> String in
             switch event {
@@ -96,6 +97,7 @@ struct ScanTests {
         guard case let .done(total, _) = events[events.count - 2] else {
             Issue.record("no done"); return
         }
+
         #expect(total == 4096)
     }
 
@@ -106,6 +108,7 @@ struct ScanTests {
         guard case .done = events.last else {
             Issue.record("last event is not done"); return
         }
+
         #expect(!tools.log.contains("xcrun simctl runtime list -j"))
         #expect(!tools.log.contains("xcode-select -p"))
     }

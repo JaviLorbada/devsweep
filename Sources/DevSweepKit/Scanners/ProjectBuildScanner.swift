@@ -21,6 +21,7 @@ public struct ProjectBuildScanner: Scanner {
             guard let real = context.policy.safePath(folder), qualifies(real) else {
                 continue
             }
+
             if await GitTracking.isUntracked(
                 real,
                 environment: context.config.environment,

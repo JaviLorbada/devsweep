@@ -108,6 +108,7 @@ public struct AndroidEntry: Sendable, Codable, Equatable, Identifiable {
         else {
             return nil
         }
+
         return "Not used in \(days) days"
     }
 }

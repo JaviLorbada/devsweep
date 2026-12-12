@@ -99,6 +99,7 @@ enum CleanPrompt {
         guard let result else {
             return PendingClean(items: [item], stage: stage, parts: parts)
         }
+
         let sorted = parts.sorted { a, b in
             let (sizeA, sizeB) = (result.kilobytes(of: a), result.kilobytes(of: b))
             return sizeA != sizeB ? sizeA > sizeB : a.sentenceName(in: result) < b.sentenceName(in: result)

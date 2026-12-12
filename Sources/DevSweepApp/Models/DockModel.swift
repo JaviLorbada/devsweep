@@ -50,6 +50,7 @@ final class DockModel {
         guard shown != self.isIconShown else {
             return
         }
+
         self.isIconShown = shown
         self.dockIcon.setShown(shown)
     }

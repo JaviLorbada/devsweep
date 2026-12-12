@@ -108,6 +108,7 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
         guard !self.isScanning, !self.isCleaning, !self.isRemovingListing else {
             return
         }
+
         // Preferences changed since the last scan apply from this one.
         (self.engine, self.startupError) = Self.makeEngine(
             preferences: self.preferences,
@@ -116,6 +117,7 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
         guard let engine else {
             return
         }
+
         // What was on screen becomes the dimmed "last scan" until replaced.
         self.rows = Dictionary(uniqueKeysWithValues: engine.items.map { item in
             var row = ScanRow(item: item)
@@ -183,11 +185,13 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
         guard let engine, !self.isScanning, !self.isLoadingExtras, !self.isCleaning, !self.isRemovingListing else {
             return false
         }
+
         self.isRemovingListing = true
         defer { self.isRemovingListing = false }
         guard await remove(engine) else {
             return false
         }
+
         self.isLoadingExtras = true
         let fresh = await engine.extras()
         withAnimation(Motion.animation()) { self.extras = fresh }
@@ -256,6 +260,7 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
         guard let timing = self.stopwatch?.timing else {
             return
         }
+
         self.scanTiming = timing
         self.saveScan()
         self.onFinished?()
@@ -267,6 +272,7 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
         guard self.isScanning else {
             return
         }
+
         // Stopped before the end: what wasn't reached stays unmeasured.
         withAnimation(Motion.animation()) {
             for item in self.scanOrder where !(self.rows[item]?.wasMeasured ?? false) {
@@ -339,6 +345,7 @@ extension ScanModel {
         guard let result = self.rows[item]?.result else {
             return 0
         }
+
         return parts.reduce(0) { $0 + result.kilobytes(of: $1) }
     }
 }
@@ -351,6 +358,7 @@ extension ScanModel {
         guard let engine, let saved = store?.load(home: engine.policy.homeReal) else {
             return
         }
+
         for result in saved.results {
             self.rows[result.item]?.previous = result
         }
@@ -365,10 +373,12 @@ extension ScanModel {
         guard let engine, let store else {
             return
         }
+
         let results: [ItemResult] = self.scanOrder.compactMap { item in
             guard let row = rows[item], var result = row.result, row.wasMeasured else {
                 return nil
             }
+
             if row.state == .cleaned {
                 result.paths = []
                 result.kilobytes = 0
@@ -379,6 +389,7 @@ extension ScanModel {
         guard results.count == self.scanOrder.count else {
             return
         }
+
         let scan = SavedScan(
             date: lastScan ?? Date(),
             home: engine.policy.homeReal,
@@ -400,6 +411,7 @@ extension ScanModel {
         guard let engine, !self.isScanning, !self.isCleaning, !self.isRemovingListing else {
             return nil
         }
+
         self.isCleaning = true
         return engine
     }
@@ -497,6 +509,7 @@ extension ScanModel {
             guard var row = rows[item] else {
                 continue
             }
+
             row.previous = row.result
             row.progressBytes = index == measured ? row.kilobytes * 1024 / 3 : 0
             row.state = index == measured ? .measuring : .waiting

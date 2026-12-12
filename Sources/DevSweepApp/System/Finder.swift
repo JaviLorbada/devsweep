@@ -7,6 +7,7 @@ enum Finder {
         guard !urls.isEmpty else {
             return
         }
+
         NSWorkspace.shared.activateFileViewerSelecting(urls)
     }
 }

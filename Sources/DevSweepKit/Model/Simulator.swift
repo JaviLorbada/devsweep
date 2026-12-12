@@ -63,6 +63,7 @@ public struct Simulator: Sendable, Identifiable, Equatable, Codable {
         guard let days = self.daysSinceUsed, days >= staleDays else {
             return nil
         }
+
         return "Not used in \(days) days"
     }
 

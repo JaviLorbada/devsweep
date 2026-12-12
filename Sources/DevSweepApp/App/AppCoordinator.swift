@@ -126,6 +126,7 @@ final class AppCoordinator {
             guard let self else {
                 return
             }
+
             self.marks.reset()
             self.cleaning.reset()
             Task {
@@ -136,6 +137,7 @@ final class AppCoordinator {
             guard let self else {
                 return
             }
+
             self.marks.applyDefaults()
             if !stopped {
                 self.overview.selectFirstIfNone()
@@ -158,6 +160,7 @@ final class AppCoordinator {
                 guard let self else {
                     return
                 }
+
                 self.tick(now: Date())
             }
         }
@@ -216,6 +219,7 @@ final class AppCoordinator {
         else {
             return
         }
+
         let notifier = self.notifier
         Task {
             await notifier.post(title: alert.title, body: alert.body)

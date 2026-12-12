@@ -40,6 +40,7 @@ public struct PathPolicy: Sendable {
         else {
             throw .badHome
         }
+
         self.home = home
         self.homeReal = real
     }
@@ -52,6 +53,7 @@ public struct PathPolicy: Sendable {
         guard effectiveUserID != 0 else {
             throw .runningAsRoot
         }
+
         return try PathPolicy(home: home)
     }
 
@@ -62,6 +64,7 @@ public struct PathPolicy: Sendable {
         else {
             return nil
         }
+
         return real
     }
 
@@ -96,6 +99,7 @@ public struct PathPolicy: Sendable {
         guard path.utf8.first == UInt8(ascii: "~") else {
             return path
         }
+
         return self.home + String(decoding: path.utf8.dropFirst(), as: UTF8.self)
     }
 
@@ -110,6 +114,7 @@ public struct PathPolicy: Sendable {
         guard let real = FileSystem.physicalDirectory(expandTilde(entry)) else {
             return .missing
         }
+
         return self.isInsideOrHome(real) ? .inside(real) : .outside
     }
 

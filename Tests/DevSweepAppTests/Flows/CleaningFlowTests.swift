@@ -51,6 +51,7 @@ struct CleaningFlowTests {
             Issue.record("expected to be asked to quit Xcode")
             return
         }
+
         #expect(FileManager.default.fileExists(atPath: folder), "nothing goes before the answer")
 
         await app.cleaning.quitAppsAndClean(pending)
@@ -199,6 +200,7 @@ struct PartsCleaningFlowTests {
             Issue.record("expected to be asked to quit Xcode")
             return
         }
+
         #expect(quit.hasOthers)
         #expect(CleanPrompt.message(for: quit, moveToTrash: true).hasPrefix(
             "The compilation cache can't be cleaned while Xcode is open."))

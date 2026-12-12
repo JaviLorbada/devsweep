@@ -14,6 +14,7 @@ extension DebugLaunch {
         guard let window = mainWindow, let content = window.contentView else {
             return "no window\n"
         }
+
         var lines: [String] = []
         let size = content.bounds.size
         lines
@@ -93,6 +94,7 @@ extension DebugLaunch {
             guard let document = scroll.documentView else {
                 continue
             }
+
             let clipped = document.frame.width > scroll.contentView.bounds.width + 0.5
             if clipped {
                 problems += 1
@@ -121,6 +123,7 @@ extension DebugLaunch {
             guard let menu = top.submenu else {
                 return nil
             }
+
             let items = menu.items.filter { !$0.isHidden }.map { item -> String in
                 if item.isSeparatorItem {
                     return "|"
@@ -150,6 +153,7 @@ extension DebugLaunch {
         guard depth < 14 else {
             return
         }
+
         let name = String(describing: type(of: view))
         if name.hasPrefix("NSHostingView") || name.hasPrefix("_NSCoreHostingView") {
             found.append(view)

@@ -16,10 +16,12 @@ public struct FixedFoldersScanner: Scanner {
             guard let kept = self.keptInside[relative] else {
                 return [path]
             }
+
             let names = context.files.childNames(path)
             guard names.contains(where: { $0.hasPrefix(kept) }) else {
                 return [path]
             }
+
             return names.filter { !$0.hasPrefix(kept) }.map { "\(path)/\($0)" }
         })
     }

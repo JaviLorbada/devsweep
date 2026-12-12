@@ -26,6 +26,7 @@ enum Snapshotter {
         guard let output = environment["DEVSWEEP_SNAPSHOT"] else {
             return
         }
+
         let dark = environment["DEVSWEEP_SNAPSHOT_APPEARANCE"] != "light"
         NSApplication.shared.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
 

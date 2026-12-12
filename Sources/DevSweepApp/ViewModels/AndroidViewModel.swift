@@ -28,6 +28,7 @@ final class AndroidViewModel {
         guard let android = self.scan.android else {
             return []
         }
+
         switch self.window.screen {
         case .androidStudios:
             return android.studios

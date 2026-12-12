@@ -12,6 +12,7 @@ struct KeptNote {
             guard case let .folder(path) = part, let folder = result.keptFolder(path) else {
                 return nil
             }
+
             return "\(part.sentenceName(in: result)) \(folder.keptBecause)"
         }
     }

@@ -76,6 +76,7 @@ public struct ScanStore: ScanMemoryStore {
         else {
             return nil
         }
+
         return scan
     }
 

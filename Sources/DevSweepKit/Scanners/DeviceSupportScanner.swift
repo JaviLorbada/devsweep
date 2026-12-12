@@ -19,6 +19,7 @@ public struct DeviceSupportScanner: Scanner {
                 guard context.files.isDirectory(path), !context.files.isSymlink(path) else {
                     continue
                 }
+
                 entries.append(Entry(
                     system: system,
                     name: name,
@@ -59,6 +60,7 @@ public struct DeviceSupportScanner: Scanner {
             guard let first = tokens.first else {
                 continue
             }
+
             let device: String
             let version: String
             let build: String

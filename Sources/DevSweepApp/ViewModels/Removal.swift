@@ -28,6 +28,7 @@ final class Removal<Thing: Identifiable> {
         guard !self.isRemoving else {
             return false
         }
+
         self.isRemoving = true
         self.error = nil
         let removed = await remove(thing)

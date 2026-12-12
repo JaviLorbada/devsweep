@@ -176,6 +176,7 @@ struct ScanCapsuleView: View {
         guard let first = measuring.last else {
             return "Listing Xcodes and runtimes"
         }
+
         return measuring.count == 1 ? "Measuring \(first.shortName)" : "Measuring \(first.shortName) and "
             + "\(measuring.count - 1) more"
     }
@@ -259,6 +260,7 @@ struct ChartStylePickerView: View {
         guard var frame = self.segmentFrames[self.selection] else {
             return nil
         }
+
         if let dragX, let nearest = self.nearest(to: dragX), let width = self.segmentFrames[nearest]?.width {
             let frames = self.segmentFrames.values
             let leading = frames.map(\.minX).min() ?? 0
