@@ -69,7 +69,8 @@ public enum CommandLineSession {
         }
 
         let style: ReportStyle = terminal.outputIsInteractive && (environment["NO_COLOR"] ?? "").isEmpty
-            ? .terminal : .plain
+            ? .terminal
+            : .plain
         terminal.write(Report.scanning)
 
         var found: [ItemResult] = []

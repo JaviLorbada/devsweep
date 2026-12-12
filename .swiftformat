@@ -25,6 +25,8 @@
 --wraparguments before-first
 --wrapparameters before-first
 --wrapcollections before-first
+# A ternary that wraps does so before its ? and its :.
+--wrapternary before-operators
 # A call or declaration that wraps its arguments closes them on a line of
 # its own, and every wrapped list ends in a comma, so adding a line to it
 # changes only that line.

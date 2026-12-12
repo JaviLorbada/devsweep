@@ -177,8 +177,10 @@ struct ScanCapsuleView: View {
             return "Listing Xcodes and runtimes"
         }
 
-        return measuring.count == 1 ? "Measuring \(first.shortName)" : "Measuring \(first.shortName) and "
-            + "\(measuring.count - 1) more"
+        return measuring.count == 1
+            ? "Measuring \(first.shortName)"
+            : "Measuring \(first.shortName) and "
+                + "\(measuring.count - 1) more"
     }
 }
 

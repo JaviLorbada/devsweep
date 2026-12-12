@@ -6,7 +6,8 @@ struct ExtrasScanner: ListingScanner {
     func scan(in context: ScanContext) async -> Extras {
         let now = context.clock.now()
         let deviceSets = context.config.includeSimulators
-            ? await SimctlDeviceSets(simctl: context.tools.simctl) : SimctlDeviceSets()
+            ? await SimctlDeviceSets(simctl: context.tools.simctl)
+            : SimctlDeviceSets()
         return await Extras(
             xcodes: self.xcodes(in: context),
             runtimes: self.runtimes(in: context, now: now, devices: deviceSets.lists[.default]),

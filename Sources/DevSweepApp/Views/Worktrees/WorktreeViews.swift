@@ -38,7 +38,7 @@ struct WorktreesContentView: View {
                 self.isEmpty
                     ? WorktreeWords.whereFound
                     : "Remove keeps the branch and runs only when there's nothing to lose: no changes waiting to be "
-                    + "committed, and every commit on a branch.",
+                        + "committed, and every commit on a branch.",
             )
             .font(.callout)
             .foregroundStyle(.muted)
