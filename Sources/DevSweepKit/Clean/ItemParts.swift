@@ -28,10 +28,14 @@ public enum ItemPart: Hashable, Sendable {
 extension DerivedDataBreakdown {
     public func kilobytes(of part: ItemPart) -> Int64 {
         switch part {
-        case .compilationCache: self.compilationCacheKilobytes
-        case .moduleCache: self.moduleCacheKilobytes
-        case let .folder(folder): self.projects.first { $0.folder == folder }?.kilobytes ?? 0
-        case .other: self.otherKilobytes
+        case .compilationCache:
+            self.compilationCacheKilobytes
+        case .moduleCache:
+            self.moduleCacheKilobytes
+        case let .folder(folder):
+            self.projects.first { $0.folder == folder }?.kilobytes ?? 0
+        case .other:
+            self.otherKilobytes
         }
     }
 
@@ -40,10 +44,14 @@ extension DerivedDataBreakdown {
         var result = self
         for part in parts {
             switch part {
-            case .compilationCache: result.compilationCacheKilobytes = 0
-            case .moduleCache: result.moduleCacheKilobytes = 0
-            case let .folder(folder): result.projects.removeAll { $0.folder == folder }
-            case .other: result.otherKilobytes = 0
+            case .compilationCache:
+                result.compilationCacheKilobytes = 0
+            case .moduleCache:
+                result.moduleCacheKilobytes = 0
+            case let .folder(folder):
+                result.projects.removeAll { $0.folder == folder }
+            case .other:
+                result.otherKilobytes = 0
             }
         }
         return result
@@ -54,15 +62,18 @@ extension DerivedDataBreakdown {
         var result = self
         for part in parts {
             switch part {
-            case .compilationCache: result.compilationCacheKilobytes = original.compilationCacheKilobytes
-            case .moduleCache: result.moduleCacheKilobytes = original.moduleCacheKilobytes
+            case .compilationCache:
+                result.compilationCacheKilobytes = original.compilationCacheKilobytes
+            case .moduleCache:
+                result.moduleCacheKilobytes = original.moduleCacheKilobytes
             case let .folder(folder):
                 if let project = original.projects.first(where: { $0.folder == folder }),
                    !result.projects.contains(where: { $0.folder == folder })
                 {
                     result.projects.append(project)
                 }
-            case .other: result.otherKilobytes = original.otherKilobytes
+            case .other:
+                result.otherKilobytes = original.otherKilobytes
             }
         }
         result.projects = DerivedDataScanner.sorted(result.projects)
@@ -194,13 +205,16 @@ extension Engine {
                 paths[part] = FileSystem.dirname(path).bytesEqual(first) && !path.bytesEqual(first) ? [path] : []
             case let .folder(path):
                 paths[part] = result.paths.contains { $0.bytesEqual(path) } ? [path] : []
-            case .compilationCache where isDerivedData: paths[part] = ["\(first)/\(CompilationCacheScanner.folderName)"]
-            case .moduleCache where isDerivedData: paths[part] = ["\(first)/ModuleCache.noindex"]
+            case .compilationCache where isDerivedData:
+                paths[part] = ["\(first)/\(CompilationCacheScanner.folderName)"]
+            case .moduleCache where isDerivedData:
+                paths[part] = ["\(first)/ModuleCache.noindex"]
             case .other where isDerivedData:
                 paths[part] = DerivedDataScanner.otherEntries(of: first, files: dependencies.files)
             case .compilationCache,
                  .moduleCache,
-                 .other: paths[part] = []
+                 .other:
+                paths[part] = []
             }
         }
         return paths

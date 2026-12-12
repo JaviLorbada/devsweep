@@ -17,9 +17,12 @@ extension Simulator {
     /// "iOS 27.1", and "iOS 27.1, for previews" for one Xcode made on its own.
     var detail: String {
         switch self.deviceSet {
-        case .default: self.runtime
-        case .previews: "\(self.runtime), for previews"
-        case .testing: "\(self.runtime), for tests"
+        case .default:
+            self.runtime
+        case .previews:
+            "\(self.runtime), for previews"
+        case .testing:
+            "\(self.runtime), for tests"
         }
     }
 
@@ -29,9 +32,12 @@ extension Simulator {
             return "Never used."
         }
         switch self.daysSinceUsed {
-        case let days? where days == 1: return "Last used on \(day), 1 day ago."
-        case let days? where days > 1: return "Last used on \(day), \(days) days ago."
-        default: return "Last used on \(day)."
+        case let days? where days == 1:
+            return "Last used on \(day), 1 day ago."
+        case let days? where days > 1:
+            return "Last used on \(day), \(days) days ago."
+        default:
+            return "Last used on \(day)."
         }
     }
 
@@ -74,18 +80,24 @@ extension Simulator.DeviceSet {
     /// What the inspector calls a simulator in this set.
     var kind: String {
         switch self {
-        case .default: "Simulator"
-        case .previews: "Previews simulator"
-        case .testing: "Test clone"
+        case .default:
+            "Simulator"
+        case .previews:
+            "Previews simulator"
+        case .testing:
+            "Test clone"
         }
     }
 
     /// Where a simulator in this set comes from.
     var origin: String {
         switch self {
-        case .default: "One of the simulators Xcode and Simulator show."
-        case .previews: "Xcode made it to show SwiftUI previews, and makes another when a preview needs one."
-        case .testing: "Xcode cloned it to run tests in parallel, and clones another when tests need one."
+        case .default:
+            "One of the simulators Xcode and Simulator show."
+        case .previews:
+            "Xcode made it to show SwiftUI previews, and makes another when a preview needs one."
+        case .testing:
+            "Xcode cloned it to run tests in parallel, and clones another when tests need one."
         }
     }
 
@@ -94,7 +106,8 @@ extension Simulator.DeviceSet {
     var whatHappensWithoutRuntime: String {
         let gone = "Its runtime is gone, so it can't run."
         return switch self {
-        case .default: "\(gone) The Overview's Simulators item removes it, with xcrun simctl delete unavailable."
+        case .default:
+            "\(gone) The Overview's Simulators item removes it, with xcrun simctl delete unavailable."
         case .previews,
              .testing:
             "\(gone) You can delete it here. The Overview cleans only the default device set."

@@ -6,9 +6,12 @@ extension ItemPart {
     /// the folder it belongs to.
     func listName(in result: ItemResult) -> String {
         switch self {
-        case .compilationCache: "Shared compilation cache"
-        case .moduleCache: "Shared module cache"
-        case .other: "Other"
+        case .compilationCache:
+            "Shared compilation cache"
+        case .moduleCache:
+            "Shared module cache"
+        case .other:
+            "Other"
         case let .folder(path):
             result.derivedData?.projects.first { $0.folder == path }.map(DerivedDataParts.displayName)
                 ?? URL(fileURLWithPath: path).deletingLastPathComponent().lastPathComponent
@@ -19,9 +22,12 @@ extension ItemPart {
     /// Atlas", "the compilation cache", "kite-1/.build".
     func sentenceName(in result: ItemResult) -> String {
         switch self {
-        case .compilationCache: "the compilation cache"
-        case .moduleCache: "the module cache"
-        case .other: "the rest of DerivedData"
+        case .compilationCache:
+            "the compilation cache"
+        case .moduleCache:
+            "the module cache"
+        case .other:
+            "the rest of DerivedData"
         case let .folder(path):
             result.derivedData != nil
                 ? "DerivedData for \(self.listName(in: result))"
@@ -133,8 +139,10 @@ struct PartsListView: View {
         let shown = self.showsAll ? breakdown.projects[...] : breakdown.projects.prefix(Self.shown)
         for project in shown {
             let status = switch project.status {
-            case let .built(day): "built \(day)"
-            case .gone: "project gone"
+            case let .built(day):
+                "built \(day)"
+            case .gone:
+                "project gone"
             }
             lines.append(Line(
                 id: project.folder,

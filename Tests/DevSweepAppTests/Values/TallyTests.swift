@@ -14,10 +14,13 @@ func row(_ item: Item, _ state: ScanRow.State, kilobytes: Int64, previous: Int64
     switch state {
     case .measured,
          .cleaning,
-         .cleaned: row.result = result(kilobytes)
-    case .measuring: row.progressBytes = kilobytes * 1024
+         .cleaned:
+        row.result = result(kilobytes)
+    case .measuring:
+        row.progressBytes = kilobytes * 1024
     case .waiting,
-         .notMeasured: break
+         .notMeasured:
+        break
     }
     row.previous = previous.map(result)
     return row

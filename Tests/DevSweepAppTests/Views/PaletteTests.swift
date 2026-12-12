@@ -34,10 +34,14 @@ extension PaletteTests {
     func surfaces(dark: Bool, increasedContrast: Bool) -> [NSColor] {
         let panel = NSColor(rgb: dark ? 0x262628 : 0xF9F9FA)
         let name: NSAppearance.Name = switch (dark, increasedContrast) {
-        case (false, false): .aqua
-        case (true, false): .darkAqua
-        case (false, true): .accessibilityHighContrastAqua
-        case (true, true): .accessibilityHighContrastDarkAqua
+        case (false, false):
+            .aqua
+        case (true, false):
+            .darkAqua
+        case (false, true):
+            .accessibilityHighContrastAqua
+        case (true, true):
+            .accessibilityHighContrastDarkAqua
         }
         var fill = NSColor.quinarySystemFill
         NSAppearance(named: name)?.performAsCurrentDrawingAppearance {

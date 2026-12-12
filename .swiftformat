@@ -40,6 +40,8 @@
 --enable wrapSwitchCases
 # An enum declares one case per line.
 --enable wrapEnumCases
+# A switch case's body goes on lines of its own.
+--enable wrapCaseBodies
 
 # Rules left off
 --disable redundantSendable # Keep explicit concurrency contracts visible

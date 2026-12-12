@@ -29,12 +29,15 @@ final class AndroidViewModel {
             return []
         }
         switch self.window.screen {
-        case .androidStudios: return android.studios
+        case .androidStudios:
+            return android.studios
         case .androidSDK:
             return android.emulators + android.systemImages + android.platforms + android.buildTools
                 + android.otherSDKParts
-        case .gradleCaches: return android.gradleCaches
-        default: return []
+        case .gradleCaches:
+            return android.gradleCaches
+        default:
+            return []
         }
     }
 
@@ -55,10 +58,14 @@ final class AndroidViewModel {
     var subtitle: String {
         let (android, isLoading) = (self.scan.android, self.scan.isLoadingAndroid)
         return switch self.window.screen {
-        case .androidStudios: StatusText.androidStudios(android, isLoading: isLoading)
-        case .androidSDK: StatusText.androidSDK(android, isLoading: isLoading)
-        case .gradleCaches: StatusText.gradleCaches(android, isLoading: isLoading)
-        default: ""
+        case .androidStudios:
+            StatusText.androidStudios(android, isLoading: isLoading)
+        case .androidSDK:
+            StatusText.androidSDK(android, isLoading: isLoading)
+        case .gradleCaches:
+            StatusText.gradleCaches(android, isLoading: isLoading)
+        default:
+            ""
         }
     }
 }

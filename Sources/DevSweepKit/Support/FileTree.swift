@@ -47,13 +47,18 @@ enum FileTree {
         while let node = fts_read(stream) {
             let info = Int32(node.pointee.fts_info)
             let kind: Kind = switch info {
-            case FTS_D: .directory
-            case FTS_DP: .directoryPost
-            case FTS_DNR: .unreadable
+            case FTS_D:
+                .directory
+            case FTS_DP:
+                .directoryPost
+            case FTS_DNR:
+                .unreadable
             case FTS_ERR,
                  FTS_NS,
-                 FTS_DC: .error
-            default: .other
+                 FTS_DC:
+                .error
+            default:
+                .other
             }
             let path = String(cString: node.pointee.fts_path)
             let level = Int(node.pointee.fts_level)

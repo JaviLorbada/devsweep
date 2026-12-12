@@ -132,22 +132,33 @@ struct ItemDetailsView: View {
 
     private func heroSize(_ row: ScanRow) -> String {
         switch row.state {
-        case .waiting: row.showsPrevious ? SizeText.of(kilobytes: row.shownKilobytes) : "–"
-        case .notMeasured: "–"
-        case .measuring: SizeText.of(bytes: row.progressBytes)
-        case .measured: !row.sizeKnown && row.kilobytes == 0 ? "?" : SizeText.of(kilobytes: row.kilobytes)
-        case .cleaning: SizeText.of(kilobytes: row.leftKilobytes)
-        case .cleaned: SizeText.of(kilobytes: row.kilobytes)
+        case .waiting:
+            row.showsPrevious ? SizeText.of(kilobytes: row.shownKilobytes) : "–"
+        case .notMeasured:
+            "–"
+        case .measuring:
+            SizeText.of(bytes: row.progressBytes)
+        case .measured:
+            !row.sizeKnown && row.kilobytes == 0 ? "?" : SizeText.of(kilobytes: row.kilobytes)
+        case .cleaning:
+            SizeText.of(kilobytes: row.leftKilobytes)
+        case .cleaned:
+            SizeText.of(kilobytes: row.kilobytes)
         }
     }
 
     private func stateWord(_ row: ScanRow) -> String {
         switch row.state {
-        case .waiting: row.showsPrevious ? "last scan, waiting" : "waiting"
-        case .measuring: "measuring"
-        case .notMeasured: "not measured"
-        case .cleaning: row.cleaningProgress == nil ? "cleaning" : "left to delete"
-        case .cleaned: row.canPutBack ? "in Trash" : "deleted"
+        case .waiting:
+            row.showsPrevious ? "last scan, waiting" : "waiting"
+        case .measuring:
+            "measuring"
+        case .notMeasured:
+            "not measured"
+        case .cleaning:
+            row.cleaningProgress == nil ? "cleaning" : "left to delete"
+        case .cleaned:
+            row.canPutBack ? "in Trash" : "deleted"
         case .measured:
             if !row.sizeKnown {
                 "size unknown"

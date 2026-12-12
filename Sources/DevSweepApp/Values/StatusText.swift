@@ -86,10 +86,14 @@ enum StatusText {
 
     static func runningApps(_ running: Set<DeveloperApp>) -> String {
         switch (running.contains(.xcode), running.contains(.simulator)) {
-        case (false, false): "Xcode and Simulator are closed."
-        case (true, false): "Xcode is open."
-        case (false, true): "Simulator is open."
-        case (true, true): "Xcode and Simulator are open."
+        case (false, false):
+            "Xcode and Simulator are closed."
+        case (true, false):
+            "Xcode is open."
+        case (false, true):
+            "Simulator is open."
+        case (true, true):
+            "Xcode and Simulator are open."
         }
     }
 

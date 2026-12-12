@@ -274,9 +274,12 @@ enum RuntimeWords {
             sentence = "Never used"
         }
         switch runtime.simulatorCount {
-        case 0: sentence += ", and no simulator uses it any more."
-        case 1: sentence += ". 1 simulator uses it."
-        default: sentence += ". \(runtime.simulatorCount) simulators use it."
+        case 0:
+            sentence += ", and no simulator uses it any more."
+        case 1:
+            sentence += ". 1 simulator uses it."
+        default:
+            sentence += ". \(runtime.simulatorCount) simulators use it."
         }
         return sentence
     }

@@ -291,8 +291,10 @@ struct ChartStylePickerView: View {
 extension WindowViewModel.ChartStyle {
     var systemImage: String {
         switch self {
-        case .ring: "chart.pie"
-        case .blocks: "square.grid.2x2"
+        case .ring:
+            "chart.pie"
+        case .blocks:
+            "square.grid.2x2"
         }
     }
 }
