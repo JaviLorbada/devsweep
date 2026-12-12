@@ -51,7 +51,8 @@ extension [ScanEvent] {
 struct ScanTests {
     @Test
     func `events arrive in order: folders, each item, done, extras`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("Library/Caches/org.swift.swiftpm"))
         let events = try await collect(engine(home, tools, skipped: [.homebrew]))
 
@@ -103,7 +104,8 @@ struct ScanTests {
 
     @Test
     func `without extras the scan ends at done`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let events = try await collect(engine(home, tools, includeExtras: false))
         guard case .done = events.last else {
             Issue.record("last event is not done"); return
@@ -115,7 +117,8 @@ struct ScanTests {
 
     @Test
     func `results hold resolved, sorted paths and the breakdown`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("Library/Caches/JetBrains/Toolbox/download"))
         home.fill(home.path("Library/Caches/CocoaPods"))
         home.fill(home.path("\(FakeHome.derivedData)/ModuleCache.noindex"))
@@ -137,7 +140,8 @@ struct ScanTests {
 
     @Test
     func `homebrew that isn't installed says so and costs nothing`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.brewInstalled = false
         let events = try await collect(engine(home, tools))
         #expect(events.result(.homebrew)?.location == "Homebrew not installed")
@@ -146,7 +150,8 @@ struct ScanTests {
 
     @Test
     func `simulators aren't asked for when xcrun is missing`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.simctlInstalled = false
         tools.unavailableListing = "x (F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D)"
         home.fill(home.path("Library/Developer/CoreSimulator/Devices/F3062B90-F7DB-4DBF-A21D-9AF6BC6EC06D"))
@@ -157,7 +162,8 @@ struct ScanTests {
 
     @Test
     func `A folder that can't be read is listed with an unknown size`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path(FakeHome.deviceInstalls))
         chmod(home.path(FakeHome.deviceInstalls), 0o100)
         defer { chmod(home.path(FakeHome.deviceInstalls), 0o755) }
@@ -170,7 +176,8 @@ struct ScanTests {
 
     @Test
     func `the build folder search prunes .git, node_modules, Pods, DerivedData and ~/Library`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         for folder in ["node_modules/x", "Pods/x", "DerivedData/x", "nested/.git/x", "ok"] {
             home.touch("\(home.projects)/\(folder)/Package.swift")
             home.fill("\(home.projects)/\(folder)/.build")
@@ -188,7 +195,8 @@ struct ScanTests {
 
     @Test
     func `running apps block cleaning only when an Xcode item would be cleaned`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.running = [.simulator]
         #expect(try await engine(home, tools).runningAppsBlockingClean() == [.simulator])
         let skips: Set<Item> = [
@@ -199,7 +207,8 @@ struct ScanTests {
 
     @Test
     func `cancelling the consumer stops the scan`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         for n in 0..<200 {
             home.fill(home.path("\(FakeHome.derivedData)/P\(n)"))
         }

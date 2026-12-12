@@ -7,7 +7,8 @@ struct AndroidTests {
     /// A home with Android Studio, an SDK with two system images, an emulator
     /// in use and one left alone since January 2025, and Gradle's caches.
     func androidHome() -> (FakeHome, FakeTools) {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let app = home.path("Applications/Android Studio.app")
         home.write(
             "\(app)/Contents/Info.plist",
@@ -156,7 +157,8 @@ struct AndroidTests {
 
     @Test
     func `an empty home lists nothing`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let report = try await report(home, tools)
         #expect(report.all.isEmpty)
         #expect(report.sdk == nil)

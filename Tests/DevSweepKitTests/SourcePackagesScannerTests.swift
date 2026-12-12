@@ -4,7 +4,8 @@ import Testing
 struct SourcePackagesScannerTests {
     @Test
     func `counts package caches with checkouts, repositories and artifacts`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         let acme = home.path("Library/Caches/Acme/SourcePackages")
         let atlas = home.path("Library/Caches/Atlas Tools/SourcePackages")
         self.fillCache(acme, in: home)
@@ -42,7 +43,8 @@ struct SourcePackagesScannerTests {
 
     @Test
     func `keeps shared package checkouts already counted by other items`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.customDerivedData = home.path("Library/Caches/Acme")
         self.fillCache(home.path("Library/Caches/Acme/SourcePackages"), in: home)
         self.fillCache(home.path("Library/Caches/org.swift.swiftpm/SourcePackages"), in: home)
@@ -59,7 +61,8 @@ struct SourcePackagesScannerTests {
 
     @Test
     func `devsweep reports package checkouts and devclean leaves them out`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         self.fillCache(home.path("Library/Caches/Acme/SourcePackages"), in: home)
         for command in [CommandName.product, .original] {
             let terminal = BufferTerminal()

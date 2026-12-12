@@ -28,7 +28,8 @@ struct FixedClock: WallClock {
 struct DependenciesTests {
     @Test
     func `deleting goes through the dependencies' file system`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         home.fill(home.path("Library/Caches/org.swift.swiftpm"))
         let files = RecordingFileSystem()
         let config = ScanConfig.fromEnvironment(home.environment)
@@ -46,7 +47,8 @@ struct DependenciesTests {
 
     @Test
     func `how long a runtime has gone unused is counted from the dependencies' clock`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.stubRuntimes()
         let later = Date().addingTimeInterval(400 * 86400)
         let config = ScanConfig.fromEnvironment(home.environment)

@@ -19,7 +19,8 @@ struct WindowViewModelTests {
     @Test
     func `the inspector toggles, docked with room and floating over the center without it`() {
         let window = WindowViewModel()
-        let wide = WindowLayout.inspectorShowFrom, narrow = WindowLayout.inspectorHideBelow - 1
+        let wide = WindowLayout.inspectorShowFrom
+        let narrow = WindowLayout.inspectorHideBelow - 1
         window.detailWidthChanged(wide)
         #expect(window.inspectorPlacement == .docked)
         window.toggleInspector()

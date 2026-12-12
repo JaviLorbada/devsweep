@@ -18,7 +18,9 @@ struct ProjectBuildScannerTests {
     func `a folder is found next to its project's file, and ignored without one`(
         _ kind: (item: Item, folder: String, file: String),
     ) async throws {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.touch("\(p)/App/\(kind.file)")
         home.fill("\(p)/App/\(kind.folder)")
         home.fill("\(p)/Loose/\(kind.folder)")
@@ -36,7 +38,9 @@ struct ProjectBuildScannerTests {
     func `a folder inside another build folder belongs to it, and isn't listed`(
         _ kind: (item: Item, folder: String, file: String),
     ) async throws {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.touch("\(p)/App/\(kind.file)")
         home.fill("\(p)/App/\(kind.folder)")
         home.touch("\(p)/App/\(kind.folder)/dependency/\(kind.file)")
@@ -53,7 +57,9 @@ struct ProjectBuildScannerTests {
 
     @Test
     func `devsweep counts a build folder inside another item's once, as part of the outer one`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         // Kotlin Multiplatform: npm installs into Gradle's build folder.
         home.touch("\(p)/kmp/build.gradle.kts")
         home.fill("\(p)/kmp/build")
@@ -76,7 +82,9 @@ struct ProjectBuildScannerTests {
 
     @Test(arguments: kinds)
     func `a folder git tracks is left alone`(_ kind: (item: Item, folder: String, file: String)) async throws {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.touch("\(p)/Tracked/\(kind.file)")
         home.fill("\(p)/Tracked/\(kind.folder)")
         home.git(["-C", "\(p)/Tracked", "init", "-q"])
@@ -92,7 +100,9 @@ struct ProjectBuildScannerTests {
 
     @Test(arguments: kinds)
     func `a symlinked folder is never followed`(_ kind: (item: Item, folder: String, file: String)) async throws {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         home.fill(home.outside("outside"))
         home.touch("\(p)/Linked/\(kind.file)")
         home.symlink(home.outside("outside"), at: "\(p)/Linked/\(kind.folder)")
@@ -104,7 +114,9 @@ struct ProjectBuildScannerTests {
 
     @Test
     func `devsweep's report lists them, and its help names them`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         for kind in Self.kinds {
             home.touch("\(p)/App/\(kind.file)")
             home.fill("\(p)/App/\(kind.folder)")
@@ -142,7 +154,9 @@ struct ProjectBuildScannerTests {
 
     @Test
     func `devclean doesn't know them: its report, --skip and help stay the script's`() async {
-        let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let p = home.projects
         for kind in Self.kinds {
             home.touch("\(p)/App/\(kind.file)")
             home.fill("\(p)/App/\(kind.folder)")

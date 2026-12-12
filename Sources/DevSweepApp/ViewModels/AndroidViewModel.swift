@@ -57,7 +57,8 @@ final class AndroidViewModel {
 
     /// What the screen showing says under its title.
     var subtitle: String {
-        let (android, isLoading) = (self.scan.android, self.scan.isLoadingAndroid)
+        let android = self.scan.android
+        let isLoading = self.scan.isLoadingAndroid
         return switch self.window.screen {
         case .androidStudios:
             StatusText.androidStudios(android, isLoading: isLoading)

@@ -48,6 +48,8 @@
 --enable wrapCaseBodies
 # A blank line follows the last of a run of guards.
 --enable blankLinesAfterGuardStatements
+# One declaration per line.
+--enable singlePropertyPerLine
 
 # Rules left off
 --disable redundantSendable # Keep explicit concurrency contracts visible

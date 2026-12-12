@@ -113,7 +113,8 @@ struct SimulatorListingTests {
 
     @Test
     func `only the app's scan lists simulators, from all three sets, reading the default set once`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.stubRuntimes()
         tools.stubDeviceSets()
         let commandLine = try engine(home, tools)
@@ -138,7 +139,8 @@ struct SimulatorListingTests {
 
     @Test
     func `without simctl the app's scan lists no simulators and asks simctl nothing`() async throws {
-        let home = FakeHome(), tools = FakeTools(home: home)
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
         tools.simctlInstalled = false
         tools.stubRuntimes()
         tools.stubDeviceSets()

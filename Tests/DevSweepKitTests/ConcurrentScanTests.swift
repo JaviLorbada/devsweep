@@ -6,8 +6,10 @@ import Testing
 struct ConcurrentScanTests {
     /// A home with something in every item, several folders per item.
     func richHome() -> (FakeHome, FakeTools) {
-        let home = FakeHome(), tools = FakeTools(home: home)
-        let dd = home.path(FakeHome.derivedData), p = home.projects
+        let home = FakeHome()
+        let tools = FakeTools(home: home)
+        let dd = home.path(FakeHome.derivedData)
+        let p = home.projects
         home.fill("\(dd)/CompilationCache.noindex")
         home.writeZeros("\(dd)/ModuleCache.noindex/blob", kilobytes: 64)
         for n in 1...6 {
@@ -51,7 +53,8 @@ struct ConcurrentScanTests {
         }
 
         for item in Item.allCases {
-            let a = try #require(report.result(item)), b = try #require(concurrent.result(item))
+            let a = try #require(report.result(item))
+            let b = try #require(concurrent.result(item))
             #expect(a.paths == b.paths, "\(item)")
             #expect(a.kilobytes == b.kilobytes, "\(item)")
             #expect(a.label == b.label, "\(item)")
