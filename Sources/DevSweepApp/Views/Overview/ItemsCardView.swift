@@ -150,10 +150,7 @@ struct ItemRowView: View {
             Text(self.sizeText)
                 .font(.callout.weight(.semibold))
                 .monospacedDigit()
-                .foregroundStyle(
-                    self.row.isLive ? AnyShapeStyle(.primary) : self.row
-                        .showsPrevious ? AnyShapeStyle(.muted) : AnyShapeStyle(.muted),
-                )
+                .foregroundStyle(self.row.isLive ? AnyShapeStyle(.primary) : AnyShapeStyle(.muted))
                 .help(self.row.showsPrevious ? "From the last scan" : "")
                 .lineLimit(1)
                 .frame(width: 64, alignment: .trailing)
