@@ -20,12 +20,12 @@ struct RepositorySearchTests {
     func `a .git of any kind, at any depth, keeps the folder with a warning`(
         _ kind: (item: Item, folder: String, file: String),
     ) async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         // The projects' repository tracks nothing in their build folders.
         home.mkdir("\(p)/.git")
-        tools.gitAnswer = { _, _ in "" }
+        mac.tools.gitAnswer = { _, _ in "" }
         for project in ["Clean", "Cloned", "Linked", "Worktree"] {
             home.touch("\(p)/\(project)/\(kind.file)")
             home.fill("\(p)/\(project)/\(kind.folder)")
@@ -34,7 +34,7 @@ struct RepositorySearchTests {
         home.symlink(home.outside("missing"), at: "\(p)/Linked/\(kind.folder)/.git")
         home.write("\(p)/Worktree/\(kind.folder)/dependency/.git", "gitdir: /elsewhere\n")
 
-        let engine = try engine(home, tools, includeExtras: false)
+        let engine = try mac.engine(includeExtras: false)
         let events = await collect(engine)
         let result = try #require(events.result(kind.item))
         let projects = "\(engine.policy.homeReal)/Workspace"
@@ -65,14 +65,14 @@ struct RepositorySearchTests {
 
     @Test
     func `an Xcode build folder holding a .git is kept too`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         home.touch("\(p)/App/Package.swift")
         home.fillXcodeBuild("\(p)/App/build")
         home.mkdir("\(p)/App/build/Tool/.git")
 
-        let engine = try engine(home, tools, includeExtras: false)
+        let engine = try mac.engine(includeExtras: false)
         let events = await collect(engine)
         let build = "\(engine.policy.homeReal)/Workspace/App/build"
         #expect(events.result(.xcodeBuilds)?.paths == [])
@@ -87,8 +87,8 @@ struct RepositorySearchTests {
 
     @Test
     func `SwiftPM's own clones don't keep a folder, and a clone anywhere else does`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         for project in ["Resolved", "Edited"] {
             home.touch("\(p)/\(project)/Package.swift")
@@ -105,7 +105,7 @@ struct RepositorySearchTests {
         home.fill("\(p)/Xcode/build/SourcePackages/checkouts/swift-nio/.git")
         home.touch("\(p)/Xcode/build/SourcePackages/repositories/swift-nio-1a2b3c/HEAD")
 
-        let engine = try engine(home, tools, includeExtras: false)
+        let engine = try mac.engine(includeExtras: false)
         let events = await collect(engine)
         let projects = "\(engine.policy.homeReal)/Workspace"
         #expect(events.result(.swiftpmBuilds)?.paths == ["\(projects)/Resolved/.build"])
@@ -117,8 +117,8 @@ struct RepositorySearchTests {
 
     @Test
     func `Xcode's clones in a .build it builds into don't keep the folder, and a worktree does`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         // `xcodebuild -derivedDataPath .build`, next to a Package.swift.
         for project in ["Derived", "Worktree"] {
@@ -129,7 +129,7 @@ struct RepositorySearchTests {
         }
         home.write("\(p)/Worktree/.build/worktrees/before/.git", "gitdir: /elsewhere\n")
 
-        let engine = try engine(home, tools, includeExtras: false)
+        let engine = try mac.engine(includeExtras: false)
         let events = await collect(engine)
         let projects = "\(engine.policy.homeReal)/Workspace"
         #expect(events.result(.swiftpmBuilds)?.paths == ["\(projects)/Derived/.build"])
@@ -140,8 +140,8 @@ struct RepositorySearchTests {
 
     @Test
     func `package clones keep no folder, wherever the build put them`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         home.touch("\(p)/Package/Package.swift")
         home.mkdir("\(p)/Xcode/App.xcodeproj")
@@ -158,7 +158,7 @@ struct RepositorySearchTests {
             home.touch("\(p)/\(folder)/repositories/SignIn-1a2b3c/HEAD")
         }
 
-        let engine = try engine(home, tools, includeExtras: false)
+        let engine = try mac.engine(includeExtras: false)
         let events = await collect(engine)
         let projects = "\(engine.policy.homeReal)/Workspace"
         #expect(events.result(.swiftpmBuilds)?.paths == ["\(projects)/Package/.build"])
@@ -168,8 +168,8 @@ struct RepositorySearchTests {
 
     @Test
     func `devsweep --run deletes the clean folder and keeps the one holding a clone`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         for project in ["Clean", "Cloned"] {
             home.touch("\(p)/\(project)/package.json")
@@ -181,7 +181,7 @@ struct RepositorySearchTests {
         let status = await CommandLineSession.run(
             CommandLineOptions(run: true, yes: true, skip: "homebrew,simulators"),
             environment: home.environment,
-            tools: tools.tools,
+            tools: mac.tools.tools,
             terminal: terminal,
             command: .product,
         )
@@ -197,14 +197,14 @@ struct RepositorySearchTests {
 
     @Test
     func `devclean lists them, as the script does`() async {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         home.touch("\(p)/App/Package.swift")
         home.fill("\(p)/App/.build")
         home.fill("\(p)/App/.build/lib/dependency/.git")
 
-        let run = await devclean(home: home, tools: tools)
+        let run = await mac.devclean()
         #expect(run.status == 0)
         #expect(run.output.contains("SwiftPM .build folders (1)"))
         #expect(!run.output.contains("git repository"))
@@ -229,8 +229,8 @@ struct RepositorySearchTests {
 
     @Test
     func `the app lists a kept folder among the item's, flagged, without a warning`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+        let mac = FakeMac()
+        let home = mac.home
         let p = home.projects
         for project in ["Clean", "Cloned"] {
             home.touch("\(p)/\(project)/package.json")
@@ -238,7 +238,7 @@ struct RepositorySearchTests {
         }
         home.fill("\(p)/Cloned/node_modules/dependency/.git")
 
-        let engine = try engine(home, tools, includeExtras: false, listsKeptFolders: true)
+        let engine = try mac.engine(includeExtras: false, listsKeptFolders: true)
         let events = await collect(engine)
         let result = try #require(events.result(.nodeModules))
         let projects = "\(engine.policy.homeReal)/Workspace"

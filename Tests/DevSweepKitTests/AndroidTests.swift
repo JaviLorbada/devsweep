@@ -6,9 +6,9 @@ import Testing
 struct AndroidTests {
     /// A home with Android Studio, an SDK with two system images, an emulator
     /// in use and one left alone since January 2025, and Gradle's caches.
-    func androidHome() -> (FakeHome, FakeTools) {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
+    func androidMac() -> FakeMac {
+        let mac = FakeMac()
+        let home = mac.home
         let app = home.path("Applications/Android Studio.app")
         home.write(
             "\(app)/Contents/Info.plist",
@@ -57,7 +57,7 @@ struct AndroidTests {
         home.fill(home.path(".gradle/caches/modules-2"))
         home.fill(home.path(".gradle/wrapper/dists/gradle-9.6.1-bin"))
         home.fill(home.path(".gradle/daemon"))
-        return (home, tools)
+        return mac
     }
 
     func plist(_ values: [String: String]) -> String {
@@ -65,18 +65,18 @@ struct AndroidTests {
         return "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict>\(entries)</dict></plist>"
     }
 
-    func report(_ home: FakeHome, _ tools: FakeTools) async throws -> AndroidReport {
-        var config = ScanConfig.fromEnvironment(home.environment)
+    func report(_ mac: FakeMac) async throws -> AndroidReport {
+        var config = ScanConfig.fromEnvironment(mac.home.environment)
         config.includeAndroid = true
-        config.applicationsDirectories = [home.path("Applications")]
-        let engine = try Engine(config: config, tools: tools.tools)
+        config.applicationsDirectories = [mac.home.path("Applications")]
+        let engine = try Engine(config: config, tools: mac.tools.tools)
         return await engine.android()
     }
 
     @Test
     func `lists Android Studio, the SDK's parts, emulators and Gradle's caches with sizes`() async throws {
-        let (home, tools) = self.androidHome()
-        let report = try await report(home, tools)
+        let mac = self.androidMac()
+        let report = try await report(mac)
 
         #expect(report.studios.map(\.title) == ["Android Studio 2025.1"])
         #expect(report.studios.first?.detail == "AI-251.1")
@@ -99,8 +99,9 @@ struct AndroidTests {
 
     @Test
     func `keeps out anything the path policy refuses`() async throws {
-        let (home, tools) = self.androidHome()
-        let report = try await report(home, tools)
+        let mac = self.androidMac()
+        let home = mac.home
+        let report = try await report(mac)
         #expect(!report.all.contains { $0.path.contains("elsewhere") || $0.path.hasSuffix("/linked") })
         let homeReal = try #require(FileSystem.physicalDirectory(home.home))
         #expect(report.sdkEntries.allSatisfy { $0.path.hasPrefix(homeReal + "/") })
@@ -108,8 +109,8 @@ struct AndroidTests {
 
     @Test
     func `flags system images and emulators unused for the threshold, by modification date`() async throws {
-        let (home, tools) = self.androidHome()
-        let report = try await report(home, tools)
+        let mac = self.androidMac()
+        let report = try await report(mac)
         let pixel = try #require(report.emulators.first { $0.title == "Pixel 8" })
         let tablet = try #require(report.emulators.first { $0.title == "Old Tablet" })
         #expect(pixel.flagReason(staleDays: 90) == nil)
@@ -131,8 +132,8 @@ struct AndroidTests {
 
     @Test
     func `only a scan that asks for it lists Android Studio, so the command line never does`() async throws {
-        let (home, tools) = self.androidHome()
-        let commandLine = try engine(home, tools)
+        let mac = self.androidMac()
+        let commandLine = try mac.engine()
         #expect(!commandLine.config.includeAndroid)
         let events = await collect(commandLine)
         #expect(!events.contains {
@@ -145,7 +146,7 @@ struct AndroidTests {
 
         var config = commandLine.config
         config.includeAndroid = true
-        let app = try Engine(config: config, tools: tools.tools)
+        let app = try Engine(config: config, tools: mac.tools.tools)
         var reports = 0
         for await event in app.scan(.interactive) {
             if case .android = event {
@@ -157,9 +158,8 @@ struct AndroidTests {
 
     @Test
     func `an empty home lists nothing`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
-        let report = try await report(home, tools)
+        let mac = FakeMac()
+        let report = try await report(mac)
         #expect(report.all.isEmpty)
         #expect(report.sdk == nil)
     }

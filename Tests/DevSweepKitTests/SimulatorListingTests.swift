@@ -113,23 +113,22 @@ struct SimulatorListingTests {
 
     @Test
     func `only the app's scan lists simulators, from all three sets, reading the default set once`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
-        tools.stubRuntimes()
-        tools.stubDeviceSets()
-        let commandLine = try engine(home, tools)
+        let mac = FakeMac()
+        mac.tools.stubRuntimes()
+        mac.tools.stubDeviceSets()
+        let commandLine = try mac.engine()
         #expect(!commandLine.config.includeSimulators)
         #expect(await commandLine.extras().simulators.isEmpty)
-        #expect(!tools.log.calls.contains { $0.contains("--set") })
+        #expect(!mac.tools.log.calls.contains { $0.contains("--set") })
 
         var config = commandLine.config
         config.includeSimulators = true
-        let calls = tools.log.calls.count
-        let extras = try await Engine(config: config, tools: tools.tools).extras()
+        let calls = mac.tools.log.calls.count
+        let extras = try await Engine(config: config, tools: mac.tools.tools).extras()
         #expect(extras.simulators.count == 6)
         #expect(Set(extras.simulators.map(\.deviceSet)) == [.default, .previews, .testing])
         #expect(extras.runtimes.first { $0.id == "RECENT-RUNTIME" }?.simulatorCount == 2)
-        let listings = tools.log.calls.dropFirst(calls).filter { $0.hasSuffix("list devices -j") }
+        let listings = mac.tools.log.calls.dropFirst(calls).filter { $0.hasSuffix("list devices -j") }
         #expect(listings == [
             "xcrun simctl list devices -j",
             "xcrun simctl --set previews list devices -j",
@@ -139,16 +138,15 @@ struct SimulatorListingTests {
 
     @Test
     func `without simctl the app's scan lists no simulators and asks simctl nothing`() async throws {
-        let home = FakeHome()
-        let tools = FakeTools(home: home)
-        tools.simctlInstalled = false
-        tools.stubRuntimes()
-        tools.stubDeviceSets()
-        var config = try engine(home, tools).config
+        let mac = FakeMac()
+        mac.tools.simctlInstalled = false
+        mac.tools.stubRuntimes()
+        mac.tools.stubDeviceSets()
+        var config = try mac.engine().config
         config.includeSimulators = true
-        let extras = try await Engine(config: config, tools: tools.tools).extras()
+        let extras = try await Engine(config: config, tools: mac.tools.tools).extras()
         #expect(extras.simulators.isEmpty)
-        #expect(!tools.log.calls.contains { $0.hasPrefix("xcrun simctl") })
+        #expect(!mac.tools.log.calls.contains { $0.hasPrefix("xcrun simctl") })
     }
 
     @Test
