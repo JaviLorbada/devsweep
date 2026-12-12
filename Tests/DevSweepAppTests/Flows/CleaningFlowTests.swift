@@ -38,11 +38,10 @@ final class HeldDelete: FileSystemAccess {
 struct CleaningFlowTests {
     @Test
     func `with Xcode open, DerivedData asks to quit it, then Quit and Clean quits it and cleans`() async throws {
-        let home = TemporaryHome()
-        let folder = "\(home.path)/Library/Developer/Xcode/DerivedData/Atlas-abc"
-        write(64, to: folder)
+        let fake = FakeApp()
+        let folder = fake.write(64, to: "Library/Developer/Xcode/DerivedData/Atlas-abc")
         let apps = FakeDeveloperApps(running: [.xcode])
-        let app = await scannedApp(home: home, apps: apps)
+        let app = await fake.scannedApp(apps: apps)
         let kilobytes = try #require(app.scan.rows[.derivedData]?.kilobytes)
 
         await app.cleaning.requestClean([.derivedData])
@@ -65,10 +64,9 @@ struct CleaningFlowTests {
 
     @Test
     func `moving to the Trash cleans at once, and Put Back brings the whole item back`() async throws {
-        let home = TemporaryHome()
-        let folder = "\(home.path)/.npm/_cacache"
-        write(64, to: folder)
-        let app = await scannedApp(home: home)
+        let fake = FakeApp()
+        let folder = fake.write(64, to: ".npm/_cacache")
+        let app = await fake.scannedApp()
         let kilobytes = try #require(app.scan.rows[.npmCache]?.kilobytes)
 
         await app.cleaning.requestClean([.npmCache])
@@ -87,11 +85,11 @@ struct CleaningFlowTests {
 
     @Test
     func `while deleting, the row counts down what is left and Scan Again waits`() async throws {
-        let home = TemporaryHome()
-        write(64, to: "\(home.path)/.npm/_cacache")
+        let fake = FakeApp()
+        fake.write(64, to: ".npm/_cacache")
         let files = HeldDelete()
         defer { files.letGo() }
-        let app = await scannedApp(home: home, files: files)
+        let app = await fake.scannedApp(files: files)
         #expect(app.scan.canScanOrStop)
         let kilobytes = try #require(app.scan.rows[.npmCache]?.kilobytes)
 
@@ -129,21 +127,21 @@ struct CleaningFlowTests {
 struct PartsCleaningFlowTests {
     /// An app that has scanned a DerivedData folder with the compilation
     /// cache and two projects, moving things to a Trash folder in the temp home.
-    func scanned(_ home: TemporaryHome, apps: FakeDeveloperApps = FakeDeveloperApps()) async -> AppCoordinator {
-        let folder = "\(home.path)/Library/Developer/Xcode/DerivedData"
-        write(64, to: "\(folder)/CompilationCache.noindex")
+    func scanned(_ fake: FakeApp, apps: FakeDeveloperApps = FakeDeveloperApps()) async -> AppCoordinator {
+        let derivedData = "Library/Developer/Xcode/DerivedData"
+        fake.write(64, to: "\(derivedData)/CompilationCache.noindex")
         for project in ["Atlas", "Fieldwork"] {
-            write(32, to: "\(folder)/\(project)-abc")
+            let folder = fake.write(32, to: "\(derivedData)/\(project)-abc")
             FileManager.default.createFile(
-                atPath: "\(folder)/\(project)-abc/info.plist",
+                atPath: "\(folder)/info.plist",
                 contents: Data("""
                 <?xml version="1.0" encoding="UTF-8"?>
                 <plist version="1.0"><dict><key>WorkspacePath</key>\
-                <string>\(home.path)/Workspace/\(project)/\(project).xcodeproj</string></dict></plist>
+                <string>\(fake.home.path)/Workspace/\(project)/\(project).xcodeproj</string></dict></plist>
                 """.utf8),
             )
         }
-        return await scannedApp(home: home, apps: apps)
+        return await fake.scannedApp(apps: apps)
     }
 
     func project(_ name: String, in app: AppCoordinator) throws -> String {
@@ -154,8 +152,8 @@ struct PartsCleaningFlowTests {
 
     @Test
     func `ticking a project cleans just it, says so, and Put Back brings it back`() async throws {
-        let home = TemporaryHome()
-        let app = await scanned(home)
+        let fake = FakeApp()
+        let app = await scanned(fake)
         let atlas = try project("Atlas", in: app)
         let before = try #require(app.scan.rows[.derivedData]?.result)
         let atlasKilobytes = before.kilobytes(of: .folder(atlas))
@@ -189,8 +187,8 @@ struct PartsCleaningFlowTests {
 
     @Test
     func `the shared cache asks to quit Xcode, and a project alone asks first while Xcode is open`() async throws {
-        let home = TemporaryHome()
-        let app = await scanned(home, apps: FakeDeveloperApps(running: [.xcode]))
+        let fake = FakeApp()
+        let app = await scanned(fake, apps: FakeDeveloperApps(running: [.xcode]))
         let atlas = try project("Atlas", in: app)
 
         app.marks.setMarked(.compilationCache, of: .derivedData, true)
@@ -226,13 +224,13 @@ struct PartsCleaningFlowTests {
 struct FolderCleaningFlowTests {
     @Test
     func `ticking a .build folder cleans just it, and Put Back brings it back`() async throws {
-        let home = TemporaryHome()
-        let projects = "\(home.path)/Workspace"
+        let fake = FakeApp()
+        let projects = "\(fake.home.path)/Workspace"
         for (name, kilobytes) in [("Atlas", 256), ("Fieldwork", 64)] {
-            write(kilobytes, to: "\(projects)/\(name)/.build/debug")
+            fake.write(kilobytes, to: "Workspace/\(name)/.build/debug")
             FileManager.default.createFile(atPath: "\(projects)/\(name)/Package.swift", contents: Data())
         }
-        let app = await scannedApp(home: home, projectFolders: projects)
+        let app = await fake.scannedApp(projectFolders: projects)
         let before = try #require(app.scan.rows[.swiftpmBuilds]?.result)
         #expect(PartsListView.listsFolders(before))
         let atlas = try #require(before.paths.first { $0.hasSuffix("/Atlas/.build") })
@@ -260,13 +258,13 @@ struct FolderCleaningFlowTests {
     func `ticked node_modules folders go, to the Trash when it's on, and the others stay`(
         moveToTrash: Bool,
     ) async throws {
-        let home = TemporaryHome()
-        let projects = "\(home.path)/Workspace"
+        let fake = FakeApp()
+        let projects = "\(fake.home.path)/Workspace"
         for (name, kilobytes) in [("web", 256), ("docs", 64), ("site", 32)] {
-            write(kilobytes, to: "\(projects)/\(name)/node_modules/react")
+            fake.write(kilobytes, to: "Workspace/\(name)/node_modules/react")
             FileManager.default.createFile(atPath: "\(projects)/\(name)/package.json", contents: Data())
         }
-        let app = await scannedApp(home: home, projectFolders: projects)
+        let app = await fake.scannedApp(projectFolders: projects)
         let before = try #require(app.scan.rows[.nodeModules]?.result)
         #expect(!app.marks.marked.contains(.nodeModules), "never ticked by default")
         #expect(PartsListView.listsFolders(before))
@@ -294,7 +292,7 @@ struct FolderCleaningFlowTests {
         #expect(!FileManager.default.fileExists(atPath: web))
         #expect(!FileManager.default.fileExists(atPath: docs))
         #expect(FileManager.default.fileExists(atPath: "\(site)/react/blob"))
-        let trashed = (try? FileManager.default.contentsOfDirectory(atPath: "\(home.root)/Trash")) ?? []
+        let trashed = (try? FileManager.default.contentsOfDirectory(atPath: "\(fake.home.root)/Trash")) ?? []
         #expect(trashed.sorted() == (moveToTrash ? ["node_modules", "node_modules 2"] : []))
         let left = try #require(app.scan.rows[.nodeModules]?.result)
         #expect(left.paths == [site])

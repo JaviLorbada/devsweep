@@ -14,8 +14,8 @@ import Testing
 struct LayoutTests {
     @Test
     func `the Xcode versions screen fits the narrowest center column`() {
-        let home = TemporaryHome()
-        let app = makeApp(home: home, extras: sampleExtras)
+        let fake = FakeApp()
+        let app = fake.app(extras: sampleExtras)
         app.window.screen = .xcodeVersions
         let size = XcodesContentView().minimumSize(in: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
@@ -23,8 +23,8 @@ struct LayoutTests {
 
     @Test
     func `the Xcode inspector never asks the window for more height`() {
-        let home = TemporaryHome()
-        let app = makeApp(home: home, extras: sampleExtras)
+        let fake = FakeApp()
+        let app = fake.app(extras: sampleExtras)
         app.window.screen = .xcodeVersions
         let size = XcodeInspectorView().minimumSize(in: app)
         #expect(size.height <= WindowLayout.minimumHeight, "needs \(size.height) points")
@@ -34,8 +34,8 @@ struct LayoutTests {
 extension LayoutTests {
     @Test
     func `the Simulators screen fits the narrowest center column`() {
-        let home = TemporaryHome()
-        let app = makeApp(home: home, extras: sampleExtras)
+        let fake = FakeApp()
+        let app = fake.app(extras: sampleExtras)
         app.window.screen = .simulators
         let size = SimulatorsContentView().minimumSize(in: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
@@ -73,8 +73,8 @@ extension LayoutTests {
 
     @Test
     func `the simulator inspector never asks the window for more height`() {
-        let home = TemporaryHome()
-        let app = makeApp(home: home, extras: sampleExtras)
+        let fake = FakeApp()
+        let app = fake.app(extras: sampleExtras)
         app.window.screen = .simulators
         app.simulators.select(sampleSimulators[3])
         let size = SimulatorInspectorView().minimumSize(in: app)
@@ -85,8 +85,8 @@ extension LayoutTests {
 extension LayoutTests {
     @Test
     func `the Simulator runtimes screen fits the narrowest center column`() {
-        let home = TemporaryHome()
-        let app = makeApp(home: home, extras: sampleExtras)
+        let fake = FakeApp()
+        let app = fake.app(extras: sampleExtras)
         app.window.screen = .simulatorRuntimes
         let size = RuntimesContentView().minimumSize(in: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
@@ -94,8 +94,8 @@ extension LayoutTests {
 
     @Test
     func `the runtime inspector never asks the window for more height`() {
-        let home = TemporaryHome()
-        let app = makeApp(home: home, extras: sampleExtras)
+        let fake = FakeApp()
+        let app = fake.app(extras: sampleExtras)
         app.window.screen = .simulatorRuntimes
         app.runtimes.select(sampleExtras.runtimes[1])
         let size = RuntimeInspectorView().minimumSize(in: app)
@@ -106,8 +106,8 @@ extension LayoutTests {
 extension LayoutTests {
     @Test
     func `the overview fits the narrowest center column`() {
-        let home = TemporaryHome()
-        let app = makeApp(home: home, extras: sampleExtras)
+        let fake = FakeApp()
+        let app = fake.app(extras: sampleExtras)
         app.showResults(sampleResults)
         for style in WindowViewModel.ChartStyle.allCases {
             app.window.chartStyle = style
@@ -120,8 +120,8 @@ extension LayoutTests {
 
     @Test
     func `the item inspector never asks the window for more height`() {
-        let home = TemporaryHome()
-        let app = makeApp(home: home)
+        let fake = FakeApp()
+        let app = fake.app()
         app.showResults(sampleResults)
         app.overview.select(.derivedData)
         let size = ItemInspectorView().minimumSize(in: app)
@@ -196,8 +196,8 @@ extension LayoutTests {
 extension LayoutTests {
     @Test
     func `the worktrees screen fits the narrowest center column`() {
-        let home = TemporaryHome()
-        let app = makeApp(home: home, extras: sampleExtras)
+        let fake = FakeApp()
+        let app = fake.app(extras: sampleExtras)
         app.window.screen = .worktrees
         let size = WorktreesContentView().minimumSize(in: app)
         #expect(size.width <= WindowLayout.centerMinimumWidth, "needs \(size.width) points")
@@ -205,8 +205,8 @@ extension LayoutTests {
 
     @Test
     func `the worktree inspector never asks the window for more height`() {
-        let home = TemporaryHome()
-        let app = makeApp(home: home, extras: sampleExtras)
+        let fake = FakeApp()
+        let app = fake.app(extras: sampleExtras)
         app.window.screen = .worktrees
         for worktree in sampleWorktrees {
             app.worktrees.select(worktree)
@@ -217,8 +217,8 @@ extension LayoutTests {
 
     @Test
     func `the Android Studio screens fit the narrowest center column`() {
-        let home = TemporaryHome()
-        let app = makeApp(home: home)
+        let fake = FakeApp()
+        let app = fake.app()
         app.scan.showListings(extras: nil, android: sampleAndroid)
         for (screen, size) in [
             (Screen.androidStudios, AndroidStudiosContentView().minimumSize(in: app)),
@@ -231,8 +231,8 @@ extension LayoutTests {
 
     @Test
     func `the Android inspector never asks the window for more height`() {
-        let home = TemporaryHome()
-        let app = makeApp(home: home)
+        let fake = FakeApp()
+        let app = fake.app()
         app.scan.showListings(extras: nil, android: sampleAndroid)
         for screen in [Screen.androidStudios, .androidSDK, .gradleCaches] {
             app.window.screen = screen

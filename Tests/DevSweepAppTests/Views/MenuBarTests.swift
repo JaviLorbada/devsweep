@@ -66,8 +66,8 @@ struct MenuBarTests {
 
     @Test
     func `the panel's title row draws the volume name stronger than the free space, light and dark`() throws {
-        let home = TemporaryHome()
-        let app = makeApp(home: home)
+        let fake = FakeApp()
+        let app = fake.app()
         #expect(app.scan.diskSpace != nil)
         for scheme in [ColorScheme.light, .dark] {
             // On a material, as the menu bar shows it, where the hierarchical
@@ -100,17 +100,17 @@ struct MenuBarTests {
 
     @Test
     func `the panel lists its actions a row each, Check for Updates… only in a build that updates itself`() {
-        let home = TemporaryHome()
+        let fake = FakeApp()
         // Without an updater the list has About, Settings… and Quit; with one,
         // Check for Updates… takes a row of its own.
-        #expect(self.panelHeight(self.updatingApp(home: home, updater: FakeUpdater()))
-            >= self.panelHeight(makeApp(home: home)) + 20)
+        #expect(self.panelHeight(self.updatingApp(fake, updater: FakeUpdater()))
+            >= self.panelHeight(fake.app()) + 20)
     }
 
     @Test
     func `while an update waits, its row heads the panel's items in a group of its own`() {
         let updater = FakeUpdater()
-        let app = self.updatingApp(home: TemporaryHome(), updater: updater)
+        let app = self.updatingApp(FakeApp(), updater: updater)
         let height = self.panelHeight(app)
         updater.setWaitingUpdate(.available)
         // A row, and a separator under it.
@@ -120,7 +120,7 @@ struct MenuBarTests {
     @Test
     func `while an update waits, its row leads with the menu bar item's orange dot, light and dark`() throws {
         let updater = FakeUpdater()
-        let app = self.updatingApp(home: TemporaryHome(), updater: updater)
+        let app = self.updatingApp(FakeApp(), updater: updater)
         for scheme in [ColorScheme.light, .dark] {
             #expect(try self.updateDotPixels(app, scheme: scheme) == 0, "\(scheme)")
         }
@@ -133,9 +133,9 @@ struct MenuBarTests {
         }
     }
 
-    private func updatingApp(home: TemporaryHome, updater: FakeUpdater) -> AppCoordinator {
+    private func updatingApp(_ fake: FakeApp, updater: FakeUpdater) -> AppCoordinator {
         AppCoordinator(
-            environment: testEnvironment(home: home),
+            environment: fake.environment(),
             store: InMemoryScanStore(),
             preferences: Preferences(storage: InMemoryPreferencesStore()),
             notifier: SilentNotificationPoster(),

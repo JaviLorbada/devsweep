@@ -11,9 +11,9 @@ import Testing
 struct AppCoordinatorTests {
     @Test
     func `a finished scan ticks the three biggest and selects the biggest`() async {
-        let home = TemporaryHome()
-        writeFourItems(in: home)
-        let app = await scannedApp(home: home)
+        let fake = FakeApp()
+        fake.writeFourItems()
+        let app = await fake.scannedApp()
         #expect(app.scan.tally.live.count == 4)
         #expect(app.marks.marked == [.derivedData, .swiftpmCache, .toolCaches])
         #expect(app.overview.selection == .derivedData)
@@ -21,9 +21,9 @@ struct AppCoordinatorTests {
 
     @Test
     func `a new scan starts with nothing ticked`() async {
-        let home = TemporaryHome()
-        writeFourItems(in: home)
-        let app = await scannedApp(home: home)
+        let fake = FakeApp()
+        fake.writeFourItems()
+        let app = await fake.scannedApp()
         app.marks.markAll()
         app.scan.scan()
         #expect(app.marks.marked.isEmpty)
@@ -34,9 +34,9 @@ struct AppCoordinatorTests {
     func `cleaning starts out the way the preferences say`() {
         let storage = InMemoryPreferencesStore()
         storage.set(false, forKey: Preferences.Key.moveToTrash)
-        let home = TemporaryHome()
+        let fake = FakeApp()
         let app = AppCoordinator(
-            environment: testEnvironment(home: home),
+            environment: fake.environment(),
             store: InMemoryScanStore(),
             preferences: Preferences(storage: storage),
             notifier: SilentNotificationPoster(),
@@ -47,12 +47,12 @@ struct AppCoordinatorTests {
 
     @Test
     func `the app updates itself only with the updater it is handed, and a test's never checks`() {
-        let home = TemporaryHome()
-        #expect(!scanningApp(home: home).updates.isAvailable)
+        let fake = FakeApp()
+        #expect(!fake.scanningApp().updates.isAvailable)
 
         let updater = FakeUpdater()
         let app = AppCoordinator(
-            environment: testEnvironment(home: home),
+            environment: fake.environment(),
             store: InMemoryScanStore(),
             preferences: Preferences(storage: InMemoryPreferencesStore()),
             notifier: SilentNotificationPoster(),
@@ -68,10 +68,10 @@ struct AppCoordinatorTests {
     func `the Dock icon follows the windows and the preferences, through the Dock it is handed`() {
         let storage = InMemoryPreferencesStore()
         storage.set(false, forKey: Preferences.Key.showInDock)
-        let home = TemporaryHome()
+        let fake = FakeApp()
         let dockIcon = FakeDockIcon()
         let app = AppCoordinator(
-            environment: testEnvironment(home: home),
+            environment: fake.environment(),
             store: InMemoryScanStore(),
             preferences: Preferences(storage: storage),
             notifier: SilentNotificationPoster(),
@@ -85,10 +85,10 @@ struct AppCoordinatorTests {
 
     @Test
     func `Settings turns Open at login on through the login item it is handed`() {
-        let home = TemporaryHome()
+        let fake = FakeApp()
         let loginItem = FakeLoginItem()
         let app = AppCoordinator(
-            environment: testEnvironment(home: home),
+            environment: fake.environment(),
             store: InMemoryScanStore(),
             preferences: Preferences(storage: InMemoryPreferencesStore()),
             notifier: SilentNotificationPoster(),
@@ -102,11 +102,11 @@ struct AppCoordinatorTests {
 
     @Test
     func `a launch the person started brings the app to the front, in the Dock`() {
-        let home = TemporaryHome()
+        let fake = FakeApp()
         let dockIcon = FakeDockIcon()
         let activator = FakeActivator()
         let app = AppCoordinator(
-            environment: testEnvironment(home: home),
+            environment: fake.environment(),
             store: InMemoryScanStore(),
             preferences: Preferences(storage: InMemoryPreferencesStore()),
             notifier: SilentNotificationPoster(),
@@ -123,11 +123,11 @@ struct AppCoordinatorTests {
     func `a launch at login leaves the front to the app in use, and the Dock with Show in Dock off`() {
         let storage = InMemoryPreferencesStore()
         storage.set(false, forKey: Preferences.Key.showInDock)
-        let home = TemporaryHome()
+        let fake = FakeApp()
         let dockIcon = FakeDockIcon()
         let activator = FakeActivator()
         let app = AppCoordinator(
-            environment: testEnvironment(home: home),
+            environment: fake.environment(),
             store: InMemoryScanStore(),
             preferences: Preferences(storage: storage),
             notifier: SilentNotificationPoster(),
@@ -142,10 +142,10 @@ struct AppCoordinatorTests {
 
     @Test
     func `the menu bar panel scans the app's scan, and quits through the activator it is handed`() {
-        let home = TemporaryHome()
+        let fake = FakeApp()
         let activator = FakeActivator()
         let app = AppCoordinator(
-            environment: testEnvironment(home: home),
+            environment: fake.environment(),
             store: InMemoryScanStore(),
             preferences: Preferences(storage: InMemoryPreferencesStore()),
             notifier: SilentNotificationPoster(),
@@ -161,9 +161,9 @@ struct AppCoordinatorTests {
 
     @Test
     func `the daily scan waits while a clean's question is open`() async {
-        let home = TemporaryHome()
-        write(64, to: "\(home.path)/Library/Developer/Xcode/DerivedData/Atlas-abc")
-        let app = await scannedApp(home: home, apps: FakeDeveloperApps(running: [.xcode]))
+        let fake = FakeApp()
+        fake.write(64, to: "Library/Developer/Xcode/DerivedData/Atlas-abc")
+        let app = await fake.scannedApp(apps: FakeDeveloperApps(running: [.xcode]))
         await app.cleaning.requestClean([.derivedData])
         #expect(app.cleaning.pendingClean != nil)
 
@@ -178,10 +178,10 @@ struct AppCoordinatorTests {
 
     @Test
     func `A tick a day after the last scan starts the next one, and a small change posts nothing`() async {
-        let home = TemporaryHome()
-        write(64, to: "\(home.path)/Library/Developer/Xcode/DerivedData/App-abc")
+        let fake = FakeApp()
+        fake.write(64, to: "Library/Developer/Xcode/DerivedData/App-abc")
         let poster = RecordingPoster()
-        let app = scanningApp(home: home, notifier: poster)
+        let app = fake.scanningApp(notifier: poster)
         await app.scan.scanAndWait()
         #expect(!app.scan.isScanning)
 
