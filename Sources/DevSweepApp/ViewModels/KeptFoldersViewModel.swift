@@ -40,6 +40,7 @@ final class KeptFoldersViewModel {
         else {
             return []
         }
+
         let names = PartsListView.folderNames(kept.map(\.path))
         return kept.map { folder in
             Line(
@@ -62,6 +63,7 @@ final class KeptFoldersViewModel {
         guard kept.count == 1 else {
             return "\(kept.count) folders have a git repository. Check them before you clean."
         }
+
         return "\(ItemPart.folder(kept[0].path).sentenceName(in: result)) has a git repository. "
             + "Check it before you clean."
     }
@@ -71,6 +73,7 @@ final class KeptFoldersViewModel {
         guard let row = self.row(of: item) else {
             return false
         }
+
         return row.result != nil && [.measured, .cleaning].contains(row.state)
     }
 

@@ -40,6 +40,7 @@ enum FileSystem {
         guard lstat(path, &info) == 0 else {
             return 0
         }
+
         return Int(info.st_mtimespec.tv_sec)
     }
 
@@ -49,11 +50,13 @@ enum FileSystem {
         guard !path.isEmpty, let resolved = realpath(path, nil) else {
             return nil
         }
+
         defer { free(resolved) }
         let real = String(cString: resolved)
         guard self.isDirectory(real), access(real, X_OK) == 0 else {
             return nil
         }
+
         return real
     }
 
@@ -63,6 +66,7 @@ enum FileSystem {
         guard let dir = opendir(directory) else {
             return []
         }
+
         defer { closedir(dir) }
         var names: [String] = []
         while let entry = readdir(dir) {
@@ -111,6 +115,7 @@ enum FileSystem {
         guard let slash = trimmed.lastIndex(of: "/") else {
             return "."
         }
+
         var parent = trimmed[..<slash]
         while parent.count > 1, parent.hasSuffix("/") {
             parent = parent.dropLast()
@@ -140,6 +145,7 @@ extension String {
         guard utf8.count >= suffix.utf8.count, utf8.reversed().starts(with: suffix.utf8.reversed()) else {
             return self
         }
+
         let bytes = Array(utf8.dropLast(suffix.utf8.count))
         return String(decoding: bytes, as: UTF8.self)
     }
@@ -149,6 +155,7 @@ extension String {
         guard self.hasBytePrefix(prefix) else {
             return self
         }
+
         return String(decoding: Array(utf8.dropFirst(prefix.utf8.count)), as: UTF8.self)
     }
 

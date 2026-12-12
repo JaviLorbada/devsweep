@@ -375,6 +375,7 @@ extension String {
             guard let range = rest.range(of: part) else {
                 return false
             }
+
             rest = rest[range.upperBound...]
         }
         return true

@@ -125,6 +125,7 @@ final class Preferences {
         guard !self.projectFolders.contains(folder) else {
             return
         }
+
         self.projectFolders.append(folder)
     }
 

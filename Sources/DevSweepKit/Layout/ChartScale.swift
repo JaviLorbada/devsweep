@@ -24,6 +24,7 @@ public enum ChartScale {
         guard !positive.isEmpty else {
             return shares
         }
+
         if Double(positive.count) * self.minimumShare >= 1 {
             for index in positive {
                 shares[index] = 1 / Double(positive.count)
@@ -45,6 +46,7 @@ public enum ChartScale {
                 raised.formUnion(below)
                 continue
             }
+
             for index in free {
                 shares[index] = weights[index] / total * room
             }

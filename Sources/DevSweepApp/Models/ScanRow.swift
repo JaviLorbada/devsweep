@@ -47,6 +47,7 @@ struct ScanRow: Identifiable {
         guard self.state == .cleaning, self.removedBytes > 0, total > 0 else {
             return nil
         }
+
         return min(1, Double(self.removedBytes / 1024) / Double(total))
     }
 
@@ -102,6 +103,7 @@ struct ScanRow: Identifiable {
         guard let result else {
             return false
         }
+
         return parts.isEmpty ? self.keptCount > 0 : parts.contains(where: result.keeps)
     }
 

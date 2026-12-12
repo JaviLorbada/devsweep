@@ -31,6 +31,7 @@ final class MenuBarViewModel {
         guard self.canScanNow else {
             return
         }
+
         self.scan.scan()
     }
 

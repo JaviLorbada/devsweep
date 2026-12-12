@@ -92,6 +92,7 @@ extension FeedbackLink.About {
         else {
             return nil
         }
+
         return String(text[start..<end])
     }
 }

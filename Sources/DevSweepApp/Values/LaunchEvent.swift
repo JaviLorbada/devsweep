@@ -10,6 +10,7 @@ enum LaunchEvent {
         guard let event, event.eventClass == kCoreEventClass, event.eventID == kAEOpenApplication else {
             return false
         }
+
         return event.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem
     }
 }

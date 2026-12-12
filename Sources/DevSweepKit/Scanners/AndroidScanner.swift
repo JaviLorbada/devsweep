@@ -67,6 +67,7 @@ struct AndroidScanner: ListingScanner {
                 guard context.files.isDirectory(app), !context.files.isSymlink(app) else {
                     continue
                 }
+
                 let info = "\(app)/Contents/Info.plist"
                 let version = PropertyList.string(at: info, key: "CFBundleShortVersionString")
                 result.append(AndroidEntry(
@@ -120,6 +121,7 @@ struct AndroidScanner: ListingScanner {
                 guard let part = context.policy.safePath(path) else {
                     continue
                 }
+
                 result.append(AndroidEntry(
                     kind: .sdkPart,
                     path: part,
@@ -183,6 +185,7 @@ struct AndroidScanner: ListingScanner {
         else {
             return false
         }
+
         return image.path == "\(sdk)/\(sysdir.removingSuffix("/"))"
     }
 
@@ -226,6 +229,7 @@ struct AndroidScanner: ListingScanner {
             guard context.files.isDirectory(path) else {
                 return nil
             }
+
             return context.policy.safePath(path)
         }
     }

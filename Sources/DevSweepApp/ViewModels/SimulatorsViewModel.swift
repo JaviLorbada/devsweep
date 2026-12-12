@@ -80,6 +80,7 @@ final class SimulatorsViewModel {
         }) else {
             return "This simulator is no longer listed."
         }
+
         if !listed.isShutdown {
             return "Shut down this simulator, then scan again."
         }
@@ -91,6 +92,7 @@ final class SimulatorsViewModel {
         guard let simulator = self.removal.pending, !self.isConfirmingRemoval else {
             return nil
         }
+
         return self.removalBlock(for: simulator)
     }
 
@@ -103,6 +105,7 @@ final class SimulatorsViewModel {
         guard self.removal.pending == nil, !self.isConfirmingRemoval, self.removalBlock(for: simulator) == nil else {
             return
         }
+
         self.select(simulator)
         self.removal.clearError()
         self.removal.ask(simulator)
@@ -112,6 +115,7 @@ final class SimulatorsViewModel {
         guard self.removal.pending == simulator, !self.isConfirmingRemoval else {
             return
         }
+
         self.isConfirmingRemoval = true
         defer { self.isConfirmingRemoval = false }
         self.removal.clearError()
@@ -119,6 +123,7 @@ final class SimulatorsViewModel {
         guard self.removal.pending == simulator, self.removalBlock(for: simulator) == nil else {
             return
         }
+
         let removed = await self.removal.run(
             simulator,
             failure: "Couldn’t delete this simulator. Scan again to check its current state.",

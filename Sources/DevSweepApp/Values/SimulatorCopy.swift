@@ -11,6 +11,7 @@ extension Simulator {
         guard self.flagReason(staleDays: staleDays) != nil, let days = self.daysSinceUsed else {
             return nil
         }
+
         return days == 1 ? "1 day unused" : "\(days) days unused"
     }
 
@@ -31,6 +32,7 @@ extension Simulator {
         guard let day = self.lastUsedDay else {
             return "Never used."
         }
+
         switch self.daysSinceUsed {
         case let days? where days == 1:
             return "Last used on \(day), 1 day ago."

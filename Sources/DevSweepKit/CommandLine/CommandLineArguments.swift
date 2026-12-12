@@ -40,6 +40,7 @@ public struct CommandLineOptions: Sendable, Equatable {
                 guard index + 1 < arguments.count else {
                     return .failure("Missing value for \(argument)")
                 }
+
                 index += 1
                 if argument == "--skip" {
                     options.skip = arguments[index]

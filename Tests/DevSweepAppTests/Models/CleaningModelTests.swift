@@ -31,6 +31,7 @@ struct CleaningModelTests {
             Issue.record("expected to be asked to quit Xcode")
             return
         }
+
         #expect(self.rows.cleansBegun == 0, "nothing goes before the answer")
 
         await cleaning.quitAppsAndClean(pending)
@@ -68,6 +69,7 @@ struct CleaningModelTests {
             Issue.record("expected to be asked to confirm")
             return
         }
+
         #expect(CleanPrompt.title(for: pending, moveToTrash: false) == "Delete \(SizeText.of(kilobytes: 16)) for good?")
         #expect(self.rows.cleansBegun == 0, "nothing goes before the answer")
     }
@@ -192,6 +194,7 @@ struct CleaningModelTests {
             Issue.record("expected to be asked to quit Xcode")
             return
         }
+
         #expect(quit.hasOthers)
 
         cleaning.cleanSkippingXcodeItems(quit)

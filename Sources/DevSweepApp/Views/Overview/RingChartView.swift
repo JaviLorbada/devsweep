@@ -116,6 +116,7 @@ struct RingChartView: View {
                 guard let row = scan.rows[item] else {
                     return nil
                 }
+
                 return RingView.Segment(id: item.rawValue, weight: shares[item] ?? 0, color: self.color(for: row))
             }
         }
@@ -200,6 +201,7 @@ struct RingView: View {
             guard let value else {
                 return
             }
+
             var running = 0.0
             for segment in drawn {
                 running += segment.weight

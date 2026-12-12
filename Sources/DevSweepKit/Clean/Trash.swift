@@ -18,6 +18,7 @@ public struct SystemTrash: TrashService {
         guard let url = resulting as URL? else {
             throw CocoaError(.fileWriteUnknown)
         }
+
         return url.path(percentEncoded: false)
     }
 

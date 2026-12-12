@@ -95,6 +95,7 @@ final class FakeScanRows: ScanRows {
         guard !self.isScanning, !self.isCleaning else {
             return nil
         }
+
         self.isCleaning = true
         self.cleansBegun += 1
         return self.cleaner

@@ -166,6 +166,7 @@ struct MenuBarTests {
                 guard let color = image.colorAt(x: x, y: y) else {
                     continue
                 }
+
                 if abs(color.redComponent - dot.redComponent) < 0.02,
                    abs(color.greenComponent - dot.greenComponent) < 0.02,
                    abs(color.blueComponent - dot.blueComponent) < 0.02
@@ -211,6 +212,7 @@ extension NSBitmapImageRep {
         else {
             return 0
         }
+
         func linear(_ value: CGFloat) -> Double {
             value <= 0.040_45 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
         }

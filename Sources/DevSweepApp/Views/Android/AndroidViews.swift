@@ -315,6 +315,7 @@ enum AndroidWords {
             guard let days = entry.daysUnused(), let used = entry.lastUsed else {
                 return nil
             }
+
             return "Its disk images last changed \(DayFormat.utc(used)), \(days == 1 ? "1 day" : "\(days) days") ago. "
                 + "Running an emulator changes them, so it is flagged after \(staleDays) days."
         case .systemImage:
@@ -324,6 +325,7 @@ enum AndroidWords {
             guard let days = entry.daysUnused() else {
                 return emulators
             }
+
             return "\(emulators) It or an emulator on it last changed \(days == 1 ? "1 day" : "\(days) days") ago; "
                 + "it is flagged after \(staleDays) days."
         case .studio:

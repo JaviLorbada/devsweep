@@ -54,6 +54,7 @@ public struct HomebrewScanner: Scanner {
         guard rounded.isFinite, rounded >= 1, rounded < Double(Int64.max) else {
             return 0
         }
+
         return Int64(rounded)
     }
 
@@ -74,6 +75,7 @@ public struct HomebrewScanner: Scanner {
         guard !whole.isEmpty || !fraction.isEmpty else {
             return 0
         }
+
         let value = Double("\(whole.isEmpty ? "0" : whole).\(fraction.isEmpty ? "0" : fraction)") ?? 0
         return negative ? -value : value
     }

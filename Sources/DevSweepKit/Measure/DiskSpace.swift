@@ -30,6 +30,7 @@ public struct DiskSpace: Sendable, Equatable {
         guard statfs(path, &info) == 0 else {
             return nil
         }
+
         let blockSize = Int64(info.f_bsize)
         let finderBytes = includingPurgeable ? SystemFreeSpace().readAvailableBytes(on: path) : nil
         let finderKilobytes = finderBytes.map { $0 / 1024 }

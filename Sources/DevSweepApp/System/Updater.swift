@@ -58,6 +58,7 @@ final class SparkleUpdater: NSObject, AppUpdating {
         guard let feed = bundle.object(forInfoDictionaryKey: "SUFeedURL") as? String, !feed.isEmpty else {
             return nil
         }
+
         return SparkleUpdater()
     }
 
@@ -111,6 +112,7 @@ final class SparkleUpdater: NSObject, AppUpdating {
         guard update != self.waitingUpdate else {
             return
         }
+
         self.waitingUpdate = update
         self.onChange?()
     }
@@ -178,6 +180,7 @@ extension SparkleUpdater: SPUUpdaterDelegate {
         guard self.canRemindGently?() == true else {
             return false
         }
+
         self.installNow = immediateInstallHandler
         self.setWaitingUpdate(.ready)
         return true

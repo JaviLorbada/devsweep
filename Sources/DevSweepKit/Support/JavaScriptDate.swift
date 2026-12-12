@@ -13,6 +13,7 @@ struct JavaScriptDate {
         guard let match = text.wholeMatch(of: pattern) else {
             return nil
         }
+
         var parts = DateComponents()
         parts.year = Int(match.1)
         parts.month = Int(match.2)
@@ -34,6 +35,7 @@ struct JavaScriptDate {
                 guard let offset = TimeZone(secondsFromGMT: sign * (hours * 3600 + minutes * 60)) else {
                     return nil
                 }
+
                 calendar.timeZone = offset
             }
         } else {
@@ -42,6 +44,7 @@ struct JavaScriptDate {
         guard let date = calendar.date(from: parts) else {
             return nil
         }
+
         var milliseconds = (date.timeIntervalSince1970 * 1000).rounded()
         if let fraction = match.7 {
             milliseconds += Double(String(fraction.prefix(3)).padding(toLength: 3, withPad: "0", startingAt: 0)) ?? 0

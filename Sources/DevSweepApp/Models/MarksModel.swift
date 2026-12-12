@@ -61,6 +61,7 @@ final class MarksModel: Marking {
         guard !self.touched else {
             return
         }
+
         self.marked = Set(self.scan.tally.live.filter(\.canStartTicked).prefix(3).map(\.item))
     }
 

@@ -48,6 +48,7 @@ struct ScanStopwatch {
         else {
             return nil
         }
+
         return (items, self.laps.values.max() ?? items)
     }
 }

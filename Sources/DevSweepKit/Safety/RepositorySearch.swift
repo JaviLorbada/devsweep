@@ -22,6 +22,7 @@ struct RepositorySearch: Sendable {
         guard entry.name == ".git" else {
             return nil
         }
+
         if self.skipsPackageClones, self.isInPackageClone(entry.path, in: folder) {
             return nil
         }

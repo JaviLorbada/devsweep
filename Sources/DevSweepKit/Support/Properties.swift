@@ -12,11 +12,13 @@ struct Properties {
             self.values = [:]
             return
         }
+
         var values: [String: String] = [:]
         for line in text.split(whereSeparator: \.isNewline) {
             guard !line.hasPrefix("#"), let equals = line.firstIndex(of: "=") else {
                 continue
             }
+
             let key = line[..<equals].trimmingCharacters(in: .whitespaces)
             let value = line[line.index(after: equals)...].trimmingCharacters(in: .whitespaces)
             if !key.isEmpty, values[key] == nil {

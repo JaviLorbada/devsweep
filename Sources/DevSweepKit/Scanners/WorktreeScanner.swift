@@ -19,10 +19,12 @@ struct WorktreeScanner: ListingScanner {
             guard let listing = await context.tools.git.worktreeList(in: repository) else {
                 continue
             }
+
             for entry in GitWorktreeList(listing).linkedWorktrees where !entry.isPrunable {
                 guard let real = context.policy.safePath(entry.path), seen.insert(real).inserted else {
                     continue
                 }
+
                 await worktrees.append(self.describe(
                     entry,
                     real: real,
@@ -52,6 +54,7 @@ struct WorktreeScanner: ListingScanner {
                 guard entry.kind == .directory else {
                     return .proceed
                 }
+
                 if entry.path.bytesEqual(library) || pruned.contains(entry.name) {
                     return .skipChildren
                 }
@@ -59,6 +62,7 @@ struct WorktreeScanner: ListingScanner {
                 guard !FileSystem.isSymlink(dotGit) else {
                     return .proceed
                 }
+
                 if FileSystem.isDirectory(dotGit) {
                     if seen.insert(entry.path).inserted {
                         found.append(entry.path)
@@ -86,17 +90,20 @@ struct WorktreeScanner: ListingScanner {
         guard let line = self.firstLine(of: "\(folder)/.git"), line.hasPrefix("gitdir: ") else {
             return nil
         }
+
         let named = String(line.dropFirst("gitdir: ".count))
         let gitFolder = named.hasPrefix("/") ? named : "\(folder)/\(named)"
         guard FileSystem.basename(FileSystem.dirname(gitFolder)) == "worktrees" else {
             return nil
         }
+
         let common = self.firstLine(of: "\(gitFolder)/commondir")
             .map { $0.hasPrefix("/") ? $0 : "\(gitFolder)/\($0)" }
             ?? FileSystem.dirname(FileSystem.dirname(gitFolder))
         guard let real = FileSystem.physicalDirectory(common) else {
             return nil
         }
+
         return FileSystem.basename(real) == ".git" ? FileSystem.dirname(real) : real
     }
 
@@ -108,6 +115,7 @@ struct WorktreeScanner: ListingScanner {
         else {
             return nil
         }
+
         return text.split(separator: "\n", maxSplits: 1, omittingEmptySubsequences: false)
             .first
             .map { String($0.hasSuffix("\r") ? $0.dropLast() : $0) }
@@ -121,6 +129,7 @@ struct WorktreeScanner: ListingScanner {
         guard !policy.home.bytesEqual(policy.homeReal), path.hasBytePrefix(policy.homeReal + "/") else {
             return path
         }
+
         return policy.home + path.removingPrefix(policy.homeReal)
     }
 

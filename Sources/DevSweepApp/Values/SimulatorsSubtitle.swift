@@ -12,6 +12,7 @@ struct SimulatorsSubtitle {
         guard let simulators = self.simulators else {
             return self.isLoading ? "Listing simulators" : ""
         }
+
         let count = simulators.count == 1 ? "1 simulator" : "\(simulators.count) simulators"
         let total = SizeText.of(kilobytes: simulators.reduce(0) { $0 + $1.kilobytes })
         let stale = simulators.filter { $0.flagReason(staleDays: self.staleDays) != nil }

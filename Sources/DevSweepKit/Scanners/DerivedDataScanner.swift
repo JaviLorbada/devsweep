@@ -29,6 +29,7 @@ public struct DerivedDataScanner: Scanner {
         guard let folder = paths.first else {
             return ItemResult(item: self.item, paths: [], kilobytes: 0, location: location)
         }
+
         // Measured entry by entry, once, for both the total and the breakdown.
         let (breakdown, known) = await Self.breakdown(of: folder, context: context, progress: progress)
         return ItemResult(
@@ -132,6 +133,7 @@ enum PropertyList {
         guard let data = FileManager.default.contents(atPath: path) else {
             return nil
         }
+
         return (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any]
     }
 
@@ -139,6 +141,7 @@ enum PropertyList {
         guard let value = dictionary(at: path)?[key] as? String, !value.isEmpty else {
             return nil
         }
+
         return value
     }
 

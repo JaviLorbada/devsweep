@@ -33,6 +33,7 @@ struct CleanNotice: Identifiable {
         guard !problems.isEmpty else {
             return nil
         }
+
         return CleanNotice(title: "Some things were left alone", message: problems.joined(separator: "\n"))
     }
 
@@ -41,6 +42,7 @@ struct CleanNotice: Identifiable {
         guard !folders.isEmpty else {
             return nil
         }
+
         return CleanNotice(
             title: "Some folders couldn't be put back",
             message: "Something now stands where they were, or the folder that held them changed. They are still "

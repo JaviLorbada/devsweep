@@ -50,6 +50,7 @@ public struct Engine: Sendable {
         guard !self.config.skipsEverythingXcodeUses else {
             return []
         }
+
         var running: [DeveloperApp] = []
         for app in DeveloperApp.allCases where await self.tools.runningApps.isRunning(app) {
             running.append(app)
@@ -171,6 +172,7 @@ public struct Engine: Sendable {
                     guard !Task.isCancelled else {
                         return
                     }
+
                     continuation.yield(.finished(result))
                     let (finished, total) = progress.withLock { state in
                         state.finished += 1
@@ -189,6 +191,7 @@ public struct Engine: Sendable {
                 guard let job = pending.next() else {
                     break
                 }
+
                 group.addTask { await perform(job) }
             }
             while await group.next() != nil {
@@ -249,6 +252,7 @@ public struct Engine: Sendable {
         guard !runtime.id.isEmpty, !runtime.id.hasPrefix("-") else {
             return false
         }
+
         return await self.tools.simctl.deleteRuntime(runtime.id)
     }
 
@@ -265,6 +269,7 @@ public struct Engine: Sendable {
         else {
             return false
         }
+
         return await simctl.deleteSimulator(udid, in: set)
     }
 
@@ -287,6 +292,7 @@ public struct Engine: Sendable {
         else {
             return false
         }
+
         if entry.branch == nil {
             guard let refs = await git.refsContainingHead(in: entry.path), !refs.isEmpty else {
                 return false

@@ -34,6 +34,7 @@ public struct SystemFreeSpace: FreeSpaceReading {
         guard let bytes = self.readCapacity(path), bytes > 0 else {
             return nil
         }
+
         return bytes
     }
 }
@@ -66,6 +67,7 @@ public struct OsascriptFreeSpace: FreeSpaceReading {
         else {
             return nil
         }
+
         return Self.bytes(output.text)
     }
 
@@ -74,6 +76,7 @@ public struct OsascriptFreeSpace: FreeSpaceReading {
         else {
             return nil
         }
+
         return Int64(text)
     }
 }

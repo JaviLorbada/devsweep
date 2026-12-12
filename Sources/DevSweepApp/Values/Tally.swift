@@ -67,6 +67,7 @@ struct Tally {
             guard let row = self.byItem[item] else {
                 return false
             }
+
             return row.wasMeasured || row.isCounting || row.showsPrevious
         }
         return known ? self.kilobytes(of: family) : nil

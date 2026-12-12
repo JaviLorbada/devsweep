@@ -64,10 +64,12 @@ final class CleaningModel: CleaningTotals {
         guard !self.scan.isScanning, !self.isCleaning else {
             return
         }
+
         let items = items.filter { self.scan.rows[$0]?.isLive ?? false }
         guard !items.isEmpty else {
             return
         }
+
         await self.apps.refresh()
         let open = self.apps.open
         if items.contains(where: \.needsXcodeClosed), !open.isEmpty {
@@ -85,10 +87,12 @@ final class CleaningModel: CleaningTotals {
         guard !self.scan.isScanning, !self.isCleaning, self.scan.rows[item]?.isLive == true else {
             return
         }
+
         let parts = self.marks.markedParts(of: item)
         guard !parts.isEmpty else {
             return
         }
+
         await self.apps.refresh()
         let open = self.apps.open
         if parts.contains(where: { $0.needsXcodeClosed(in: item) }), !open.isEmpty {
@@ -104,6 +108,7 @@ final class CleaningModel: CleaningTotals {
         guard case let .quitApps(apps) = pending.stage else {
             return
         }
+
         if await self.apps.quit(apps) {
             self.confirmOrClean(pending.items, parts: pending.parts, afterAlert: true)
         } else {
@@ -117,6 +122,7 @@ final class CleaningModel: CleaningTotals {
         guard let others = pending.others else {
             return
         }
+
         self.confirmOrClean(others.items, parts: others.parts, afterAlert: true)
     }
 
@@ -181,6 +187,7 @@ final class CleaningModel: CleaningTotals {
         guard let cleaner = self.scan.beginCleaning() else {
             return self.show(.rowsTaken)
         }
+
         let mode: CleanMode = self.moveToTrash ? .trash : .delete
         var problems: [String] = []
 
@@ -188,6 +195,7 @@ final class CleaningModel: CleaningTotals {
             guard let row = self.scan.rows[item], row.isLive, let result = row.result else {
                 continue
             }
+
             // Xcode may have been opened since the question was asked.
             if item.needsXcodeClosed {
                 await self.apps.refresh()
@@ -224,6 +232,7 @@ final class CleaningModel: CleaningTotals {
         guard let row = self.scan.rows[item], row.isLive, let result = row.result else {
             return
         }
+
         // Xcode may have been opened since the question was asked.
         if parts.contains(where: { $0.needsXcodeClosed(in: item) }) {
             await self.apps.refresh()
@@ -235,6 +244,7 @@ final class CleaningModel: CleaningTotals {
         guard let cleaner = self.scan.beginCleaning() else {
             return self.show(.rowsTaken)
         }
+
         let mode: CleanMode = self.moveToTrash ? .trash : .delete
         self.scan.startCleaning(item, kilobytes: parts.reduce(0) { $0 + result.kilobytes(of: $1) })
         let outcome = await self.countingDown(item) {
@@ -280,6 +290,7 @@ final class CleaningModel: CleaningTotals {
         guard let notice else {
             return
         }
+
         self.cleanNotice = notice
     }
 
@@ -293,6 +304,7 @@ final class CleaningModel: CleaningTotals {
         else {
             return
         }
+
         let result = await cleaner.putBack(outcome)
         if !result.restored.isEmpty {
             self.scan.putBack(item)
@@ -309,6 +321,7 @@ final class CleaningModel: CleaningTotals {
         else {
             return
         }
+
         let putBack = await cleaner.putBack(partsClean.outcome.outcome)
         let whole = partsClean.restoring(putBack, into: result)
         self.scan.putBackParts(item, whole: whole)

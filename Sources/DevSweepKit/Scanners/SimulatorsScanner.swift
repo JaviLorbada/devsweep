@@ -12,6 +12,7 @@ public struct SimulatorsScanner: Scanner {
         guard context.tools.simctl.isAvailable else {
             return []
         }
+
         let listing = await context.tools.simctl.unavailableDevicesListing()
         return context.existing(Self.deviceIDs(in: listing).map {
             "\(context.home)/Library/Developer/CoreSimulator/Devices/\($0)"
@@ -31,6 +32,7 @@ public struct SimulatorsScanner: Scanner {
         guard line.count >= length + 2 else {
             return nil
         }
+
         var start = line.count - length - 2
         while start >= 0 {
             if line[start] == UInt8(ascii: "("), line[start + length + 1] == UInt8(ascii: ")") {

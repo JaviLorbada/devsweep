@@ -21,6 +21,7 @@ public enum ItemPart: Hashable, Sendable {
         guard case .folder = self else {
             return true
         }
+
         return item != .derivedData && item.needsXcodeClosed
     }
 }
@@ -91,6 +92,7 @@ extension ItemResult {
         guard case let .folder(path) = part else {
             return 0
         }
+
         return self.folderKilobytes?[path] ?? 0
     }
 
@@ -104,6 +106,7 @@ extension ItemResult {
         guard case let .folder(path) = part else {
             return false
         }
+
         return self.keptFolder(path) != nil
     }
 
@@ -197,6 +200,7 @@ extension Engine {
         guard let first = result.paths.first else {
             return [:]
         }
+
         let isDerivedData = result.item == .derivedData
         var paths: [ItemPart: [String]] = [:]
         for part in parts {
