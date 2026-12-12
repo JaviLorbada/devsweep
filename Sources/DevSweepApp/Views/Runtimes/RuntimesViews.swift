@@ -20,7 +20,7 @@ struct RuntimesContentView: View {
             ExtrasCardView(
                 title: "Runtimes",
                 note: "flagged after \(self.runtimes.staleDays) days unused or with no simulators",
-                rowCount: self.scan.extras?.runtimes.count ?? 0
+                rowCount: self.scan.extras?.runtimes.count ?? 0,
             ) {
                 if let runtimes = scan.extras?.runtimes, !runtimes.isEmpty {
                     let largest = Double(runtimes.map(\.kilobytes).max() ?? 1)
@@ -31,7 +31,7 @@ struct RuntimesContentView: View {
                 } else {
                     EmptyExtrasRowView(
                         text: self.scan
-                            .isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found."
+                            .isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found.",
                     )
                 }
             }
@@ -63,7 +63,7 @@ private struct RuntimeRowView: View {
                 if let reason {
                     BadgeView(
                         text: RuntimeWords.badge(self.runtime, staleDays: self.runtimes.staleDays),
-                        color: .orange
+                        color: .orange,
                     )
                     .help(reason)
                 } else {
@@ -114,7 +114,7 @@ private struct RuntimeRowView: View {
         .selectableRow(
             selected: selected,
             label: "\(self.runtime.title), \(SizeText.of(kilobytes: self.runtime.kilobytes))"
-                + (reason.map { ", \($0)" } ?? "")
+                + (reason.map { ", \($0)" } ?? ""),
         ) {
             self.runtimes.select(self.runtime)
         }
@@ -148,8 +148,8 @@ struct RuntimeInspectorView: View {
                 systemImage: "iphone",
                 description: Text(
                     self.scan
-                        .isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found."
-                )
+                        .isLoadingExtras ? "Listing runtimes…" : "No simulator runtimes found.",
+                ),
             )
         }
     }
@@ -212,7 +212,7 @@ struct RemoveRuntimeSheetView: View {
                 .font(.title3.weight(.semibold))
             Text(
                 "This frees \(SizeText.of(kilobytes: self.runtime.kilobytes)). "
-                    + "\(RuntimeWords.whatHappens(self.runtime))"
+                    + "\(RuntimeWords.whatHappens(self.runtime))",
             )
             .foregroundStyle(.muted)
             .fixedSize(horizontal: false, vertical: true)

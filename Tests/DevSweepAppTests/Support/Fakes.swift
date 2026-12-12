@@ -59,7 +59,7 @@ final class FakeListings: Listings {
                 xcodes: extras.xcodes,
                 runtimes: extras.runtimes,
                 worktrees: extras.worktrees,
-                simulators: extras.simulators.filter { $0.id != simulator.id || $0.deviceSet != simulator.deviceSet }
+                simulators: extras.simulators.filter { $0.id != simulator.id || $0.deviceSet != simulator.deviceSet },
             )
         }
         return self.removes
@@ -173,7 +173,7 @@ final class FakeCleaner: Cleaner, @unchecked Sendable {
         _ parts: Set<ItemPart>,
         of result: ItemResult,
         mode: CleanMode,
-        progress: (@Sendable (Int64) -> Void)?
+        progress: (@Sendable (Int64) -> Void)?,
     ) async -> PartsCleanOutcome {
         self.state.withLock { $0.cleaned.append(result.item) }
         var paths: [ItemPart: [String]] = [:]
@@ -187,7 +187,7 @@ final class FakeCleaner: Cleaner, @unchecked Sendable {
         }
         return PartsCleanOutcome(
             outcome: self.removing(paths.values.flatMap(\.self), of: result.item, mode: mode),
-            paths: paths
+            paths: paths,
         )
     }
 

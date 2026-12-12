@@ -13,7 +13,7 @@ struct AndroidViewModelTests {
         AndroidViewModel(
             window: self.window,
             scan: self.listings,
-            preferences: Preferences(storage: InMemoryPreferencesStore())
+            preferences: Preferences(storage: InMemoryPreferencesStore()),
         )
     }
 

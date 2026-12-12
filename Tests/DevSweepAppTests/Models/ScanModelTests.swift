@@ -166,7 +166,7 @@ struct ScanModelTests {
             environment: testEnvironment(home: home),
             store: InMemoryScanStore(),
             preferences: Preferences(storage: InMemoryPreferencesStore()),
-            dependencies: Dependencies(tools: tools)
+            dependencies: Dependencies(tools: tools),
         )
     }
 }
@@ -210,7 +210,7 @@ struct ScanMemoryTests {
         let copy = "\(home.path)/Library/Application Support/DevSweep/last-scan.json"
         try FileManager.default.createDirectory(
             atPath: (copy as NSString).deletingLastPathComponent,
-            withIntermediateDirectories: true
+            withIntermediateDirectories: true,
         )
         try FileManager.default.copyItem(atPath: saved, toPath: copy)
 

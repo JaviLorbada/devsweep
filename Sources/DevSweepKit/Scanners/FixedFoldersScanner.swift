@@ -36,19 +36,19 @@ public struct FixedFoldersScanner: Scanner {
     public static let deviceInstalls = FixedFoldersScanner(
         item: .deviceInstalls,
         relativePaths: [deviceInstallsPath],
-        describe: { $0.tilde("\($0.home)/\(deviceInstallsPath)") }
+        describe: { $0.tilde("\($0.home)/\(deviceInstallsPath)") },
     )
 
     public static let swiftpmCache = FixedFoldersScanner(
         item: .swiftpmCache,
         relativePaths: ["Library/Caches/org.swift.swiftpm"],
-        describe: { $0.tilde("\($0.home)/Library/Caches/org.swift.swiftpm") }
+        describe: { $0.tilde("\($0.home)/Library/Caches/org.swift.swiftpm") },
     )
 
     public static let npmCache = FixedFoldersScanner(
         item: .npmCache,
         relativePaths: [".npm/_cacache", ".npm/_npx"],
-        describe: { "\($0.tilde("\($0.home)/.npm"))/_cacache and _npx" }
+        describe: { "\($0.tilde("\($0.home)/.npm"))/_cacache and _npx" },
     )
 
     public static let toolCaches = FixedFoldersScanner(
@@ -66,6 +66,6 @@ public struct FixedFoldersScanner: Scanner {
         },
         // Playwright MCP kept each logged-in browser profile in an mcp-*
         // folder here: they stay, and only the browsers go.
-        keptInside: ["Library/Caches/ms-playwright": "mcp-"]
+        keptInside: ["Library/Caches/ms-playwright": "mcp-"],
     )
 }

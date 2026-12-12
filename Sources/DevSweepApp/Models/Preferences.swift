@@ -98,7 +98,7 @@ final class Preferences {
         self
             .skippedItems = Set(
                 (storage.object(forKey: Key.skippedItems) as? [String] ?? [])
-                    .compactMap(Item.init(rawValue:))
+                    .compactMap(Item.init(rawValue:)),
             )
         let days = storage.object(forKey: Key.staleDays) as? Int ?? Self.defaultStaleDays
         self.staleDays = min(max(days, Self.staleDaysRange.lowerBound), Self.staleDaysRange.upperBound)
@@ -138,7 +138,7 @@ final class Preferences {
         let fromEnvironment = environment["DEVSWEEP_PROJECT_DIRS"].flatMap { $0.isEmpty ? nil : $0 }
         var config = ScanConfig.fromEnvironment(
             environment,
-            projects: fromEnvironment ?? self.projectFolders.joined(separator: ":")
+            projects: fromEnvironment ?? self.projectFolders.joined(separator: ":"),
         )
         config.skipped = self.skippedItems
         config.staleDays = self.staleDays

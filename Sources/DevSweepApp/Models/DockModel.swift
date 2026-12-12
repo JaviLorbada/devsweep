@@ -59,7 +59,7 @@ final class DockModel {
         DockIcon.isShown(
             showInDock: self.preferences.showInDock,
             showInMenuBar: self.preferences.showInMenuBar,
-            windowOpen: windowOpen
+            windowOpen: windowOpen,
         )
     }
 

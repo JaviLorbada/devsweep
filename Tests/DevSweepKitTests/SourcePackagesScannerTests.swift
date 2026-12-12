@@ -68,20 +68,20 @@ struct SourcePackagesScannerTests {
                 environment: home.environment,
                 dependencies: Dependencies(tools: tools.tools),
                 terminal: terminal,
-                command: command
+                command: command,
             )
             let product = command == .product
             #expect(status == 0)
             #expect(terminal.output.containsInOrder(
                 "  swiftpm-cache    SwiftPM package cache",
                 "  source-packages  Shared package checkouts (1) ",
-                "  swiftpm-builds   SwiftPM .build folders"
+                "  swiftpm-builds   SwiftPM .build folders",
             ) == product)
             #expect(terminal.output.contains("~/Library/Caches/*/SourcePackages\n") == product)
             #expect(CommandLineOptions.usage(command).contains(
                 "  swiftpm-cache    SwiftPM's shared package clones\n"
                     + "  source-packages  Shared Xcode package checkouts in ~/Library/Caches\n"
-                    + "  swiftpm-builds"
+                    + "  swiftpm-builds",
             ) == product)
         }
         let packageItems = Item.quickestFirst.drop(while: { $0 != .swiftpmCache })

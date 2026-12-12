@@ -26,9 +26,10 @@
 --wrapparameters before-first
 --wrapcollections before-first
 # A call or declaration that wraps its arguments closes them on a line of
-# its own. Only collections take a trailing comma.
+# its own, and every wrapped list ends in a comma, so adding a line to it
+# changes only that line.
 --closingparen balanced
---trailing-commas collections-only
+--trailing-commas always
 # An if or guard body goes on lines of its own, as does the work a Task or
 # MainActor.assumeIsolated runs. A closure that only returns a value, such
 # as a Binding's get or a map, stays on one line.

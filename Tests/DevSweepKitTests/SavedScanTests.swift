@@ -15,10 +15,10 @@ struct SavedScanTests {
                     status: .built("2026-10-20"),
                     kilobytes: 5,
                     folder: "/dd/A",
-                    workspacePath: "/w/A"
+                    workspacePath: "/w/A",
                 ),
                 DerivedDataProject(name: "B/B", status: .gone, kilobytes: 3, folder: "/dd/B", workspacePath: "/w/B"),
-            ]
+            ],
         )
         return SavedScan(
             date: Date(timeIntervalSince1970: 1_792_000_000),
@@ -29,7 +29,7 @@ struct SavedScanTests {
                     paths: ["\(home)/dd"],
                     kilobytes: 21,
                     location: "~/dd",
-                    derivedData: breakdown
+                    derivedData: breakdown,
                 ),
                 ItemResult(
                     item: .swiftpmBuilds,
@@ -40,15 +40,15 @@ struct SavedScanTests {
                     kept: [KeptFolder(
                         path: "\(home)/App/.build",
                         repository: "\(home)/App/.build/Clone",
-                        kilobytes: 146
-                    )]
+                        kilobytes: 146,
+                    )],
                 ),
                 ItemResult(
                     item: .homebrew,
                     paths: [],
                     kilobytes: 0,
                     location: "brew cleanup --prune=all",
-                    sizeKnown: false
+                    sizeKnown: false,
                 ),
             ],
             extras: Extras(
@@ -58,7 +58,7 @@ struct SavedScanTests {
                     build: "27B48",
                     kilobytes: 9,
                     lastOpened: Date(timeIntervalSince1970: 1_791_000_000),
-                    isSelected: true
+                    isSelected: true,
                 )],
                 runtimes: [SimulatorRuntime(
                     id: "R",
@@ -69,7 +69,7 @@ struct SavedScanTests {
                     kilobytes: 7,
                     lastUsedDay: nil,
                     daysSinceUsed: nil,
-                    simulatorCount: 0
+                    simulatorCount: 0,
                 )],
                 simulators: [Simulator(
                     id: "S",
@@ -80,9 +80,9 @@ struct SavedScanTests {
                     lastUsedDay: "2026-10-20",
                     daysSinceUsed: 1,
                     deviceSet: .previews,
-                    isAvailable: false
-                )]
-            )
+                    isAvailable: false,
+                )],
+            ),
         )
     }
 

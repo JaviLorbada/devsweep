@@ -48,7 +48,7 @@ public struct PathPolicy: Sendable {
     /// The checks the script runs before anything else: not root, and a usable home.
     public static func preflight(
         home: String,
-        effectiveUserID: uid_t = geteuid()
+        effectiveUserID: uid_t = geteuid(),
     ) throws(PreflightError) -> PathPolicy {
         guard effectiveUserID != 0 else {
             throw .runningAsRoot

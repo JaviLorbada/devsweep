@@ -12,7 +12,7 @@ struct LaunchEventTests {
             eventID: id,
             targetDescriptor: nil,
             returnID: AEReturnID(kAutoGenerateReturnID),
-            transactionID: AETransactionID(kAnyTransactionID)
+            transactionID: AETransactionID(kAnyTransactionID),
         )
         if let mark {
             event.setParam(NSAppleEventDescriptor(enumCode: mark), forKeyword: keyAEPropData)

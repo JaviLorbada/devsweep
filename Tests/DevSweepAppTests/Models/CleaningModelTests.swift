@@ -137,7 +137,7 @@ struct CleaningModelTests {
     func `what can't be removed is left alone, and a notice says so`() async {
         let rows = FakeScanRows(
             [result(.npmCache, kilobytes: 16)],
-            cleaner: FakeCleaner(failing: ["/Users/someone/npm-cache"])
+            cleaner: FakeCleaner(failing: ["/Users/someone/npm-cache"]),
         )
         let cleaning = CleaningModel(scan: rows, marks: self.marks, apps: FakeRunningApps(), moveToTrash: true)
         await cleaning.requestClean([.npmCache])
@@ -216,7 +216,7 @@ struct CleaningModelTests {
             kilobytes: 2048,
             location: "",
             folderKilobytes: [self.ledger: 2048],
-            kept: [KeptFolder(path: self.ledger, repository: "\(self.ledger)/Tool", kilobytes: 2048)]
+            kept: [KeptFolder(path: self.ledger, repository: "\(self.ledger)/Tool", kilobytes: 2048)],
         )
     }
 

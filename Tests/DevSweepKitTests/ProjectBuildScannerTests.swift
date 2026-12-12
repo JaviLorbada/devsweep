@@ -16,7 +16,7 @@ struct ProjectBuildScannerTests {
 
     @Test(arguments: kinds)
     func `a folder is found next to its project's file, and ignored without one`(
-        _ kind: (item: Item, folder: String, file: String)
+        _ kind: (item: Item, folder: String, file: String),
     ) async throws {
         let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
         home.touch("\(p)/App/\(kind.file)")
@@ -34,7 +34,7 @@ struct ProjectBuildScannerTests {
 
     @Test(arguments: kinds)
     func `a folder inside another build folder belongs to it, and isn't listed`(
-        _ kind: (item: Item, folder: String, file: String)
+        _ kind: (item: Item, folder: String, file: String),
     ) async throws {
         let home = FakeHome(), tools = FakeTools(home: home), p = home.projects
         home.touch("\(p)/App/\(kind.file)")
@@ -115,7 +115,7 @@ struct ProjectBuildScannerTests {
             environment: home.environment,
             tools: tools.tools,
             terminal: terminal,
-            command: .product
+            command: .product,
         )
 
         #expect(status == 0)
@@ -127,14 +127,14 @@ struct ProjectBuildScannerTests {
             "                   target next to a Cargo.toml, in project folders\n",
             "  node-modules     node_modules folders (1)",
             "                   node_modules next to a package.json, in project folders\n",
-            "  npm-cache        npm cache"
+            "  npm-cache        npm cache",
         ))
         #expect(CommandLineOptions.usage().contains(
             "  gradle-builds    build folders next to a Gradle build file\n"
                 + "  cocoapods-pods   Pods folders next to a Podfile.lock\n"
                 + "  cargo-builds     target folders next to a Cargo.toml\n"
                 + "  node-modules     node_modules folders next to a package.json\n"
-                + "  npm-cache        npm's download cache\n"
+                + "  npm-cache        npm's download cache\n",
         ))
         #expect(try ScanConfig.parseSkip("node-modules,cargo-builds,cocoapods-pods")
             == [.nodeModules, .cargoBuilds, .cocoapodsPods])

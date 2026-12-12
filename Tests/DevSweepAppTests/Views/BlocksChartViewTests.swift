@@ -11,7 +11,7 @@ struct BlocksChartViewTests {
         // 183 GB next to 9 MB: the small cell is a sliver under 3 points.
         let cells = Treemap.squarify(
             [(id: "derived-data", weight: 183_000_000.0), (id: "gradle-builds", weight: 9000)],
-            in: CGSize(width: 504, height: 244)
+            in: CGSize(width: 504, height: 244),
         )
         #expect(cells.contains { $0.id == "gradle-builds" && min($0.frame.width, $0.frame.height) < 3 })
         let drawn = BlocksChartView.drawnCells(cells)
@@ -52,7 +52,7 @@ struct BlocksChartViewTests {
         #expect(BlocksChartView.label(
             for: CGSize(width: 120, height: 31),
             name: "Gradle build folders",
-            sizeText: "4 MB"
+            sizeText: "4 MB",
         )
             == .name)
         #expect(BlocksChartView.label(for: CGSize(width: 400, height: 30), name: "Tool caches", sizeText: "9 MB")

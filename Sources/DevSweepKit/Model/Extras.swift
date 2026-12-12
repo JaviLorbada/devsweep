@@ -12,7 +12,7 @@ public struct Extras: Sendable, Codable, Equatable {
         xcodes: [InstalledXcode] = [],
         runtimes: [SimulatorRuntime] = [],
         worktrees: [GitWorktree] = [],
-        simulators: [Simulator] = []
+        simulators: [Simulator] = [],
     ) {
         self.xcodes = xcodes
         self.runtimes = runtimes
@@ -66,7 +66,7 @@ public struct GitWorktree: Sendable, Identifiable, Equatable, Codable {
         lastCommit: Date?,
         changes: Int?,
         commitsKept: Bool,
-        isLocked: Bool
+        isLocked: Bool,
     ) {
         self.path = path
         self.repository = repository
@@ -229,7 +229,7 @@ public struct SimulatorRuntime: Sendable, Identifiable, Equatable, Codable {
         lastUsedDay: String?,
         daysSinceUsed: Int?,
         simulatorCount: Int,
-        downloadKilobytes: Int64? = nil
+        downloadKilobytes: Int64? = nil,
     ) {
         self.id = id
         self.identifier = identifier
@@ -259,7 +259,7 @@ public struct SimulatorRuntime: Sendable, Identifiable, Equatable, Codable {
             lastUsedDay: self.lastUsedDay,
             daysSinceUsed: self.daysSinceUsed,
             simulatorCount: self.simulatorCount,
-            downloadKilobytes: download
+            downloadKilobytes: download,
         )
     }
 

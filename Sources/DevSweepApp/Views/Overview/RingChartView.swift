@@ -47,7 +47,7 @@ struct RingChartView: View {
                         .contentTransition(.numericText())
                     Text(
                         self.scan
-                            .isScanning ? (self.scan.tally.showsPrevious ? "updating" : "found so far") : "reclaimable"
+                            .isScanning ? (self.scan.tally.showsPrevious ? "updating" : "found so far") : "reclaimable",
                     )
                     .font(diameter < 200 ? .caption : .callout)
                     .foregroundStyle(.muted)
@@ -193,7 +193,7 @@ struct RingView: View {
             SectorMark(
                 angle: .value("Size", segment.weight),
                 innerRadius: .ratio(self.innerRatio),
-                angularInset: self.contrast.ringGap
+                angularInset: self.contrast.ringGap,
             )
             .foregroundStyle(segment.color)
             .cornerRadius(2)
@@ -265,7 +265,7 @@ struct FamilyLegendView: View {
                                 Text(
                                     self.scan.tally
                                         .reclaimableKilobytes > 0 && measured ?
-                                        "\(Int((Double(kilobytes) / total * 100).rounded()))%" : ""
+                                        "\(Int((Double(kilobytes) / total * 100).rounded()))%" : "",
                                 )
                                 .font(.callout)
                                 .foregroundStyle(.muted)

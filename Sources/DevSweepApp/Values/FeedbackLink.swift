@@ -55,7 +55,7 @@ struct FeedbackLink: Equatable {
     var url: URL {
         ProductInfo.issues.appending(path: "new").appending(
             queryItems: [URLQueryItem(name: "template", value: self.form.rawValue)]
-                + self.fields.map { URLQueryItem(name: $0.id, value: $0.value) }
+                + self.fields.map { URLQueryItem(name: $0.id, value: $0.value) },
         )
     }
 }
@@ -68,8 +68,8 @@ extension FeedbackLink.About {
             version: "\(ProductInfo.version) (\(ProductInfo.build))",
             macOS: self.macOS(
                 process.operatingSystemVersion,
-                build: self.build(fromVersionText: process.operatingSystemVersionString)
-            )
+                build: self.build(fromVersionText: process.operatingSystemVersionString),
+            ),
         )
     }
 

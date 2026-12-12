@@ -52,7 +52,7 @@ struct SimulatorRowView: View {
         .selectableRow(
             selected: self.isSelected,
             label: self.simulator.accessibilityLabel(staleDays: self.staleDays),
-            select: self.select
+            select: self.select,
         )
     }
 }

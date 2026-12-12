@@ -53,7 +53,7 @@ final class FakeTools: @unchecked Sendable {
         let gitClient: any GitClient = self.gitAnswer.map { FakeGit(log: self.log, answer: $0) }
             ?? LoggingGit(
                 log: self.log,
-                live: LiveGitClient(runner: LiveProcessRunner(environment: self.gitEnvironment))
+                live: LiveGitClient(runner: LiveProcessRunner(environment: self.gitEnvironment)),
             )
         return Tools(
             simctl: FakeSimctl(
@@ -63,13 +63,13 @@ final class FakeTools: @unchecked Sendable {
                 runtimes: self.runtimesJSON,
                 devices: self.devicesJSON,
                 deleteSucceeds: self.simctlDeleteSucceeds,
-                onDelete: self.onDeleteUnavailable
+                onDelete: self.onDeleteUnavailable,
             ),
             brew: FakeBrew(
                 log: self.log,
                 installed: self.brewInstalled,
                 dryRun: self.brewDryRun,
-                cleanupSucceeds: self.brewCleanupSucceeds
+                cleanupSucceeds: self.brewCleanupSucceeds,
             ),
             xcodeDefaults: FakeDefaults(log: self.log, value: self.customDerivedData),
             xcodeSelect: FakeXcodeSelect(log: self.log, value: self.selectedDeveloperDirectory),
@@ -77,7 +77,7 @@ final class FakeTools: @unchecked Sendable {
             runningApps: FakeRunningApps(log: self.log, running: self.running),
             lastUsedDates: FakeLastUsed(dates: self.lastUsed),
             trash: LoggingTrash(trash: FolderTrash(folder: self.trashFolder), log: self.log),
-            freeSpace: FakeFreeSpace(bytes: self.freeBytes)
+            freeSpace: FakeFreeSpace(bytes: self.freeBytes),
         )
     }
 
@@ -343,7 +343,7 @@ func devclean(
     tools: FakeTools,
     environment overrides: [String: String?] = [:],
     input: [String]? = nil,
-    effectiveUserID: uid_t = geteuid()
+    effectiveUserID: uid_t = geteuid(),
 ) async -> SessionResult {
     var environment = home.environment
     for (key, value) in overrides {
@@ -366,7 +366,7 @@ func devclean(
             environment: environment,
             tools: tools.tools,
             terminal: terminal,
-            effectiveUserID: effectiveUserID
+            effectiveUserID: effectiveUserID,
         )
         return SessionResult(status: status, terminal: terminal)
     }

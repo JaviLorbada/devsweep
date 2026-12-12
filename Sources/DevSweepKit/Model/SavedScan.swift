@@ -64,8 +64,8 @@ public struct ScanStore: ScanMemoryStore {
                     components: "Library",
                     "Application Support",
                     ProductInfo.applicationSupportFolder,
-                    "last-scan.json"
-                )
+                    "last-scan.json",
+                ),
         )
     }
 
@@ -86,7 +86,7 @@ public struct ScanStore: ScanMemoryStore {
     public func save(_ scan: SavedScan) throws {
         try FileManager.default.createDirectory(
             at: self.url.deletingLastPathComponent(),
-            withIntermediateDirectories: true
+            withIntermediateDirectories: true,
         )
         try Self.encoder.encode(scan).write(to: self.url, options: .atomic)
     }

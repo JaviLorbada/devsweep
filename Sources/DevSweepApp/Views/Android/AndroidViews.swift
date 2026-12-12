@@ -31,7 +31,7 @@ struct AndroidStudiosContentView: View {
                 title: "Android Studio",
                 note: "",
                 entries: self.scan.android?.studios ?? [],
-                empty: "No Android Studio found in the applications folders."
+                empty: "No Android Studio found in the applications folders.",
             )
         }
     }
@@ -48,31 +48,31 @@ struct AndroidSDKContentView: View {
                 title: "Emulators",
                 note: "flagged after \(self.android.staleDays) days unchanged",
                 entries: android?.emulators ?? [],
-                empty: "No emulators in ~/.android/avd."
+                empty: "No emulators in ~/.android/avd.",
             )
             AndroidCardView(
                 title: "System images",
                 note: "flagged after \(self.android.staleDays) days without an emulator run",
                 entries: android?.systemImages ?? [],
-                empty: "No system images in the SDK."
+                empty: "No system images in the SDK.",
             )
             AndroidCardView(
                 title: "Platforms",
                 note: "",
                 entries: android?.platforms ?? [],
-                empty: "No platforms in the SDK."
+                empty: "No platforms in the SDK.",
             )
             AndroidCardView(
                 title: "Build tools",
                 note: "",
                 entries: android?.buildTools ?? [],
-                empty: "No build tools in the SDK."
+                empty: "No build tools in the SDK.",
             )
             AndroidCardView(
                 title: "Everything else in the SDK",
                 note: "",
                 entries: android?.otherSDKParts ?? [],
-                empty: android?.sdk == nil ? "No SDK in ~/Library/Android/sdk." : "Nothing else."
+                empty: android?.sdk == nil ? "No SDK in ~/Library/Android/sdk." : "Nothing else.",
             )
         }
     }
@@ -87,7 +87,7 @@ struct GradleCachesContentView: View {
                 title: "~/.gradle",
                 note: "shared by every Gradle project",
                 entries: self.scan.android?.gradleCaches ?? [],
-                empty: "No Gradle caches in ~/.gradle."
+                empty: "No Gradle caches in ~/.gradle.",
             )
         }
     }
@@ -120,7 +120,7 @@ private struct AndroidCardView: View {
         ExtrasCardView(title: self.title, note: self.note, rowCount: self.entries.count) {
             if self.entries.isEmpty {
                 EmptyExtrasRowView(
-                    text: self.scan.isLoadingAndroid && self.scan.android == nil ? "Listing…" : self.empty
+                    text: self.scan.isLoadingAndroid && self.scan.android == nil ? "Listing…" : self.empty,
                 )
             } else {
                 let largest = Double(entries.map(\.kilobytes).max() ?? 1)
@@ -192,7 +192,7 @@ private struct AndroidRowView: View {
         .selectableRow(
             selected: selected,
             label: "\(self.entry.title), \(SizeText.of(kilobytes: self.entry.kilobytes))"
-                + (flagged ? ", looks unused" : "")
+                + (flagged ? ", looks unused" : ""),
         ) {
             self.android.select(self.entry)
         }
@@ -225,8 +225,8 @@ struct AndroidInspectorView: View {
                 systemImage: "shippingbox",
                 description: Text(
                     self.scan
-                        .isLoadingAndroid ? "Listing…" : "Android Studio keeps nothing here."
-                )
+                        .isLoadingAndroid ? "Listing…" : "Android Studio keeps nothing here.",
+                ),
             )
         }
     }

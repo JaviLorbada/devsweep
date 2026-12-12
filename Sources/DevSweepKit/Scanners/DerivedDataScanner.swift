@@ -38,7 +38,7 @@ public struct DerivedDataScanner: Scanner {
             kilobytes: breakdown.totalKilobytes,
             location: location,
             derivedData: breakdown,
-            sizeKnown: known
+            sizeKnown: known,
         )
     }
 
@@ -48,7 +48,7 @@ public struct DerivedDataScanner: Scanner {
     static func breakdown(
         of folder: String,
         context: ScanContext,
-        progress: @escaping @Sendable (Int64) -> Void
+        progress: @escaping @Sendable (Int64) -> Void,
     ) async -> (DerivedDataBreakdown, Bool) {
         // The glob `* .[!.]*`: every entry except names starting with "..".
         let names = context.files.childNames(folder).filter { !$0.hasPrefix("..") }
@@ -98,7 +98,7 @@ public struct DerivedDataScanner: Scanner {
     static func project(
         at entry: String,
         kilobytes: Int64,
-        files: any FileSystemAccess = LiveFileSystem()
+        files: any FileSystemAccess = LiveFileSystem(),
     ) -> DerivedDataProject? {
         let plist = PropertyList.dictionary(at: "\(entry)/info.plist")
         guard let workspace = plist?["WorkspacePath"] as? String, !workspace.isEmpty else {
@@ -117,7 +117,7 @@ public struct DerivedDataScanner: Scanner {
             status: status,
             kilobytes: kilobytes,
             folder: entry,
-            workspacePath: workspace
+            workspacePath: workspace,
         )
     }
 

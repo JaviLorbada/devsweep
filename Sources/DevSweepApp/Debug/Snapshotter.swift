@@ -51,7 +51,7 @@ enum Snapshotter {
             // ask the real Xcode to quit.
             await app.cleaning.confirmClean(PendingClean(
                 items: app.marks.markedRows.map(\.item),
-                stage: .confirm
+                stage: .confirm,
             ))
             app.cleaning.dismissCleanNotice()
             if environment["DEVSWEEP_SNAPSHOT_SCREEN"] == "putback" {
@@ -86,7 +86,7 @@ enum Snapshotter {
         let renderer = ImageRenderer(
             content: content
                 .environment(models: app)
-                .environment(\.colorScheme, dark ? .dark : .light)
+                .environment(\.colorScheme, dark ? .dark : .light),
         )
         renderer.scale = 2
         // An image that draws itself, as the menu bar glyph with the update
@@ -245,7 +245,7 @@ private struct SnapshotHeader: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(
                     self.window.screen == .overview ? "Overview" : self.window
-                        .screen == .xcodeVersions ? "Xcode versions" : "Simulator runtimes"
+                        .screen == .xcodeVersions ? "Xcode versions" : "Simulator runtimes",
                 )
                 .font(.title2.weight(.semibold))
                 Text(self.subtitle).font(.callout).foregroundStyle(.muted)
@@ -260,7 +260,7 @@ private struct SnapshotHeader: View {
                             .padding(.vertical, 4)
                             .background(
                                 style == self.window.chartStyle ? Color.primary.opacity(0.14) : .clear,
-                                in: RoundedRectangle(cornerRadius: 6)
+                                in: RoundedRectangle(cornerRadius: 6),
                             )
                     }
                 }
@@ -329,7 +329,7 @@ private struct SnapshotSidebar: View {
             .padding(.top, 16)
             .padding(
                 .bottom,
-                4
+                4,
             )
     }
 

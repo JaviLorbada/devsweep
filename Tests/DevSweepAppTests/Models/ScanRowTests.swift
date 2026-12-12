@@ -10,7 +10,7 @@ struct ScanRowTests {
         kilobytes: 1024,
         location: "",
         folderKilobytes: ["/w/ferris/target": 1024],
-        kept: [KeptFolder(path: "/w/ferris/target", repository: "/w/ferris/target/zlib", kilobytes: 1024)]
+        kept: [KeptFolder(path: "/w/ferris/target", repository: "/w/ferris/target/zlib", kilobytes: 1024)],
     )
 
     @Test
@@ -42,7 +42,7 @@ struct ScanRowTests {
         #expect(
             !ScanRow(item: .nodeModules, state: .measured, result: result(.nodeModules, kilobytes: 4))
                 .canStartTicked,
-            "node_modules never does"
+            "node_modules never does",
         )
     }
 }

@@ -24,7 +24,7 @@ struct WorktreeFixture {
     func git(_ arguments: [String]) {
         self.home.git(
             ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false"] + arguments,
-            environment: self.home.environment
+            environment: self.home.environment,
         )
     }
 
@@ -38,7 +38,7 @@ struct WorktreeFixture {
         self
             .git(
                 ["-C", self.repository, "worktree", "add", "-q"] + (branch.map { ["-b", $0] } ?? ["--detach"]) +
-                    [path]
+                    [path],
             )
         return path
     }
@@ -241,7 +241,7 @@ struct WorktreeTests {
                 lastCommit: nil,
                 changes: 0,
                 commitsKept: true,
-                isLocked: false
+                isLocked: false,
             ).name
         }
         #expect(named("/h/.tool/worktrees/fix-login/App") == "fix-login/App")
@@ -290,7 +290,7 @@ struct WorktreeTests {
                 lastCommit: Date(timeIntervalSince1970: 1_792_000_000),
                 changes: changes,
                 commitsKept: true,
-                isLocked: false
+                isLocked: false,
             )
         }
         let extras = Extras(worktrees: [worktree("clean", changes: 0), worktree("busy", changes: 3)])
@@ -299,7 +299,7 @@ struct WorktreeTests {
         #expect(report.contains("App, branch clean, last commit 2026-10-14"))
         #expect(report.contains(
             "Nothing to lose. Remove with: git -C ~/Workspace/App worktree remove "
-                + "~/Workspace/App/.tool/worktrees/clean"
+                + "~/Workspace/App/.tool/worktrees/clean",
         ))
         #expect(report.contains("3 changes not committed, so it stays."))
         #expect(!Report.extras(extras, staleDays: 90, policy: policy, command: .original).contains("worktree"))

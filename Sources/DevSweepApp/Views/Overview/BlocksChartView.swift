@@ -19,7 +19,7 @@ struct BlocksChartView: View {
                         .contentTransition(.numericText())
                     Text(
                         self.scan
-                            .isScanning ? (self.scan.tally.showsPrevious ? "updating" : "found so far") : "reclaimable"
+                            .isScanning ? (self.scan.tally.showsPrevious ? "updating" : "found so far") : "reclaimable",
                     )
                     .font(.callout)
                     .foregroundStyle(.muted)
@@ -37,7 +37,7 @@ struct BlocksChartView: View {
                                     self.scan
                                         .tally
                                         .measuredKilobytes(of: family)
-                                        .map { SizeText.of(kilobytes: $0) } ?? "–"
+                                        .map { SizeText.of(kilobytes: $0) } ?? "–",
                                 )
                                 .foregroundStyle(.muted)
                                 .monospacedDigit()
@@ -77,11 +77,11 @@ struct BlocksChartView: View {
     static func label(for size: CGSize, name: String, sizeText: String) -> CellLabel? {
         let nameFont = NSFont.systemFont(
             ofSize: NSFont.preferredFont(forTextStyle: .callout).pointSize,
-            weight: .semibold
+            weight: .semibold,
         )
         let sizeFont = NSFont.monospacedDigitSystemFont(
             ofSize: NSFont.preferredFont(forTextStyle: .caption1).pointSize,
-            weight: .regular
+            weight: .regular,
         )
         let shortest = name.count <= 4 ? name : name.prefix(4) + "…"
         let nameWidth = Self.width(of: shortest, in: nameFont)
@@ -146,7 +146,7 @@ private struct TreemapCellsView: View {
                         row: row,
                         frame: cell.frame,
                         selected: self.overview.selection == cell.id,
-                        contrast: self.contrast
+                        contrast: self.contrast,
                     )
                 }
             }
@@ -192,8 +192,8 @@ private struct TreemapCellView: View {
             .overlay(
                 RoundedRectangle(cornerRadius: 6).strokeBorder(
                     self.contrast.blockEdge(self.row.item, selected: self.selected),
-                    lineWidth: self.contrast.blockEdgeWidth
-                )
+                    lineWidth: self.contrast.blockEdgeWidth,
+                ),
             )
             .opacity(self.row.isLive ? 1 : self.contrast.pending)
             .contentShape(RoundedRectangle(cornerRadius: 6))
@@ -201,11 +201,11 @@ private struct TreemapCellView: View {
         .buttonStyle(.plain)
         .help(
             "\(self.row.item.name), "
-                + "\(SizeText.of(kilobytes: self.row.shownKilobytes))\(self.row.showsPrevious ? ", last scan" : "")"
+                + "\(SizeText.of(kilobytes: self.row.shownKilobytes))\(self.row.showsPrevious ? ", last scan" : "")",
         )
         .accessibilityLabel(
             "\(self.row.item.name), "
-                + "\(SizeText.of(kilobytes: self.row.shownKilobytes))\(self.row.showsPrevious ? ", last scan" : "")"
+                + "\(SizeText.of(kilobytes: self.row.shownKilobytes))\(self.row.showsPrevious ? ", last scan" : "")",
         )
         .accessibilityAddTraits(self.selected ? .isSelected : [])
         .offset(x: self.frame.minX, y: self.frame.minY)

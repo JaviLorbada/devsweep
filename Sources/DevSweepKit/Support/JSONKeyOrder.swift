@@ -36,7 +36,7 @@ struct JSONKeyOrder {
                 if expectingKey, depth == 1,
                    let key = try? JSONSerialization.jsonObject(
                        with: Data(bytes[start...min(index, bytes.count - 1)]),
-                       options: .fragmentsAllowed
+                       options: .fragmentsAllowed,
                    ) as? String
                 {
                     keys.append(key)

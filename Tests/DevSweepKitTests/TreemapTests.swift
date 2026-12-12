@@ -21,7 +21,7 @@ struct TreemapTests {
             ("j", 922),
             (
                 "k",
-                614
+                614,
             ),
         ]
         let cells = Treemap.squarify(weights, in: self.size)
@@ -59,7 +59,7 @@ struct TreemapTests {
         #expect(Treemap.squarify([(id: "a", weight: 3.0), (id: "b", weight: -1)], in: self.size).map(\.id) == ["a"])
         #expect(Treemap.squarify([(id: "a", weight: 3.0)], in: self.size).first?.frame == CGRect(
             origin: .zero,
-            size: self.size
+            size: self.size,
         ))
     }
 }

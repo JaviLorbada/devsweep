@@ -88,11 +88,11 @@ final class FakeHome: @unchecked Sendable {
     func makeXcode(_ path: String, version: String, build: String) {
         self.write(
             "\(path)/Contents/Info.plist",
-            Self.plist("<key>CFBundleShortVersionString</key><string>\(version)</string>")
+            Self.plist("<key>CFBundleShortVersionString</key><string>\(version)</string>"),
         )
         self.write(
             "\(path)/Contents/version.plist",
-            Self.plist("<key>ProductBuildVersion</key><string>\(build)</string>")
+            Self.plist("<key>ProductBuildVersion</key><string>\(build)</string>"),
         )
     }
 

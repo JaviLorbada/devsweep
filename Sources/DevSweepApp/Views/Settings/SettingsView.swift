@@ -20,7 +20,7 @@ struct SettingsView: View {
             maxWidth: .infinity,
             minHeight: SettingsLayout.minimumHeight,
             idealHeight: SettingsLayout.idealHeight,
-            maxHeight: .infinity
+            maxHeight: .infinity,
         )
         // These sizes alone leave Settings' edges fixed.
         .background(ResizableWindow())
@@ -47,7 +47,7 @@ private struct GeneralSettingsView: View {
             } footer: {
                 Text(
                     "Where cleaning starts out each time \(ProductInfo.name) opens; the window's checkbox changes it "
-                        + "for one session."
+                        + "for one session.",
                 )
                 .settingsFooter()
             }
@@ -55,13 +55,13 @@ private struct GeneralSettingsView: View {
                 Stepper(value: $preferences.staleDays, in: Preferences.staleDaysRange, step: 1) {
                     LabeledContent(
                         "Flag as unused after",
-                        value: preferences.staleDays == 1 ? "1 day" : "\(preferences.staleDays) days"
+                        value: preferences.staleDays == 1 ? "1 day" : "\(preferences.staleDays) days",
                     )
                 }
             } footer: {
                 Text(
                     "Runtimes, simulators, system images and emulators untouched this long are flagged. "
-                        + "\(ProductInfo.name) never removes them on its own."
+                        + "\(ProductInfo.name) never removes them on its own.",
                 )
                 .settingsFooter()
             }
@@ -73,7 +73,7 @@ private struct GeneralSettingsView: View {
                     get: { settings.opensAtLogin },
                     set: { opens in
                         settings.setOpensAtLogin(opens)
-                    }
+                    },
                 ))
             } footer: {
                 VStack(alignment: .leading, spacing: 8) {
@@ -81,7 +81,7 @@ private struct GeneralSettingsView: View {
                         "The free space at a glance, and a menu to scan or open \(ProductInfo.name). With it, "
                             + "\(ProductInfo.name) keeps running, and scanning daily, after its window closes, and "
                             + "can leave the Dock and the app switcher until you open it again from the menu bar. "
-                            + "Open at login starts it, without its window, when you log in."
+                            + "Open at login starts it, without its window, when you log in.",
                     )
                     .settingsFooter()
                     if let error = settings.loginItemError {
@@ -101,13 +101,13 @@ private struct GeneralSettingsView: View {
                 Stepper(value: $preferences.derivedDataGrowthGigabytes, in: Preferences.growthRange, step: 1) {
                     LabeledContent(
                         "Notify when DerivedData grows by",
-                        value: "\(preferences.derivedDataGrowthGigabytes) GB"
+                        value: "\(preferences.derivedDataGrowthGigabytes) GB",
                     )
                 }
             } footer: {
                 Text(
                     "While \(ProductInfo.name) runs it scans again once a day, and says so when DerivedData grew by "
-                        + "more than this since the scan before."
+                        + "more than this since the scan before.",
                 )
                 .settingsFooter()
             }
@@ -205,7 +205,7 @@ private struct ItemSettingsView: View {
                                 } else {
                                     preferences.skippedItems.insert(item)
                                 }
-                            }
+                            },
                         ))
                         .help(item.whatHappens)
                     }
@@ -214,7 +214,7 @@ private struct ItemSettingsView: View {
             Section {} footer: {
                 Text(
                     "Items turned off are left out of the window's scans, from the next one. The command line has "
-                        + "its own --skip."
+                        + "its own --skip.",
                 )
                 .settingsFooter()
             }

@@ -17,7 +17,7 @@ public struct Engine: Sendable {
         config: ScanConfig,
         dependencies: Dependencies,
         measurer: SizeMeasurer = SizeMeasurer(),
-        effectiveUserID: uid_t = geteuid()
+        effectiveUserID: uid_t = geteuid(),
     ) throws(PreflightError) {
         self.config = config
         self.dependencies = dependencies
@@ -30,13 +30,13 @@ public struct Engine: Sendable {
         config: ScanConfig,
         tools: Tools,
         measurer: SizeMeasurer = SizeMeasurer(),
-        effectiveUserID: uid_t = geteuid()
+        effectiveUserID: uid_t = geteuid(),
     ) throws(PreflightError) {
         try self.init(
             config: config,
             dependencies: Dependencies(tools: tools),
             measurer: measurer,
-            effectiveUserID: effectiveUserID
+            effectiveUserID: effectiveUserID,
         )
     }
 
@@ -90,11 +90,11 @@ public struct Engine: Sendable {
             projects: ProjectSearch(
                 roots: folders.roots,
                 homeReal: self.policy.homeReal,
-                outermostBuildFolders: self.config.outermostBuildFolders
+                outermostBuildFolders: self.config.outermostBuildFolders,
             ),
             measurer: self.measurer,
             concurrentFolders: options.concurrentFolders,
-            warn: { continuation.yield(.warning($0)) }
+            warn: { continuation.yield(.warning($0)) },
         )
     }
 
@@ -245,7 +245,7 @@ public struct Engine: Sendable {
             projects: ProjectSearch(roots: [], homeReal: self.policy.homeReal),
             measurer: self.measurer,
             concurrentFolders: 1,
-            warn: { _ in }
+            warn: { _ in },
         )
     }
 

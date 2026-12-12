@@ -52,7 +52,7 @@ public struct ScanConfig: Sendable {
         includeSimulators: Bool = false,
         outermostBuildFolders: Bool = true,
         keepsFoldersWithRepositories: Bool = true,
-        environment: [String: String] = [:]
+        environment: [String: String] = [:],
     ) {
         self.home = home
         self.projectDirectories = projectDirectories
@@ -77,7 +77,7 @@ public struct ScanConfig: Sendable {
         projects: String? = nil,
         skipped: Set<Item> = [],
         includeExtras: Bool = true,
-        command: CommandName = .product
+        command: CommandName = .product,
     ) -> ScanConfig {
         let home = environment["HOME"] ?? ""
         let projectList = projects
@@ -94,7 +94,7 @@ public struct ScanConfig: Sendable {
             includeWorktrees: includeExtras && command == .product,
             outermostBuildFolders: command == .product,
             keepsFoldersWithRepositories: command == .product,
-            environment: environment
+            environment: environment,
         )
     }
 

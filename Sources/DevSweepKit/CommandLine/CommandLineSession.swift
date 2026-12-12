@@ -23,7 +23,7 @@ public enum CommandLineSession {
         tools: Tools,
         terminal: any Terminal,
         command: CommandName = .original,
-        effectiveUserID: uid_t = geteuid()
+        effectiveUserID: uid_t = geteuid(),
     ) async -> Int32 {
         await self.run(
             options,
@@ -31,7 +31,7 @@ public enum CommandLineSession {
             dependencies: Dependencies(tools: tools),
             terminal: terminal,
             command: command,
-            effectiveUserID: effectiveUserID
+            effectiveUserID: effectiveUserID,
         )
     }
 
@@ -41,7 +41,7 @@ public enum CommandLineSession {
         dependencies: Dependencies,
         terminal: any Terminal,
         command: CommandName = .product,
-        effectiveUserID: uid_t = geteuid()
+        effectiveUserID: uid_t = geteuid(),
     ) async -> Int32 {
         let engine: Engine
         do throws(PreflightError) {
@@ -53,7 +53,7 @@ public enum CommandLineSession {
                 projects: options.projects,
                 skipped: skipped,
                 includeExtras: !options.run,
-                command: command
+                command: command,
             )
             engine = try Engine(config: config, dependencies: dependencies, effectiveUserID: effectiveUserID)
         } catch {
@@ -89,7 +89,7 @@ public enum CommandLineSession {
                 // which the app runs and has no use for it.
                 await terminal.write(Report.summary(
                     totalKilobytes: found.isEmpty ? nil : totalBytes / 1024,
-                    freeBytes: engine.freeBytes()
+                    freeBytes: engine.freeBytes(),
                 ))
             case let .extras(extras):
                 terminal.write(Report.extras(
@@ -97,7 +97,7 @@ public enum CommandLineSession {
                     staleDays: engine.config.staleDays,
                     policy: engine.policy,
                     style: style,
-                    command: command
+                    command: command,
                 ))
             case .started,
                  .progress,

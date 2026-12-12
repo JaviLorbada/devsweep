@@ -41,7 +41,7 @@ struct SimctlDeviceSets: Sendable {
                     lastUsedDay: device.lastUsedDay,
                     daysSinceUsed: device.daysSinceUsed(now: now),
                     deviceSet: set,
-                    isAvailable: device.isAvailable ?? true
+                    isAvailable: device.isAvailable ?? true,
                 )
             }
         }

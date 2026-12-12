@@ -44,7 +44,7 @@ struct ProductInfoTests {
     @Test func `the app looks for updates in the appcast of the repository's latest release`() throws {
         let file = try versionFile()
         #expect(
-            file["UPDATE_FEED_URL"] == ProductInfo.repository.absoluteString + "/releases/latest/download/appcast.xml"
+            file["UPDATE_FEED_URL"] == ProductInfo.repository.absoluteString + "/releases/latest/download/appcast.xml",
         )
         // An Ed25519 public key, as Sparkle's generate_keys prints it.
         let key = try #require(file["UPDATE_PUBLIC_KEY"])

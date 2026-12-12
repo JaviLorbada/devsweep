@@ -140,7 +140,7 @@ struct PartsCleaningFlowTests {
                 <?xml version="1.0" encoding="UTF-8"?>
                 <plist version="1.0"><dict><key>WorkspacePath</key>\
                 <string>\(home.path)/Workspace/\(project)/\(project).xcodeproj</string></dict></plist>
-                """.utf8)
+                """.utf8),
             )
         }
         return await scannedApp(home: home, apps: apps)
@@ -204,7 +204,7 @@ struct PartsCleaningFlowTests {
 
         #expect(quit.hasOthers)
         #expect(CleanPrompt.message(for: quit, moveToTrash: true).hasPrefix(
-            "The compilation cache can't be cleaned while Xcode is open."
+            "The compilation cache can't be cleaned while Xcode is open.",
         ))
 
         // Clean the Others: the project, once asked again with Xcode open.
@@ -258,7 +258,7 @@ struct FolderCleaningFlowTests {
 
     @Test(arguments: [true, false])
     func `ticked node_modules folders go, to the Trash when it's on, and the others stay`(
-        moveToTrash: Bool
+        moveToTrash: Bool,
     ) async throws {
         let home = TemporaryHome()
         let projects = "\(home.path)/Workspace"

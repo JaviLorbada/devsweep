@@ -16,7 +16,7 @@ protocol Cleaner: Sendable {
         _ parts: Set<ItemPart>,
         of result: ItemResult,
         mode: CleanMode,
-        progress: (@Sendable (Int64) -> Void)?
+        progress: (@Sendable (Int64) -> Void)?,
     ) async -> PartsCleanOutcome
     /// Moves what a clean put in the Trash back where it was.
     func putBack(_ outcome: CleanOutcome) async -> PutBackOutcome

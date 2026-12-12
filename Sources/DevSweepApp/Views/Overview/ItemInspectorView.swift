@@ -24,7 +24,7 @@ struct ItemInspectorView: View {
             ContentUnavailableView(
                 "Nothing selected",
                 systemImage: "sidebar.trailing",
-                description: Text("Select an item to see what it holds.")
+                description: Text("Select an item to see what it holds."),
             )
         }
     }
@@ -60,7 +60,7 @@ struct ItemDetailsView: View {
                 PartsListView(
                     result: result,
                     color: Palette.color(item),
-                    selectable: self.row.result != nil && [.measured, .cleaning].contains(self.row.state)
+                    selectable: self.row.result != nil && [.measured, .cleaning].contains(self.row.state),
                 )
             }
             KeptListView(item: item)
@@ -120,8 +120,9 @@ struct ItemDetailsView: View {
                         .buttonStyle(.link)
                         .font(.caption2)
                         .accessibilityHint(
-                            self
-                                .showsAllPaths ? "Hides all but the first \(Self.pathsShown) paths" : "Shows every path"
+                            self.showsAllPaths
+                                ? "Hides all but the first \(Self.pathsShown) paths"
+                                : "Shows every path",
                         )
                     }
                 }
@@ -199,7 +200,7 @@ struct InspectorActionView: View {
                     }
                 }
                 .buttonStyle(.prominentAction)
-                .disabled(self.scan.isScanning || self.scan.isCleaning)
+                .disabled(self.scan.isScanning || self.scan.isCleaning),
             )
         case .measured where self.row.isLive:
             self.wide(
@@ -209,7 +210,7 @@ struct InspectorActionView: View {
                     }
                 }
                 .buttonStyle(.prominentAction)
-                .disabled(self.scan.isScanning || self.scan.isCleaning)
+                .disabled(self.scan.isScanning || self.scan.isCleaning),
             )
         case .cleaning:
             self.wide(Button("Cleaning") {}.buttonStyle(.glass).disabled(true))
@@ -222,7 +223,7 @@ struct InspectorActionView: View {
                 }
                 .buttonStyle(.glass)
                 .disabled(self.scan.isCleaning)
-                .help("Move it from the Trash back where it was")
+                .help("Move it from the Trash back where it was"),
             )
         default:
             EmptyView()

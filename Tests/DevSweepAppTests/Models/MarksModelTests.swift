@@ -30,7 +30,7 @@ struct MarksModelTests {
                 paths: [ledger],
                 kilobytes: 4096,
                 location: "",
-                kept: [KeptFolder(path: ledger, repository: ledger, kilobytes: 4096)]
+                kept: [KeptFolder(path: ledger, repository: ledger, kilobytes: 4096)],
             ),
             result(.derivedData, kilobytes: 256),
         ])

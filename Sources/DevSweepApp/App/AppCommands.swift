@@ -46,7 +46,7 @@ struct AppCommands: Commands {
                         if $0 {
                             self.window.showChart(style)
                         }
-                    }
+                    },
                 ))
                 .keyboardShortcut(style == .ring ? "1" : "2")
             }

@@ -100,12 +100,12 @@ struct GitTrackingTests {
         _ folder: String,
         home: FakeHome,
         environment: [String: String] = [:],
-        git: any GitClient
+        git: any GitClient,
     ) async throws -> (Bool, [String]) {
         let policy = try PathPolicy(home: home.home)
         var warnings: [String] = []
         let untracked = await GitTracking.isUntracked(
-            folder, environment: environment, git: git, policy: policy, warn: { warnings.append($0) }
+            folder, environment: environment, git: git, policy: policy, warn: { warnings.append($0) },
         )
         return (untracked, warnings)
     }
@@ -117,7 +117,7 @@ struct GitTrackingTests {
         let (untracked, warnings) = try await check(
             home.path("Workspace/App/.build"),
             home: home,
-            git: FakeGit(log: log) { _, _ in "tracked" }
+            git: FakeGit(log: log) { _, _ in "tracked" },
         )
         #expect(untracked)
         #expect(warnings.isEmpty)

@@ -37,7 +37,7 @@ public struct DiskSpace: Sendable, Equatable {
         return DiskSpace(
             totalKilobytes: Int64(info.f_blocks) * blockSize / 1024,
             availableKilobytes: Int64(info.f_bavail) * blockSize / 1024,
-            availableIncludingPurgeableKilobytes: finderKilobytes == 0 ? nil : finderKilobytes
+            availableIncludingPurgeableKilobytes: finderKilobytes == 0 ? nil : finderKilobytes,
         )
     }
 }
