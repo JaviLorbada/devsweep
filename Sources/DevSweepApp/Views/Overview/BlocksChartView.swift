@@ -25,6 +25,8 @@ struct BlocksChartView: View {
                     .font(.callout)
                     .foregroundStyle(.muted)
                 }
+                // Read together: "307.2 GB, reclaimable".
+                .accessibilityElement(children: .combine)
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(Family.allCases) { family in
                         Button {
@@ -153,6 +155,10 @@ private struct TreemapCellsView: View {
             }
         }
         .frame(width: self.size.width, height: self.size.height, alignment: .topLeading)
+        // One group VoiceOver can skip, its blocks read largest first rather
+        // than by where the treemap puts them.
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Items by size")
         .animation(Motion.animation(.easeInOut(duration: 0.4)), value: cells.map(\.frame))
     }
 }
@@ -209,6 +215,7 @@ private struct TreemapCellView: View {
                 + "\(SizeText.of(kilobytes: self.row.shownKilobytes))\(self.row.showsPrevious ? ", last scan" : "")",
         )
         .accessibilityAddTraits(self.selected ? .isSelected : [])
+        .accessibilitySortPriority(Double(self.row.shownKilobytes))
         .offset(x: self.frame.minX, y: self.frame.minY)
         .transition(.opacity.combined(with: .scale(scale: 0.9)))
     }
