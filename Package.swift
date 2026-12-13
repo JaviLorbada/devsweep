@@ -39,6 +39,10 @@ let package = Package(
             resources: [.copy("Fixtures")],
             swiftSettings: swiftSettings
         ),
-        .testTarget(name: "DevSweepAppTests", dependencies: ["DevSweepApp", "DevSweepKit"], swiftSettings: swiftSettings),
+        .testTarget(
+            name: "DevSweepAppTests",
+            dependencies: ["DevSweepApp", "DevSweepKit"],
+            swiftSettings: swiftSettings
+        ),
     ]
 )
