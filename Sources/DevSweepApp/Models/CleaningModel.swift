@@ -186,7 +186,8 @@ final class CleaningModel: CleaningTotals {
 
     private func performClean(_ items: [Item]) async {
         guard let cleaner = self.scan.beginCleaning() else {
-            return self.show(.rowsTaken)
+            self.show(.rowsTaken)
+            return
         }
 
         let mode: CleanMode = self.moveToTrash ? .trash : .delete
@@ -228,7 +229,8 @@ final class CleaningModel: CleaningTotals {
 
     private func performClean(_ parts: Set<ItemPart>, of item: Item) async {
         guard !self.scan.isScanning, !self.isCleaning else {
-            return self.show(.rowsTaken)
+            self.show(.rowsTaken)
+            return
         }
         guard let row = self.scan.rows[item], row.isLive, let result = row.result else {
             return
@@ -243,7 +245,8 @@ final class CleaningModel: CleaningTotals {
             }
         }
         guard let cleaner = self.scan.beginCleaning() else {
-            return self.show(.rowsTaken)
+            self.show(.rowsTaken)
+            return
         }
 
         let mode: CleanMode = self.moveToTrash ? .trash : .delete
