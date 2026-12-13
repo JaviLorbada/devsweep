@@ -180,7 +180,7 @@ struct WorktreeTests {
         #expect(Set(worktrees.map(\.name)) == ["ab12/Tool", "cd34/Tool"])
         #expect(worktrees.allSatisfy { engine.policy.tilde($0.repository) == "~/Elsewhere/Tool" })
         // Git is asked of the repository, once, not of each worktree.
-        #expect(mac.tools.log.calls.filter { $0.hasSuffix(" worktree list --porcelain") }.count == 1)
+        #expect(mac.tools.log.calls.count(where: { $0.hasSuffix(" worktree list --porcelain") }) == 1)
     }
 
     @Test
@@ -193,7 +193,7 @@ struct WorktreeTests {
         let engine = try mac.engine(projects: [home.projects, home.path(".tool/worktrees")])
 
         #expect(await engine.extras().worktrees.map(\.name).sorted() == ["one", "two"])
-        #expect(mac.tools.log.calls.filter { $0.hasSuffix(" worktree list --porcelain") }.count == 1)
+        #expect(mac.tools.log.calls.count(where: { $0.hasSuffix(" worktree list --porcelain") }) == 1)
     }
 
     @Test

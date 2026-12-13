@@ -90,7 +90,7 @@ struct Tally {
 
     /// Items the scan stopped before reaching.
     var notMeasuredCount: Int {
-        self.rows.filter { $0.state == .notMeasured }.count
+        self.rows.count(where: { $0.state == .notMeasured })
     }
 
     var measuringItems: [Item] {

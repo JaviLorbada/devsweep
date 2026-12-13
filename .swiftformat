@@ -53,6 +53,8 @@
 --enable blankLinesAfterGuardStatements
 # One declaration per line.
 --enable singlePropertyPerLine
+# count(where:) over filter(_:).count: it says what it means and builds no array.
+--enable preferCountWhere
 
 # Rules left off
 --disable redundantSendable # Keep explicit concurrency contracts visible
