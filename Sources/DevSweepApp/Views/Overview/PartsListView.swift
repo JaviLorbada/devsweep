@@ -184,7 +184,7 @@ struct PartsListView: View {
 
     private func list(_ lines: [Line], largest: Double, partsClean: PartsClean?) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            EyebrowView(text: self.isDerivedData ? "Inside" : "Folders")
+            EyebrowView(text: self.isDerivedData ? "Inside" : "Folders", isHeading: true)
             if let partsClean {
                 self.lastClean(partsClean)
             }
