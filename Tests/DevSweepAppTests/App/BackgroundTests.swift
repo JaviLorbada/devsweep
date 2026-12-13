@@ -18,7 +18,7 @@ struct BackgroundTests {
 
     @Test
     func `DerivedData growth past the threshold since the last scan is worth a notification`() {
-        /// Gigabytes as the app writes them, in the kit's 1024-byte kilobytes.
+        // Gigabytes as the app writes them, in the kit's 1024-byte kilobytes.
         func gigabytes(_ count: Int64) -> Int64 { count * 1_000_000_000 / 1024 }
         #expect(GrowthCheck.derivedData(
             previousKilobytes: nil,

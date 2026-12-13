@@ -6,6 +6,9 @@
 --self insert
 --importgrouping testable-bottom
 --extensionacl on-declarations
+# Doc comments document declarations other files can see; a local
+# function gets a plain comment.
+--doc-comments before-non-local-declarations
 
 # Indentation
 --indent 4
