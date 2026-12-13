@@ -1,5 +1,4 @@
 #if DEBUG
-import DevSweepKit
 
 /// The screen, selection and chart a debug launch asks for, in
 /// `DEVSWEEP_SCREEN`, `DEVSWEEP_SELECT` and `DEVSWEEP_CHART`.
