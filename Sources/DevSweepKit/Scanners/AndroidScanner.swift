@@ -177,7 +177,7 @@ struct AndroidScanner: ListingScanner {
             return AndroidEntry(
                 kind: .emulator,
                 path: avd,
-                title: config["avd.ini.displayname"] ?? name.replacingOccurrences(of: "_", with: " "),
+                title: config["avd.ini.displayname"] ?? name.replacing("_", with: " "),
                 detail: [target, config["tag.display"]].compactMap(\.self).joined(separator: ", "),
                 kilobytes: 0,
                 lastUsed: self.date(self.newestChange(in: avd, files: context.files)),

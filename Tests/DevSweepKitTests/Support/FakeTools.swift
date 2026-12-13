@@ -65,7 +65,7 @@ final class FakeTools: @unchecked Sendable {
     /// simulators, and iOS 17.5 last used in 2020 with none.
     func stubRuntimes(now: Date = Date()) {
         let today = ISO8601DateFormatter().string(from: now)
-        let runtimes = Fixture("simctl-runtimes.json").text.replacingOccurrences(of: "$TODAY", with: today)
+        let runtimes = Fixture("simctl-runtimes.json").text.replacing("$TODAY", with: today)
         self.simctl.runtimes = Data(runtimes.utf8)
         self.simctl.devices[.default] = Fixture("simctl-devices.json").data
     }

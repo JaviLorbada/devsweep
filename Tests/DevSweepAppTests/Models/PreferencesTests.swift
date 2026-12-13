@@ -24,7 +24,7 @@ struct PreferencesTests {
         #expect(preferences.showInDock)
         // The same folders the command line searches without DEVSWEEP_PROJECT_DIRS.
         let config = preferences.scanConfig(environment: ["HOME": "/Users/someone"])
-        #expect(config.projectDirectories.map { $0.replacingOccurrences(of: "~", with: "/Users/someone") }
+        #expect(config.projectDirectories.map { $0.replacing("~", with: "/Users/someone") }
             == ScanConfig.splitList(ScanConfig.defaultProjectDirectories(home: "/Users/someone")))
         #expect(config.listsKeptFolders, "the app counts kept folders, and warns at their rows")
     }

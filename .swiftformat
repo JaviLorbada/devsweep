@@ -53,6 +53,8 @@
 --enable blankLinesAfterGuardStatements
 # One declaration per line.
 --enable singlePropertyPerLine
+# replacing(_:with:), the Swift string API, over Foundation's replacingOccurrences.
+--enable preferSwiftStringAPI
 
 # Rules left off
 --disable redundantSendable # Keep explicit concurrency contracts visible
