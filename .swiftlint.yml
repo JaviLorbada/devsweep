@@ -213,5 +213,13 @@ custom_rules:
     capture_group: 1
     message: "Name a test with a backticked sentence, as in func `skips folders git tracks`() (AGENTS.md)."
     severity: warning
+  no_new_static_func:
+    name: "No new static func"
+    # The ones there were are in .swiftlint-baseline.json. main() and the
+    # operators, which have to be static, don't match.
+    regex: '\bstatic[ \t]+(?:(?:@\w+|[a-z]+(?:\([a-z]+\))?)[ \t]+)*func[ \t]+(?!main\()[\w`]'
+    match_kinds: [keyword, identifier, typeidentifier, attribute.builtin, attribute.id]
+    message: "static is for constants: make the helper a method of a value (AGENTS.md)."
+    severity: warning
 
 reporter: "xcode"

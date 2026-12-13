@@ -75,6 +75,17 @@ The `custom_rules` in `.swiftlint.yml` hold the house rules AGENTS.md states,
 such as the `View` suffix and no free functions. Each warning says what to do
 instead.
 
+The `static func`s from before the rule are listed in
+`.swiftlint-baseline.json`, by file and line text, so only new or edited ones
+fail. Renaming a file that has some fails too. To list them again, on an
+otherwise clean tree:
+
+```sh
+swiftlint --strict --only-rule no_new_static_func --write-baseline .swiftlint-baseline.json
+```
+
+SwiftLint reports them all in a checkout under `/private`, such as `/tmp`.
+
 `make analyze` checks for unused imports with SwiftLint's analyzer, which
 needs the compiler's log: it builds everything from clean in `.build/analyze`,
 then reads every file, several minutes in all. CI doesn't run it, so run it

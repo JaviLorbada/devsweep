@@ -29,7 +29,7 @@ case "${1:-lint}" in
     need shellcheck
     need actionlint
     swiftformat Sources Tests "${config[@]}" --lint
-    swiftlint --strict --no-cache
+    swiftlint --strict --no-cache --baseline .swiftlint-baseline.json
     shellcheck Scripts/*.sh
     actionlint
     ;;
