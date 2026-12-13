@@ -9,9 +9,9 @@ import Testing
 @Suite("Cleaning")
 struct CleaningModelTests {
     let rows = FakeScanRows([
-        result(.derivedData, kilobytes: 64),
-        result(.npmCache, kilobytes: 16),
-        result(.homebrew, kilobytes: 0),
+        ItemResult(.derivedData, kilobytes: 64),
+        ItemResult(.npmCache, kilobytes: 16),
+        ItemResult(.homebrew, kilobytes: 0),
     ])
     let marks = FakeMarking()
 
@@ -136,7 +136,7 @@ struct CleaningModelTests {
     @Test
     func `what can't be removed is left alone, and a notice says so`() async {
         let rows = FakeScanRows(
-            [result(.npmCache, kilobytes: 16)],
+            [ItemResult(.npmCache, kilobytes: 16)],
             cleaner: FakeCleaner(failing: ["/Users/someone/npm-cache"]),
         )
         let cleaning = CleaningModel(scan: rows, marks: self.marks, apps: FakeRunningApps(), moveToTrash: true)

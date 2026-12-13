@@ -18,7 +18,7 @@ final class FakeScanResults: ScanResults {
     var isCleaning = false
 
     init(_ results: [ItemResult] = []) {
-        self.tally = .measured(results)
+        self.tally = Tally(measured: results)
     }
 
     /// The sample data's home, `/Users/someone`, as `~`.
@@ -88,7 +88,7 @@ final class FakeScanRows: ScanRows {
     let cleaner: FakeCleaner
 
     init(_ results: [ItemResult], cleaner: FakeCleaner = FakeCleaner()) {
-        self.rows = measuredRows(results)
+        self.rows = [Item: ScanRow](measured: results)
         self.cleaner = cleaner
     }
 

@@ -7,10 +7,10 @@ import Testing
 struct MarksModelTests {
     /// Four measured items, DerivedData the biggest and npm's cache the smallest.
     let scan = FakeScanResults([
-        result(.derivedData, kilobytes: 256),
-        result(.swiftpmCache, kilobytes: 192),
-        result(.toolCaches, kilobytes: 128),
-        result(.npmCache, kilobytes: 16),
+        ItemResult(.derivedData, kilobytes: 256),
+        ItemResult(.swiftpmCache, kilobytes: 192),
+        ItemResult(.toolCaches, kilobytes: 128),
+        ItemResult(.npmCache, kilobytes: 16),
     ])
 
     @Test
@@ -32,7 +32,7 @@ struct MarksModelTests {
                 location: "",
                 kept: [KeptFolder(path: ledger, repository: ledger, kilobytes: 4096)],
             ),
-            result(.derivedData, kilobytes: 256),
+            ItemResult(.derivedData, kilobytes: 256),
         ])
         let marks = MarksModel(scan: scan)
         marks.applyDefaults()
@@ -42,13 +42,13 @@ struct MarksModelTests {
     @Test
     func `other languages' build folders never start ticked, however big`() {
         let scan = FakeScanResults([
-            result(.nodeModules, kilobytes: 4096),
-            result(.cargoBuilds, kilobytes: 2048),
-            result(.cocoapodsPods, kilobytes: 1024),
-            result(.derivedData, kilobytes: 256),
-            result(.swiftpmCache, kilobytes: 192),
-            result(.toolCaches, kilobytes: 128),
-            result(.npmCache, kilobytes: 16),
+            ItemResult(.nodeModules, kilobytes: 4096),
+            ItemResult(.cargoBuilds, kilobytes: 2048),
+            ItemResult(.cocoapodsPods, kilobytes: 1024),
+            ItemResult(.derivedData, kilobytes: 256),
+            ItemResult(.swiftpmCache, kilobytes: 192),
+            ItemResult(.toolCaches, kilobytes: 128),
+            ItemResult(.npmCache, kilobytes: 16),
         ])
         let marks = MarksModel(scan: scan)
         marks.applyDefaults()

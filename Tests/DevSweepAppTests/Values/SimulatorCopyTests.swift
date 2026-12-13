@@ -63,7 +63,7 @@ struct SimulatorCopyTests {
         #expect(sampleSimulators[1].status(staleDays: 90) == "shut down")
         #expect(sampleSimulators[0].status(staleDays: 90) == "booted")
         #expect(sampleSimulators[5].status(staleDays: 90) == "shut down")
-        let odd = sampleSimulator("Odd", state: "Shutting Down", kilobytes: 1, daysAgo: nil)
+        let odd = Simulator(named: "Odd", state: "Shutting Down", kilobytes: 1, daysAgo: nil)
         #expect(odd.status(staleDays: 90) == "shutting down")
     }
 
