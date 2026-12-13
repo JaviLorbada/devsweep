@@ -269,6 +269,7 @@ back as you build, resolve packages or download again.
 make build        # the kit, the tool and the app
 make test         # Swift Testing, in parallel
 make lint         # SwiftFormat, SwiftLint, ShellCheck and actionlint, strict
+make analyze      # unused imports, with SwiftLint's analyzer (minutes)
 make app          # build/DevSweep Dev.app, beside the released app
 ```
 

@@ -1,3 +1,4 @@
+// swiftlint:disable:next unused_import - needed for pow
 import Foundation
 
 /// The share of a chart each size is drawn with.

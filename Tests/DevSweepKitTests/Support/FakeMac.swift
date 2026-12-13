@@ -1,3 +1,4 @@
+// swiftlint:disable:next unused_import - needed for uid_t
 import Foundation
 @testable import DevSweepKit
 

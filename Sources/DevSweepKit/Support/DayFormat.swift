@@ -1,3 +1,4 @@
+// swiftlint:disable:next unused_import - the file calls the C library directly
 import Darwin
 import Foundation
 

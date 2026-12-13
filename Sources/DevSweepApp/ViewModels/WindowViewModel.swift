@@ -1,3 +1,4 @@
+// swiftlint:disable:next unused_import - the file's only source of CGFloat
 import CoreGraphics
 import Observation
 

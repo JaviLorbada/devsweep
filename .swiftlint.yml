@@ -81,6 +81,12 @@ opt_in_rules:
   - vertical_whitespace_opening_braces
   - yoda_condition
 
+# Rules that need the compiler's log. `lint` skips them; Scripts/lint.sh analyze
+# runs them. unused_declaration stays out: it flags main(), the app delegate
+# adaptor and @State read only through $binding.
+analyzer_rules:
+  - unused_import
+
 disabled_rules:
   # Swift 6 concurrency wants explicit self; SwiftFormat inserts it.
   - explicit_self

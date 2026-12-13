@@ -1,3 +1,4 @@
+// swiftlint:disable:next unused_import - the file's only source of CGFloat
 import CoreGraphics
 
 /// The Settings window's sizes. It opens as wide as it always was and tall
