@@ -1,3 +1,5 @@
+import Foundation
+
 /// A simulator runtime's identifier, such as
 /// "com.apple.CoreSimulator.SimRuntime.iOS-27-2", read for its platform and
 /// its version.
