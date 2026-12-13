@@ -250,7 +250,7 @@ struct PartsListView: View {
         .padding(.vertical, 4)
         // A stop where the line does something: ticking its part, or opening
         // the line that sums the rest.
-        .keyboardStop(self.selectable || line.part == nil) {
+        .inspectorLine(self.spoken(line), isStop: self.selectable || line.part == nil) {
             if let part = line.part {
                 self.marks.toggle(part, of: self.result.item)
             } else {
@@ -346,5 +346,19 @@ extension PartsListView {
             names[path] = parents(path, 2)
         }
         return names
+    }
+}
+
+extension PartsListView {
+    /// "kite-1", "26 MB, built 2026-10-19, ~/w/kite-1/.build, not marked";
+    /// marks only on a line that can be ticked.
+    private func spoken(_ line: Line) -> SpokenLine {
+        let marked = line.part.map { self.marks.markedParts(of: self.result.item).contains($0) }
+        return SpokenLine(
+            name: line.name,
+            size: SizeText.of(kilobytes: line.kilobytes),
+            details: [line.status, line.detail],
+            marked: self.selectable ? marked : nil,
+        )
     }
 }
