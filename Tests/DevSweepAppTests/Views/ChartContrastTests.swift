@@ -4,8 +4,8 @@ import Testing
 
 @Suite("Chart contrast")
 struct ChartContrastTests {
-    let standard = ChartContrast(.standard)
-    let increased = ChartContrast(.increased)
+    private let standard = ChartContrast(.standard)
+    private let increased = ChartContrast(.increased)
 
     @Test
     func `without Increase Contrast the charts draw as they always have`() {

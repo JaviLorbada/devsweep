@@ -6,7 +6,7 @@ import Testing
 @MainActor
 @Suite("Simulator runtimes screen")
 struct RuntimesViewModelTests {
-    let preferences = Preferences(storage: InMemoryPreferencesStore())
+    private let preferences = Preferences(storage: InMemoryPreferencesStore())
 
     @Test
     func `the inspector shows the selected runtime, else the first flagged, else the first`() {

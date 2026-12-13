@@ -6,19 +6,19 @@ import Testing
 @MainActor
 @Suite("Overview")
 struct OverviewViewModelTests {
-    let window = FakeNavigation(.worktrees)
+    private let window = FakeNavigation(.worktrees)
     /// DerivedData the biggest; SwiftPM's builds and cache, the cache bigger;
     /// npm's cache with nothing in it.
-    let scan = FakeScanResults([
+    private let scan = FakeScanResults([
         ItemResult(.derivedData, kilobytes: 256),
         ItemResult(.swiftpmBuilds, kilobytes: 64),
         ItemResult(.swiftpmCache, kilobytes: 192),
         ItemResult(.npmCache, kilobytes: 0),
     ])
-    let cleaning = FakeCleaningTotals()
-    let apps = FakeRunningApps()
+    private let cleaning = FakeCleaningTotals()
+    private let apps = FakeRunningApps()
 
-    var overview: OverviewViewModel {
+    private var overview: OverviewViewModel {
         OverviewViewModel(window: self.window, scan: self.scan, cleaning: self.cleaning, apps: self.apps)
     }
 

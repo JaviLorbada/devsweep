@@ -4,7 +4,7 @@ import Testing
 
 @Suite("Clean prompt")
 struct CleanPromptTests {
-    let derivedData = ItemResult(
+    private let derivedData = ItemResult(
         item: .derivedData,
         paths: ["/dd"],
         kilobytes: 1000,
@@ -21,7 +21,7 @@ struct CleanPromptTests {
             ],
         ),
     )
-    let builds = ItemResult(
+    private let builds = ItemResult(
         item: .swiftpmBuilds,
         paths: ["/code/A/.build", "/code/B/.build", "/code/C/.build", "/code/D/.build"],
         kilobytes: 100,
@@ -39,7 +39,7 @@ struct CleanPromptTests {
         )
     }
 
-    func question(_ parts: Set<ItemPart>, in result: ItemResult, xcodeOpen: Bool = false) -> PendingClean {
+    private func question(_ parts: Set<ItemPart>, in result: ItemResult, xcodeOpen: Bool = false) -> PendingClean {
         CleanPrompt.partsQuestion(parts, of: result.item, in: result, xcodeOpen: xcodeOpen, stage: .confirm)
     }
 

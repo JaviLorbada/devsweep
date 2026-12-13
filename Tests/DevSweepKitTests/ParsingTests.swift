@@ -200,7 +200,7 @@ struct ToolOutputParsingTests {
         #expect(parsed[5].flagReason(staleDays: 90) == "No simulators")
     }
 
-    func runtimes(_ runtimes: String, devices: String = "") -> [SimulatorRuntime] {
+    private func runtimes(_ runtimes: String, devices: String = "") -> [SimulatorRuntime] {
         ExtrasScanner().runtimes(
             SimctlRuntimeList(Data(runtimes.utf8)),
             devices: SimctlDeviceList(Data(devices.utf8)),
@@ -259,7 +259,7 @@ struct ToolOutputParsingTests {
 
 @Suite("Device Support selection")
 struct DeviceSupportSelectionTests {
-    func entry(_ name: String, system: String = "iOS", modified: Int = 100) -> DeviceSupportScanner.Entry {
+    private func entry(_ name: String, system: String = "iOS", modified: Int = 100) -> DeviceSupportScanner.Entry {
         .init(system: system, name: name, modified: modified, path: "/\(system)/\(name)")
     }
 

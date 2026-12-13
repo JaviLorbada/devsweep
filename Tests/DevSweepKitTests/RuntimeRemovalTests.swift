@@ -4,7 +4,7 @@ import Testing
 
 @Suite("Simulator runtimes")
 struct RuntimeRemovalTests {
-    func runtime(_ id: String) -> SimulatorRuntime {
+    private func runtime(_ id: String) -> SimulatorRuntime {
         SimulatorRuntime(
             id: id,
             identifier: "",

@@ -6,10 +6,10 @@ import Testing
 @MainActor
 @Suite("Android screens")
 struct AndroidViewModelTests {
-    let window = FakeNavigation()
-    let listings = FakeListings(android: sampleAndroid)
+    private let window = FakeNavigation()
+    private let listings = FakeListings(android: sampleAndroid)
 
-    var android: AndroidViewModel {
+    private var android: AndroidViewModel {
         AndroidViewModel(
             window: self.window,
             scan: self.listings,

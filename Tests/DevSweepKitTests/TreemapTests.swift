@@ -4,7 +4,7 @@ import Testing
 
 @Suite("Treemap")
 struct TreemapTests {
-    let size = CGSize(width: 504, height: 244)
+    private let size = CGSize(width: 504, height: 244)
 
     @Test
     func `cells fill the rectangle exactly, in proportion to their weights`() {

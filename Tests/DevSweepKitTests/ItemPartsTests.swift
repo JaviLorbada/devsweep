@@ -6,7 +6,7 @@ import Testing
 struct ItemPartsTests {
     /// A DerivedData folder with both caches, two projects and one entry
     /// that is neither.
-    func scanned(_ mac: FakeMac) async throws -> (Engine, ItemResult) {
+    private func scanned(_ mac: FakeMac) async throws -> (Engine, ItemResult) {
         let home = mac.home
         let folder = home.path(FakeHome.derivedData)
         home.fill("\(folder)/CompilationCache.noindex")
@@ -26,7 +26,7 @@ struct ItemPartsTests {
         return try (engine, #require(await engine.scan().collected().result(.derivedData)))
     }
 
-    func project(_ name: String, in result: ItemResult) throws -> String {
+    private func project(_ name: String, in result: ItemResult) throws -> String {
         try #require(result.derivedData?.projects.first { $0.folder.hasSuffix("/\(name)") }).folder
     }
 
@@ -112,7 +112,7 @@ struct ItemPartsTests {
     }
 
     /// Two packages with a `.build` folder each, of different sizes.
-    func scannedBuilds(_ mac: FakeMac) async throws -> (Engine, ItemResult, String, String) {
+    private func scannedBuilds(_ mac: FakeMac) async throws -> (Engine, ItemResult, String, String) {
         let home = mac.home
         let atlas = "\(home.projects)/Atlas/.build"
         let fieldwork = "\(home.projects)/Fieldwork/.build"

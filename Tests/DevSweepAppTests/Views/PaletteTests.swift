@@ -6,7 +6,7 @@ import Testing
 @Suite("Colors")
 struct PaletteTests {
     /// The relative luminance of a color, as WCAG defines it.
-    func luminance(_ color: NSColor) -> Double {
+    private func luminance(_ color: NSColor) -> Double {
         let color = color.usingColorSpace(.sRGB) ?? color
         func linear(_ value: CGFloat) -> Double {
             value <= 0.040_45 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
@@ -31,7 +31,7 @@ struct PaletteTests {
 extension PaletteTests {
     /// The surfaces muted text sits on: the panel, and a card's fill over
     /// it, as the system draws that fill in the appearance.
-    func surfaces(dark: Bool, increasedContrast: Bool) -> [NSColor] {
+    private func surfaces(dark: Bool, increasedContrast: Bool) -> [NSColor] {
         let panel = NSColor(rgb: dark ? 0x262628 : 0xF9F9FA)
         let name: NSAppearance.Name = switch (dark, increasedContrast) {
         case (false, false):
@@ -51,7 +51,7 @@ extension PaletteTests {
         return [panel, card]
     }
 
-    func contrast(_ one: NSColor, _ other: NSColor) -> Double {
+    private func contrast(_ one: NSColor, _ other: NSColor) -> Double {
         let a = self.luminance(one)
         let b = self.luminance(other)
         return (max(a, b) + 0.05) / (min(a, b) + 0.05)

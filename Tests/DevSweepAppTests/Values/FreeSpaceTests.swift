@@ -6,9 +6,9 @@ import Testing
 struct FreeSpaceTests {
     // A 1 TB Mac: 994.7 billion bytes, 329.2 billion free, 337.6 billion as
     // Finder counts it.
-    let total: Int64 = 971_386_719
-    let free: Int64 = 321_484_375
-    let finder: Int64 = 329_687_500
+    private let total: Int64 = 971_386_719
+    private let free: Int64 = 321_484_375
+    private let finder: Int64 = 329_687_500
 
     @Test
     func `free space is what Finder and System Settings show, purgeable space included`() {

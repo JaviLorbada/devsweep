@@ -4,7 +4,7 @@ import Testing
 
 @Suite("Scan row")
 struct ScanRowTests {
-    let found = ItemResult(
+    private let found = ItemResult(
         item: .cargoBuilds,
         paths: ["/w/ferris/target"],
         kilobytes: 1024,

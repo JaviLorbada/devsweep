@@ -6,7 +6,7 @@ import Testing
 struct RuntimeDownloadTests {
     /// iOS 18.5 lives in the Cryptex folder and has a download of its own in
     /// AssetsV2; iOS 27.0 lives in its download, which simctl's size counts.
-    func stubRuntimes(_ mac: FakeMac) -> String {
+    private func stubRuntimes(_ mac: FakeMac) -> String {
         let home = mac.home
         let assets = home.outside("AssetsV2/com_apple_MobileAsset_iOSSimulatorRuntime")
         let download = "\(assets)/ios-18-5.asset"

@@ -123,7 +123,7 @@ struct CleaningFlowTests {
 struct PartsCleaningFlowTests {
     /// An app that has scanned a DerivedData folder with the compilation
     /// cache and two projects, moving things to a Trash folder in the temp home.
-    func scanned(_ fake: FakeApp, apps: FakeDeveloperApps = FakeDeveloperApps()) async -> AppCoordinator {
+    private func scanned(_ fake: FakeApp, apps: FakeDeveloperApps = FakeDeveloperApps()) async -> AppCoordinator {
         let derivedData = "Library/Developer/Xcode/DerivedData"
         fake.write(64, to: "\(derivedData)/CompilationCache.noindex")
         for project in ["Atlas", "Fieldwork"] {
@@ -140,7 +140,7 @@ struct PartsCleaningFlowTests {
         return await fake.scannedApp(apps: apps)
     }
 
-    func project(_ name: String, in app: AppCoordinator) throws -> String {
+    private func project(_ name: String, in app: AppCoordinator) throws -> String {
         try #require(app.scan.rows[.derivedData]?.result?.derivedData?.projects.first {
             $0.folder.hasSuffix("/\(name)-abc")
         }).folder

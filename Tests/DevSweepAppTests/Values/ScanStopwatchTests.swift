@@ -3,7 +3,7 @@ import Testing
 
 @Suite("Scan stopwatch")
 struct ScanStopwatchTests {
-    let start = ContinuousClock.now
+    private let start = ContinuousClock.now
 
     @Test
     func `a scan that lists nothing is timed once its items are measured`() {

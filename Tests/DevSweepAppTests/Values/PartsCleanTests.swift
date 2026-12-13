@@ -7,8 +7,8 @@ import Testing
 
 @Suite("Parts clean")
 struct PartsCleanTests {
-    let before: ItemResult
-    let project: String
+    private let before: ItemResult
+    private let project: String
 
     init() throws {
         self.before = try #require(sampleResults.first { $0.item == .derivedData })
@@ -16,7 +16,7 @@ struct PartsCleanTests {
     }
 
     /// `parts` cleaned to the Trash, but for the folders in `failed`.
-    func partsClean(_ parts: [ItemPart: [String]], failed: [String] = []) -> PartsClean {
+    private func partsClean(_ parts: [ItemPart: [String]], failed: [String] = []) -> PartsClean {
         var outcome = CleanOutcome(item: .derivedData, mode: .trash)
         for folder in parts.values.flatMap(\.self) {
             if failed.contains(folder) {

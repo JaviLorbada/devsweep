@@ -6,7 +6,7 @@ import Testing
 @Suite("Marks")
 struct MarksModelTests {
     /// Four measured items, DerivedData the biggest and npm's cache the smallest.
-    let scan = FakeScanResults([
+    private let scan = FakeScanResults([
         ItemResult(.derivedData, kilobytes: 256),
         ItemResult(.swiftpmCache, kilobytes: 192),
         ItemResult(.toolCaches, kilobytes: 128),
