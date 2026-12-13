@@ -1,3 +1,4 @@
+import DevSweepKit
 import Observation
 
 /// The menu bar item's own state and actions, and its panel's: an update
@@ -57,6 +58,13 @@ final class MenuBarViewModel {
 
     var showsUpdateDot: Bool {
         self.waitingUpdate != nil
+    }
+
+    /// What VoiceOver reads for the glyph, before the free space: the app,
+    /// and the update its dot shows.
+    var glyphLabel: String {
+        let name = BuildIdentity.current.appName
+        return self.showsUpdateDot ? "\(name), update available" : name
     }
 
     /// The waiting update's row: Sparkle brings a found update to the front,

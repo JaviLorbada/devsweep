@@ -1,3 +1,4 @@
+import DevSweepKit
 import Testing
 @testable import DevSweepApp
 
@@ -56,10 +57,12 @@ struct MenuBarViewModelTests {
         let menuBar = MenuBarViewModel(scan: FakeScanning(), updates: updates, app: FakeActivator())
         #expect(!menuBar.showsUpdateDot)
         #expect(menuBar.waitingUpdate == nil)
+        #expect(menuBar.glyphLabel == BuildIdentity.current.appName)
 
         updates.waitingUpdate = .available
         #expect(menuBar.showsUpdateDot)
         #expect(menuBar.waitingUpdate == .available)
+        #expect(menuBar.glyphLabel == "\(BuildIdentity.current.appName), update available")
         menuBar.chooseWaitingUpdate()
         #expect(updates.checks == 1, "Sparkle brings the waiting update to the front")
         #expect(updates.installs == 0)

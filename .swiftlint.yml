@@ -14,6 +14,7 @@ excluded:
   - "**/Fixtures"
 
 opt_in_rules:
+  - accessibility_label_for_image
   - array_init
   - closure_end_indentation
   - closure_spacing

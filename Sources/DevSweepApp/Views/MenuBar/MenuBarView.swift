@@ -11,6 +11,7 @@ struct MenuBarLabelView: View {
     var body: some View {
         HStack(spacing: 4) {
             Image(nsImage: MenuBarGlyph(showsUpdateDot: self.menuBar.showsUpdateDot).image)
+                .accessibilityLabel(self.menuBar.glyphLabel)
             if let space = scan.diskSpace {
                 Text(Self.title(space))
                     .monospacedDigit()
