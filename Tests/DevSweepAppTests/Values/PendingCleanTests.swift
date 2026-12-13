@@ -4,11 +4,11 @@ import Testing
 
 @Suite("Pending clean")
 struct PendingCleanTests {
-    let rows = [Item: ScanRow](measured: [
+    private let rows = [Item: ScanRow](measured: [
         ItemResult(.derivedData, kilobytes: 64),
         ItemResult(.npmCache, kilobytes: 16),
     ])
-    let project = ItemPart.folder("/Users/someone/Library/Developer/Xcode/DerivedData/Atlas-abc")
+    private let project = ItemPart.folder("/Users/someone/Library/Developer/Xcode/DerivedData/Atlas-abc")
 
     @Test
     func `a question about whole items is as big as their rows`() {

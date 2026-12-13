@@ -5,7 +5,7 @@ import Testing
 @Suite("Interactive scan")
 struct ConcurrentScanTests {
     /// A Mac whose home has something in every item, several folders per item.
-    func richMac() -> FakeMac {
+    private func richMac() -> FakeMac {
         let mac = FakeMac()
         let home = mac.home
         let dd = home.path(FakeHome.derivedData)

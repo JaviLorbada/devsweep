@@ -57,6 +57,8 @@
 --enable preferCountWhere
 # replacing(_:with:), the Swift string API, over Foundation's replacingOccurrences.
 --enable preferSwiftStringAPI
+# In a test suite, what isn't a test is private.
+--enable testSuiteAccessControl
 
 # Rules left off
 --disable redundantSendable # Keep explicit concurrency contracts visible

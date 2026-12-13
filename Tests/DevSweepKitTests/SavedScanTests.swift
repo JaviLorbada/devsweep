@@ -4,7 +4,7 @@ import Testing
 
 @Suite("Saved scans")
 struct SavedScanTests {
-    func sample(home: String) -> SavedScan {
+    private func sample(home: String) -> SavedScan {
         let breakdown = DerivedDataBreakdown(
             compilationCacheKilobytes: 10,
             moduleCacheKilobytes: 2,

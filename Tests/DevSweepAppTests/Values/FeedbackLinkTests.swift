@@ -5,10 +5,10 @@ import Testing
 
 @Suite("Feedback links")
 struct FeedbackLinkTests {
-    let about = FeedbackLink.About(version: "0.6.0 (202611141200)", macOS: "26.1 (25B78)")
+    private let about = FeedbackLink.About(version: "0.6.0 (202611141200)", macOS: "26.1 (25B78)")
 
     /// The query's names and values, in order.
-    func query(_ url: URL) -> [String] {
+    private func query(_ url: URL) -> [String] {
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         return items.map { "\($0.name)=\($0.value ?? "")" }
     }

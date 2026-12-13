@@ -5,23 +5,23 @@ import Testing
 @MainActor
 @Suite("Kept folders")
 struct KeptFoldersViewModelTests {
-    let ferris = KeptFolder(
+    private let ferris = KeptFolder(
         path: "/Users/someone/Developer/ferris/target",
         repository: "/Users/someone/Developer/ferris/target/debug/zlib",
         kilobytes: 8192,
     )
-    let ledger = KeptFolder(
+    private let ledger = KeptFolder(
         path: "/Users/someone/Developer/Ledger/target",
         repository: "/Users/someone/Developer/Ledger/target",
         kilobytes: 1024,
     )
-    let marks = FakeMarking()
+    private let marks = FakeMarking()
 
-    var found: ItemResult {
+    private var found: ItemResult {
         ItemResult(item: .cargoBuilds, paths: [], kilobytes: 0, location: "", kept: [self.ferris, self.ledger])
     }
 
-    func kept(_ row: ScanRow) -> (KeptFoldersViewModel, FakeScanResults) {
+    private func kept(_ row: ScanRow) -> (KeptFoldersViewModel, FakeScanResults) {
         let scan = FakeScanResults()
         scan.tally = Tally(order: [row.item], rows: [row.item: row])
         return (KeptFoldersViewModel(scan: scan, marks: self.marks), scan)

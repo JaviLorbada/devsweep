@@ -96,7 +96,7 @@ struct PathPolicyTests {
 
 @Suite("Git tracking")
 struct GitTrackingTests {
-    func check(
+    private func check(
         _ folder: String,
         home: FakeHome,
         environment: [String: String] = [:],
@@ -189,7 +189,7 @@ struct ProcessRunnerTests {
 
 @Suite("Measuring")
 struct MeasuringTests {
-    func du(_ path: String) -> Int64 {
+    private func du(_ path: String) -> Int64 {
         let process = Process()
         let pipe = Pipe()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/du")

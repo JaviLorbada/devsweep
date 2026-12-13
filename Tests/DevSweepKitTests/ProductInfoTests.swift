@@ -5,7 +5,7 @@ import Testing
 @Suite("Product info")
 struct ProductInfoTests {
     /// `version.env` at the package root, as `KEY=value` lines.
-    func versionFile() throws -> [String: String] {
+    private func versionFile() throws -> [String: String] {
         let root = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
             .deletingLastPathComponent()

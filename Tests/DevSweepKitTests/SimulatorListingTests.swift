@@ -4,7 +4,7 @@ import Testing
 
 @Suite("Simulator listing")
 struct SimulatorListingTests {
-    let now: Date
+    private let now: Date
 
     init() throws {
         let date = try #require(JavaScriptDate("2026-11-14T12:00:00Z"))
@@ -14,7 +14,7 @@ struct SimulatorListingTests {
     /// The three device sets of a Mac with a booted iPhone, an iPad never
     /// used, an iPhone unused since August, one whose runtime is gone, a
     /// preview device and a test clone.
-    var sets: SimctlDeviceSets {
+    private var sets: SimctlDeviceSets {
         SimctlDeviceSets([
             .default: SimctlDeviceList(Fixture("simctl-devices.json").data),
             .previews: SimctlDeviceList(Fixture("simctl-devices-previews.json").data),

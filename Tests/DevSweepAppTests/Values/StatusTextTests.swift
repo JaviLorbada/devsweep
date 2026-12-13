@@ -5,7 +5,7 @@ import Testing
 
 @Suite("Status text")
 struct StatusTextTests {
-    let now = Date(timeIntervalSince1970: 1_800_000_000)
+    private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
     @Test
     func `the status line says what the scan found, what is open and what this session cleaned`() {

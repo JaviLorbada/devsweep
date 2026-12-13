@@ -5,8 +5,8 @@ import Testing
 @MainActor
 @Suite("Simulators screen")
 struct SimulatorsViewModelTests {
-    let preferences = Preferences(storage: InMemoryPreferencesStore())
-    let apps = FakeRunningApps()
+    private let preferences = Preferences(storage: InMemoryPreferencesStore())
+    private let apps = FakeRunningApps()
 
     private func model(_ listings: FakeListings) -> SimulatorsViewModel {
         SimulatorsViewModel(scan: listings, preferences: self.preferences, apps: self.apps)

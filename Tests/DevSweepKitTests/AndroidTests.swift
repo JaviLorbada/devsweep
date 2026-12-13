@@ -6,7 +6,7 @@ import Testing
 struct AndroidTests {
     /// A home with Android Studio, an SDK with two system images, an emulator
     /// in use and one left alone since January 2025, and Gradle's caches.
-    func androidMac() -> FakeMac {
+    private func androidMac() -> FakeMac {
         let mac = FakeMac()
         let home = mac.home
         let app = home.path("Applications/Android Studio.app")
@@ -60,12 +60,12 @@ struct AndroidTests {
         return mac
     }
 
-    func plist(_ values: [String: String]) -> String {
+    private func plist(_ values: [String: String]) -> String {
         let entries = values.map { "<key>\($0.key)</key><string>\($0.value)</string>" }.joined()
         return "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict>\(entries)</dict></plist>"
     }
 
-    func report(_ mac: FakeMac) async throws -> AndroidReport {
+    private func report(_ mac: FakeMac) async throws -> AndroidReport {
         var config = ScanConfig.fromEnvironment(mac.home.environment)
         config.includeAndroid = true
         config.applicationsDirectories = [mac.home.path("Applications")]

@@ -8,7 +8,7 @@ import Testing
 struct TreeRemoverTests {
     /// What `du` counts for the files under `path`, in bytes: their
     /// allocated blocks, which the removal reports as it goes.
-    func allocatedBytes(under path: String) -> Int64 {
+    private func allocatedBytes(under path: String) -> Int64 {
         var bytes: Int64 = 0
         FileTree.walk(path) { entry in
             if entry.kind == .other, let status = entry.status {

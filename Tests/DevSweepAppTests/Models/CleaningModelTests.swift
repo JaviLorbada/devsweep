@@ -8,14 +8,14 @@ import Testing
 @MainActor
 @Suite("Cleaning")
 struct CleaningModelTests {
-    let rows = FakeScanRows([
+    private let rows = FakeScanRows([
         ItemResult(.derivedData, kilobytes: 64),
         ItemResult(.npmCache, kilobytes: 16),
         ItemResult(.homebrew, kilobytes: 0),
     ])
-    let marks = FakeMarking()
+    private let marks = FakeMarking()
 
-    func cleaning(apps: FakeRunningApps = FakeRunningApps(), moveToTrash: Bool = true) -> CleaningModel {
+    private func cleaning(apps: FakeRunningApps = FakeRunningApps(), moveToTrash: Bool = true) -> CleaningModel {
         CleaningModel(scan: self.rows, marks: self.marks, apps: apps, moveToTrash: moveToTrash)
     }
 
@@ -208,8 +208,8 @@ struct CleaningModelTests {
     }
 
     /// A `.build` holding a clone, counted with the item as the app's scan lists it.
-    let ledger = "/Users/someone/Developer/Ledger/.build"
-    var keptBuilds: ItemResult {
+    private let ledger = "/Users/someone/Developer/Ledger/.build"
+    private var keptBuilds: ItemResult {
         ItemResult(
             item: .swiftpmBuilds,
             paths: [self.ledger],
