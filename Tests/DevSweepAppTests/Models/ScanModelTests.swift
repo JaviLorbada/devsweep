@@ -3,10 +3,11 @@ import Foundation
 import Testing
 @testable import DevSweepApp
 
-/// The overview's status line, from the scan's facts alone.
-@MainActor
-private func statusLine(_ scan: ScanModel) -> String {
-    StatusText.overview(scan.statusFacts, runningApps: [], trashedKilobytes: 0, deletedKilobytes: 0)
+extension ScanModel {
+    /// The overview's status line, from the scan's facts alone.
+    fileprivate var statusLine: String {
+        StatusText.overview(self.statusFacts, runningApps: [], trashedKilobytes: 0, deletedKilobytes: 0)
+    }
 }
 
 @MainActor
@@ -56,9 +57,9 @@ struct ScanModelTests {
         let notMeasured = scan.scanOrder.filter { scan.rows[$0]?.state == .notMeasured }
         #expect(scan.statusFacts.notMeasured == notMeasured.count)
         if notMeasured.isEmpty {
-            #expect(statusLine(scan).hasPrefix("Scanned just now"))
+            #expect(scan.statusLine.hasPrefix("Scanned just now"))
         } else {
-            #expect(statusLine(scan)
+            #expect(scan.statusLine
                 .hasPrefix("Stopped after \(scan.tally.measuredCount) of \(scan.scanOrder.count) items."))
         }
     }
@@ -189,7 +190,7 @@ struct ScanMemoryTests {
             .fileExists(atPath: "\(fake.home.path)/Library/Application Support/DevSweep/last-scan.json"))
 
         let next = fake.scanModel(store: nil)
-        #expect(statusLine(next).hasPrefix("Last scanned"))
+        #expect(next.statusLine.hasPrefix("Last scanned"))
         #expect(next.tally.showsPrevious)
         #expect(next.tally.reclaimableKilobytes == total)
         #expect(next.rows[.swiftpmCache]?.showsPrevious == true)
@@ -199,7 +200,7 @@ struct ScanMemoryTests {
         await next.scanAndWait()
         #expect(!next.tally.showsPrevious)
         #expect(next.rows[.swiftpmCache]?.state == .measured)
-        #expect(statusLine(next).hasPrefix("Scanned just now"))
+        #expect(next.statusLine.hasPrefix("Scanned just now"))
     }
 
     @Test
@@ -218,7 +219,7 @@ struct ScanMemoryTests {
 
         let scan = fake.scanModel(store: nil)
         #expect(!scan.tally.showsPrevious)
-        #expect(statusLine(scan) == "Not scanned yet.")
+        #expect(scan.statusLine == "Not scanned yet.")
     }
 
     @Test
