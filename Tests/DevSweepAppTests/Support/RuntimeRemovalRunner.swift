@@ -1,8 +1,10 @@
 import DevSweepKit
 import Foundation
+import Observation
 
 /// Lets a test control when removal returns, without ever running simctl.
 @MainActor
+@Observable
 final class RuntimeRemovalRunner: ProcessRunning {
     var remove: () async -> Bool = { true }
     private(set) var removalCount = 0

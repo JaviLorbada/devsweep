@@ -73,7 +73,6 @@ struct ScanModelTests {
         scan.onItemsMeasured = { stopped in heard.append(stopped ? "stopped" : "measured") }
         scan.onFinished = { heard.append("finished") }
         await scan.scanAndWait()
-        await Condition { heard.count == 3 }.met()
         #expect(heard == ["start", "measured", "finished"])
     }
 

@@ -1,10 +1,11 @@
+import Testing
 @testable import DevSweepApp
 
 extension ScanModel {
-    /// Scans and waits for the items, the extras and Android Studio.
+    /// Scans and waits for the scan to end: the items, the extras, Android
+    /// Studio and every callback.
     func scanAndWait() async {
         self.scan()
-        let finished = Condition { !self.isScanning && !self.isLoadingExtras && !self.isLoadingAndroid }
-        await finished.met(within: .seconds(10))
+        await Condition { !self.isScanTaskRunning }.met()
     }
 }
