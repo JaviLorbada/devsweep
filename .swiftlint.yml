@@ -15,6 +15,7 @@ excluded:
 
 opt_in_rules:
   - array_init
+  - closure_end_indentation
   - closure_spacing
   - comma_inheritance
   - conditional_returns_on_newline

@@ -61,11 +61,10 @@ struct ScanTests {
             }
         }
         .filter { $0 != "progress" }
-        let expected = ["folders"] + Item.allCases.filter { $0 != .homebrew }.flatMap { [
-            "start \($0.rawValue)",
-            "finish \($0.rawValue)",
-        ] }
-            + ["done", "extras"]
+        let measured = Item.allCases.filter { $0 != .homebrew }.flatMap { item in
+            ["start \(item.rawValue)", "finish \(item.rawValue)"]
+        }
+        let expected = ["folders"] + measured + ["done", "extras"]
         #expect(kinds == expected)
         #expect(events.contains {
             if case let .progress(.swiftpmCache, bytes) = $0 {
