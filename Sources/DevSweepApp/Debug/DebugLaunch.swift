@@ -223,10 +223,9 @@ enum DebugLaunch {
         "worktrees": .worktrees,
     ]
 
-    /// The screen, the selection and a press, as clicks would make them.
+    /// `DEVSWEEP_SCREEN`, then `DEVSWEEP_SELECT` and `DEVSWEEP_CHART` on it.
     @MainActor
-    static func applyScreen(_ app: AppCoordinator, _ environment: [String: String]) async {
-        self.trace("scan done; switching to \(environment["DEVSWEEP_SCREEN"] ?? "-")")
+    private static func showScreen(_ app: AppCoordinator, _ environment: [String: String]) {
         switch environment["DEVSWEEP_SCREEN"] {
         case let name? where self.screens[name] != nil:
             app.window.screen = self.screens[name] ?? .overview
@@ -248,6 +247,13 @@ enum DebugLaunch {
         default:
             break
         }
+    }
+
+    /// The screen, the selection and a press, as clicks would make them.
+    @MainActor
+    static func applyScreen(_ app: AppCoordinator, _ environment: [String: String]) async {
+        self.trace("scan done; switching to \(environment["DEVSWEEP_SCREEN"] ?? "-")")
+        self.showScreen(app, environment)
         // snapshot.sh makes the app active once the scan is done, as a Dock
         // click would: macOS won't let it activate itself while the person
         // works in another app.
