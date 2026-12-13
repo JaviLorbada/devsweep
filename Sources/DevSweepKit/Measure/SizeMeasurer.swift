@@ -115,13 +115,7 @@ public struct SizeMeasurer: Sendable {
                     break
                 }
 
-                if status.st_nlink > 1 {
-                    let id = FileID(device: status.st_dev, inode: status.st_ino)
-                    if !seenLinks.insert(id).inserted {
-                        break
-                    }
-                }
-                blocks += Int64(status.st_blocks)
+                blocks += Self.blocks(of: status, seenLinks: &seenLinks)
             }
             return .proceed
         }
@@ -131,6 +125,14 @@ public struct SizeMeasurer: Sendable {
             progress?(kilobytes * 1024)
         }
         return Measurement(kilobytes: kilobytes, readable: readable, repository: repository)
+    }
+
+    /// A file's blocks, or none when another of its hard links counted them.
+    private static func blocks(of status: stat, seenLinks: inout Set<FileID>) -> Int64 {
+        if status.st_nlink > 1, !seenLinks.insert(FileID(device: status.st_dev, inode: status.st_ino)).inserted {
+            return 0
+        }
+        return Int64(status.st_blocks)
     }
 
     private struct FileID: Hashable {
