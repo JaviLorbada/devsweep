@@ -84,7 +84,7 @@ struct ReportingTests {
         }
         #expect(run.output.contains("~/Library/Developer/Xcode/DerivedData"))
         #expect(run.output.contains("~/Library/Caches/org.swift.swiftpm"))
-        #expect(run.lines.filter { $0.hasSuffix(" none") }.count >= 10)
+        #expect(run.lines.count(where: { $0.hasSuffix(" none") }) >= 10)
     }
 
     @Test
@@ -408,7 +408,7 @@ struct ExtrasListingTests {
         #expect(run.status == 0)
         #expect(run.output.contains("Xcode 27.0 (27A266a)"))
         #expect(run.output.contains("Xcode 27.1 (27A9269)"))
-        #expect(run.lines.filter { $0.contains("selected") }.count == 1)
+        #expect(run.lines.count(where: { $0.contains("selected") }) == 1)
         #expect(run.lines.first { $0.contains("Xcode 27.0") }?.contains("selected") == true)
         #expect(run.output.contains("Each Xcode keeps its own compilation cache"))
     }
@@ -774,7 +774,7 @@ struct DerivedDataBreakdownTests {
         #expect(run.status == 0)
         #expect(run.lines.contains { $0.contains(#/^ {21}P7/P7 +built 2026-09-30 +2 MB$/#) })
         #expect(run.lines.contains { $0.contains(#/^ {21}2 more projects +[0-9]/#) })
-        #expect(run.lines.filter { $0.contains(#/^ {21}P[0-9]/P[0-9] /#) }.count == 5)
+        #expect(run.lines.count(where: { $0.contains(#/^ {21}P[0-9]/P[0-9] /#) }) == 5)
     }
 }
 
