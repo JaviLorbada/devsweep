@@ -17,11 +17,3 @@ final class TemporaryHome: @unchecked Sendable {
         try? FileManager.default.removeItem(atPath: root)
     }
 }
-
-/// Waits, up to about four seconds, for `condition`.
-@MainActor
-func waitUntil(_ condition: () -> Bool) async {
-    for _ in 0..<200 where !condition() {
-        try? await Task.sleep(for: .milliseconds(20))
-    }
-}

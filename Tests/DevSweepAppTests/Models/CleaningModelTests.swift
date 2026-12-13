@@ -37,7 +37,7 @@ struct CleaningModelTests {
         await cleaning.quitAppsAndClean(pending)
         #expect(apps.askedToQuit == [[.xcode]])
         #expect(cleaning.pendingClean == nil)
-        await waitUntil { self.rows.rows[.derivedData]?.state == .cleaned }
+        await Condition { self.rows.rows[.derivedData]?.state == .cleaned }.met()
         #expect(self.rows.cleaner.cleaned == [.derivedData])
         #expect(!self.rows.isCleaning)
     }
@@ -63,7 +63,7 @@ struct CleaningModelTests {
         #expect(cleaning.needsConfirmation([.npmCache]))
 
         await cleaning.requestClean([.npmCache])
-        await waitUntil { cleaning.pendingClean != nil }
+        await Condition { cleaning.pendingClean != nil }.met()
         let pending = try #require(cleaning.pendingClean)
         guard case .confirm = pending.stage else {
             Issue.record("expected to be asked to confirm")
@@ -95,7 +95,7 @@ struct CleaningModelTests {
         #expect(quit.hasOthers)
 
         cleaning.cleanSkippingXcodeItems(quit)
-        await waitUntil { cleaning.pendingClean != nil }
+        await Condition { cleaning.pendingClean != nil }.met()
         let confirm = try #require(cleaning.pendingClean)
         #expect(confirm.items == [.npmCache])
     }
@@ -107,7 +107,7 @@ struct CleaningModelTests {
         let cleaning = self.cleaning()
         await cleaning.requestClean([.npmCache])
         #expect(cleaning.pendingClean == nil, "the Trash needs no question")
-        await waitUntil { self.rows.rows[.npmCache]?.state == .cleaned }
+        await Condition { self.rows.rows[.npmCache]?.state == .cleaned }.met()
         #expect(self.rows.rows[.npmCache]?.canPutBack == true)
         #expect(cleaning.trashedThisSession == 16)
         #expect(cleaning.deletedThisSession == 0)
@@ -125,7 +125,7 @@ struct CleaningModelTests {
     func `deleting for good counts as deleted, and can't be put back`() async throws {
         let cleaning = self.cleaning(moveToTrash: false)
         await cleaning.requestClean([.npmCache])
-        await waitUntil { cleaning.pendingClean != nil }
+        await Condition { cleaning.pendingClean != nil }.met()
         try await cleaning.confirmClean(#require(cleaning.pendingClean))
         #expect(self.rows.rows[.npmCache]?.state == .cleaned)
         #expect(self.rows.rows[.npmCache]?.canPutBack == false)
@@ -141,7 +141,7 @@ struct CleaningModelTests {
         )
         let cleaning = CleaningModel(scan: rows, marks: self.marks, apps: FakeRunningApps(), moveToTrash: true)
         await cleaning.requestClean([.npmCache])
-        await waitUntil { cleaning.cleanNotice != nil }
+        await Condition { cleaning.cleanNotice != nil }.met()
         #expect(cleaning.cleanNotice?.title == "Some things were left alone")
         #expect(rows.rows[.npmCache]?.state == .measured)
         #expect(cleaning.trashedThisSession == 0)
@@ -154,7 +154,7 @@ struct CleaningModelTests {
         let apps = FakeRunningApps()
         let cleaning = self.cleaning(apps: apps, moveToTrash: false)
         await cleaning.requestClean([.derivedData, .npmCache])
-        await waitUntil { cleaning.pendingClean != nil }
+        await Condition { cleaning.pendingClean != nil }.met()
         let confirm = try #require(cleaning.pendingClean)
 
         apps.running = [.xcode]
@@ -169,7 +169,7 @@ struct CleaningModelTests {
     func `a scan that starts before the answer leaves nothing cleaned, and a notice says so`() async throws {
         let cleaning = self.cleaning(moveToTrash: false)
         await cleaning.requestClean([.npmCache])
-        await waitUntil { cleaning.pendingClean != nil }
+        await Condition { cleaning.pendingClean != nil }.met()
         let confirm = try #require(cleaning.pendingClean)
 
         self.rows.isScanning = true
@@ -199,7 +199,7 @@ struct CleaningModelTests {
         #expect(quit.hasOthers)
 
         cleaning.cleanSkippingXcodeItems(quit)
-        await waitUntil { cleaning.pendingClean != nil }
+        await Condition { cleaning.pendingClean != nil }.met()
         let confirm = try #require(cleaning.pendingClean)
         #expect(confirm.parts == [.folder(project)])
         #expect(confirm.kilobytes == derivedData.kilobytes(of: .folder(project)), "the project's size, not the item's")
@@ -226,7 +226,7 @@ struct CleaningModelTests {
         let cleaning = CleaningModel(scan: rows, marks: self.marks, apps: FakeRunningApps(), moveToTrash: true)
 
         await cleaning.requestClean([.swiftpmBuilds])
-        await waitUntil { cleaning.pendingClean != nil }
+        await Condition { cleaning.pendingClean != nil }.met()
         let confirm = try #require(cleaning.pendingClean)
         #expect(confirm.kilobytes == 2048)
         #expect(confirm.keptNote == "Ledger/.build holds a git repository, Tool: its edits and commits go too.")
@@ -244,7 +244,7 @@ struct CleaningModelTests {
         let cleaning = CleaningModel(scan: rows, marks: self.marks, apps: FakeRunningApps(), moveToTrash: true)
 
         await cleaning.requestCleanParts(of: .swiftpmBuilds)
-        await waitUntil { cleaning.pendingClean != nil }
+        await Condition { cleaning.pendingClean != nil }.met()
         let confirm = try #require(cleaning.pendingClean)
         #expect(confirm.keptNote == "Ledger/.build holds a git repository, Tool: its edits and commits go too.")
 
@@ -263,7 +263,7 @@ struct CleaningModelTests {
         let cleaning = CleaningModel(scan: rows, marks: self.marks, apps: FakeRunningApps(), moveToTrash: true)
 
         await cleaning.requestCleanParts(of: .derivedData)
-        await waitUntil { cleaning.lastPartsClean(of: .derivedData) != nil }
+        await Condition { cleaning.lastPartsClean(of: .derivedData) != nil }.met()
         let partsClean = try #require(cleaning.lastPartsClean(of: .derivedData))
         let projectKilobytes = before.kilobytes(of: .folder(project))
         #expect(partsClean.summary == "1 project")

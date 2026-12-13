@@ -4,8 +4,7 @@ extension ScanModel {
     /// Scans and waits for the items, the extras and Android Studio.
     func scanAndWait() async {
         self.scan()
-        for _ in 0..<200 where self.isScanning || self.isLoadingExtras || self.isLoadingAndroid {
-            try? await Task.sleep(for: .milliseconds(50))
-        }
+        let finished = Condition { !self.isScanning && !self.isLoadingExtras && !self.isLoadingAndroid }
+        await finished.met(within: .seconds(10))
     }
 }

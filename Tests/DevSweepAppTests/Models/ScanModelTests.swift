@@ -51,7 +51,7 @@ struct ScanModelTests {
         let scan = fake.scanModel()
         scan.scan()
         scan.stopScan()
-        await waitUntil { !scan.isScanTaskRunning }
+        await Condition { !scan.isScanTaskRunning }.met()
         #expect(!scan.isScanning)
         let notMeasured = scan.scanOrder.filter { scan.rows[$0]?.state == .notMeasured }
         #expect(scan.statusFacts.notMeasured == notMeasured.count)
@@ -73,7 +73,7 @@ struct ScanModelTests {
         scan.onItemsMeasured = { stopped in heard.append(stopped ? "stopped" : "measured") }
         scan.onFinished = { heard.append("finished") }
         await scan.scanAndWait()
-        await waitUntil { heard.count == 3 }
+        await Condition { heard.count == 3 }.met()
         #expect(heard == ["start", "measured", "finished"])
     }
 
@@ -125,7 +125,7 @@ struct ScanModelTests {
         let removal = Task {
             await scan.removeRuntime(runtime)
         }
-        await waitUntil { tool.removalCount == 1 }
+        await Condition { tool.removalCount == 1 }.met()
 
         #expect(scan.isRemovingListing)
         #expect(!scan.canScanOrStop)
@@ -158,7 +158,7 @@ struct ScanModelTests {
         #expect(await !scan.removeRuntime(runtime))
         #expect(tool.removalCount == 0)
         scan.stopScan()
-        await waitUntil { !scan.isScanTaskRunning }
+        await Condition { !scan.isScanTaskRunning }.met()
     }
 
     private func removalScan(_ fake: FakeApp, tool: RuntimeRemovalRunner) -> ScanModel {
