@@ -141,7 +141,13 @@ public struct GitWorktree: Sendable, Identifiable, Equatable, Codable {
 /// change, otherwise in single quotes.
 enum ShellWord {
     static func quoted(_ word: String) -> String {
-        self.isPlain(word) ? word : "'" + word.replacingOccurrences(of: "'", with: "'\\''") + "'"
+        self.isPlain(word) ? word : "'" + self.escapingQuotes(in: word) + "'"
+    }
+
+    /// By scalar, as the shell reads it: a quote that a joiner or an accent
+    /// makes one character with is still a quote.
+    private static func escapingQuotes(in word: String) -> String {
+        word.unicodeScalars.map { $0 == "'" ? "'\\''" : String($0) }.joined()
     }
 
     /// Whether the shell reads `word` as it is.
