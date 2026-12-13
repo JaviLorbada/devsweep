@@ -63,6 +63,7 @@ opt_in_rules:
   - redundant_nil_coalescing
   - return_value_from_void_function
   - self_binding
+  - shorthand_argument
   - sorted_first_last
   - static_operator
   - switch_case_alignment
