@@ -71,7 +71,8 @@ public enum CommandLineSession {
         let style: ReportStyle = terminal.outputIsInteractive && (environment["NO_COLOR"] ?? "").isEmpty
             ? .terminal
             : .plain
-        let found = await self.report(engine, on: terminal, style: style, command: command)
+        let sweep = TerminalSweep(engine: engine, terminal: terminal, style: style, command: command)
+        let found = await sweep.report()
 
         guard options.run else {
             terminal.write(Report.closing(foundAnything: !found.isEmpty, command: command))
@@ -82,87 +83,12 @@ public enum CommandLineSession {
             return 0
         }
 
-        if !options.yes, let status = self.askToDelete(found, on: terminal) {
+        if !options.yes, let status = sweep.exitStatusIfDeclined(found) {
             return status
         }
 
-        await self.delete(found, with: engine, on: terminal)
+        await sweep.delete(found)
         return 0
-    }
-
-    /// Scans, writing each line of the report as it comes, and returns the
-    /// items that take up space.
-    private static func report(
-        _ engine: Engine,
-        on terminal: any Terminal,
-        style: ReportStyle,
-        command: CommandName,
-    ) async -> [ItemResult] {
-        terminal.write(Report.scanning)
-
-        var found: [ItemResult] = []
-        for await event in engine.scan() {
-            switch event {
-            case let .projectFolders(folders):
-                terminal.write(Report.projectFolders(folders, command: command))
-            case let .warning(message):
-                terminal.warn(message)
-            case let .finished(result):
-                if !result.isEmpty {
-                    found.append(result)
-                }
-                terminal.write(Report.row(result, style: style))
-            case let .done(totalBytes, _):
-                // Finder's figure, asked for here rather than by the scan,
-                // which the app runs and has no use for it.
-                await terminal.write(Report.summary(
-                    totalKilobytes: found.isEmpty ? nil : totalBytes / 1024,
-                    freeBytes: engine.freeBytes(),
-                ))
-            case let .extras(extras):
-                terminal.write(Report.extras(
-                    extras,
-                    staleDays: engine.config.staleDays,
-                    policy: engine.policy,
-                    style: style,
-                    command: command,
-                ))
-            case .started,
-                 .progress,
-                 .android:
-                break
-            }
-        }
-        return found
-    }
-
-    /// The question `--run` asks without `--yes`: nil on a yes, otherwise the
-    /// status to exit with.
-    private static func askToDelete(_ found: [ItemResult], on terminal: any Terminal) -> Int32? {
-        guard terminal.inputIsInteractive else {
-            terminal.warn("Not deleting without confirmation. Add --yes to confirm.")
-            return 1
-        }
-
-        terminal.write(Report.confirmation(totalKilobytes: found.reduce(0) { $0 + $1.kilobytes }))
-        let answer = (terminal.readLine() ?? "").trimmingIFSWhitespace()
-        guard ["y", "Y", "yes", "YES"].contains(answer) else {
-            terminal.write("Nothing deleted.\n")
-            return 0
-        }
-
-        return nil
-    }
-
-    /// Deletes each item found, then says how much space that freed.
-    private static func delete(_ found: [ItemResult], with engine: Engine, on terminal: any Terminal) async {
-        let before = await engine.freeBytes()
-        for result in found {
-            terminal.write(Report.deleting(result))
-            let outcome = await engine.clean(result, mode: .delete)
-            outcome.warnings.forEach(terminal.warn)
-        }
-        await terminal.write(Report.done(freeBefore: before, freeAfter: engine.freeBytes()))
     }
 }
 

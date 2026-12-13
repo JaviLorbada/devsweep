@@ -81,7 +81,7 @@ public struct SizeMeasurer: Sendable {
         progress: ((Int64) -> Void)?,
     ) -> Measurement {
         var blocks: Int64 = 0
-        var seenLinks = Set<FileID>()
+        var hardLinks = HardLinks()
         var visited = 0
         var readable = true
         var repository: String?
@@ -115,7 +115,7 @@ public struct SizeMeasurer: Sendable {
                     break
                 }
 
-                blocks += Self.blocks(of: status, seenLinks: &seenLinks)
+                blocks += hardLinks.blocks(of: status)
             }
             return .proceed
         }
@@ -127,12 +127,18 @@ public struct SizeMeasurer: Sendable {
         return Measurement(kilobytes: kilobytes, readable: readable, repository: repository)
     }
 
-    /// A file's blocks, or none when another of its hard links counted them.
-    private static func blocks(of status: stat, seenLinks: inout Set<FileID>) -> Int64 {
-        if status.st_nlink > 1, !seenLinks.insert(FileID(device: status.st_dev, inode: status.st_ino)).inserted {
-            return 0
+    /// The files with more than one hard link met so far, so each counts
+    /// its blocks once.
+    private struct HardLinks {
+        private var seen = Set<FileID>()
+
+        /// A file's blocks, or none when another of its hard links counted them.
+        mutating func blocks(of status: stat) -> Int64 {
+            if status.st_nlink > 1, !self.seen.insert(FileID(device: status.st_dev, inode: status.st_ino)).inserted {
+                return 0
+            }
+            return Int64(status.st_blocks)
         }
-        return Int64(status.st_blocks)
     }
 
     private struct FileID: Hashable {
