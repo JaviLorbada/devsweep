@@ -16,8 +16,9 @@ enum Palette {
         return Color(light: hex.light, dark: hex.dark)
     }
 
-    /// An item's color in each appearance, as sRGB hex.
-    static func hex(_ item: Item) -> (light: UInt32, dark: UInt32) {
+    /// An item's color in each appearance, as sRGB hex. A table with a case
+    /// per item, so a new item can't go without: past the complexity limit.
+    static func hex(_ item: Item) -> (light: UInt32, dark: UInt32) { // swiftlint:disable:this cyclomatic_complexity
         switch item {
         case .compilationCache:
             (0x0B3063, 0x16458B)

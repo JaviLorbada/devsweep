@@ -128,9 +128,10 @@ type_name:
     warning: 60
     error: 80
 
+# Tighter than they were, still above SwiftLint's defaults of 50 and 10.
 function_body_length:
-  warning: 150
-  error: 300
+  warning: 80
+  error: 150
 
 # SwiftLint's own defaults for a file and a type: one past them is doing
 # more than one job, and splits.
@@ -144,8 +145,8 @@ type_body_length:
   error: 350
 
 cyclomatic_complexity:
-  warning: 20
-  error: 120
+  warning: 12
+  error: 20
 
 large_tuple:
   warning: 4
