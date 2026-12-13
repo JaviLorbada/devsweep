@@ -251,7 +251,7 @@ public struct Engine: Sendable {
 
     /// Removes a simulator runtime with `xcrun simctl runtime delete <id>`,
     /// the command the report shows. A scan never calls this; only an explicit
-    /// request does. Ids that simctl could read as an option are refused.
+    /// request does. IDs that simctl could read as an option are refused.
     public func removeRuntime(_ runtime: SimulatorRuntime) async -> Bool {
         guard !runtime.id.isEmpty, !runtime.id.hasPrefix("-") else {
             return false

@@ -63,5 +63,7 @@
 --stripunusedargs closure-only
 --header ignore
 --allman false
+# An acronym keeps one case in a name: ID and URL, never Id or Url.
+--enable acronyms
 
 --exclude .build,.swiftpm,DerivedData,build,xcuserdata
