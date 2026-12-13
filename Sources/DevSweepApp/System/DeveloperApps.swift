@@ -29,7 +29,7 @@ struct WorkspaceAppQuitter: AppQuitting {
 /// either launches or quits.
 final class WorkspaceRunningApps: RunningAppsChecking, @unchecked Sendable {
     @MainActor var onChange: (() -> Void)?
-    private var observers: [NSObjectProtocol] = []
+    private var observers: [any NSObjectProtocol] = []
 
     @MainActor
     init() {

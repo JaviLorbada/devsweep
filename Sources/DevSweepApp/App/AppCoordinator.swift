@@ -37,7 +37,7 @@ final class AppCoordinator {
     let settings: SettingsViewModel
     /// Opens the Help menu's pages in the browser.
     let links: any LinkOpening
-    private let notifier: NotificationPoster
+    private let notifier: any NotificationPoster
     private let activator: any AppActivating
     private let launch = LaunchObserver()
 
@@ -59,7 +59,7 @@ final class AppCoordinator {
         environment: [String: String] = ProcessInfo.processInfo.environment,
         store: (any ScanMemoryStore)? = nil,
         preferences: Preferences? = nil,
-        notifier: NotificationPoster = UserNotificationPoster(),
+        notifier: any NotificationPoster = UserNotificationPoster(),
         updater: (any AppUpdating)? = nil,
         dependencies: Dependencies? = nil,
         quitter: (any AppQuitting)? = nil,
