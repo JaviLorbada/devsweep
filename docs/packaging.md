@@ -14,7 +14,7 @@ Scripts/package_app.sh debug    # debug build, with the debug-only harnesses
 Both are development builds: DevSweep Dev, with its own icon
 (`docs/icon/development/AppIcon.icon`), the bundle id
 `com.javilorbada.devsweep.dev`, and its own settings and last scan
-(`~/Library/Application Support/DevSweep Dev`), so one runs beside the
+(`~/Library/Application Support/Pengki Dev`), so one runs beside the
 DevSweep you installed and neither touches the other's. Only
 `Scripts/build_release.sh` packages the app people download, with
 `FOR_RELEASE=1`: DevSweep, its bundle id and icon.

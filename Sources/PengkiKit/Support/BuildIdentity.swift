@@ -34,6 +34,12 @@ public struct BuildIdentity: Equatable, Sendable {
         self.appName
     }
 
+    /// The folder it kept its last scan in before the rename: DevSweep, or
+    /// DevSweep Dev.
+    public var formerSupportFolder: String {
+        self.isDevelopment ? "\(ProductInfo.formerName) Dev" : ProductInfo.formerName
+    }
+
     /// "506cc8c", "506cc8c with uncommitted changes", or nil when unknown.
     public var commitDescription: String? {
         self.commit.map { self.builtWithChanges ? "\($0) with uncommitted changes" : $0 }

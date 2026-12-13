@@ -235,7 +235,7 @@ It reads folders in your home folder, and runs a few developer tools to
 find and clean what they own: `xcrun simctl`, `xcode-select`, `defaults`
 (to read where Xcode keeps DerivedData), `brew` and `git`, and the command
 line tool also `pgrep`, to see whether Xcode runs. It keeps its last scan
-in `~/Library/Application Support/DevSweep` and its settings in its
+in `~/Library/Application Support/Pengki` and its settings in its
 preferences. Help > Report a Problem… and Suggest an Idea… only open
 GitHub's issue form in your browser. The link carries DevSweep's
 version, and for a problem the macOS version, so GitHub sees those when
@@ -263,8 +263,9 @@ back as you build, resolve packages or download again.
 ## Uninstalling
 
 1. Quit DevSweep, and move it to the Trash.
-2. Remove what it keeps: `~/Library/Application Support/DevSweep`, the
-   update check's cache in `~/Library/Caches/com.javilorbada.devsweep` and
+2. Remove what it keeps: `~/Library/Application Support/Pengki` (and
+   `DevSweep`, from before the rename), the update check's cache in
+   `~/Library/Caches/com.javilorbada.devsweep` and
    `~/Library/HTTPStorages/com.javilorbada.devsweep`, and its settings with
    `defaults delete com.javilorbada.devsweep`.
 3. Remove the `pengki` tool, or run `Scripts/install-cli.sh --uninstall`
