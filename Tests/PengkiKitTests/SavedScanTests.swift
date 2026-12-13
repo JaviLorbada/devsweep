@@ -113,6 +113,22 @@ struct SavedScanTests {
     }
 
     @Test
+    func `The last scan from before the rename comes back until one is saved under the new name`() throws {
+        let home = FakeHome()
+        let store = ScanStore.standard(home: home.home)
+        let former = try #require(store.formerURL)
+        #expect(former.path(percentEncoded: false).hasSuffix("/Library/Application Support/DevSweep/last-scan.json"))
+        try ScanStore(url: former).save(self.sample(home: home.home))
+        #expect(store.load(home: home.home) == self.sample(home: home.home))
+
+        var newer = self.sample(home: home.home)
+        newer.date = Date(timeIntervalSince1970: 1_793_000_000)
+        try store.save(newer)
+        #expect(store.load(home: home.home) == newer)
+        #expect(ScanStore(url: former).load(home: home.home) == self.sample(home: home.home))
+    }
+
+    @Test
     func `A scan saved before simulators were listed comes back with none`() throws {
         let extras = try JSONDecoder().decode(Extras.self, from: Data(#"{ "xcodes": [], "runtimes": [] }"#.utf8))
         #expect(extras.simulators.isEmpty)

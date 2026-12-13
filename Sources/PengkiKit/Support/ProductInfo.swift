@@ -5,6 +5,8 @@ public import Foundation
 public enum ProductInfo {
     /// The app's name, in the menu bar, the window and the text.
     public static let name = "Pengki"
+    /// Its name before the rename, for the data it kept under it.
+    public static let formerName = "DevSweep"
     /// The command line tool's name, in its usage and messages.
     public static let cliName = "pengki"
     /// The prefix of the tool's environment variables: `PENGKI_PROJECT_DIRS`.
@@ -17,6 +19,11 @@ public enum ProductInfo {
     /// scan in: Pengki, or Pengki Dev for a development build.
     public static var applicationSupportFolder: String {
         BuildIdentity.current.supportFolder
+    }
+
+    /// The folder it kept its last scan in before the rename.
+    public static var formerApplicationSupportFolder: String {
+        BuildIdentity.current.formerSupportFolder
     }
 
     /// The app's UserDefaults domain: its bundle's standard defaults.

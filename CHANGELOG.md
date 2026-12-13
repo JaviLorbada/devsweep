@@ -10,7 +10,7 @@ shows and the update window leaves out.
 
 - DevSweep is now called Pengki, after the bamboo dustpan of Indonesia
   and Malaysia: in the menu bar, the window, About, notifications and
-  Settings. Its settings carry over.
+  Settings. Its settings and last scan carry over.
 - The command line tool is now called `pengki`, and its variables
   `PENGKI_PROJECT_DIRS` and `PENGKI_APPLICATIONS_DIRS`. The `DEVSWEEP_`
   ones still work. `Scripts/install-cli.sh` links `pengki` and removes the
