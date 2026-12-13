@@ -1,4 +1,4 @@
-import Foundation
+public import Foundation
 
 /// The product's names and version, in one place with `version.env`, so a new
 /// name or version is a change to these two files.

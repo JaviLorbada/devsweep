@@ -1,5 +1,5 @@
 import Darwin
-import Foundation
+public import Foundation
 
 public struct ProcessOutput: Sendable {
     public var status: Int32

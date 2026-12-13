@@ -1,4 +1,4 @@
-import Foundation
+public import Foundation
 
 /// What Android Studio keeps on disk: its installs, the SDK, emulators and
 /// Gradle's shared caches. The app lists all of it; nothing here is deleted.

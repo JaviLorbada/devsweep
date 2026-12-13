@@ -1,4 +1,4 @@
-import Darwin // swiftlint:disable:this unused_import - needed for uid_t and geteuid
+public import Darwin // swiftlint:disable:this unused_import - needed for uid_t and geteuid
 
 /// Why the tool refuses to start. The messages are the bash script's, word for word.
 public enum PreflightError: Error, Sendable, Equatable, CustomStringConvertible {

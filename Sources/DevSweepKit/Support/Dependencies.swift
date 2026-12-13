@@ -1,4 +1,4 @@
-import Foundation
+public import Foundation
 
 /// Everything the kit reads from or does to the machine, in one value. The
 /// app and the command line build the live one; tests build fakes, so no

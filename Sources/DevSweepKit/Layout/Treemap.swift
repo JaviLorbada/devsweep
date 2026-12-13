@@ -1,4 +1,4 @@
-import CoreGraphics
+public import CoreGraphics
 
 /// Squarified treemap layout (Bruls, Huizing and van Wijk): rows of cells
 /// laid along the shorter side, each row grown while it makes the cells
