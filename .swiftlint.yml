@@ -58,6 +58,7 @@ opt_in_rules:
   - prohibited_super_call
   - reduce_into
   - redundant_nil_coalescing
+  - return_value_from_void_function
   - self_binding
   - sorted_first_last
   - static_operator
