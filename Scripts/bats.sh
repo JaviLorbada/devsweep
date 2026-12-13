@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Runs the bash script's own acceptance suite, test/devclean.bats from the
-# dotfiles repo, unchanged, against the Swift devsweep binary, run under the
+# dotfiles repo, unchanged, against the Swift pengki binary, run under the
 # script's name, devclean, as which it prints exactly what the script did.
 #
 # The suite runs "${DOTFILES_DIR}/bin/devclean", where DOTFILES_DIR is the
@@ -24,8 +24,8 @@ for file in test/devclean.bats test/test_helper.bash; do
 done
 command -v bats >/dev/null || { echo "bats.sh: bats is not installed (brew install bats-core)" >&2; exit 1; }
 
-swift build --package-path "$root" --product devsweep >&2
-binary="$(swift build --package-path "$root" --product devsweep --show-bin-path)/devsweep"
+swift build --package-path "$root" --product pengki >&2
+binary="$(swift build --package-path "$root" --product pengki --show-bin-path)/pengki"
 
 harness="$(mktemp -d)"
 trap 'rm -rf "$harness"' EXIT

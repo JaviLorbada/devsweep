@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import PengkiKit
 
-/// Other languages' build folders, as devsweep finds them: each next to its
+/// Other languages' build folders, as pengki finds them: each next to its
 /// project's file, only the outermost, never one git tracks. Run as devclean,
 /// the tool doesn't know them, as the bash script doesn't.
 @Suite("Other languages' build folders")
@@ -56,7 +56,7 @@ struct ProjectBuildScannerTests {
     }
 
     @Test
-    func `devsweep counts a build folder inside another item's once, as part of the outer one`() async throws {
+    func `pengki counts a build folder inside another item's once, as part of the outer one`() async throws {
         let mac = FakeMac()
         let home = mac.home
         let p = home.projects
@@ -113,7 +113,7 @@ struct ProjectBuildScannerTests {
     }
 
     @Test
-    func `devsweep's report lists them, and its help names them`() async throws {
+    func `pengki's report lists them, and its help names them`() async throws {
         let mac = FakeMac()
         let home = mac.home
         let p = home.projects

@@ -76,11 +76,12 @@ struct ProductInfoTests {
     }
 
     @Test
-    func `the tool is devsweep, and devclean when run under the original script's name`() {
-        #expect(CommandLineOptions.usage().hasPrefix("Usage: devsweep [--run [--yes]]"))
+    func `the tool is pengki, and devclean when run under the original script's name`() {
+        #expect(CommandLineOptions.usage().hasPrefix("Usage: pengki [--run [--yes]]"))
         #expect(CommandLineOptions.usage(.original).hasPrefix("Usage: devclean [--run [--yes]]"))
-        #expect(CommandLineOptions.usage().contains("$DEVSWEEP_PROJECT_DIRS if set"))
+        #expect(CommandLineOptions.usage().contains("$PENGKI_PROJECT_DIRS if set"))
         #expect(CommandLineOptions.usage(.original).contains("$DEVCLEAN_PROJECT_DIRS if set"))
+        #expect(CommandName.invoked(as: "/usr/local/bin/pengki") == .product)
         #expect(CommandName.invoked(as: "/usr/local/bin/devsweep") == .product)
         #expect(CommandName.invoked(as: "/tmp/harness/bin/devclean") == .original)
         #expect(CommandName.invoked(as: "devclean") == .original)
@@ -89,7 +90,7 @@ struct ProductInfoTests {
 
     @Test
     func `each name reads its own variables`() {
-        let environment = ["HOME": "/h", "DEVSWEEP_PROJECT_DIRS": "/new", "DEVCLEAN_PROJECT_DIRS": "/old"]
+        let environment = ["HOME": "/h", "PENGKI_PROJECT_DIRS": "/new", "DEVCLEAN_PROJECT_DIRS": "/old"]
         #expect(ScanConfig.fromEnvironment(environment).projectDirectories == ["/new"])
         #expect(ScanConfig.fromEnvironment(environment, command: .original).projectDirectories == ["/old"])
     }

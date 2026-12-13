@@ -13,7 +13,7 @@ let package = Package(
     platforms: [.macOS(.v26)],
     products: [
         .library(name: "PengkiKit", targets: ["PengkiKit"]),
-        .executable(name: "devsweep", targets: ["devsweep"]),
+        .executable(name: "pengki", targets: ["pengki"]),
         .executable(name: "PengkiApp", targets: ["PengkiApp"]),
     ],
     dependencies: [
@@ -23,7 +23,7 @@ let package = Package(
     targets: [
         .target(name: "PengkiKit", swiftSettings: swiftSettings),
         .executableTarget(
-            name: "devsweep",
+            name: "pengki",
             dependencies: [
                 "PengkiKit",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),

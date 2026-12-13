@@ -1,6 +1,6 @@
 # Parity with the bash script
 
-`devsweep` started as a Swift port of `devclean`, a bash script in
+`pengki` started as a Swift port of `devclean`, a bash script in
 [a dotfiles repository](https://github.com/JaviLorbada/dotfiles). That is
 the only thing the name devclean means here: the original script, its bats
 suite and the parity checks. Run under the script's name, the tool prints
@@ -28,25 +28,25 @@ script's. Arguments are read with the script's own rules first (left to
 right, the first unknown option fails, `--help` wins only if nothing before
 it failed, `--skip` and `--projects` take the next argument whatever it is),
 then handed to swift-argument-parser, which keeps the script's exact errors.
-As `devsweep` the tool also takes `--version`, and its help lists it; the
+As `pengki` the tool also takes `--version`, and its help lists it; the
 script has none, so under its name `--version` is an unknown option and the
 help is the script's.
 
 The same goes for the items the script doesn't have: `compile-cache`,
 `source-packages`, `cocoapods-pods`, `cargo-builds` and `node-modules`. As
-`devsweep` the tool lists them, and its help and `--skip` name them. Under
+`pengki` the tool lists them, and its help and `--skip` name them. Under
 the script's name it skips them (`Item.known(by:)`), `--skip` rejects them
 with the script's error and its list of items, and the help leaves them
 out, so no search for them runs and the report is the script's.
 
-As `devsweep`, every search for build folders also keeps out of every other
+As `pengki`, every search for build folders also keeps out of every other
 build folder (`.build`, `build`, `target`, `.venv`, `node_modules`, `Pods`),
 so a folder inside another counts once, as part of the outer one: a
 `node_modules` in Gradle's `build` folder, or a `.build` in Cargo's
 `target`. Under the script's name the searches are the script's `find`,
 which looks inside them (`ScanConfig.outermostBuildFolders`).
 
-As `devsweep`, a build folder that holds a git repository is kept with a
+As `pengki`, a build folder that holds a git repository is kept with a
 warning, found while the folder is measured. Under the script's name the
 folders are the script's, which lists them
 (`ScanConfig.keepsFoldersWithRepositories`).
@@ -66,7 +66,7 @@ app's too), and Homebrew's sizes are read in thousands, as Homebrew counts
 them. Free space is Finder's figure, with what macOS frees on its own, and
 `df`'s when that can't be read. The script reads Finder's figure through
 `osascript`, so under its name the tool does the same, through `PATH`, and
-the bats suite can stub it; as `devsweep` and in the app it asks macOS
+the bats suite can stub it; as `pengki` and in the app it asks macOS
 directly.
 
 ## Where it's stricter than the script

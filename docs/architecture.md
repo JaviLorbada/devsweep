@@ -5,7 +5,7 @@ One Swift package, three products:
 | Target | What it is |
 |---|---|
 | `PengkiKit` | Scanning, measuring, the path policy, cleaning, the report. No AppKit except where a macOS API needs it (the Trash). |
-| `devsweep` | The command line tool on top of the kit. Run under the original script's name, `devclean`, it behaves as the bash script, byte for byte. |
+| `pengki` | The command line tool on top of the kit. Run under the original script's name, `devclean`, it behaves as the bash script, byte for byte. |
 | `PengkiApp` | The SwiftUI app: the window, Settings and the menu bar item. |
 
 ## The scan
@@ -164,7 +164,7 @@ flowchart TB
   Coordinator["AppCoordinator<br/>builds the models, hands each<br/>the others, wires their events"]
   Values["Tally · StatusText · CleanPrompt<br/>numbers and words, as plain values"]
   Seams["App seams<br/>preferences · last scan · notifications<br/>quitting · opening links · updates<br/>the Dock icon · bringing forward, quitting<br/>opening at login"]
-  CLI["devsweep<br/>command line"]
+  CLI["pengki<br/>command line"]
   Mac[("macOS<br/>files · Trash · simctl · brew · git")]
   GitHub[("GitHub<br/>the latest release's appcast")]
 

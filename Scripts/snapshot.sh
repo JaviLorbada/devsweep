@@ -341,7 +341,7 @@ for screen in "${screens[@]}"; do
     name="$name-$WIDTH"
     # The app's trace, which says when the scan is done.
     log="${CAPTURE_LOG:-$work/$name.log}"
-    HOME="$home" PATH="$stubs:/usr/bin:/bin:/usr/sbin:/sbin" DEVSWEEP_APPLICATIONS_DIRS="$home/Applications" \
+    HOME="$home" PATH="$stubs:/usr/bin:/bin:/usr/sbin:/sbin" PENGKI_APPLICATIONS_DIRS="$home/Applications" \
       DEVSWEEP_CAPTURE="$out/$name.png" DEVSWEEP_SCREEN="$screen" DEVSWEEP_APPEARANCE="$appearance" \
       DEVSWEEP_SELECT="${SELECT:-$select}" DEVSWEEP_ACTIVE="${ACTIVE:-}" DEVSWEEP_CHART="${CHART:-}" DEVSWEEP_SCROLL="${SCROLL:-}" \
       DEVSWEEP_PRESS="${PRESS:-}" DEVSWEEP_PERFORM="${PERFORM:-}" DEVSWEEP_SETTINGS="${SETTINGS:-}" DEVSWEEP_HEIGHT="${HEIGHT:-}" DEVSWEEP_MENU="${MENU:-}" \
@@ -351,7 +351,7 @@ for screen in "${screens[@]}"; do
       "$app/Contents/MacOS/DevSweep" "${defaults_args[@]}" -"NSWindow Frame main" "100 200 $WIDTH ${HEIGHT:-860} 0 0 2560 1409 " >/dev/null 2>"$log" &
   else
     HOME="$home" PATH="$stubs:/usr/bin:/bin:/usr/sbin:/sbin" DEVSWEEP_TRASH_FOLDER="$work/trash-$name" \
-      DEVSWEEP_APPLICATIONS_DIRS="$home/Applications" \
+      PENGKI_APPLICATIONS_DIRS="$home/Applications" \
       DEVSWEEP_SNAPSHOT="$out/$name.png" DEVSWEEP_SNAPSHOT_SCREEN="$screen" \
       DEVSWEEP_SNAPSHOT_APPEARANCE="$appearance" DEVSWEEP_SNAPSHOT_SELECT="${SELECT:-$select}" \
       DEVSWEEP_SNAPSHOT_WIDTH="${SNAPSHOT_WIDTH:-}" DEVSWEEP_UPDATE="${UPDATE:-}" \

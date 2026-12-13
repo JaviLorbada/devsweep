@@ -1,39 +1,61 @@
 #!/usr/bin/env bash
 #
-# Builds the release devsweep and links it into ~/.local/bin as devsweep. If
+# Builds the release pengki and links it into ~/.local/bin as pengki. If
 # something else was linked there, the link it replaces is remembered and
-# --uninstall puts it back. Only the link in the bin folder changes; the
-# original bash script, devclean, is never touched.
+# --uninstall puts it back. The devsweep link this script made before the tool
+# was renamed goes away. Only links in the bin folder change; the original
+# bash script, devclean, is never touched.
 #
 # Usage: Scripts/install-cli.sh             build and link
 #        Scripts/install-cli.sh --uninstall remove the link, restore the old one
 #
-# DEVSWEEP_BIN_DIR picks another folder than ~/.local/bin.
+# PENGKI_BIN_DIR picks another folder than ~/.local/bin; DEVSWEEP_BIN_DIR, its
+# name before the rename, still does.
 
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-bin_dir="${DEVSWEEP_BIN_DIR:-$HOME/.local/bin}"
-link="$bin_dir/devsweep"
+bin_dir="${PENGKI_BIN_DIR:-${DEVSWEEP_BIN_DIR:-$HOME/.local/bin}}"
+link="$bin_dir/pengki"
 # The target of the link this replaced, one line.
-replaced="$bin_dir/.devsweep-replaced"
+replaced="$bin_dir/.pengki-replaced"
+# The link, and its record, this script made when the tool was devsweep.
+former_link="$bin_dir/devsweep"
+former_replaced="$bin_dir/.devsweep-replaced"
 
 usage() {
-  sed -n '3,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '3,14p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
+# Whether the link at $1 points into this checkout's build folder.
 ours() {
-  [[ -L "$link" && "$(readlink "$link")" == "$root"/.build/* ]]
+  [[ -L "$1" && "$(readlink "$1")" == "$root"/.build/* ]]
+}
+
+# Removes the devsweep link and puts back the one it replaced, as
+# --uninstall did when the tool had that name.
+retire_former() {
+  if ours "$former_link"; then
+    rm -f "$former_link"
+    echo "Removed $former_link, the tool's link from before it was renamed"
+  fi
+  if [[ -f "$former_replaced" ]]; then
+    if [[ ! -e "$former_link" && ! -L "$former_link" ]]; then
+      ln -s "$(cat "$former_replaced")" "$former_link"
+      echo "Restored $former_link -> $(cat "$former_replaced")"
+    fi
+    rm -f "$former_replaced"
+  fi
 }
 
 install() {
-  swift build --package-path "$root" -c release --product devsweep >&2
+  swift build --package-path "$root" -c release --product pengki >&2
   local binary
-  binary="$(swift build --package-path "$root" -c release --product devsweep --show-bin-path)/devsweep"
+  binary="$(swift build --package-path "$root" -c release --product pengki --show-bin-path)/pengki"
   [[ -x "$binary" ]] || { echo "install-cli.sh: no binary at $binary" >&2; exit 1; }
 
   mkdir -p "$bin_dir"
-  if [[ -L "$link" ]] && ! ours; then
+  if [[ -L "$link" ]] && ! ours "$link"; then
     readlink "$link" > "$replaced"
   elif [[ -e "$link" && ! -L "$link" ]]; then
     echo "install-cli.sh: $link is a file, not a link; move it away first." >&2
@@ -43,15 +65,18 @@ install() {
   echo "Linked $link -> $binary"
   [[ -f "$replaced" ]] && echo "It replaces the link to $(cat "$replaced"); --uninstall puts that back."
 
+  retire_former
+
   local found
-  found="$(PATH="$PATH" command -v devsweep || true)"
+  found="$(PATH="$PATH" command -v pengki || true)"
   if [[ "$found" != "$link" ]]; then
-    echo "Note: devsweep on your PATH is ${found:-not found}, not $link. Put $bin_dir first on PATH." >&2
+    echo "Note: pengki on your PATH is ${found:-not found}, not $link. Put $bin_dir first on PATH." >&2
   fi
 }
 
 uninstall() {
-  if ours; then
+  retire_former
+  if ours "$link"; then
     rm -f "$link"
     echo "Removed $link"
   elif [[ -e "$link" || -L "$link" ]]; then

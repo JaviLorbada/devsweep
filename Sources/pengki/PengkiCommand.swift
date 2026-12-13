@@ -4,7 +4,7 @@ import Foundation
 import PengkiKit
 
 @main
-struct DevSweepCommand: AsyncParsableCommand {
+struct PengkiCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: ProductInfo.cliName,
         abstract: "Shows how much space developer caches take up. With --run, deletes them.",
@@ -69,7 +69,7 @@ struct DevSweepCommand: AsyncParsableCommand {
         Darwin.exit(status)
     }
 
-    /// devsweep, or devclean when run under the original script's name.
+    /// pengki, or devclean when run under the original script's name.
     static var commandName: CommandName {
         CommandName.invoked(as: CommandLine.arguments.first ?? "")
     }

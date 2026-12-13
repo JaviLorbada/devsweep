@@ -25,7 +25,7 @@ report stays private until it's fixed. Please include:
 - DevSweep's version, from its About window or the release you downloaded,
   and your macOS version;
 - what you did, and what was, or would have been, deleted;
-- if you can, the output of `devsweep` on its own, which only reports and
+- if you can, the output of `pengki` on its own, which only reports and
   shows what it found.
 
 ## What happens next

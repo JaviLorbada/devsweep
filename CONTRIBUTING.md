@@ -7,7 +7,7 @@ so a few notes first save us both time.
 
 - **A bug:** what you did, what you expected and what happened, with your
   macOS version and DevSweep's, from its About window. In the app, Help >
-  Report a Problem… fills those in. The output of `devsweep` on its own,
+  Report a Problem… fills those in. The output of `pengki` on its own,
   which only reports, shows what DevSweep found.
 - **DevSweep deleted, or would delete, something it shouldn't:** please
   don't open a public issue. [SECURITY.md](SECURITY.md) says how to report
@@ -33,7 +33,7 @@ so a few notes first save us both time.
 
 ## Safety while you work
 
-Never run `devsweep --run` or `--yes`, or clean from a development build of
+Never run `pengki --run` or `--yes`, or clean from a development build of
 the app, against your real home folder while you try a change. The tests
 run on a fake home in a temp folder, and `Scripts/snapshot.sh` shows the
 window on one too.

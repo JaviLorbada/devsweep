@@ -144,8 +144,8 @@ final class FakeHome: @unchecked Sendable {
     var environment: [String: String] {
         [
             "HOME": self.home,
-            "DEVSWEEP_PROJECT_DIRS": self.projects,
-            "DEVSWEEP_APPLICATIONS_DIRS": self.path("Applications"),
+            "PENGKI_PROJECT_DIRS": self.projects,
+            "PENGKI_APPLICATIONS_DIRS": self.path("Applications"),
             // The same, under the original script's names, for the parity runs.
             "DEVCLEAN_PROJECT_DIRS": self.projects,
             "DEVCLEAN_APPLICATIONS_DIRS": self.path("Applications"),

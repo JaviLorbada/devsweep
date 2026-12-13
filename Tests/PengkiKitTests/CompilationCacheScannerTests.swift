@@ -56,7 +56,7 @@ struct CompilationCacheScannerTests {
     }
 
     @Test
-    func `devsweep reports the cache in its own row while devclean leaves it out`() async throws {
+    func `pengki reports the cache in its own row while devclean leaves it out`() async throws {
         let mac = FakeMac()
         let home = mac.home
         home.fill(home.path("Library/Caches/Acme/CompilationCache.noindex"))

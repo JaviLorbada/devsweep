@@ -6,9 +6,9 @@ public enum ProductInfo {
     /// The app's name, in the menu bar, the window and the text.
     public static let name = "DevSweep"
     /// The command line tool's name, in its usage and messages.
-    public static let cliName = "devsweep"
-    /// The prefix of the tool's environment variables: `DEVSWEEP_PROJECT_DIRS`.
-    public static let environmentPrefix = "DEVSWEEP"
+    public static let cliName = "pengki"
+    /// The prefix of the tool's environment variables: `PENGKI_PROJECT_DIRS`.
+    public static let environmentPrefix = "PENGKI"
     public static let bundleIdentifier = "com.javilorbada.devsweep"
     /// The folder in `~/Library/Application Support` the app keeps its last
     /// scan in: DevSweep, or DevSweep Dev for a development build.
@@ -21,7 +21,7 @@ public enum ProductInfo {
 
     /// The version, as in `version.env`; a test keeps the two equal. The
     /// command line tool has no Info.plist to read it from, so the app's
-    /// About and `devsweep --version` both read it here.
+    /// About and `pengki --version` both read it here.
     public static let version = "0.9.0"
 
     /// The build number, as in `version.env`: when the release was cut, in UTC.
@@ -40,7 +40,7 @@ public enum ProductInfo {
 }
 
 /// The name the command line tool answers to, and its environment variables'
-/// prefix. Run as `devsweep` it is DevSweep's tool. Run under the original
+/// prefix. Run as `pengki` it is DevSweep's tool. Run under the original
 /// bash script's name, `devclean`, it is that script word for word: its name
 /// in every message and its `DEVCLEAN_` variables. That is how the script's
 /// bats suite and the side-by-side comparison run it.
@@ -57,12 +57,12 @@ public struct CommandName: Sendable, Equatable {
         FileSystem.basename(path) == self.original.name ? .original : .product
     }
 
-    /// `DEVSWEEP_PROJECT_DIRS` for `PROJECT_DIRS`.
+    /// `PENGKI_PROJECT_DIRS` for `PROJECT_DIRS`.
     public func variable(_ name: String) -> String {
         "\(self.environmentPrefix)_\(name)"
     }
 
-    /// The variable `environment` sets for `name`, `DEVSWEEP_PROJECT_DIRS`
+    /// The variable `environment` sets for `name`, `PENGKI_PROJECT_DIRS`
     /// for `PROJECT_DIRS`; nil when it is unset or empty.
     public func variable(_ name: String, setIn environment: [String: String]) -> String? {
         let variable = self.variable(name)

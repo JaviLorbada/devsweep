@@ -23,8 +23,8 @@ struct FakeApp {
     func environment(projectFolders: String = "") -> [String: String] {
         [
             "HOME": self.home.path,
-            "DEVSWEEP_PROJECT_DIRS": projectFolders,
-            "DEVSWEEP_APPLICATIONS_DIRS": self.home.path + "/Applications",
+            "PENGKI_PROJECT_DIRS": projectFolders,
+            "PENGKI_APPLICATIONS_DIRS": self.home.path + "/Applications",
         ]
     }
 

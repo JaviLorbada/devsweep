@@ -31,7 +31,7 @@ The script builds the `PengkiApp` executable and wraps it in a bundle:
   `PRODUCT_NAME`, `BUNDLE_ID`, `MARKETING_VERSION` and `BUILD_NUMBER`. Change
   them there, never in the plist. `ProductInfo.swift` holds the same names and
   version for the code, and a test fails when the two disagree. The command
-  line tool has no Info.plist; `devsweep --version` prints them from there.
+  line tool has no Info.plist; `pengki --version` prints them from there.
 - **Which build it is** goes in the plist too: `DevSweepCommit`, the short
   commit; `DevSweepTreeDirty`, whether the tree had uncommitted changes;
   `DevSweepReleaseSigned`, whether it was signed with a Developer ID; and
@@ -90,7 +90,7 @@ System Settings > Privacy & Security.
 ## The command line tool
 
 ```bash
-swift build -c release --product devsweep    # .build/release/devsweep
+swift build -c release --product pengki      # .build/release/pengki
 Scripts/install-cli.sh                       # link it into ~/.local/bin
 Scripts/install-cli.sh --uninstall           # put back what was there
 ```

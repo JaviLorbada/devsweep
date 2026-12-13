@@ -133,17 +133,17 @@ struct ReportFormatTests {
         ),
         (
             ProjectFolders(),
-            "Project folders: none found.\nUse --projects or DEVSWEEP_PROJECT_DIRS to say where your code lives.\n\n",
+            "Project folders: none found.\nUse --projects or PENGKI_PROJECT_DIRS to say where your code lives.\n\n",
         ),
         (
             ProjectFolders(missing: ["~/Nope"]),
-            "Project folders: none found (looked for ~/Nope).\nUse --projects or DEVSWEEP_PROJECT_DIRS to say where "
+            "Project folders: none found (looked for ~/Nope).\nUse --projects or PENGKI_PROJECT_DIRS to say where "
                 + "your code lives.\n\n",
         ),
         (
             ProjectFolders(outside: ["~/Code"]),
             "Project folders: none found (outside your home folder, skipped: ~/Code).\nUse --projects or "
-                + "DEVSWEEP_PROJECT_DIRS to say where your code lives.\n\n",
+                + "PENGKI_PROJECT_DIRS to say where your code lives.\n\n",
         ),
     ])
     func `project folder lines`(folders: ProjectFolders, expected: String) {

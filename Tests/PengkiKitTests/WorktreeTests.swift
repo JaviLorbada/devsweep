@@ -288,7 +288,7 @@ struct WorktreeTests {
     }
 
     @Test
-    func `devsweep's report lists worktrees with the command to remove them, and devclean's doesn't`() throws {
+    func `pengki's report lists worktrees with the command to remove them, and devclean's doesn't`() throws {
         let home = FakeHome()
         let policy = try PathPolicy(home: home.home)
         func worktree(_ name: String, changes: Int) -> GitWorktree {

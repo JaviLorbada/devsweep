@@ -26,13 +26,13 @@ struct CommandLineOptionTests {
     }
 
     @Test
-    func `devsweep --version prints the version and build, as About writes them`() {
+    func `pengki --version prints the version and build, as About writes them`() {
         #expect(CommandLineOptions.check(["--version"]) == .version)
         #expect(CommandLineOptions.check(["--run", "--version", "--nope"]) == .version)
         #expect(CommandLineOptions
-            .check(["--nope", "--version"]) == .failure("Unknown option: --nope (see devsweep --help)"))
-        #expect(CommandLineOptions.check(["-v"]) == .failure("Unknown option: -v (see devsweep --help)"))
-        #expect(CommandLineOptions.versionText == "devsweep \(ProductInfo.version) (\(ProductInfo.build))\n")
+            .check(["--nope", "--version"]) == .failure("Unknown option: --nope (see pengki --help)"))
+        #expect(CommandLineOptions.check(["-v"]) == .failure("Unknown option: -v (see pengki --help)"))
+        #expect(CommandLineOptions.versionText == "pengki \(ProductInfo.version) (\(ProductInfo.build))\n")
         #expect(CommandLineOptions.usage()
             .contains("  -h, --help       Show this help\n  --version        Show the version\n\nItems:\n"))
     }
@@ -88,8 +88,8 @@ struct CommandLineOptionTests {
     func `defaults come from HOME, and empty variables count as unset`() {
         let config = ScanConfig.fromEnvironment([
             "HOME": "/h",
-            "DEVSWEEP_PROJECT_DIRS": "",
-            "DEVSWEEP_APPLICATIONS_DIRS": "",
+            "PENGKI_PROJECT_DIRS": "",
+            "PENGKI_APPLICATIONS_DIRS": "",
         ])
         #expect(config.projectDirectories == [
             "/h/Developer",
@@ -99,7 +99,7 @@ struct CommandLineOptionTests {
             "/h/Projects",
         ])
         #expect(config.applicationsDirectories == ["/Applications", "/h/Applications"])
-        #expect(ScanConfig.fromEnvironment(["HOME": "/h", "DEVSWEEP_PROJECT_DIRS": "/x"], projects: "/y:/z")
+        #expect(ScanConfig.fromEnvironment(["HOME": "/h", "PENGKI_PROJECT_DIRS": "/x"], projects: "/y:/z")
             .projectDirectories == [
                 "/y",
                 "/z",

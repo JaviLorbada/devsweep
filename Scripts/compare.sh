@@ -17,11 +17,11 @@ dotfiles="${1:-${DOTFILES:-}}"
 script="$dotfiles/bin/devclean"
 [[ -x "$script" ]] || { echo "compare.sh: $script not found" >&2; exit 1; }
 
-swift build --package-path "$root" --product devsweep >&2
-built="$(swift build --package-path "$root" --product devsweep --show-bin-path)/devsweep"
+swift build --package-path "$root" --product pengki >&2
+built="$(swift build --package-path "$root" --product pengki --show-bin-path)/pengki"
 
 work="$(mktemp -d)"
-# Run under the original script's name, devsweep is that script word for word.
+# Run under the original script's name, pengki is that script word for word.
 mkdir -p "$work/bin"
 ln -s "$built" "$work/bin/devclean"
 binary="$work/bin/devclean"
@@ -89,7 +89,7 @@ make_home() {
   mkdir -p "$ws/Tracked"; touch "$ws/Tracked/Package.swift"; fill "$ws/Tracked/.build"
   git -C "$ws/Tracked" init -q; git -C "$ws/Tracked" add -f .build/file
 
-  # Other languages' folders, which only devsweep lists: as devclean, the
+  # Other languages' folders, which only pengki lists: as devclean, the
   # binary leaves them alone, as the script does, and still searches inside
   # target folders for the script's build folders.
   mkdir -p "$ws/web"; touch "$ws/web/package.json"; fill "$ws/web/node_modules"
@@ -199,7 +199,7 @@ sed -i '' -E 's/^(  Free space now +).*/\1(varies)/' "$work/bash-report.out" "$w
 compare report || failed=1
 
 # Under the script's name, --help is the script's and --version, which only
-# devsweep has, the script's "Unknown option".
+# pengki has, the script's "Unknown option".
 for option in help version; do
   run_one "bash-$option" "$script" "$work/home" "--$option"
   run_one "swift-$option" "$binary" "$work/home" "--$option"
