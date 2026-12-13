@@ -222,4 +222,7 @@ custom_rules:
     message: "static is for constants: make the helper a method of a value (AGENTS.md)."
     severity: warning
 
+# The static funcs from before no_new_static_func; only new or edited ones fail.
+baseline: .swiftlint-baseline.json
+
 reporter: "xcode"
