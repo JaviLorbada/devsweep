@@ -109,7 +109,7 @@ struct DockModelTests {
         #expect(dockIcon.changes == [false])
 
         preferences.showInMenuBar = false
-        await waitUntil { dockIcon.changes.count == 2 }
+        await Condition { dockIcon.changes.count == 2 }.met()
         #expect(dockIcon.changes == [false, true])
         #expect(dock.isIconShown)
     }

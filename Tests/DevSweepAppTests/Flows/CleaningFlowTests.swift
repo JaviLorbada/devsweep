@@ -54,7 +54,7 @@ struct CleaningFlowTests {
         #expect(FileManager.default.fileExists(atPath: folder), "nothing goes before the answer")
 
         await app.cleaning.quitAppsAndClean(pending)
-        await waitUntil { app.scan.rows[.derivedData]?.state == .cleaned }
+        await Condition { app.scan.rows[.derivedData]?.state == .cleaned }.met()
         #expect(apps.asked == [[.xcode]])
         #expect(app.scan.rows[.derivedData]?.state == .cleaned)
         #expect(!FileManager.default.fileExists(atPath: folder))
@@ -70,7 +70,7 @@ struct CleaningFlowTests {
         let kilobytes = try #require(app.scan.rows[.npmCache]?.kilobytes)
 
         await app.cleaning.requestClean([.npmCache])
-        await waitUntil { app.scan.rows[.npmCache]?.state == .cleaned }
+        await Condition { app.scan.rows[.npmCache]?.state == .cleaned }.met()
         #expect(app.cleaning.pendingClean == nil, "the Trash needs no question")
         #expect(!FileManager.default.fileExists(atPath: folder))
         #expect(app.scan.rows[.npmCache]?.canPutBack == true)
@@ -95,16 +95,12 @@ struct CleaningFlowTests {
 
         app.cleaning.moveToTrash = false
         await app.cleaning.requestClean([.npmCache])
-        for _ in 0..<100 where app.cleaning.pendingClean == nil {
-            try? await Task.sleep(for: .milliseconds(20))
-        }
+        await Condition { app.cleaning.pendingClean != nil }.met()
         let pending = try #require(app.cleaning.pendingClean)
         let cleaning = Task {
             await app.cleaning.confirmClean(pending)
         }
-        for _ in 0..<200 where (app.scan.rows[.npmCache]?.removedBytes ?? 0) == 0 {
-            try? await Task.sleep(for: .milliseconds(20))
-        }
+        await Condition { (app.scan.rows[.npmCache]?.removedBytes ?? 0) > 0 }.met()
 
         #expect(app.scan.isCleaning)
         #expect(!app.scan.canScanOrStop)
@@ -162,9 +158,7 @@ struct PartsCleaningFlowTests {
         app.marks.setMarked(.folder(atlas), of: .derivedData, true)
         #expect(app.scan.kilobytes(of: app.marks.markedParts(of: .derivedData), in: .derivedData) == atlasKilobytes)
         await app.cleaning.requestCleanParts(of: .derivedData)
-        for _ in 0..<200 where app.cleaning.lastPartsClean(of: .derivedData) == nil {
-            try? await Task.sleep(for: .milliseconds(20))
-        }
+        await Condition { app.cleaning.lastPartsClean(of: .derivedData) != nil }.met()
 
         let partsClean = try #require(app.cleaning.lastPartsClean(of: .derivedData))
         #expect(partsClean.summary == "1 project")
@@ -207,9 +201,7 @@ struct PartsCleaningFlowTests {
 
         // Clean the Others: the project, once asked again with Xcode open.
         app.cleaning.cleanSkippingXcodeItems(quit)
-        for _ in 0..<100 where app.cleaning.pendingClean == nil {
-            try? await Task.sleep(for: .milliseconds(20))
-        }
+        await Condition { app.cleaning.pendingClean != nil }.met()
         let confirm = try #require(app.cleaning.pendingClean)
         #expect(confirm.parts == [.folder(atlas)])
         #expect(CleanPrompt.message(for: confirm, moveToTrash: true)
@@ -239,9 +231,7 @@ struct FolderCleaningFlowTests {
         app.marks.setMarked(.folder(atlas), of: .swiftpmBuilds, true)
         #expect(CleanPrompt.partsSummary(app.marks.markedParts(of: .swiftpmBuilds), in: .swiftpmBuilds) == "1 folder")
         await app.cleaning.requestCleanParts(of: .swiftpmBuilds)
-        for _ in 0..<200 where app.cleaning.lastPartsClean(of: .swiftpmBuilds) == nil {
-            try? await Task.sleep(for: .milliseconds(20))
-        }
+        await Condition { app.cleaning.lastPartsClean(of: .swiftpmBuilds) != nil }.met()
 
         #expect(!FileManager.default.fileExists(atPath: atlas))
         let left = try #require(app.scan.rows[.swiftpmBuilds]?.result)
@@ -279,15 +269,11 @@ struct FolderCleaningFlowTests {
         app.marks.setMarked(.folder(docs), of: .nodeModules, true)
         await app.cleaning.requestCleanParts(of: .nodeModules)
         if !moveToTrash {
-            for _ in 0..<100 where app.cleaning.pendingClean == nil {
-                try? await Task.sleep(for: .milliseconds(20))
-            }
+            await Condition { app.cleaning.pendingClean != nil }.met()
             let pending = try #require(app.cleaning.pendingClean, "deleting for good asks first")
             await app.cleaning.confirmClean(pending)
         }
-        for _ in 0..<200 where app.cleaning.lastPartsClean(of: .nodeModules) == nil {
-            try? await Task.sleep(for: .milliseconds(20))
-        }
+        await Condition { app.cleaning.lastPartsClean(of: .nodeModules) != nil }.met()
 
         #expect(!FileManager.default.fileExists(atPath: web))
         #expect(!FileManager.default.fileExists(atPath: docs))
