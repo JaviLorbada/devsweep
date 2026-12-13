@@ -1,5 +1,4 @@
-// swiftlint:disable:next unused_import - needed for uid_t
-import Foundation
+import Foundation // swiftlint:disable:this unused_import - needed for uid_t
 @testable import DevSweepKit
 
 /// A fake Mac for one test: a home folder of its own in a temp folder, and
