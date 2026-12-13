@@ -103,7 +103,11 @@ struct ItemRowView: View {
                 + "\(self.sizeText.isEmpty ? RowWords.state(self.row) : self.sizeText)"
                 + (warning.map { ". \($0)" } ?? ""),
         )
+        .accessibilityAddTraits(.isButton)
         .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityAction {
+            self.overview.select(self.row.item)
+        }
         .animation(Motion.animation(.easeInOut(duration: 0.4)), value: self.row.kilobytes)
     }
 
