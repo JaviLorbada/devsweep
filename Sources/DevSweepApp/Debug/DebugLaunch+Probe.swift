@@ -30,6 +30,44 @@ extension DebugLaunch {
                 timing.total,
             ))
         }
+        let splits = self.splitViewReport(content, in: size)
+        lines += splits.lines
+        // The traffic lights, which the content runs under with no title bar strip.
+        if let zoom = window.standardWindowButton(.zoomButton) {
+            let frame = zoom.convert(zoom.bounds, to: nil)
+            lines.append(String(
+                format: "window buttons end at %.0f, centered %.1f from the top",
+                frame.maxX,
+                size.height - frame.midY,
+            ))
+        }
+        var hosts: [NSView] = []
+        self.collectHosts(content, depth: 0, into: &hosts)
+        for host in hosts {
+            let frame = host.convert(host.bounds, to: nil)
+            let name = String(describing: type(of: host)).prefix(90)
+            lines.append(String(
+                format: "host at %.0f %.0fx%.0f fitting %.0fx%.0f %@",
+                frame.minX,
+                frame.width,
+                frame.height,
+                host.fittingSize.width,
+                host.fittingSize.height,
+                String(name),
+            ))
+        }
+        let scrolls = self.scrollViewReport(content)
+        lines += scrolls.lines
+        let problems = splits.problems + scrolls.problems
+        lines.insert(problems == 0 ? "result: fits" : "result: \(problems) problem(s)", at: 2)
+        lines += self.menuLines()
+        return lines.joined(separator: "\n") + "\n"
+    }
+
+    /// A line for each split view, after its items' limits when a split view
+    /// controller runs it, and how many don't fit the window.
+    private static func splitViewReport(_ content: NSView, in size: CGSize) -> (lines: [String], problems: Int) {
+        var lines: [String] = []
         var problems = 0
         var splits: [NSSplitView] = []
         self.collect(content, into: &splits)
@@ -70,30 +108,14 @@ extension DebugLaunch {
                 columns.joined(separator: " | "),
             ))
         }
-        // The traffic lights, which the content runs under with no title bar strip.
-        if let zoom = window.standardWindowButton(.zoomButton) {
-            let frame = zoom.convert(zoom.bounds, to: nil)
-            lines.append(String(
-                format: "window buttons end at %.0f, centered %.1f from the top",
-                frame.maxX,
-                size.height - frame.midY,
-            ))
-        }
-        var hosts: [NSView] = []
-        self.collectHosts(content, depth: 0, into: &hosts)
-        for host in hosts {
-            let frame = host.convert(host.bounds, to: nil)
-            let name = String(describing: type(of: host)).prefix(90)
-            lines.append(String(
-                format: "host at %.0f %.0fx%.0f fitting %.0fx%.0f %@",
-                frame.minX,
-                frame.width,
-                frame.height,
-                host.fittingSize.width,
-                host.fittingSize.height,
-                String(name),
-            ))
-        }
+        return (lines, problems)
+    }
+
+    /// A line for each scroll view showing, and how many cut their content's
+    /// width off.
+    private static func scrollViewReport(_ content: NSView) -> (lines: [String], problems: Int) {
+        var lines: [String] = []
+        var problems = 0
         var scrolls: [NSScrollView] = []
         self.collect(content, into: &scrolls)
         for scroll in scrolls where !scroll.isHidden && scroll.frame.width > 1 {
@@ -118,9 +140,7 @@ extension DebugLaunch {
                 clipped ? " CLIPPED" : "",
             ))
         }
-        lines.insert(problems == 0 ? "result: fits" : "result: \(problems) problem(s)", at: 2)
-        lines += self.menuLines()
-        return lines.joined(separator: "\n") + "\n"
+        return (lines, problems)
     }
 
     /// The menu bar as it stands: each menu, its items with their shortcuts,
