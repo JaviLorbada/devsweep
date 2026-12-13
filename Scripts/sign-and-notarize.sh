@@ -36,7 +36,7 @@ if (( ${#missing[@]} > 0 )); then
   echo "See \"Notarizing\" in docs/releasing.md for what each one is." >&2
   exit 3
 fi
-if ! security find-identity -v -p codesigning | grep -qF "$DEVELOPER_ID_APPLICATION"; then
+if ! grep -qF "$DEVELOPER_ID_APPLICATION" <<< "$(security find-identity -v -p codesigning)"; then
   echo "sign-and-notarize.sh: not signing; no identity \"$DEVELOPER_ID_APPLICATION\" in the keychain." >&2
   exit 3
 fi
