@@ -78,12 +78,12 @@ struct ReportFormatTests {
 
     @Test
     func `six projects end with one more project`() {
-        let projects = (1...6).map {
+        let projects = (1...6).map { number in
             DerivedDataProject(
-                name: "P\($0)/P\($0)",
+                name: "P\(number)/P\(number)",
                 status: .gone,
                 kilobytes: 8,
-                folder: "/\($0)",
+                folder: "/\(number)",
                 workspacePath: "/w",
             )
         }
