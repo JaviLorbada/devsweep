@@ -2,14 +2,14 @@ import Foundation
 
 /// A file from the test target's Fixtures folder, a package resource.
 struct Fixture {
-    let text: String
+    let data: Data
 
     init(_ name: String) {
         let url = Bundle.module.url(forResource: name, withExtension: nil, subdirectory: "Fixtures")!
-        self.text = must { try String(contentsOf: url, encoding: .utf8) }
+        self.data = FileManager.default.contents(atPath: url.path(percentEncoded: false))!
     }
 
-    var data: Data {
-        Data(self.text.utf8)
+    var text: String {
+        String(decoding: self.data, as: UTF8.self)
     }
 }

@@ -33,7 +33,7 @@ struct FakeApp {
     @discardableResult
     func write(_ kilobytes: Int, to folder: String) -> String {
         let path = "\(self.home.path)/\(folder)"
-        must { try FileManager.default.createDirectory(atPath: path, withIntermediateDirectories: true) }
+        FileManager.default.makeFolder(path)
         FileManager.default.createFile(atPath: "\(path)/blob", contents: Data(count: kilobytes * 1024))
         return path
     }

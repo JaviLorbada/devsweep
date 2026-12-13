@@ -21,7 +21,7 @@ final class FakeHome: @unchecked Sendable {
         self.root = (base.hasSuffix("/") ? base : base + "/") + "devsweep-tests-\(UUID().uuidString)"
         self.home = "\(self.root)/home"
         self.projects = "\(self.home)/Workspace"
-        must { try FileManager.default.createDirectory(atPath: self.projects, withIntermediateDirectories: true) }
+        FileManager.default.makeFolder(self.projects)
     }
 
     deinit {
@@ -44,7 +44,7 @@ final class FakeHome: @unchecked Sendable {
     }
 
     func mkdir(_ path: String) {
-        must { try FileManager.default.createDirectory(atPath: path, withIntermediateDirectories: true) }
+        FileManager.default.makeFolder(path)
     }
 
     func touch(_ path: String) {
@@ -65,7 +65,7 @@ final class FakeHome: @unchecked Sendable {
 
     func symlink(_ target: String, at path: String) {
         self.mkdir(FileSystem.dirname(path))
-        must { try FileManager.default.createSymbolicLink(atPath: path, withDestinationPath: target) }
+        FileManager.default.makeLink(path, to: target)
     }
 
     /// Sets a folder's modification time, like `touch -t`.
@@ -126,7 +126,7 @@ final class FakeHome: @unchecked Sendable {
         process.environment = ProcessInfo.processInfo.environment.merging(environment) { $1 }
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice
-        must { try process.run() }
+        process.start()
         process.waitUntilExit()
     }
 
@@ -142,14 +142,5 @@ final class FakeHome: @unchecked Sendable {
             "DEVCLEAN_APPLICATIONS_DIRS": self.path("Applications"),
             "PATH": ProcessInfo.processInfo.environment["PATH"] ?? "/usr/bin:/bin",
         ]
-    }
-}
-
-/// Test setup that must not fail: a failure stops the run with the error.
-func must<T>(_ body: () throws -> T, file: StaticString = #file, line: UInt = #line) -> T {
-    do {
-        return try body()
-    } catch {
-        preconditionFailure("setup failed: \(error)", file: file, line: line)
     }
 }
