@@ -1,5 +1,4 @@
-import DevSweepKit
-import SwiftUI
+import CoreGraphics // swiftlint:disable:this unused_import - the file's only source of CGFloat
 import Testing
 @testable import DevSweepApp
 
