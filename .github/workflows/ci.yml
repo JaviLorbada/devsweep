@@ -25,6 +25,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: actionlint
+        run: docker run --rm -v "$PWD:/work" -w /work rhysd/actionlint:1.7.12
       - name: SwiftFormat
         run: docker run --rm -v "$PWD:/work" -w /work ghcr.io/nicklockwood/swiftformat:0.64.8 Sources Tests --lint
       - name: SwiftLint
