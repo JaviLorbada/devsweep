@@ -75,7 +75,7 @@ struct SimulatorsViewModelTests {
 
         listings.isLoadingExtras = false
         listings.extras = Extras(simulators: [
-            sampleSimulator(simulator.name, state: state, kilobytes: simulator.kilobytes, daysAgo: 0),
+            Simulator(named: simulator.name, state: state, kilobytes: simulator.kilobytes, daysAgo: 0),
         ])
         #expect(model.pendingRemovalBlock == "Shut down this simulator, then scan again.")
         #expect(!model.canConfirmRemoval)

@@ -10,10 +10,10 @@ struct OverviewViewModelTests {
     /// DerivedData the biggest; SwiftPM's builds and cache, the cache bigger;
     /// npm's cache with nothing in it.
     let scan = FakeScanResults([
-        result(.derivedData, kilobytes: 256),
-        result(.swiftpmBuilds, kilobytes: 64),
-        result(.swiftpmCache, kilobytes: 192),
-        result(.npmCache, kilobytes: 0),
+        ItemResult(.derivedData, kilobytes: 256),
+        ItemResult(.swiftpmBuilds, kilobytes: 64),
+        ItemResult(.swiftpmCache, kilobytes: 192),
+        ItemResult(.npmCache, kilobytes: 0),
     ])
     let cleaning = FakeCleaningTotals()
     let apps = FakeRunningApps()

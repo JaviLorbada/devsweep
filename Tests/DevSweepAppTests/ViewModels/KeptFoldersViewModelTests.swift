@@ -48,7 +48,7 @@ struct KeptFoldersViewModelTests {
         let (single, _) = self.kept(ScanRow(item: .cargoBuilds, state: .measured, result: one))
         #expect(single.warning(for: .cargoBuilds) == "ferris/target has a git repository. Check it before you clean.")
 
-        let plain = result(.cargoBuilds, kilobytes: 4)
+        let plain = ItemResult(.cargoBuilds, kilobytes: 4)
         let (none, _) = self.kept(ScanRow(item: .cargoBuilds, state: .measured, result: plain))
         #expect(none.warning(for: .cargoBuilds) == nil)
         let (measuring, _) = self.kept(ScanRow(item: .cargoBuilds, state: .measuring, previous: self.found))

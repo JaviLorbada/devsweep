@@ -4,7 +4,10 @@ import Testing
 
 @Suite("Pending clean")
 struct PendingCleanTests {
-    let rows = measuredRows([result(.derivedData, kilobytes: 64), result(.npmCache, kilobytes: 16)])
+    let rows = [Item: ScanRow](measured: [
+        ItemResult(.derivedData, kilobytes: 64),
+        ItemResult(.npmCache, kilobytes: 16),
+    ])
     let project = ItemPart.folder("/Users/someone/Library/Developer/Xcode/DerivedData/Atlas-abc")
 
     @Test

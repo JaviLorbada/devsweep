@@ -66,65 +66,24 @@ let sampleExtras = Extras(
 /// weeks or months, never used, one whose runtime is gone, and two Xcode
 /// made on its own.
 let sampleSimulators = [
-    sampleSimulator("iPhone 18 Pro Max", runtime: "iOS 27.1", state: "Booted", kilobytes: 10_081_016, daysAgo: 1),
-    sampleSimulator("iPhone 16 Pro", runtime: "iOS 26.5", kilobytes: 7_011_000, daysAgo: 54),
-    sampleSimulator("iPhone Air", runtime: "iOS 26.5", kilobytes: 6_281_372, daysAgo: 98),
-    sampleSimulator("iPhone 17 Pro", kilobytes: 2_097_152, daysAgo: 30, set: .previews),
-    sampleSimulator("Clone 1 of iPhone 17 Pro Max", kilobytes: 1_048_576, daysAgo: 2, set: .testing),
-    sampleSimulator("iPad Pro 13-inch (M5)", kilobytes: 18020, daysAgo: nil),
-    sampleSimulator("iPhone 17", runtime: "iOS 26.2", kilobytes: 8192, daysAgo: 200, available: false),
+    Simulator(named: "iPhone 18 Pro Max", runtime: "iOS 27.1", state: "Booted", kilobytes: 10_081_016, daysAgo: 1),
+    Simulator(named: "iPhone 16 Pro", runtime: "iOS 26.5", kilobytes: 7_011_000, daysAgo: 54),
+    Simulator(named: "iPhone Air", runtime: "iOS 26.5", kilobytes: 6_281_372, daysAgo: 98),
+    Simulator(named: "iPhone 17 Pro", kilobytes: 2_097_152, daysAgo: 30, set: .previews),
+    Simulator(named: "Clone 1 of iPhone 17 Pro Max", kilobytes: 1_048_576, daysAgo: 2, set: .testing),
+    Simulator(named: "iPad Pro 13-inch (M5)", kilobytes: 18020, daysAgo: nil),
+    Simulator(named: "iPhone 17", runtime: "iOS 26.2", kilobytes: 8192, daysAgo: 200, available: false),
 ]
-
-func sampleSimulator(
-    _ name: String,
-    runtime: String = "iOS 27.1",
-    state: String = "Shutdown",
-    kilobytes: Int64,
-    daysAgo: Int?,
-    set: Simulator.DeviceSet = .default,
-    available: Bool = true,
-) -> Simulator {
-    Simulator(
-        id: "UDID-\(name)",
-        name: name,
-        runtime: runtime,
-        state: state,
-        kilobytes: kilobytes,
-        lastUsedDay: daysAgo.map { DayFormat.utc(Date(timeIntervalSince1970: 1_792_000_000 - Double($0) * 86400)) },
-        daysSinceUsed: daysAgo,
-        deviceSet: set,
-        isAvailable: available,
-    )
-}
 
 /// Worktrees in each state: kept for changes, with nothing to lose, with
 /// commits on no branch, and locked, with long names.
 let sampleWorktrees = [
-    sampleWorktree("portfolio-copy-typography-ec440f", changes: 15),
-    sampleWorktree("readme-credits-readability-9b0801", branch: nil),
-    sampleWorktree("marble-game-exploration-2c9287"),
-    sampleWorktree("theme-pr-review-testing-e2049e", branch: nil, commitsKept: false),
-    sampleWorktree("sync-integration-review-workflow-264975", locked: true),
+    GitWorktree(named: "portfolio-copy-typography-ec440f", changes: 15),
+    GitWorktree(named: "readme-credits-readability-9b0801", branch: nil),
+    GitWorktree(named: "marble-game-exploration-2c9287"),
+    GitWorktree(named: "theme-pr-review-testing-e2049e", branch: nil, commitsKept: false),
+    GitWorktree(named: "sync-integration-review-workflow-264975", locked: true),
 ]
-
-func sampleWorktree(
-    _ name: String,
-    branch: String? = "javi/feature-with-a-long-branch-name",
-    changes: Int = 0,
-    commitsKept: Bool = true,
-    locked: Bool = false,
-) -> GitWorktree {
-    GitWorktree(
-        path: "/Users/someone/Documents/Workspace/portfolio/.tool/worktrees/\(name)",
-        repository: "/Users/someone/Documents/Workspace/portfolio",
-        branch: branch,
-        kilobytes: 623_000,
-        lastCommit: Date(timeIntervalSince1970: 1_792_000_000),
-        changes: changes,
-        commitsKept: commitsKept,
-        isLocked: locked,
-    )
-}
 
 /// Results with every item measured, long labels and a full DerivedData breakdown.
 let sampleResults: [ItemResult] = Item.allCases.enumerated().map { index, item in
@@ -209,23 +168,3 @@ let sampleAndroid = AndroidReport(
         kilobytes: 4_000_000,
     )],
 )
-
-/// A measured result for `item`, in one folder.
-func result(_ item: Item, kilobytes: Int64) -> ItemResult {
-    ItemResult(item: item, paths: ["/Users/someone/\(item.rawValue)"], kilobytes: kilobytes, location: "")
-}
-
-extension Tally {
-    /// `results` as rows, every one measured, in that order.
-    static func measured(_ results: [ItemResult]) -> Tally {
-        Tally(order: results.map(\.item), rows: measuredRows(results))
-    }
-}
-
-/// `results` as rows, every one measured.
-func measuredRows(_ results: [ItemResult]) -> [Item: ScanRow] {
-    Dictionary(
-        uniqueKeysWithValues: results
-            .map { ($0.item, ScanRow(item: $0.item, state: .measured, result: $0)) },
-    )
-}

@@ -17,7 +17,7 @@ struct ScanRowTests {
     func `a row counts the folders this scan kept, not the last scan's`() {
         #expect(ScanRow(item: .cargoBuilds, state: .measured, result: self.found).keptCount == 1)
         #expect(ScanRow(item: .cargoBuilds, state: .waiting, previous: self.found).keptCount == 0)
-        #expect(ScanRow(item: .gradleBuilds, state: .measured, result: result(.gradleBuilds, kilobytes: 4))
+        #expect(ScanRow(item: .gradleBuilds, state: .measured, result: ItemResult(.gradleBuilds, kilobytes: 4))
             .keptCount == 0)
     }
 
@@ -27,7 +27,7 @@ struct ScanRowTests {
         #expect(row.cleanTakesKeptFolder([]))
         #expect(row.cleanTakesKeptFolder([.folder("/w/ferris/target")]))
         #expect(!row.cleanTakesKeptFolder([.folder("/w/other/target")]))
-        #expect(!ScanRow(item: .cargoBuilds, state: .measured, result: result(.cargoBuilds, kilobytes: 4))
+        #expect(!ScanRow(item: .cargoBuilds, state: .measured, result: ItemResult(.cargoBuilds, kilobytes: 4))
             .cleanTakesKeptFolder([]))
     }
 
@@ -37,10 +37,10 @@ struct ScanRowTests {
         #expect(row.isLive)
         #expect(row.kilobytes == 1024)
         #expect(!row.canStartTicked)
-        #expect(ScanRow(item: .swiftpmBuilds, state: .measured, result: result(.swiftpmBuilds, kilobytes: 4))
+        #expect(ScanRow(item: .swiftpmBuilds, state: .measured, result: ItemResult(.swiftpmBuilds, kilobytes: 4))
             .canStartTicked)
         #expect(
-            !ScanRow(item: .nodeModules, state: .measured, result: result(.nodeModules, kilobytes: 4))
+            !ScanRow(item: .nodeModules, state: .measured, result: ItemResult(.nodeModules, kilobytes: 4))
                 .canStartTicked,
             "node_modules never does",
         )

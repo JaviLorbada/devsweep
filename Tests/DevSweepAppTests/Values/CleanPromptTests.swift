@@ -103,7 +103,7 @@ struct CleanPromptTests {
         #expect(both.keptNote == "2 folders hold a git repository: their edits and commits go too.")
         #expect(self.question([.folder("/code/A/.build")], in: builds).keptNote.isEmpty)
 
-        let whole = PendingClean(items: [.swiftpmBuilds], stage: .confirm, rows: measuredRows([builds]))
+        let whole = PendingClean(items: [.swiftpmBuilds], stage: .confirm, rows: [Item: ScanRow](measured: [builds]))
         #expect(whole.kilobytes == 95)
         #expect(CleanPrompt.message(for: whole, moveToTrash: true) == "Everything moves to the Trash, so it can be "
             + "put back. 2 folders hold a git repository: their edits and commits go too.")
