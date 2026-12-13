@@ -71,6 +71,33 @@ public enum CommandLineSession {
         let style: ReportStyle = terminal.outputIsInteractive && (environment["NO_COLOR"] ?? "").isEmpty
             ? .terminal
             : .plain
+        let found = await self.report(engine, on: terminal, style: style, command: command)
+
+        guard options.run else {
+            terminal.write(Report.closing(foundAnything: !found.isEmpty, command: command))
+            return 0
+        }
+        guard !found.isEmpty else {
+            terminal.write(Report.closing(foundAnything: false, command: command))
+            return 0
+        }
+
+        if !options.yes, let status = self.askToDelete(found, on: terminal) {
+            return status
+        }
+
+        await self.delete(found, with: engine, on: terminal)
+        return 0
+    }
+
+    /// Scans, writing each line of the report as it comes, and returns the
+    /// items that take up space.
+    private static func report(
+        _ engine: Engine,
+        on terminal: any Terminal,
+        style: ReportStyle,
+        command: CommandName,
+    ) async -> [ItemResult] {
         terminal.write(Report.scanning)
 
         var found: [ItemResult] = []
@@ -106,30 +133,29 @@ public enum CommandLineSession {
                 break
             }
         }
+        return found
+    }
 
-        guard options.run else {
-            terminal.write(Report.closing(foundAnything: !found.isEmpty, command: command))
+    /// The question `--run` asks without `--yes`: nil on a yes, otherwise the
+    /// status to exit with.
+    private static func askToDelete(_ found: [ItemResult], on terminal: any Terminal) -> Int32? {
+        guard terminal.inputIsInteractive else {
+            terminal.warn("Not deleting without confirmation. Add --yes to confirm.")
+            return 1
+        }
+
+        terminal.write(Report.confirmation(totalKilobytes: found.reduce(0) { $0 + $1.kilobytes }))
+        let answer = (terminal.readLine() ?? "").trimmingIFSWhitespace()
+        guard ["y", "Y", "yes", "YES"].contains(answer) else {
+            terminal.write("Nothing deleted.\n")
             return 0
         }
-        guard !found.isEmpty else {
-            terminal.write(Report.closing(foundAnything: false, command: command))
-            return 0
-        }
 
-        if !options.yes {
-            guard terminal.inputIsInteractive else {
-                terminal.warn("Not deleting without confirmation. Add --yes to confirm.")
-                return 1
-            }
+        return nil
+    }
 
-            terminal.write(Report.confirmation(totalKilobytes: found.reduce(0) { $0 + $1.kilobytes }))
-            let answer = (terminal.readLine() ?? "").trimmingIFSWhitespace()
-            guard ["y", "Y", "yes", "YES"].contains(answer) else {
-                terminal.write("Nothing deleted.\n")
-                return 0
-            }
-        }
-
+    /// Deletes each item found, then says how much space that freed.
+    private static func delete(_ found: [ItemResult], with engine: Engine, on terminal: any Terminal) async {
         let before = await engine.freeBytes()
         for result in found {
             terminal.write(Report.deleting(result))
@@ -137,7 +163,6 @@ public enum CommandLineSession {
             outcome.warnings.forEach(terminal.warn)
         }
         await terminal.write(Report.done(freeBefore: before, freeAfter: engine.freeBytes()))
-        return 0
     }
 }
 
