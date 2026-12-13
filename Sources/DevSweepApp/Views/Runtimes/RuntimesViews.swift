@@ -135,11 +135,13 @@ struct RuntimeInspectorView: View {
             }
             .scrollEdgeEffectStyle(.soft, for: .bottom)
             .safeAreaBar(edge: .bottom) {
-                Button("Remove Runtime") { self.runtimes.removal.ask(runtime) }
-                    .buttonStyle(.prominentAction)
-                    .controlSize(.large)
-                    .frame(maxWidth: .infinity)
-                    .padding(18)
+                Button("Remove Runtime") {
+                    self.runtimes.removal.ask(runtime)
+                }
+                .buttonStyle(.prominentAction)
+                .controlSize(.large)
+                .frame(maxWidth: .infinity)
+                .padding(18)
             }
         } else {
             ContentUnavailableView(

@@ -128,9 +128,11 @@ struct ItemDetailsView: View {
                 }
             }
             if !paths.isEmpty {
-                Button("Reveal in Finder") { Finder.reveal(paths) }
-                    .buttonStyle(.link)
-                    .font(.callout)
+                Button("Reveal in Finder") {
+                    Finder.reveal(paths)
+                }
+                .buttonStyle(.link)
+                .font(.callout)
             }
         }
     }

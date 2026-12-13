@@ -23,7 +23,9 @@ struct AppCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .appInfo) {
-            Button("About \(BuildIdentity.current.appName)") { self.openWindow(id: "about") }
+            Button("About \(BuildIdentity.current.appName)") {
+                self.openWindow(id: "about")
+            }
             if self.updates.isAvailable {
                 Button(Self.checkForUpdatesTitle) {
                     self.updates.checkForUpdates()
@@ -51,8 +53,10 @@ struct AppCommands: Commands {
                 .keyboardShortcut(style == .ring ? "1" : "2")
             }
             Divider()
-            Button(Self.inspectorTitle(shown: self.window.inspectorShown)) { self.window.toggleInspector() }
-                .keyboardShortcut("i", modifiers: [.command, .option])
+            Button(Self.inspectorTitle(shown: self.window.inspectorShown)) {
+                self.window.toggleInspector()
+            }
+            .keyboardShortcut("i", modifiers: [.command, .option])
         }
     }
 }

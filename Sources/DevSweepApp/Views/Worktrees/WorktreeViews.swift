@@ -97,11 +97,15 @@ private struct WorktreeRowView: View {
                 if kept != nil {
                     Color.clear
                 } else if self.columns == .compact {
-                    Button("Remove Worktree", systemImage: "trash") { self.askToRemove() }
-                        .labelStyle(.iconOnly)
-                        .help("Remove Worktree")
+                    Button("Remove Worktree", systemImage: "trash") {
+                        self.askToRemove()
+                    }
+                    .labelStyle(.iconOnly)
+                    .help("Remove Worktree")
                 } else {
-                    Button("Remove Worktree") { self.askToRemove() }
+                    Button("Remove Worktree") {
+                        self.askToRemove()
+                    }
                 }
             }
             .controlSize(.small)
@@ -134,16 +138,18 @@ struct WorktreeInspectorView: View {
             }
             .scrollEdgeEffectStyle(.soft, for: .bottom)
             .safeAreaBar(edge: .bottom) {
-                Button("Remove Worktree") { self.worktrees.removal.ask(worktree) }
-                    .buttonStyle(.prominentAction)
-                    .controlSize(.large)
-                    .disabled(worktree.keptBecause != nil)
-                    .help(
-                        worktree.keptBecause
-                            .map { "\($0), so it stays." } ?? "Removes it with git; the branch stays.",
-                    )
-                    .frame(maxWidth: .infinity)
-                    .padding(18)
+                Button("Remove Worktree") {
+                    self.worktrees.removal.ask(worktree)
+                }
+                .buttonStyle(.prominentAction)
+                .controlSize(.large)
+                .disabled(worktree.keptBecause != nil)
+                .help(
+                    worktree.keptBecause
+                        .map { "\($0), so it stays." } ?? "Removes it with git; the branch stays.",
+                )
+                .frame(maxWidth: .infinity)
+                .padding(18)
             }
         } else {
             ContentUnavailableView(
@@ -186,8 +192,10 @@ struct WorktreeDetailsView: View {
                 Text(self.scan.tilde(self.worktree.path))
                     .font(.caption.monospaced())
                     .textSelection(.enabled)
-                Button("Reveal in Finder") { Finder.reveal([self.worktree.path]) }
-                    .buttonStyle(.link)
+                Button("Reveal in Finder") {
+                    Finder.reveal([self.worktree.path])
+                }
+                .buttonStyle(.link)
             }
             InspectorSectionView(kept == nil ? "What happens" : "Why it stays") {
                 Text(WorktreeWords.whatHappens(self.worktree))

@@ -33,10 +33,11 @@
 --closingparen balanced
 --trailing-commas always
 # An if or guard body goes on lines of its own, as does the work a Task,
-# MainActor.assumeIsolated or a test's setUp step runs. A closure that
-# only returns a value, such as a Binding's get or a map, stays on one line.
+# MainActor.assumeIsolated, a Button or a test's setUp step runs. A closure
+# that only returns a value, such as a Binding's get or a map, stays on one
+# line.
 --enable wrapGuardStatementBodies,wrapClosureBodies
---wrap-closure-bodies Task,Task.detached,MainActor.assumeIsolated,setUp
+--wrap-closure-bodies Task,Task.detached,MainActor.assumeIsolated,setUp,Button
 # On by default until 0.64.8: if bodies, loop bodies and computed properties
 # go on lines of their own too.
 --enable wrapIfStatementBodies,wrapIfExpressionBodies,wrapLoopBodies,wrapPropertyBodies

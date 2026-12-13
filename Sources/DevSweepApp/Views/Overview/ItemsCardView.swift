@@ -43,8 +43,12 @@ struct ItemsCardView: View {
                     .foregroundStyle(.muted)
                     .lineLimit(1)
                 Spacer(minLength: 0)
-                Button("Mark all") { self.marks.markAll() }
-                Button("Mark none") { self.marks.markNone() }
+                Button("Mark all") {
+                    self.marks.markAll()
+                }
+                Button("Mark none") {
+                    self.marks.markNone()
+                }
             }
             .buttonStyle(.link)
             .font(.callout)

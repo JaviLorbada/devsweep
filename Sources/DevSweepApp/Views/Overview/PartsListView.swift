@@ -213,9 +213,11 @@ struct PartsListView: View {
                 self.line(line, largest: largest)
             }
             if self.showsAll {
-                Button(self.isDerivedData ? "Show fewer projects" : "Show fewer folders") { self.toggleAll() }
-                    .buttonStyle(.link)
-                    .font(.caption2)
+                Button(self.isDerivedData ? "Show fewer projects" : "Show fewer folders") {
+                    self.toggleAll()
+                }
+                .buttonStyle(.link)
+                .font(.caption2)
             }
             if self.isDerivedData {
                 Text("Each part comes back as you build; projects you no longer build stay gone.")
@@ -288,7 +290,9 @@ struct PartsListView: View {
 
     /// "7 more projects ›", which opens to show each.
     private func showAll(_ line: Line) -> some View {
-        Button { self.toggleAll() } label: {
+        Button {
+            self.toggleAll()
+        } label: {
             HStack(spacing: 4) {
                 Text(line.name).lineLimit(1)
                 Image(systemName: "chevron.right").font(.caption2.weight(.semibold)).foregroundStyle(.muted)
