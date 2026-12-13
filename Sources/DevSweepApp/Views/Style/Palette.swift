@@ -153,7 +153,9 @@ private struct ProminentActionButtonView: View {
     let configuration: PrimitiveButtonStyleConfiguration
 
     var body: some View {
-        Button(role: self.configuration.role) { self.configuration.trigger() } label: {
+        Button(role: self.configuration.role) {
+            self.configuration.trigger()
+        } label: {
             if self.isEnabled, self.appearsActive {
                 self.configuration.label.foregroundStyle(.white)
             } else {

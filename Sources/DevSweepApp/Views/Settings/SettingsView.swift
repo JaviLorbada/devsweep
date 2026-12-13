@@ -93,7 +93,9 @@ private struct GeneralSettingsView: View {
                     if settings.needsApproval {
                         Text("macOS opens \(ProductInfo.name) at login once you allow it in Login Items.")
                             .settingsFooter()
-                        Button("Open Login Items") { settings.openLoginItems() }
+                        Button("Open Login Items") {
+                            settings.openLoginItems()
+                        }
                     }
                 }
             }
@@ -141,15 +143,19 @@ private struct FolderSettingsView: View {
                 .frame(minHeight: 170)
                 .accessibilityLabel("Project folders")
                 HStack(spacing: 8) {
-                    Button("Add Folder…", systemImage: "plus") { self.addFolders() }
+                    Button("Add Folder…", systemImage: "plus") {
+                        self.addFolders()
+                    }
                     Button("Remove", systemImage: "minus") {
                         preferences.projectFolders.removeAll(where: self.selection.contains)
                         self.selection = []
                     }
                     .disabled(self.selection.isEmpty)
                     Spacer()
-                    Button("Use Defaults") { preferences.restoreDefaultProjectFolders() }
-                        .disabled(preferences.usesDefaultProjectFolders)
+                    Button("Use Defaults") {
+                        preferences.restoreDefaultProjectFolders()
+                    }
+                    .disabled(preferences.usesDefaultProjectFolders)
                 }
             } header: {
                 Text("Project folders")

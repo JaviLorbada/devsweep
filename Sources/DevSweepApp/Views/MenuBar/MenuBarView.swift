@@ -167,8 +167,10 @@ struct MenuBarPanelView: View {
                 .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
-                Button(self.menuBar.scanTitle) { self.menuBar.scanNow() }
-                    .disabled(!self.menuBar.canScanNow)
+                Button(self.menuBar.scanTitle) {
+                    self.menuBar.scanNow()
+                }
+                .disabled(!self.menuBar.canScanNow)
                 Spacer()
                 Button("Open \(ProductInfo.name)") {
                     self.openWindow(id: "main")

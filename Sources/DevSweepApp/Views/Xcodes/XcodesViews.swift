@@ -106,14 +106,18 @@ private struct XcodeRowView: View {
                 .frame(width: 64, alignment: .trailing)
             Group {
                 if self.columns == .compact {
-                    Button("Reveal in Finder", systemImage: "folder") { Finder.reveal([self.xcode.path]) }
-                        .labelStyle(.iconOnly)
-                        .controlSize(.small)
-                        .help("Reveal in Finder")
+                    Button("Reveal in Finder", systemImage: "folder") {
+                        Finder.reveal([self.xcode.path])
+                    }
+                    .labelStyle(.iconOnly)
+                    .controlSize(.small)
+                    .help("Reveal in Finder")
                 } else {
-                    Button("Reveal in Finder") { Finder.reveal([self.xcode.path]) }
-                        .controlSize(.small)
-                        .frame(width: 118)
+                    Button("Reveal in Finder") {
+                        Finder.reveal([self.xcode.path])
+                    }
+                    .controlSize(.small)
+                    .frame(width: 118)
                 }
             }
             .rowControl()
@@ -140,11 +144,13 @@ struct XcodeInspectorView: View {
             }
             .scrollEdgeEffectStyle(.soft, for: .bottom)
             .safeAreaBar(edge: .bottom) {
-                Button("Reveal in Finder") { Finder.reveal([xcode.path]) }
-                    .buttonStyle(.glass)
-                    .controlSize(.large)
-                    .frame(maxWidth: .infinity)
-                    .padding(18)
+                Button("Reveal in Finder") {
+                    Finder.reveal([xcode.path])
+                }
+                .buttonStyle(.glass)
+                .controlSize(.large)
+                .frame(maxWidth: .infinity)
+                .padding(18)
             }
         } else {
             ContentUnavailableView(

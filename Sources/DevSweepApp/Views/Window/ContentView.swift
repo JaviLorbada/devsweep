@@ -163,7 +163,9 @@ struct ContentView: View {
                     }
                 }
                 if pending.hasOthers {
-                    Button("Clean the Others") { self.cleaning.cleanSkippingXcodeItems(pending) }
+                    Button("Clean the Others") {
+                        self.cleaning.cleanSkippingXcodeItems(pending)
+                    }
                 }
                 Button("Cancel", role: .cancel) {}
             case .confirm:

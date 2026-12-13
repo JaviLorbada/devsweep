@@ -133,12 +133,14 @@ struct InspectorToggleView: View {
 
     var body: some View {
         let title = AppCommands.inspectorTitle(shown: self.window.inspectorShown)
-        Button(title, systemImage: "sidebar.trailing") { self.window.toggleInspector() }
-            .labelStyle(.iconOnly)
-            .buttonStyle(.glass)
-            .buttonBorderShape(.capsule)
-            .controlSize(.large)
-            .help(title)
+        Button(title, systemImage: "sidebar.trailing") {
+            self.window.toggleInspector()
+        }
+        .labelStyle(.iconOnly)
+        .buttonStyle(.glass)
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
+        .help(title)
     }
 }
 

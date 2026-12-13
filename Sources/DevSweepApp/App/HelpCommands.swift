@@ -12,11 +12,19 @@ struct HelpCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .help) {
-            Button("\(ProductInfo.name) on GitHub") { self.links.open(ProductInfo.repository) }
-            Button(FeedbackLink.Form.problem.title) { self.open(.problem) }
-            Button(FeedbackLink.Form.idea.title) { self.open(.idea) }
+            Button("\(ProductInfo.name) on GitHub") {
+                self.links.open(ProductInfo.repository)
+            }
+            Button(FeedbackLink.Form.problem.title) {
+                self.open(.problem)
+            }
+            Button(FeedbackLink.Form.idea.title) {
+                self.open(.idea)
+            }
             Divider()
-            Button(Self.supportTitle) { self.links.open(ProductInfo.tipJar) }
+            Button(Self.supportTitle) {
+                self.links.open(ProductInfo.tipJar)
+            }
         }
     }
 
