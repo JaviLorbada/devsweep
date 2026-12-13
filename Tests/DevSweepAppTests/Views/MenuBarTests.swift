@@ -180,7 +180,7 @@ extension NSImage {
     /// The image drawn at twice its size, in an appearance, as the menu bar
     /// would draw it.
     func drawn(in appearance: NSAppearance.Name) -> NSBitmapImageRep {
-        let rep = NSBitmapImageRep(
+        guard let rep = NSBitmapImageRep(
             bitmapDataPlanes: nil,
             pixelsWide: Int(self.size.width * 2),
             pixelsHigh: Int(self.size.height * 2),
@@ -191,7 +191,10 @@ extension NSImage {
             colorSpaceName: .deviceRGB,
             bytesPerRow: 0,
             bitsPerPixel: 0,
-        )!
+        ) else {
+            preconditionFailure("couldn't make a bitmap twice the size of \(self.size)")
+        }
+
         rep.size = self.size
         NSGraphicsContext.saveGraphicsState()
         NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
