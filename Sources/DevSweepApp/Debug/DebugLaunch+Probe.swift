@@ -28,7 +28,7 @@ extension DebugLaunch {
                 timing.total,
             ))
         }
-        let splits = self.splitViewReport(content, in: size)
+        let splits = SplitViewsReport(content)
         lines += splits.lines
         // The traffic lights, which the content runs under with no title bar strip.
         if let zoom = window.standardWindowButton(.zoomButton) {
@@ -54,91 +54,12 @@ extension DebugLaunch {
                 String(name),
             ))
         }
-        let scrolls = self.scrollViewReport(content)
+        let scrolls = ScrollViewsReport(content)
         lines += scrolls.lines
         let problems = splits.problems + scrolls.problems
         lines.insert(problems == 0 ? "result: fits" : "result: \(problems) problem(s)", at: 2)
         lines += self.menuLines()
         return lines.joined(separator: "\n") + "\n"
-    }
-
-    /// A line for each split view, after its items' limits when a split view
-    /// controller runs it, and how many don't fit the window.
-    private static func splitViewReport(_ content: NSView, in size: CGSize) -> (lines: [String], problems: Int) {
-        var lines: [String] = []
-        var problems = 0
-        var splits: [NSSplitView] = []
-        self.collect(content, into: &splits)
-        for (index, split) in splits.enumerated() {
-            let frame = split.convert(split.bounds, to: nil)
-            let fits = frame.minX >= -0.5 && frame.maxX <= size.width + 0.5 && frame.minY >= -0.5 && frame.maxY <= size
-                .height + 0.5
-            if !fits {
-                problems += 1
-            }
-            let columns = split.arrangedSubviews
-                .map {
-                    split.isSubviewCollapsed($0) || $0.isHidden || $0.frame
-                        .width < 1 ? "collapsed" : "\(Int($0.frame.width))"
-                }
-            if let controller = split.delegate as? NSSplitViewController {
-                let items = controller.splitViewItems
-                    .map { item in
-                        String(
-                            format: "%@ min %.0f max %.0f holding %.0f",
-                            item.behavior == .sidebar ? "sidebar" : "other",
-                            item.minimumThickness,
-                            item.maximumThickness,
-                            item.holdingPriority.rawValue,
-                        )
-                    }
-                    .joined(separator: "; ")
-                lines.append("split \(index) items: " + items)
-            }
-            lines.append(String(
-                format: "split %d at %.0f,%.0f %.0fx%.0f %@ columns %@",
-                index,
-                frame.minX,
-                frame.minY,
-                frame.width,
-                frame.height,
-                fits ? "fits" : "OVERFLOWS",
-                columns.joined(separator: " | "),
-            ))
-        }
-        return (lines, problems)
-    }
-
-    /// A line for each scroll view showing, and how many cut their content's
-    /// width off.
-    private static func scrollViewReport(_ content: NSView) -> (lines: [String], problems: Int) {
-        var lines: [String] = []
-        var problems = 0
-        var scrolls: [NSScrollView] = []
-        self.collect(content, into: &scrolls)
-        for scroll in scrolls where !scroll.isHidden && scroll.frame.width > 1 {
-            guard let document = scroll.documentView else {
-                continue
-            }
-
-            let clipped = document.frame.width > scroll.contentView.bounds.width + 0.5
-            if clipped {
-                problems += 1
-            }
-            let frame = scroll.convert(scroll.bounds, to: nil)
-            lines.append(String(
-                format: "scroll %@ at %.0f,%.0f %.0fx%.0f content %.0fx%.0f%@",
-                String(describing: type(of: scroll)),
-                frame.minX,
-                frame.minY,
-                frame.width,
-                frame.height,
-                document.frame.width,
-                document.frame.height,
-                clipped ? " CLIPPED" : "",
-            ))
-        }
-        return (lines, problems)
     }
 
     /// The menu bar as it stands: each menu, its items with their shortcuts,

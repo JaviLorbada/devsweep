@@ -33,7 +33,7 @@ enum Snapshotter {
         while app.scan.isScanning || app.scan.isLoadingExtras || app.scan.isScanTaskRunning {
             try? await Task.sleep(for: .milliseconds(200))
         }
-        await self.prepare(environment["DEVSWEEP_SNAPSHOT_SCREEN"], in: app)
+        await SnapshotScreen(rawValue: environment["DEVSWEEP_SNAPSHOT_SCREEN"] ?? "")?.prepare(in: app)
         if let id = environment["DEVSWEEP_SNAPSHOT_SELECT"], !id.isEmpty {
             app.select(snapshotID: id)
         }
@@ -74,39 +74,6 @@ enum Snapshotter {
         }
         // Not terminate(_:), which waits on an open sheet.
         exit(0)
-    }
-
-    /// Sets the models up for the screen `DEVSWEEP_SNAPSHOT_SCREEN` names.
-    @MainActor
-    private static func prepare(_ screen: String?, in app: AppCoordinator) async {
-        switch screen {
-        case "blocks":
-            app.window.chartStyle = .blocks
-        case "runtimes":
-            app.window.screen = .simulatorRuntimes
-        case "remove-runtime":
-            // Shows the sheet only; nothing here presses Remove.
-            app.window.screen = .simulatorRuntimes
-        case "xcodes":
-            app.window.screen = .xcodeVersions
-        case "scanning":
-            app.rewindScan(toMeasured: 5)
-        case "cleaned",
-             "putback":
-            // The confirmed step directly: never the quit prompt, which would
-            // ask the real Xcode to quit.
-            await app.cleaning.confirmClean(PendingClean(
-                items: app.marks.markedRows.map(\.item),
-                stage: .confirm,
-            ))
-            app.cleaning.dismissCleanNotice()
-            if screen == "putback" {
-                await app.cleaning.putBack(.swiftpmCache)
-                app.overview.select(.swiftpmCache)
-            }
-        default:
-            break
-        }
     }
 }
 
