@@ -92,7 +92,7 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
     ) -> (Engine?, String?) {
         var config = preferences.scanConfig(environment: environment)
         #if DEBUG
-        if let skip = environment["DEVSWEEP_SKIP"], let items = try? ScanConfig.parseSkip(skip) {
+        if let skip = environment["PENGKI_SKIP"], let items = try? ScanConfig.parseSkip(skip) {
             config.skipped.formUnion(items)
         }
         #endif

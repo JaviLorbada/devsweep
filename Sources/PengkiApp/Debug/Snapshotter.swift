@@ -3,17 +3,17 @@ import AppKit
 import PengkiKit
 import SwiftUI
 
-/// Development aid: with `DEVSWEEP_SNAPSHOT=/path/file.png` set, waits for the
+/// Development aid: with `PENGKI_SNAPSHOT=/path/file.png` set, waits for the
 /// scan to finish, draws the window's content into that file and quits.
-/// `DEVSWEEP_SNAPSHOT_SCREEN` picks `overview`, `scanning`, `blocks`, `runtimes`,
+/// `PENGKI_SNAPSHOT_SCREEN` picks `overview`, `scanning`, `blocks`, `runtimes`,
 /// `xcodes`, `about` (the About window's content), `menubar` (the menu bar
 /// item over its panel), `remove-runtime` (shows the removal sheet, never confirms it),
 /// `cleaned` (cleans what is marked first) or `putback` (then puts
 /// the SwiftPM cache back). Cleaning must only ever run against a fake home,
-/// with `DEVSWEEP_TRASH_FOLDER` set;
-/// `DEVSWEEP_SNAPSHOT_APPEARANCE` picks `dark` or `light`;
-/// `DEVSWEEP_SNAPSHOT_SELECT` picks an item id or runtime id to select;
-/// `DEVSWEEP_SNAPSHOT_WIDTH` lays it out that wide instead of 1280, without
+/// with `PENGKI_TRASH_FOLDER` set;
+/// `PENGKI_SNAPSHOT_APPEARANCE` picks `dark` or `light`;
+/// `PENGKI_SNAPSHOT_SELECT` picks an item id or runtime id to select;
+/// `PENGKI_SNAPSHOT_WIDTH` lays it out that wide instead of 1280, without
 /// the inspector where the window would hide it.
 ///
 /// The window itself can't be captured without screen recording permission,
@@ -23,21 +23,21 @@ enum Snapshotter {
     @MainActor
     static func runIfAsked(_ app: AppCoordinator) async {
         let environment = ProcessInfo.processInfo.environment
-        guard let output = environment["DEVSWEEP_SNAPSHOT"] else {
+        guard let output = environment["PENGKI_SNAPSHOT"] else {
             return
         }
 
-        let dark = environment["DEVSWEEP_SNAPSHOT_APPEARANCE"] != "light"
+        let dark = environment["PENGKI_SNAPSHOT_APPEARANCE"] != "light"
         NSApplication.shared.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
 
         while app.scan.isScanning || app.scan.isLoadingExtras || app.scan.isScanTaskRunning {
             try? await Task.sleep(for: .milliseconds(200))
         }
-        await SnapshotScreen(rawValue: environment["DEVSWEEP_SNAPSHOT_SCREEN"] ?? "")?.prepare(in: app)
-        if let id = environment["DEVSWEEP_SNAPSHOT_SELECT"], !id.isEmpty {
+        await SnapshotScreen(rawValue: environment["PENGKI_SNAPSHOT_SCREEN"] ?? "")?.prepare(in: app)
+        if let id = environment["PENGKI_SNAPSHOT_SELECT"], !id.isEmpty {
             app.select(snapshotID: id)
         }
-        if environment["DEVSWEEP_SNAPSHOT_SCREEN"] == "remove-runtime",
+        if environment["PENGKI_SNAPSHOT_SCREEN"] == "remove-runtime",
            let runtime = app.runtimes.current
         {
             app.runtimes.removal.ask(runtime)
@@ -45,10 +45,10 @@ enum Snapshotter {
         // ImageRenderer draws the models as they are now, without animating:
         // nothing to wait for.
 
-        let width = environment["DEVSWEEP_SNAPSHOT_WIDTH"].flatMap(Double.init) ?? 1280
+        let width = environment["PENGKI_SNAPSHOT_WIDTH"].flatMap(Double.init) ?? 1280
         // `about` and `menubar` draw the About window's content and the menu
         // bar item's panel instead of the main window.
-        let content = switch environment["DEVSWEEP_SNAPSHOT_SCREEN"] {
+        let content = switch environment["PENGKI_SNAPSHOT_SCREEN"] {
         case "about":
             AnyView(AboutView().background(Color(nsColor: .windowBackgroundColor)))
         case "menubar":

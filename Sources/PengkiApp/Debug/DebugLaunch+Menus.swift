@@ -22,7 +22,7 @@ extension DebugLaunch {
                let output
             {
                 self.trace("menu bar appearance \(button.effectiveAppearance.name.rawValue)")
-                switch ProcessInfo.processInfo.environment["DEVSWEEP_APPEARANCE"] {
+                switch ProcessInfo.processInfo.environment["PENGKI_APPEARANCE"] {
                 case "light":
                     button.appearance = NSAppearance(named: .vibrantLight)
                 case "dark":

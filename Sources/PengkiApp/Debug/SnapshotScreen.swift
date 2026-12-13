@@ -1,7 +1,7 @@
 #if DEBUG
 import PengkiKit
 
-/// The screens `DEVSWEEP_SNAPSHOT_SCREEN` names.
+/// The screens `PENGKI_SNAPSHOT_SCREEN` names.
 enum SnapshotScreen: String {
     case overview
     case scanning
