@@ -1,4 +1,4 @@
-import Foundation
+public import Foundation
 
 /// Things the report lists but the tool never deletes.
 public struct Extras: Sendable, Codable, Equatable {

@@ -1,5 +1,5 @@
 import CoreServices
-import Foundation
+public import Foundation
 
 /// `xcrun simctl`, the only way DevSweep touches simulators.
 public protocol SimctlClient: Sendable {

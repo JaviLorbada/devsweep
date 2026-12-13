@@ -1,4 +1,4 @@
-import Darwin
+public import Darwin
 
 /// Where a command line session reads and writes.
 public protocol Terminal: Sendable {

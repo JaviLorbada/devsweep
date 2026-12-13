@@ -1,5 +1,5 @@
 import Darwin // swiftlint:disable:this unused_import - the file calls the C library directly
-import Foundation
+public import Foundation
 
 /// `YYYY-MM-DD` days, formatted with the C library so they match `plutil`,
 /// `mdls` and `stat -t %Y-%m-%d` exactly.
