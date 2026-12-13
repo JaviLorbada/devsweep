@@ -18,7 +18,8 @@ shows and the update window leaves out.
   pressing a row selects it, and Mark and Clean are its actions. In the
   inspector, the item and its sections are headings, and each line is
   read once, with its size and whether it's marked; VoiceOver's press
-  ticks it, as Space does.
+  ticks it, as Space does. The blocks chart reads its blocks as one
+  group, largest first.
 - Tab moves through the Overview's items, largest first, and the
   inspector follows the one focused; Space marks it. In the inspector, Tab
   stops at each line you can tick or open, and Space presses it.
