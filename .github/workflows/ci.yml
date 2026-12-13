@@ -29,6 +29,8 @@ jobs:
         run: docker run --rm -v "$PWD:/work" -w /work ghcr.io/nicklockwood/swiftformat:0.64.8 Sources Tests --lint
       - name: SwiftLint
         run: docker run --rm -v "$PWD:/work" -w /work ghcr.io/realm/swiftlint:0.65.1 swiftlint --strict --no-cache
+      - name: ShellCheck
+        run: docker run --rm -v "$PWD:/work" -w /work koalaman/shellcheck:v0.12.0 Scripts/*.sh
 
   test:
     name: Build and test

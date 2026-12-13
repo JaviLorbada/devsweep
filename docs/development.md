@@ -5,10 +5,11 @@
 macOS 26 and Xcode 27 or newer (Swift 6.4). For the acceptance suite, also
 [bats-core](https://github.com/bats-core/bats-core) and a checkout of the
 [dotfiles repository](https://github.com/JaviLorbada/dotfiles) that holds
-the original bash script and its tests. For lint, SwiftFormat and SwiftLint:
+the original bash script and its tests. For lint, SwiftFormat, SwiftLint
+and ShellCheck:
 
 ```bash
-brew install bats-core swiftformat swiftlint
+brew install bats-core swiftformat swiftlint shellcheck
 ```
 
 ## The three test layers
@@ -66,7 +67,8 @@ The comparison runs even when the bats suite fails, so both say what differs.
 ## Lint and format
 
 `make format` rewrites `Sources` and `Tests` with `.swiftformat`; `make lint`
-checks both tools' rules and fails on any warning. Format your changes before
+checks both tools' rules, and the scripts with ShellCheck, and fails on any
+warning. Format your changes before
 committing; CI runs lint on every push.
 
 ## Looking at the window without clicking
