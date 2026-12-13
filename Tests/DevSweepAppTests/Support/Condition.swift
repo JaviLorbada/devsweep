@@ -8,18 +8,21 @@ struct Condition {
         self.isMet = isMet
     }
 
-    /// Checks every 20 milliseconds until the condition holds or `timeout`
-    /// passes, and says whether it held.
+    /// Checks every 20 milliseconds, for about `timeout`, and says whether
+    /// the condition held. It counts checks, not clock time: when other
+    /// tests keep the main actor busy, the wait stretches instead of running
+    /// out before the work it waits for gets a turn.
     @discardableResult
     func met(within timeout: Duration = .seconds(4)) async -> Bool {
-        let clock = ContinuousClock()
-        let deadline = clock.now + timeout
+        let interval = Duration.milliseconds(20)
+        var checksLeft = Int(timeout / interval)
         while !self.isMet() {
-            guard clock.now < deadline else {
+            guard checksLeft > 0 else {
                 return false
             }
 
-            try? await Task.sleep(for: .milliseconds(20))
+            checksLeft -= 1
+            try? await Task.sleep(for: interval)
         }
         return true
     }
