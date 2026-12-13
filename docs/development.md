@@ -71,6 +71,10 @@ checks both tools' rules, the scripts with ShellCheck and the GitHub workflows
 with actionlint, and fails on any warning. Format your changes before
 committing; CI runs lint on every push.
 
+The `custom_rules` in `.swiftlint.yml` hold the house rules AGENTS.md states,
+such as the `View` suffix and no free functions. Each warning says what to do
+instead.
+
 `make analyze` checks for unused imports with SwiftLint's analyzer, which
 needs the compiler's log: it builds everything from clean in `.build/analyze`,
 then reads every file, several minutes in all. CI doesn't run it, so run it
