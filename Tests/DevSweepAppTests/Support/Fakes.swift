@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import ServiceManagement
 import Synchronization
 @testable import DevSweepApp
@@ -79,6 +80,7 @@ final class FakeListings: Listings {
 /// and put backs that took the rows; the cleaner never touches the disk.
 /// The flow tests clean for real, on a fake home.
 @MainActor
+@Observable
 final class FakeScanRows: ScanRows {
     var rows: [Item: ScanRow]
     var isScanning = false
@@ -343,6 +345,7 @@ final class FakeDeveloperApps: RunningAppsChecking, AppQuitting, @unchecked Send
 /// The Dock as a test sees it: each time the app was put in it, true, or
 /// taken out of it, false. The test runner's own icon never changes.
 @MainActor
+@Observable
 final class FakeDockIcon: DockIconShowing {
     private(set) var changes: [Bool] = []
     func setShown(_ shown: Bool) { self.changes.append(shown) }
