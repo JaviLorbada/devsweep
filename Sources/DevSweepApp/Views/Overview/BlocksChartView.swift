@@ -96,7 +96,7 @@ struct BlocksChartView: View {
     }
 
     private static func width(of text: String, in font: NSFont) -> CGFloat {
-        ceil((text as NSString).size(withAttributes: [.font: font]).width)
+        ceil(NSAttributedString(string: text, attributes: [.font: font]).size().width)
     }
 
     private static func lineHeight(of font: NSFont) -> CGFloat {

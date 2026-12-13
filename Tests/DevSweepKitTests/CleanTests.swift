@@ -42,7 +42,8 @@ struct CleanTests {
         home.fill(home.path("Library/Caches/ms-playwright/mcp-chrome-profile"))
         let engine = try mac.engine()
         let result = try await scanned(.toolCaches, engine)
-        #expect(result.paths.map { ($0 as NSString).lastPathComponent }.sorted() == ["chromium-1243", "ffmpeg-1011"])
+        let names = result.paths.map { URL(fileURLWithPath: $0).lastPathComponent }
+        #expect(names.sorted() == ["chromium-1243", "ffmpeg-1011"])
 
         let outcome = await engine.clean(result, mode: .delete)
         #expect(outcome.removed.count == 2)
@@ -57,7 +58,7 @@ struct CleanTests {
         home.fill(home.path("Library/Caches/ms-playwright/chromium-1243"))
         let engine = try mac.engine()
         let result = try await scanned(.toolCaches, engine)
-        #expect(result.paths.map { ($0 as NSString).lastPathComponent } == ["ms-playwright"])
+        #expect(result.paths.map { URL(fileURLWithPath: $0).lastPathComponent } == ["ms-playwright"])
     }
 
     @Test

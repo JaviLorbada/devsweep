@@ -357,7 +357,7 @@ extension AppCoordinator {
         let extras = self.scan.extras
         if let item = Item(rawValue: id) {
             self.overview.select(item)
-        } else if let xcode = extras?.xcodes.first(where: { ($0.path as NSString).lastPathComponent == id }) {
+        } else if let xcode = extras?.xcodes.first(where: { URL(fileURLWithPath: $0.path).lastPathComponent == id }) {
             self.xcodes.select(xcode)
         } else if let worktree = extras?.worktrees.first(where: { $0.name == id }) {
             self.worktrees.select(worktree)
