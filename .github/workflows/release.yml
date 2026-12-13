@@ -82,7 +82,7 @@ jobs:
       - name: Release notes
         run: Scripts/release_notes.sh "${{ steps.version.outputs.version }}" > dist/notes.md
 
-      # The feed every installed DevSweep reads, at the latest release's
+      # The feed every installed Pengki reads, at the latest release's
       # appcast.xml: the app zip, signed with the EdDSA key whose public half
       # is in the app. Only this step sees the key. A release without one, or
       # with an app that isn't notarized, would leave every copy without its

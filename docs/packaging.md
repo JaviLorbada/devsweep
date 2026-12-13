@@ -7,7 +7,7 @@ open `Package.swift`: Xcode keeps its workspace in
 ## The app
 
 ```bash
-Scripts/package_app.sh          # release build into build/DevSweep Dev.app
+Scripts/package_app.sh          # release build into build/Pengki Dev.app
 Scripts/package_app.sh debug    # debug build, with the debug-only harnesses
 ```
 
@@ -19,7 +19,7 @@ DevSweep you installed and neither touches the other's. Only
 `Scripts/build_release.sh` packages the app people download, with
 `FOR_RELEASE=1`: DevSweep, its bundle id and icon.
 
-The debug build goes to `build/debug/DevSweep Dev.app` with the bundle id
+The debug build goes to `build/debug/Pengki Dev.app` with the bundle id
 `com.javilorbada.devsweep.debug`. `Scripts/snapshot.sh` uses it, so
 captures never replace the bundle you open, and its settings stay apart
 from the release build's. `OUTPUT=<folder>` puts either somewhere else, as
@@ -32,12 +32,12 @@ The script builds the `PengkiApp` executable and wraps it in a bundle:
   them there, never in the plist. `ProductInfo.swift` holds the same names and
   version for the code, and a test fails when the two disagree. The command
   line tool has no Info.plist; `pengki --version` prints them from there.
-- **Which build it is** goes in the plist too: `DevSweepCommit`, the short
-  commit; `DevSweepTreeDirty`, whether the tree had uncommitted changes;
-  `DevSweepReleaseSigned`, whether it was signed with a Developer ID; and
-  `DevSweepDevelopment`, whether it is a development build. About
+- **Which build it is** goes in the plist too: `PengkiCommit`, the short
+  commit; `PengkiTreeDirty`, whether the tree had uncommitted changes;
+  `PengkiReleaseSigned`, whether it was signed with a Developer ID; and
+  `PengkiDevelopment`, whether it is a development build. About
   shows the commit, and so does the overview's status line unless the build
-  is signed for release. `defaults read <bundle>/Contents/Info DevSweepCommit`
+  is signed for release. `defaults read <bundle>/Contents/Info PengkiCommit`
   reads it from outside.
 - **The icon** is an Icon Composer file, `docs/icon/AppIcon.icon`: a frosted
   dish and the ring of the five families as separate layers, each with a

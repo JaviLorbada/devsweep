@@ -1,6 +1,6 @@
 import ServiceManagement
 
-/// DevSweep as a login item, which macOS opens when the person logs in.
+/// Pengki as a login item, which macOS opens when the person logs in.
 /// macOS keeps it, and the person can remove it in System Settings as well,
 /// so it is read, never kept. Live, Service Management does it; tests keep
 /// what was asked, so none adds the test runner to Login Items.

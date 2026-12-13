@@ -8,7 +8,7 @@ struct HelpCommandsTests {
     func `the items are in title case, with an ellipsis where a form asks for more`() {
         #expect(FeedbackLink.Form.problem.title == "Report a Problem…")
         #expect(FeedbackLink.Form.idea.title == "Suggest an Idea…")
-        #expect(HelpCommands.supportTitle == "Support DevSweep")
+        #expect(HelpCommands.supportTitle == "Support Pengki")
     }
 
     @Test

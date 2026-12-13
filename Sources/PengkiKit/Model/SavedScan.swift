@@ -55,7 +55,7 @@ public struct ScanStore: ScanMemoryStore {
         self.url = url
     }
 
-    /// `<home>/Library/Application Support/DevSweep/last-scan.json`, inside the
+    /// `<home>/Library/Application Support/Pengki/last-scan.json`, inside the
     /// home folder the scan describes, so a fake home keeps its own.
     public static func standard(home: String) -> ScanStore {
         ScanStore(

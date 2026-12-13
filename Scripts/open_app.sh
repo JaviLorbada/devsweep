@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 #
-# Opens build/DevSweep Dev.app, the development build `make app` makes. A
-# DevSweep Dev already running is asked to quit first, and the new one opens
+# Opens build/Pengki Dev.app, the development build `make app` makes. A
+# Pengki Dev already running is asked to quit first, and the new one opens
 # only once it has exited, since `open` would otherwise bring the running copy
-# forward. The released DevSweep, with its own bundle id, keeps running.
+# forward. The released Pengki, with its own bundle id, keeps running.
 # Asking it to quit is an Apple event, which macOS lets the terminal send
-# only with its Automation permission for DevSweep Dev; without that, this
+# only with its Automation permission for Pengki Dev; without that, this
 # says so and opens nothing. Nor does it open a bundle built before a change
 # to what goes into it, which would show old code; `make app` first. A commit
 # that changes only docs leaves the bundle as good as new.
@@ -26,7 +26,7 @@ app="$root/build/$PRODUCT_NAME.app"
 
 # Checked before anything is asked to quit, against what Scripts/package_app.sh
 # puts in the bundle. Outside a git checkout there is nothing to compare with.
-commit="$(defaults read "$app/Contents/Info" DevSweepCommit 2>/dev/null || true)"
+commit="$(defaults read "$app/Contents/Info" PengkiCommit 2>/dev/null || true)"
 inputs=(Sources Package.swift Package.resolved version.env docs/icon Scripts/package_app.sh Scripts/compile_icon.sh)
 if git -C "$root" rev-parse --verify -q HEAD >/dev/null; then
   head="$(git -C "$root" rev-parse --short HEAD)"
@@ -45,7 +45,7 @@ if git -C "$root" rev-parse --verify -q HEAD >/dev/null; then
   fi
 fi
 
-# The pid of a running DevSweep Dev, whichever copy it is, or nothing.
+# The pid of a running Pengki Dev, whichever copy it is, or nothing.
 running() { lsappinfo info -only pid "$BUNDLE_ID" | sed -n 's/^"pid"=//p'; }
 
 pid="$(running)"

@@ -2,7 +2,7 @@ import PengkiKit
 import SwiftUI
 
 // The git worktrees found through the project folders: those of the
-// repositories in them, and those in a folder of worktrees. DevSweep lists
+// repositories in them, and those in a folder of worktrees. Pengki lists
 // them all and removes one only when asked, with git's own `worktree
 // remove`, and only when nothing in it would be lost.
 
@@ -307,7 +307,7 @@ enum WorktreeWords {
         "\(worktree.repositoryName), \(worktree.branch ?? "detached")"
     }
 
-    /// What removing it does, or why DevSweep keeps it.
+    /// What removing it does, or why Pengki keeps it.
     static func whatHappens(_ worktree: GitWorktree) -> String {
         if worktree.isLocked {
             return "It's locked with git worktree lock, so git keeps it until it's unlocked."

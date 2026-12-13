@@ -23,7 +23,7 @@ public enum PreflightError: Error, Sendable, Equatable, CustomStringConvertible 
     }
 }
 
-/// The rule every path passes before DevSweep lists it and again right before
+/// The rule every path passes before Pengki lists it and again right before
 /// it deletes it: a directory, not itself a symlink, whose fully resolved form
 /// is strictly inside the resolved home folder.
 public struct PathPolicy: Sendable {

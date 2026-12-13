@@ -187,7 +187,7 @@ struct ScanMemoryTests {
         let total = first.tally.reclaimableKilobytes
         #expect(total >= 96)
         #expect(FileManager.default
-            .fileExists(atPath: "\(fake.home.path)/Library/Application Support/DevSweep/last-scan.json"))
+            .fileExists(atPath: "\(fake.home.path)/Library/Application Support/Pengki/last-scan.json"))
 
         let next = fake.scanModel(store: nil)
         #expect(next.statusLine.hasPrefix("Last scanned"))
@@ -209,8 +209,8 @@ struct ScanMemoryTests {
         let other = FakeApp()
         other.write(16, to: ".npm/_cacache")
         await other.scanModel(store: nil).scanAndWait()
-        let saved = "\(other.home.path)/Library/Application Support/DevSweep/last-scan.json"
-        let copy = "\(fake.home.path)/Library/Application Support/DevSweep/last-scan.json"
+        let saved = "\(other.home.path)/Library/Application Support/Pengki/last-scan.json"
+        let copy = "\(fake.home.path)/Library/Application Support/Pengki/last-scan.json"
         try FileManager.default.createDirectory(
             atPath: URL(fileURLWithPath: copy).deletingLastPathComponent().path(percentEncoded: false),
             withIntermediateDirectories: true,

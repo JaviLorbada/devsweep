@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Draws the app's window into PNG files without touching the real home folder:
-# it builds a debug DevSweep Dev.app, makes a fake home in a temp folder with
+# it builds a debug Pengki Dev.app, makes a fake home in a temp folder with
 # something in every item, puts stubs for xcrun, brew, pgrep, defaults and
 # xcode-select first on PATH, and launches the app with that HOME. The app
 # scans, draws its window into a file and quits. Nothing is cleaned.
@@ -50,7 +50,7 @@
 #   which doesn't keep it either. NOTE=1
 #   points Pebble's .git at a missing disk, so git can't say whether it
 #   tracks site's node_modules: a note from the scan.
-#   The debug build is build/debug/DevSweep Dev.app, apart from the one you open.
+#   The debug build is build/debug/Pengki Dev.app, apart from the one you open.
 #   While you work in another app, macOS won't let the app activate itself,
 #   and its window would draw inactive; so once the scan is done the script
 #   activates it through Launch Services, as a Dock click would, and only
@@ -74,13 +74,13 @@ work="$(cd "$(mktemp -d)" && pwd -P)"
 trap 'rm -rf "$work"' EXIT
 
 # A copy that looks released: signed for release, which drops the status
-# line's "Built from" note, named DevSweep, with its icon. The build in
+# line's "Built from" note, named Pengki, with its icon. The build in
 # build/debug stays as it is.
 if [[ -n "${RELEASE_LOOK:-}" ]]; then
-  ditto "$app" "$work/DevSweep.app"
-  app="$work/DevSweep.app"
-  for set in "DevSweepReleaseSigned true" "DevSweepDevelopment false" "CFBundleName DevSweep" \
-    "CFBundleDisplayName DevSweep"; do
+  ditto "$app" "$work/Pengki.app"
+  app="$work/Pengki.app"
+  for set in "PengkiReleaseSigned true" "PengkiDevelopment false" "CFBundleName Pengki" \
+    "CFBundleDisplayName Pengki"; do
     /usr/libexec/PlistBuddy -c "Set :$set" "$app/Contents/Info.plist"
   done
   "$root/Scripts/compile_icon.sh" "$root/docs/icon/AppIcon.icon" "$app/Contents/Resources"
@@ -348,14 +348,14 @@ for screen in "${screens[@]}"; do
       PENGKI_CLICK="${CLICK:-}" PENGKI_THEN_WIDTHS="${THEN_WIDTHS:-}" PENGKI_PROBE="${PROBE:+$out/$name.txt}" \
       PENGKI_SIDEBAR_TIMING="${SIDEBAR_TIMING:-}" PENGKI_SIDEBAR_WIDTH="${SIDEBAR_WIDTH:-}" PENGKI_SIDEBAR="${SIDEBAR:-}" \
       PENGKI_UPDATE="${UPDATE:-}" \
-      "$app/Contents/MacOS/DevSweep" "${defaults_args[@]}" -"NSWindow Frame main" "100 200 $WIDTH ${HEIGHT:-860} 0 0 2560 1409 " >/dev/null 2>"$log" &
+      "$app/Contents/MacOS/Pengki" "${defaults_args[@]}" -"NSWindow Frame main" "100 200 $WIDTH ${HEIGHT:-860} 0 0 2560 1409 " >/dev/null 2>"$log" &
   else
     HOME="$home" PATH="$stubs:/usr/bin:/bin:/usr/sbin:/sbin" PENGKI_TRASH_FOLDER="$work/trash-$name" \
       PENGKI_APPLICATIONS_DIRS="$home/Applications" \
       PENGKI_SNAPSHOT="$out/$name.png" PENGKI_SNAPSHOT_SCREEN="$screen" \
       PENGKI_SNAPSHOT_APPEARANCE="$appearance" PENGKI_SNAPSHOT_SELECT="${SELECT:-$select}" \
       PENGKI_SNAPSHOT_WIDTH="${SNAPSHOT_WIDTH:-}" PENGKI_UPDATE="${UPDATE:-}" \
-      "$app/Contents/MacOS/DevSweep" "${defaults_args[@]}" >/dev/null 2>&1 &
+      "$app/Contents/MacOS/Pengki" "${defaults_args[@]}" >/dev/null 2>&1 &
   fi
   pid=$!
   activated=""

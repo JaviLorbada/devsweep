@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
 # Tries an update end to end before a release, on this Mac and nowhere
-# else: an older DevSweep Dev updates itself to this checkout's from a local
-# appcast, through Sparkle, as an installed DevSweep will from a release's.
+# else: an older Pengki Dev updates itself to this checkout's from a local
+# appcast, through Sparkle, as an installed Pengki will from a release's.
 # The update is signed with a throwaway EdDSA key pair that both copies
 # trust, so the release key stays in the keychain. With
 # DEVELOPER_ID_APPLICATION both copies are signed with it, as a release is.
@@ -20,7 +20,7 @@
 # Either way it says whether the copy became the new build, then quits it.
 # The copies don't scan when they open, and are given their settings as
 # launch arguments; Sparkle saves only that it ran and when it last looked,
-# in DevSweep Dev's preferences.
+# in Pengki Dev's preferences.
 
 set -euo pipefail
 
@@ -30,7 +30,7 @@ source "$root/version.env"
 bundle_id="$BUNDLE_ID.dev"
 
 if [[ -n "$(lsappinfo info -only pid "$bundle_id" | sed -n 's/^"pid"=//p')" ]]; then
-  echo "try_update.sh: DevSweep Dev is running; quit it first, so the copies don't share an update." >&2
+  echo "try_update.sh: Pengki Dev is running; quit it first, so the copies don't share an update." >&2
   exit 1
 fi
 

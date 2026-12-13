@@ -15,13 +15,13 @@ public struct BuildIdentity: Equatable, Sendable {
     public static let current = BuildIdentity(info: Bundle.main.infoDictionary ?? [:])
 
     public init(info: [String: Any]) {
-        self.commit = (info["DevSweepCommit"] as? String).flatMap { $0.isEmpty ? nil : $0 }
-        self.builtWithChanges = info["DevSweepTreeDirty"] as? Bool ?? false
-        self.releaseSigned = info["DevSweepReleaseSigned"] as? Bool ?? false
-        self.isDevelopment = info["DevSweepDevelopment"] as? Bool ?? false
+        self.commit = (info["PengkiCommit"] as? String).flatMap { $0.isEmpty ? nil : $0 }
+        self.builtWithChanges = info["PengkiTreeDirty"] as? Bool ?? false
+        self.releaseSigned = info["PengkiReleaseSigned"] as? Bool ?? false
+        self.isDevelopment = info["PengkiDevelopment"] as? Bool ?? false
     }
 
-    /// "DevSweep", or "DevSweep Dev" for a development build, as its bundle
+    /// "Pengki", or "Pengki Dev" for a development build, as its bundle
     /// is named, in About and the app menu.
     public var appName: String {
         self.isDevelopment ? "\(ProductInfo.name) Dev" : ProductInfo.name

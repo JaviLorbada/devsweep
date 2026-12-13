@@ -119,7 +119,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// The menu bar item keeps the app, and its daily scan, running when the
-    /// window closes; the item's Open DevSweep brings the window back.
+    /// window closes; the item's Open Pengki brings the window back.
     /// Without the item, closing the window quits, as a utility does.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         !(UserDefaults.standard.object(forKey: Preferences.Key.showInMenuBar) as? Bool ?? true)

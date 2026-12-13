@@ -33,7 +33,7 @@
 - `make build`, `make test` (Swift Testing, in parallel), `make lint` (strict), `make format`.
 - `make lint` enforces the house rules too (`custom_rules` in `.swiftlint.yml`): a `View` suffix under `Views`, no free functions, `Mutex` not `NSLock`, and Swift Testing with backticked test names.
 - `make acceptance DOTFILES=<dotfiles checkout>`: the bash script's bats suite against the binary, then both side by side on a fake home.
-- `make app` packages `build/DevSweep Dev.app`, a development build with its own name, icon, bundle id and data, so it runs beside the released app; `make release` zips the tool and the released app into `dist/`.
+- `make app` packages `build/Pengki Dev.app`, a development build with its own name, icon, bundle id and data, so it runs beside the released app; `make release` zips the tool and the released app into `dist/`.
 - Swift 6 strict concurrency and zero warnings. The dependencies are swift-argument-parser, for the tool, and Sparkle, which updates the app; ask before adding one.
 
 ## Safety rule

@@ -123,7 +123,7 @@ make app && Scripts/open_app.sh
 settings and last scan, so it runs beside the DevSweep you installed and the
 two can be told apart. `open` alone brings a DevSweep Dev that is already
 running forward, old build and all. `Scripts/open_app.sh` asks it to quit,
-waits for it to exit, then opens `build/DevSweep Dev.app` and says which
+waits for it to exit, then opens `build/Pengki Dev.app` and says which
 commit it was built from; the installed DevSweep keeps running. Quitting it
 takes the terminal's Automation permission for DevSweep Dev; when macOS
 refuses, the script says so and opens nothing. Nor does it open a bundle

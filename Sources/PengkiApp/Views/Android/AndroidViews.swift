@@ -2,7 +2,7 @@ import PengkiKit
 import SwiftUI
 
 // The Android Studio screens: its installs, the SDK and emulators, and
-// Gradle's shared caches. Listed for a look; DevSweep removes none of it.
+// Gradle's shared caches. Listed for a look; Pengki removes none of it.
 
 struct AndroidStudiosView: View {
     var body: some View {

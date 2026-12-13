@@ -25,7 +25,7 @@ import PengkiKit
 /// - `PENGKI_PRESS=label` then presses the control with that accessibility
 ///   label, as VoiceOver would.
 /// - `PENGKI_PERFORM=View/Blocks` then chooses that menu item, as a click or
-///   its shortcut would (the app menu is `DevSweep/...`), and says which
+///   its shortcut would (the app menu is `Pengki/...`), and says which
 ///   windows are open after it and what it changed. A window it opens is
 ///   the one `PENGKI_CAPTURE` captures.
 /// - `PENGKI_CLICK=1100,40;600,40` then clicks each point, in points from

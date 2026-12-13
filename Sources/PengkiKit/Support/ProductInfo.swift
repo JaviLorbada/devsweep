@@ -4,7 +4,7 @@ public import Foundation
 /// name or version is a change to these two files.
 public enum ProductInfo {
     /// The app's name, in the menu bar, the window and the text.
-    public static let name = "DevSweep"
+    public static let name = "Pengki"
     /// The command line tool's name, in its usage and messages.
     public static let cliName = "pengki"
     /// The prefix of the tool's environment variables: `PENGKI_PROJECT_DIRS`.
@@ -14,7 +14,7 @@ public enum ProductInfo {
     public static let formerEnvironmentPrefix = "DEVSWEEP"
     public static let bundleIdentifier = "com.javilorbada.devsweep"
     /// The folder in `~/Library/Application Support` the app keeps its last
-    /// scan in: DevSweep, or DevSweep Dev for a development build.
+    /// scan in: Pengki, or Pengki Dev for a development build.
     public static var applicationSupportFolder: String {
         BuildIdentity.current.supportFolder
     }
@@ -43,7 +43,7 @@ public enum ProductInfo {
 }
 
 /// The name the command line tool answers to, and its environment variables'
-/// prefix. Run as `pengki` it is DevSweep's tool. Run under the original
+/// prefix. Run as `pengki` it is Pengki's tool. Run under the original
 /// bash script's name, `devclean`, it is that script word for word: its name
 /// in every message and its `DEVCLEAN_` variables. That is how the script's
 /// bats suite and the side-by-side comparison run it.

@@ -24,7 +24,7 @@ public struct ProcessOutput: Sendable {
     }
 }
 
-/// Runs the command-line tools DevSweep depends on.
+/// Runs the command-line tools Pengki depends on.
 public protocol ProcessRunning: Sendable {
     /// The executable `name` resolves to through `PATH`, like `command -v`.
     func locate(_ name: String) -> String?

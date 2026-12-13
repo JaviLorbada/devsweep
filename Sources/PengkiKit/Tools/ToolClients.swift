@@ -1,7 +1,7 @@
 import CoreServices
 public import Foundation
 
-/// `xcrun simctl`, the only way DevSweep touches simulators.
+/// `xcrun simctl`, the only way Pengki touches simulators.
 public protocol SimctlClient: Sendable {
     /// Whether `xcrun` is installed.
     var isAvailable: Bool { get }

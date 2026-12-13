@@ -1,4 +1,4 @@
-# Pull requests when something DevSweep is built with has a new release:
+# Pull requests when something Pengki is built with has a new release:
 # the Actions the workflows pin to a commit, and swift-argument-parser.
 # Each kind comes as one grouped pull request a week.
 version: 2

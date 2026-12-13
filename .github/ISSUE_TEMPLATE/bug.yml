@@ -1,16 +1,16 @@
 name: Bug
-description: Something in DevSweep doesn't work as it should.
+description: Something in Pengki doesn't work as it should.
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        If DevSweep deleted, or would delete, something it shouldn't, please don't report it here. Use [Report a vulnerability](https://github.com/JaviLorbada/devsweep/security/advisories/new) instead, as [SECURITY.md](https://github.com/JaviLorbada/devsweep/blob/main/SECURITY.md) describes.
+        If Pengki deleted, or would delete, something it shouldn't, please don't report it here. Use [Report a vulnerability](https://github.com/JaviLorbada/devsweep/security/advisories/new) instead, as [SECURITY.md](https://github.com/JaviLorbada/devsweep/blob/main/SECURITY.md) describes.
   - type: textarea
     id: what-happened
     attributes:
       label: What happened
-      description: What you did, and what DevSweep did.
+      description: What you did, and what Pengki did.
     validations:
       required: true
   - type: textarea
@@ -29,10 +29,11 @@ body:
         - Both
     validations:
       required: true
+  # The id keeps the old name: copies up to 0.9.0 fill the field in by it.
   - type: input
     id: devsweep-version
     attributes:
-      label: DevSweep version
+      label: Pengki version
       description: From the app's About window, or `pengki --version` for the command line.
     validations:
       required: true

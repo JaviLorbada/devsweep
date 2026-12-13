@@ -1,7 +1,7 @@
 import PengkiKit
 import SwiftUI
 
-// The Xcode versions screen. DevSweep never removes an Xcode; it can only
+// The Xcode versions screen. Pengki never removes an Xcode; it can only
 // reveal one in Finder.
 
 struct XcodeVersionsView: View {
