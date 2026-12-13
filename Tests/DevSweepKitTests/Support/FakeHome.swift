@@ -73,7 +73,11 @@ final class FakeHome: @unchecked Sendable {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyyMMddHHmm"
-        let seconds = Int(formatter.date(from: date)!.timeIntervalSince1970)
+        guard let modified = formatter.date(from: date) else {
+            preconditionFailure("\(date) is not a yyyyMMddHHmm date")
+        }
+
+        let seconds = Int(modified.timeIntervalSince1970)
         var times = [timeval(tv_sec: seconds, tv_usec: 0), timeval(tv_sec: seconds, tv_usec: 0)]
         utimes(path, &times)
     }

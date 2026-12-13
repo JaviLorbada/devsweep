@@ -173,6 +173,10 @@ public enum Scanners {
     ]
 
     public static func scanner(for item: Item) -> any Scanner {
-        self.all.first { $0.item == item }!
+        guard let scanner = self.all.first(where: { $0.item == item }) else {
+            preconditionFailure("every item has a scanner, but \(item) has none")
+        }
+
+        return scanner
     }
 }

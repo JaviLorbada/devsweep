@@ -24,10 +24,10 @@ struct JavaScriptDate {
 
         var calendar = Calendar(identifier: .gregorian)
         if match.4 == nil {
-            calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+            calendar.timeZone = .gmt
         } else if let zone = match.8 {
             if zone == "Z" {
-                calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+                calendar.timeZone = .gmt
             } else {
                 let sign = zone.hasPrefix("-") ? -1 : 1
                 let hours = Int(zone.dropFirst().prefix(2)) ?? 0
