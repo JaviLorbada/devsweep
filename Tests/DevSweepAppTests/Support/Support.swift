@@ -9,21 +9,12 @@ final class TemporaryHome: @unchecked Sendable {
         let base = FileManager.default.temporaryDirectory.path(percentEncoded: false)
         self.root = (base.hasSuffix("/") ? base : base + "/") + "devsweep-app-tests-\(UUID().uuidString)"
         self.path = "\(self.root)/home"
-        must { try FileManager.default.createDirectory(atPath: self.path, withIntermediateDirectories: true) }
+        FileManager.default.makeFolder(self.path)
     }
 
     deinit {
         precondition(root.contains("/devsweep-app-tests-"), "refusing to remove \(root)")
         try? FileManager.default.removeItem(atPath: root)
-    }
-}
-
-/// Test setup that must not fail: a failure stops the run with the error.
-func must<T>(_ body: () throws -> T, file: StaticString = #file, line: UInt = #line) -> T {
-    do {
-        return try body()
-    } catch {
-        preconditionFailure("setup failed: \(error)", file: file, line: line)
     }
 }
 

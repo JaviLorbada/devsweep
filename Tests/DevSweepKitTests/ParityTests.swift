@@ -541,8 +541,8 @@ struct SafetyRegressionTests {
         let caches = home.path("Library/Caches")
         let moved = home.outside("moved-caches")
         mac.tools.simctl.onDelete = {
-            must { try FileManager.default.moveItem(atPath: caches, toPath: moved) }
-            must { try FileManager.default.createSymbolicLink(atPath: caches, withDestinationPath: moved) }
+            FileManager.default.move(caches, to: moved)
+            FileManager.default.makeLink(caches, to: moved)
         }
 
         let run = await mac.devclean("--run", "--yes")

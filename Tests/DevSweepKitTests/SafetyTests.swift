@@ -196,7 +196,7 @@ struct MeasuringTests {
         process.arguments = ["-sk", path]
         process.standardOutput = pipe
         process.standardError = FileHandle.nullDevice
-        must { try process.run() }
+        process.start()
         let output = String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
         process.waitUntilExit()
         return Int64(output.split(separator: "\t").first ?? "0") ?? 0
