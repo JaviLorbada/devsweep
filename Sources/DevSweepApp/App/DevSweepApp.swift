@@ -4,7 +4,8 @@ import SwiftUI
 
 @main
 struct DevSweepApp: App {
-    @NSApplicationDelegateAdaptor private var delegate: AppDelegate
+    @NSApplicationDelegateAdaptor
+    private var delegate: AppDelegate // swiftlint:disable:this unused_declaration - SwiftUI installs it
     @State private var app = AppCoordinator(notifier: Self.notifier, updater: Self.updater)
 
     /// Development runs, with or without a fake home, never ask to notify.

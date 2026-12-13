@@ -68,7 +68,7 @@ struct OverviewContentView: View {
 /// they aren't missed.
 struct WarningsNoteView: View {
     let warnings: [String]
-    @State private var expanded = false
+    @State private var expanded = false // swiftlint:disable:this unused_declaration - used as $expanded
 
     var body: some View {
         DisclosureGroup(isExpanded: self.$expanded) {

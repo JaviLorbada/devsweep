@@ -5,9 +5,9 @@ struct SidebarView: View {
     @Environment(WindowViewModel.self) private var window
     @Environment(OverviewViewModel.self) private var overview
     @Environment(ScanModel.self) private var scan
-    @State private var showsXcode = true
-    @State private var showsAndroid = true
-    @State private var showsGit = true
+    @State private var showsXcode = true // swiftlint:disable:this unused_declaration - used as $showsXcode
+    @State private var showsAndroid = true // swiftlint:disable:this unused_declaration - used as $showsAndroid
+    @State private var showsGit = true // swiftlint:disable:this unused_declaration - used as $showsGit
 
     private func row(
         _ title: String,

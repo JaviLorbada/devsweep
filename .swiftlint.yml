@@ -82,9 +82,10 @@ opt_in_rules:
   - yoda_condition
 
 # Rules that need the compiler's log. `lint` skips them; Scripts/lint.sh analyze
-# runs them. unused_declaration stays out: it flags main(), the app delegate
-# adaptor and @State read only through $binding.
+# runs them. unused_declaration misses uses the index doesn't record, such as
+# @State read only through $binding: exempt those on their own line.
 analyzer_rules:
+  - unused_declaration
   - unused_import
 
 disabled_rules:

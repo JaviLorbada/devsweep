@@ -29,7 +29,7 @@ struct DevSweepCommand: AsyncParsableCommand {
 
     /// The bash script's argument rules run first, so its exact errors, help
     /// text and exit codes survive; the parser then reads what they let through.
-    static func main() async {
+    static func main() async { // swiftlint:disable:this unused_declaration - @main calls it
         // Numbers like "1.5GB" parse and print the same in every locale, in
         // this process and in every tool it runs.
         setenv("LC_ALL", "C", 1)
