@@ -211,7 +211,7 @@ extension DebugLaunch {
         while !queue.isEmpty, visited < 20000 {
             let element = queue.removeFirst()
             visited += 1
-            guard let element = element as? NSAccessibilityElementProtocol & NSObjectProtocol else {
+            guard let element = element as? any NSAccessibilityElementProtocol & NSObjectProtocol else {
                 continue
             }
 

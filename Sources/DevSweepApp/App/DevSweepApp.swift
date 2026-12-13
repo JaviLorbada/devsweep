@@ -8,7 +8,7 @@ struct DevSweepApp: App {
     @State private var app = AppCoordinator(notifier: Self.notifier, updater: Self.updater)
 
     /// Development runs, with or without a fake home, never ask to notify.
-    private static var notifier: NotificationPoster {
+    private static var notifier: any NotificationPoster {
         self.isDevelopmentRun ? SilentNotificationPoster() : UserNotificationPoster()
     }
 

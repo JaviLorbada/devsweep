@@ -41,7 +41,7 @@ final class Preferences {
     static let defaultGrowthGigabytes = 20
     static let growthRange = 1...500
 
-    @ObservationIgnored private let storage: PreferencesStore
+    @ObservationIgnored private let storage: any PreferencesStore
 
     /// Folders to search for build folders, `~` for home.
     var projectFolders: [String] {
@@ -92,7 +92,7 @@ final class Preferences {
         set { self.showInDock = newValue }
     }
 
-    init(storage: PreferencesStore = UserDefaults.standard) {
+    init(storage: any PreferencesStore = UserDefaults.standard) {
         self.storage = storage
         self.projectFolders = storage.object(forKey: Key.projectFolders) as? [String] ?? Self.defaultProjectFolders
         self
