@@ -1,5 +1,3 @@
-import Foundation
-
 /// Dim text in a terminal, nothing otherwise.
 public struct ReportStyle: Sendable, Equatable {
     public var dim: String

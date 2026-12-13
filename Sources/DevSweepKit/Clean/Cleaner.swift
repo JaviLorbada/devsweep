@@ -1,5 +1,4 @@
 import Dispatch
-import Foundation
 import Synchronization
 
 public enum CleanMode: Sendable, Equatable {

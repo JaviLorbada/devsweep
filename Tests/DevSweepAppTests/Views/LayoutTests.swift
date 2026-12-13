@@ -1,4 +1,3 @@
-import AppKit
 import DevSweepKit
 import SwiftUI
 import Testing

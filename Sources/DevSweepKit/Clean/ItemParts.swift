@@ -1,5 +1,3 @@
-import Foundation
-
 /// A part of an item that can be cleaned on its own: one of its folders, or
 /// in DerivedData a shared cache or the rest.
 public enum ItemPart: Hashable, Sendable {

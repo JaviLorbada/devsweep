@@ -1,7 +1,5 @@
 #if DEBUG
 import AppKit
-import DevSweepKit
-import SwiftUI
 
 /// Driving the window for a debug launch: scrolling, resizing, clicks,
 /// key presses, and capturing it or its parts into files.
