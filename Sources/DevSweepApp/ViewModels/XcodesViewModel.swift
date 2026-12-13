@@ -20,7 +20,9 @@ final class XcodesViewModel {
 
     /// The selected Xcode, or the one in use, or the first.
     var current: InstalledXcode? {
-        self.xcodes.first { $0.path == self.selectedPath } ?? self.xcodes.first { $0.isSelected } ?? self.xcodes.first
+        self.xcodes.first { $0.path == self.selectedPath }
+            ?? self.xcodes.first(where: \.isSelected)
+            ?? self.xcodes.first
     }
 
     func select(_ xcode: InstalledXcode) {
