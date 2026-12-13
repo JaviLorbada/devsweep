@@ -81,9 +81,9 @@ public struct ScanConfig: Sendable {
     ) -> ScanConfig {
         let home = environment["HOME"] ?? ""
         let projectList = projects
-            ?? environment[command.variable("PROJECT_DIRS")].flatMap { $0.isEmpty ? nil : $0 }
+            ?? command.value("PROJECT_DIRS", in: environment)
             ?? self.defaultProjectDirectories(home: home)
-        let applicationsList = environment[command.variable("APPLICATIONS_DIRS")].flatMap { $0.isEmpty ? nil : $0 }
+        let applicationsList = command.value("APPLICATIONS_DIRS", in: environment)
             ?? "/Applications:\(home)/Applications"
         return ScanConfig(
             home: home,

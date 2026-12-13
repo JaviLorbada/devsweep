@@ -135,7 +135,7 @@ final class Preferences {
     /// environment says. `DEVSWEEP_PROJECT_DIRS`, when set, still wins, as it
     /// does for the command line.
     func scanConfig(environment: [String: String]) -> ScanConfig {
-        let fromEnvironment = environment["DEVSWEEP_PROJECT_DIRS"].flatMap { $0.isEmpty ? nil : $0 }
+        let fromEnvironment = CommandName.product.value("PROJECT_DIRS", in: environment)
         var config = ScanConfig.fromEnvironment(
             environment,
             projects: fromEnvironment ?? self.projectFolders.joined(separator: ":"),
