@@ -8,6 +8,10 @@ shows and the update window leaves out.
 
 ## Unreleased
 
+- The command line tool is now called `pengki`, and its variables
+  `PENGKI_PROJECT_DIRS` and `PENGKI_APPLICATIONS_DIRS`. The `DEVSWEEP_`
+  ones still work. `Scripts/install-cli.sh` links `pengki` and removes the
+  `devsweep` link it made before.
 - The Simulators screen asks before deleting the simulator you pick.
   The simulator and its apps and data go for good, skipping the Trash.
 - The Simulators screen can also erase all content and settings of the

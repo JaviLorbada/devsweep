@@ -69,6 +69,12 @@ struct PreferencesTests {
             "PENGKI_PROJECT_DIRS": "/tmp/a:/tmp/b",
         ])
         #expect(overridden.projectDirectories == ["/tmp/a", "/tmp/b"])
+
+        let formerName = preferences.scanConfig(environment: [
+            "HOME": "/Users/someone",
+            "DEVSWEEP_PROJECT_DIRS": "/tmp/c",
+        ])
+        #expect(formerName.projectDirectories == ["/tmp/c"])
     }
 
     @Test
