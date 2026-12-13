@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 #
 # Lints or formats the Swift sources with the repository's .swiftformat and
-# .swiftlint.yml. Lint is strict: every warning fails.
+# .swiftlint.yml, and lints the scripts with shellcheck. Lint is strict:
+# every warning fails.
 #
-# Usage: Scripts/lint.sh lint     swiftformat --lint, then swiftlint --strict
+# Usage: Scripts/lint.sh lint     swiftformat --lint, swiftlint --strict, shellcheck
 #        Scripts/lint.sh format   rewrite Sources and Tests with swiftformat
 
 set -euo pipefail
@@ -23,8 +24,10 @@ case "${1:-lint}" in
   lint)
     need swiftformat
     need swiftlint
+    need shellcheck
     swiftformat Sources Tests "${config[@]}" --lint
     swiftlint --strict --no-cache
+    shellcheck Scripts/*.sh
     ;;
   format)
     need swiftformat
