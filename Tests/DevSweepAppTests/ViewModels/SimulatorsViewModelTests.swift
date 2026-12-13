@@ -1,5 +1,5 @@
 import DevSweepKit
-import Foundation
+import Foundation // swiftlint:disable:this unused_import - #expect's string literals need it
 import Testing
 @testable import DevSweepApp
 

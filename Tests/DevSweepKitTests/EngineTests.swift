@@ -1,5 +1,4 @@
-// swiftlint:disable:next unused_import - needed for chmod
-import Foundation
+import Foundation // swiftlint:disable:this unused_import - needed for chmod
 import Testing
 @testable import DevSweepKit
 

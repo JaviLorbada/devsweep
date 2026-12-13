@@ -1,5 +1,4 @@
-// swiftlint:disable:next unused_import - the tests don't build without it
-import Testing
+import Testing // swiftlint:disable:this unused_import - the tests don't build without it
 @testable import DevSweepApp
 
 extension ScanModel {

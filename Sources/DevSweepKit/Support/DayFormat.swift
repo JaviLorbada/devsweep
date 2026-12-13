@@ -1,5 +1,4 @@
-// swiftlint:disable:next unused_import - the file calls the C library directly
-import Darwin
+import Darwin // swiftlint:disable:this unused_import - the file calls the C library directly
 import Foundation
 
 /// `YYYY-MM-DD` days, formatted with the C library so they match `plutil`,

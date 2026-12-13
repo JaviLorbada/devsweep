@@ -1,5 +1,4 @@
-// swiftlint:disable:next unused_import - the file's only source of CGFloat
-import CoreGraphics
+import CoreGraphics // swiftlint:disable:this unused_import - the file's only source of CGFloat
 import Observation
 
 /// The screens the sidebar lists, one on show at a time.
