@@ -233,6 +233,7 @@ struct ChartStylePickerView: View {
                     Text(style.rawValue)
                 } else {
                     Image(systemName: style.systemImage)
+                        .accessibilityLabel(style.rawValue)
                 }
             }
             .font(.callout.weight(.medium))
@@ -242,7 +243,6 @@ struct ChartStylePickerView: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(style.rawValue)
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
