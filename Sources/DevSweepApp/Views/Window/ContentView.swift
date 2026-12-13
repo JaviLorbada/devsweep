@@ -1,5 +1,4 @@
 import AppKit
-import DevSweepKit
 import SwiftUI
 
 struct ContentView: View {

@@ -1,7 +1,5 @@
 #if DEBUG
 import AppKit
-import DevSweepKit
-import SwiftUI
 
 /// What a debug launch's probe reports: whether the window's content fits
 /// it, and the menus.

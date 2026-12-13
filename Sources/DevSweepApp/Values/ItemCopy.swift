@@ -1,5 +1,4 @@
 import DevSweepKit
-import Foundation
 
 /// The words the window uses for each item.
 extension Item {

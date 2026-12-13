@@ -1,5 +1,3 @@
-import DevSweepKit
-
 /// What a scan found, as the overview, the marks and the kept folders read it.
 ///
 /// `ScanModel` conforms. `OverviewViewModel`, `MarksModel` and

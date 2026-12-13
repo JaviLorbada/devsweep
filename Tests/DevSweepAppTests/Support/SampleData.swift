@@ -1,6 +1,5 @@
 import DevSweepKit
 import Foundation
-@testable import DevSweepApp
 
 /// Extras like the ones on a machine with Xcode 27.2, a renamed older Xcode
 /// with a long name, and runtimes in every state.

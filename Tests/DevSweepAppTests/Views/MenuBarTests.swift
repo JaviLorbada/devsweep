@@ -2,7 +2,6 @@ import AppKit
 import DevSweepKit
 import Foundation
 import SwiftUI
-import Synchronization
 import Testing
 @testable import DevSweepApp
 

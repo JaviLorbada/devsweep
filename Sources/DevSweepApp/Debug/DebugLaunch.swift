@@ -1,7 +1,6 @@
 #if DEBUG
 import AppKit
 import DevSweepKit
-import SwiftUI
 
 /// Development aid for checking the real window without a mouse. Debug builds only.
 ///
