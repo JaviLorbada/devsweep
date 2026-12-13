@@ -9,6 +9,9 @@ public enum ProductInfo {
     public static let cliName = "pengki"
     /// The prefix of the tool's environment variables: `PENGKI_PROJECT_DIRS`.
     public static let environmentPrefix = "PENGKI"
+    /// Their prefix before the rename, still read when the new name isn't
+    /// set, so a `DEVSWEEP_PROJECT_DIRS` in a shell profile keeps working.
+    public static let formerEnvironmentPrefix = "DEVSWEEP"
     public static let bundleIdentifier = "com.javilorbada.devsweep"
     /// The folder in `~/Library/Application Support` the app keeps its last
     /// scan in: DevSweep, or DevSweep Dev for a development build.
@@ -47,10 +50,21 @@ public enum ProductInfo {
 public struct CommandName: Sendable, Equatable {
     public let name: String
     public let environmentPrefix: String
+    /// The prefix read when a variable with `environmentPrefix` isn't set:
+    /// the tool's from before the rename, and none for the bash script.
+    public let formerEnvironmentPrefix: String?
 
-    public static let product = CommandName(name: ProductInfo.cliName, environmentPrefix: ProductInfo.environmentPrefix)
+    public static let product = CommandName(
+        name: ProductInfo.cliName,
+        environmentPrefix: ProductInfo.environmentPrefix,
+        formerEnvironmentPrefix: ProductInfo.formerEnvironmentPrefix,
+    )
     /// The bash script this tool replaces.
-    public static let original = CommandName(name: "devclean", environmentPrefix: "DEVCLEAN")
+    public static let original = CommandName(
+        name: "devclean",
+        environmentPrefix: "DEVCLEAN",
+        formerEnvironmentPrefix: nil,
+    )
 
     /// The name for a tool started as `path`, its `argv[0]`.
     public static func invoked(as path: String) -> CommandName {
@@ -62,11 +76,14 @@ public struct CommandName: Sendable, Equatable {
         "\(self.environmentPrefix)_\(name)"
     }
 
-    /// The variable `environment` sets for `name`, `PENGKI_PROJECT_DIRS`
-    /// for `PROJECT_DIRS`; nil when it is unset or empty.
+    /// The variable `environment` sets for `name`: `PENGKI_PROJECT_DIRS` for
+    /// `PROJECT_DIRS`, or when that is unset or empty, `DEVSWEEP_PROJECT_DIRS`.
+    /// Nil when neither has a value.
     public func variable(_ name: String, setIn environment: [String: String]) -> String? {
-        let variable = self.variable(name)
-        return (environment[variable] ?? "").isEmpty ? nil : variable
+        let prefixes = [self.environmentPrefix] + [self.formerEnvironmentPrefix].compactMap(\.self)
+        return prefixes
+            .map { "\($0)_\(name)" }
+            .first { !(environment[$0] ?? "").isEmpty }
     }
 
     /// The value `environment` gives `name`'s variable; an empty one counts

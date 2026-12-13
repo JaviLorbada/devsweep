@@ -89,6 +89,30 @@ struct ProductInfoTests {
     }
 
     @Test
+    func `the tool still reads the variables' names from before the rename, after the new ones`() {
+        let former = ["HOME": "/h", "DEVSWEEP_PROJECT_DIRS": "/a:/b", "DEVSWEEP_APPLICATIONS_DIRS": "/apps"]
+        #expect(ScanConfig.fromEnvironment(former).projectDirectories == ["/a", "/b"])
+        #expect(ScanConfig.fromEnvironment(former).applicationsDirectories == ["/apps"])
+        #expect(CommandName.product.variable("PROJECT_DIRS", setIn: former) == "DEVSWEEP_PROJECT_DIRS")
+
+        let both = ["HOME": "/h", "PENGKI_PROJECT_DIRS": "/new", "DEVSWEEP_PROJECT_DIRS": "/old"]
+        #expect(ScanConfig.fromEnvironment(both).projectDirectories == ["/new"])
+        #expect(CommandName.product.variable("PROJECT_DIRS", setIn: both) == "PENGKI_PROJECT_DIRS")
+
+        let emptyNew = ["HOME": "/h", "PENGKI_PROJECT_DIRS": "", "DEVSWEEP_PROJECT_DIRS": "/old"]
+        #expect(ScanConfig.fromEnvironment(emptyNew).projectDirectories == ["/old"])
+        #expect(CommandName.product.variable("PROJECT_DIRS", setIn: ["HOME": "/h"]) == nil)
+    }
+
+    @Test
+    func `devclean reads only its own variables, never the tool's former ones`() {
+        let environment = ["HOME": "/h", "DEVSWEEP_PROJECT_DIRS": "/x"]
+        #expect(ScanConfig.fromEnvironment(environment, command: .original).projectDirectories
+            == ScanConfig.defaultProjectDirectories(home: "/h").split(separator: ":").map(String.init))
+        #expect(CommandName.original.variable("PROJECT_DIRS", setIn: environment) == nil)
+    }
+
+    @Test
     func `each name reads its own variables`() {
         let environment = ["HOME": "/h", "PENGKI_PROJECT_DIRS": "/new", "DEVCLEAN_PROJECT_DIRS": "/old"]
         #expect(ScanConfig.fromEnvironment(environment).projectDirectories == ["/new"])
