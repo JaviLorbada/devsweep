@@ -1,6 +1,8 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
+let swiftSettings: [SwiftSetting] = [.enableUpcomingFeature("MemberImportVisibility")]
+
 let package = Package(
     name: "devsweep",
     platforms: [.macOS(.v26)],
@@ -14,22 +16,33 @@ let package = Package(
         .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.10.1"),
     ],
     targets: [
-        .target(name: "DevSweepKit"),
+        .target(name: "DevSweepKit", swiftSettings: swiftSettings),
         .executableTarget(
             name: "devsweep",
             dependencies: [
                 "DevSweepKit",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
-            ]
+            ],
+            swiftSettings: swiftSettings
         ),
         .executableTarget(
             name: "DevSweepApp",
             dependencies: [
                 "DevSweepKit",
                 .product(name: "Sparkle", package: "Sparkle"),
-            ]
+            ],
+            swiftSettings: swiftSettings
         ),
-        .testTarget(name: "DevSweepKitTests", dependencies: ["DevSweepKit"], resources: [.copy("Fixtures")]),
-        .testTarget(name: "DevSweepAppTests", dependencies: ["DevSweepApp", "DevSweepKit"]),
+        .testTarget(
+            name: "DevSweepKitTests",
+            dependencies: ["DevSweepKit"],
+            resources: [.copy("Fixtures")],
+            swiftSettings: swiftSettings
+        ),
+        .testTarget(
+            name: "DevSweepAppTests",
+            dependencies: ["DevSweepApp", "DevSweepKit"],
+            swiftSettings: swiftSettings
+        ),
     ]
 )
