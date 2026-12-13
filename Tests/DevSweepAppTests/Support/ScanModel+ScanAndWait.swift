@@ -1,3 +1,4 @@
+// swiftlint:disable:next unused_import - the tests don't build without it
 import Testing
 @testable import DevSweepApp
 

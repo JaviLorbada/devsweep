@@ -1,3 +1,4 @@
+// swiftlint:disable:next unused_import - the file's only source of CGFloat
 import CoreGraphics
 
 /// The window's column sizes, shared by the views and the layout tests.

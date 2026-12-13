@@ -1,3 +1,4 @@
+// swiftlint:disable:next unused_import - needed for uid_t and geteuid
 import Darwin
 
 /// Why the tool refuses to start. The messages are the bash script's, word for word.

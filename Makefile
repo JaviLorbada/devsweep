@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: build test acceptance lint format app release
+.PHONY: build test acceptance lint format analyze app release
 
 build:
 	swift build
@@ -20,6 +20,10 @@ lint:
 
 format:
 	./Scripts/lint.sh format
+
+# SwiftLint's analyzer rules, which need a clean build's log: unused imports.
+analyze:
+	./Scripts/lint.sh analyze
 
 app:
 	./Scripts/package_app.sh release

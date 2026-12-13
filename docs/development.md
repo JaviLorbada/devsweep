@@ -71,6 +71,12 @@ checks both tools' rules, the scripts with ShellCheck and the GitHub workflows
 with actionlint, and fails on any warning. Format your changes before
 committing; CI runs lint on every push.
 
+`make analyze` checks for unused imports with SwiftLint's analyzer, which
+needs the compiler's log: it builds everything from clean in `.build/analyze`,
+then reads every file, several minutes in all. CI doesn't run it, so run it
+after you add, move or delete code. An import the analyzer reports but the file
+needs keeps a `// swiftlint:disable:next unused_import - why` above it.
+
 ## Looking at the window without clicking
 
 Debug builds read a few environment variables, so the window can be checked
