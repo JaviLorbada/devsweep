@@ -67,6 +67,19 @@ struct KeptListView: View {
             }
         }
         .padding(.vertical, 4)
-        .keyboardStop(self.kept.showsTicks(for: self.item)) { self.kept.toggle(line, of: self.item) }
+        .inspectorLine(self.spoken(line), isStop: self.kept.showsTicks(for: self.item)) {
+            self.kept.toggle(line, of: self.item)
+        }
+    }
+
+    /// "ferris", "8 MB, holds a git repository, ferris, ~/ferris/target, not marked".
+    private func spoken(_ line: KeptFoldersViewModel.Line) -> SpokenLine {
+        let ticks = self.kept.showsTicks(for: self.item)
+        return SpokenLine(
+            name: line.name,
+            size: line.size,
+            details: [line.reason, line.path],
+            marked: ticks ? self.kept.isMarked(line, of: self.item) : nil,
+        )
     }
 }
