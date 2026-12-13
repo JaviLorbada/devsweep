@@ -99,12 +99,12 @@ make_home() {
   fill "$ws/ferris/target/bridge/.build"
 
   # Xcodes
-  local app
-  for app in "Xcode.app 27.0 27A266a" "Xcode-27.1.app 27.1 27A9269"; do
-    set -- $app
-    mkdir -p "$home/Applications/$1/Contents"
-    plist "$home/Applications/$1/Contents/Info.plist" "<key>CFBundleShortVersionString</key><string>$2</string>"
-    plist "$home/Applications/$1/Contents/version.plist" "<key>ProductBuildVersion</key><string>$3</string>"
+  local entry app version build
+  for entry in "Xcode.app 27.0 27A266a" "Xcode-27.1.app 27.1 27A9269"; do
+    read -r app version build <<< "$entry"
+    mkdir -p "$home/Applications/$app/Contents"
+    plist "$home/Applications/$app/Contents/Info.plist" "<key>CFBundleShortVersionString</key><string>$version</string>"
+    plist "$home/Applications/$app/Contents/version.plist" "<key>ProductBuildVersion</key><string>$build</string>"
   done
 }
 
@@ -149,6 +149,7 @@ EOF
   } > "$stubs/brew"
   printf '#!/bin/bash\nexit 1\n' > "$stubs/pgrep"
   printf '#!/bin/bash\nexit 1\n' > "$stubs/defaults"
+  # shellcheck disable=SC2016 # $HOME is for the stub to expand, when it runs.
   printf '#!/bin/bash\necho "$HOME/Applications/Xcode.app/Contents/Developer"\n' > "$stubs/xcode-select"
   chmod +x "$stubs"/*
 }
@@ -208,7 +209,7 @@ done
 if [[ -n "${RUN:-}" ]]; then
   # Built from scratch rather than copied: cp makes sparse copies, which du
   # measures smaller.
-  rm -rf "$work/home"
+  rm -rf "${work:?}/home"
   make_home "$work/home-bash"
   make_home "$work/home-swift"
   run_one bash-run "$script" "$work/home-bash" --run --yes

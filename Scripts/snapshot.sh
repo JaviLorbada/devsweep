@@ -92,7 +92,7 @@ plist() { mkdir -p "$(dirname "$1")"; printf '<?xml version="1.0" encoding="UTF-
 
 # make_home <folder>: a fake home with something in every item.
 make_home() {
-  local home="$1" ws="$1/Developer" dd project pkg app_dir ds
+  local home="$1" ws="$1/Developer" dd project pkg app_dir ds name size day folder app version build
   dd="$home/Library/Developer/Xcode/DerivedData"
   blob "$dd/CompilationCache.noindex/cache" 46
   blob "$dd/ModuleCache.noindex/cache" 9
@@ -102,11 +102,11 @@ make_home() {
   blob "$source_packages/repositories/TrailKit/pack" 18
   blob "$source_packages/artifacts/TrailKit/archive" 12
   for project in "Atlas 25 2026-10-19" "Fieldwork 9 2026-09-02" "Recipes 4 2026-03-11" "Pebble 2 2026-08-21" "Ledger 2 2026-07-14" "Notes 1 2026-05-02"; do
-    set -- $project
-    mkdir -p "$ws/$1/$1.xcodeproj"
-    blob "$dd/$1-abcdefghijklmnop/Build/blob" "$2"
-    plist "$dd/$1-abcdefghijklmnop/info.plist" \
-      "<key>LastAccessedDate</key><date>${3}T10:00:00Z</date><key>WorkspacePath</key><string>$ws/$1/$1.xcodeproj</string>"
+    read -r name size day <<< "$project"
+    mkdir -p "$ws/$name/$name.xcodeproj"
+    blob "$dd/$name-abcdefghijklmnop/Build/blob" "$size"
+    plist "$dd/$name-abcdefghijklmnop/info.plist" \
+      "<key>LastAccessedDate</key><date>${day}T10:00:00Z</date><key>WorkspacePath</key><string>$ws/$name/$name.xcodeproj</string>"
   done
   blob "$dd/WeatherDemo-abcdefghijklmnop/Build/blob" 6
   plist "$dd/WeatherDemo-abcdefghijklmnop/info.plist" \
@@ -136,9 +136,9 @@ make_home() {
   mkdir -p "$ws/android/app"; touch "$ws/android/app/build.gradle.kts"
   blob "$ws/android/app/build/intermediates/blob" 4
   for project in "Atlas/web 24" "Pebble/site 5" "dashboard 3"; do
-    set -- $project
-    blob "$ws/$1/node_modules/react/blob" "$2"
-    printf '{ "private": true }\n' > "$ws/$1/package.json"
+    read -r folder size <<< "$project"
+    blob "$ws/$folder/node_modules/react/blob" "$size"
+    printf '{ "private": true }\n' > "$ws/$folder/package.json"
   done
   if [[ -n "${CLONE:-}" ]]; then
     blob "$ws/dashboard/node_modules/chart-kit/blob" 2
@@ -172,13 +172,13 @@ make_home() {
   plist "$home/Applications/Android Studio.app/Contents/Info.plist" \
     "<key>CFBundleShortVersionString</key><string>2025.2</string><key>CFBundleVersion</key><string>AI-252.25557.131</string>"
   blob "$home/Applications/Android Studio.app/Contents/MacOS/studio" 14
-  local sdk="$home/Library/Android/sdk" img avd="$home/.android/avd"
+  local sdk="$home/Library/Android/sdk" img avd="$home/.android/avd" api tag abi size tag_display
   for img in "android-36 google_apis_playstore arm64-v8a 18 Google_Play" "android-33 google_apis arm64-v8a 11 Google_APIs"; do
-    set -- $img
-    mkdir -p "$sdk/system-images/$1/$2/$3"
-    printf 'AndroidVersion.ApiLevel=%s\nSystemImage.TagDisplay=%s\nSystemImage.Abi=%s\n' "${1#android-}" "${5//_/ }" "$3" \
-      > "$sdk/system-images/$1/$2/$3/source.properties"
-    blob "$sdk/system-images/$1/$2/$3/system.img" "$4"
+    read -r api tag abi size tag_display <<< "$img"
+    mkdir -p "$sdk/system-images/$api/$tag/$abi"
+    printf 'AndroidVersion.ApiLevel=%s\nSystemImage.TagDisplay=%s\nSystemImage.Abi=%s\n' "${api#android-}" "${tag_display//_/ }" "$abi" \
+      > "$sdk/system-images/$api/$tag/$abi/source.properties"
+    blob "$sdk/system-images/$api/$tag/$abi/system.img" "$size"
   done
   touch -t 202505010900 "$sdk/system-images/android-33/google_apis/arm64-v8a"
   mkdir -p "$sdk/platforms/android-36" "$sdk/platforms/android-33"
@@ -202,10 +202,10 @@ make_home() {
   blob "$home/.gradle/daemon/9.1.0/blob" 1
 
   for app_dir in "Xcode.app 27.1 27B48" "Xcode-26.4.app 26.4 17E192"; do
-    set -- $app_dir
-    plist "$home/Applications/$1/Contents/Info.plist" "<key>CFBundleShortVersionString</key><string>$2</string>"
-    plist "$home/Applications/$1/Contents/version.plist" "<key>ProductBuildVersion</key><string>$3</string>"
-    blob "$home/Applications/$1/Contents/Developer/blob" 12
+    read -r app version build <<< "$app_dir"
+    plist "$home/Applications/$app/Contents/Info.plist" "<key>CFBundleShortVersionString</key><string>$version</string>"
+    plist "$home/Applications/$app/Contents/version.plist" "<key>ProductBuildVersion</key><string>$build</string>"
+    blob "$home/Applications/$app/Contents/Developer/blob" 12
   done
 
   [[ "${WORKTREES:-}" == none ]] || make_worktrees "$home" "$ws/Atlas"
@@ -321,6 +321,7 @@ esac
 EOF
 printf '#!/bin/bash\nexit 1\n' > "$stubs/pgrep"
 printf '#!/bin/bash\nexit 1\n' > "$stubs/defaults"
+# shellcheck disable=SC2016 # $HOME is for the stub to expand, when it runs.
 printf '#!/bin/bash\necho "$HOME/Applications/Xcode.app/Contents/Developer"\n' > "$stubs/xcode-select"
 chmod +x "$stubs"/*
 
@@ -372,6 +373,6 @@ for screen in "${screens[@]}"; do
   kill "$pid" 2>/dev/null || true
   [[ -f "$out/$name.png" ]] && echo "$out/$name.png" || echo "snapshot.sh: no image for $name" >&2
   if [[ -d "$work/trash-$name" ]]; then
-    echo "  in the fake Trash after $name: $(ls "$work/trash-$name" | tr '\n' ',' | sed 's/,$//')" >&2
+    echo "  in the fake Trash after $name: $(find "$work/trash-$name" -mindepth 1 -maxdepth 1 -exec basename {} \; | sort | tr '\n' ',' | sed 's/,$//')" >&2
   fi
 done

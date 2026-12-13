@@ -1,0 +1,4 @@
+# Follow `source "$root/version.env"`: each script names it with a
+# `# shellcheck source=../version.env` line, relative to the script.
+external-sources=true
+source-path=SCRIPTDIR
