@@ -82,12 +82,6 @@ enum FileSystem {
         return names
     }
 
-    /// The names a bash glob `dir/*` expands to: no hidden names, sorted the
-    /// way `LC_ALL=C` sorts them.
-    static func globNames(_ directory: String) -> [String] {
-        self.childNames(directory).filter { !$0.hasPrefix(".") }.sortedBytewise()
-    }
-
     /// The `basename` utility.
     static func basename(_ path: String) -> String {
         var trimmed = Substring(path)
