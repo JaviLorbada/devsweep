@@ -13,6 +13,8 @@ public struct SystemTrash: TrashService {
     public init() {}
 
     public func trash(_ path: String) throws -> String {
+        // trashItem(at:resultingItemURL:) hands the new location back as an NSURL.
+        // swiftlint:disable:next legacy_objc_type
         var resulting: NSURL?
         try FileManager.default.trashItem(at: URL(fileURLWithPath: path), resultingItemURL: &resulting)
         guard let url = resulting as URL? else {

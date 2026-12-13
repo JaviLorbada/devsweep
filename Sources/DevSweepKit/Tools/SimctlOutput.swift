@@ -141,6 +141,8 @@ extension KeyedDecodingContainer {
             return string.isEmpty ? nil : string
         }
         if let number = self.value(Double.self, key) {
+            // NSNumber prints 18 as "18", as JavaScript does; String(18.0) is "18.0".
+            // swiftlint:disable:next legacy_objc_type
             return number == 0 ? nil : NSNumber(value: number).stringValue
         }
         return nil

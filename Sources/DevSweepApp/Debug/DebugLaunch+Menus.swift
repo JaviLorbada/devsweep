@@ -99,7 +99,7 @@ extension DebugLaunch {
             window[kCGWindowOwnerPID as String] as? pid_t == pid && window[kCGWindowLayer as String] as? Int == level
         }
         guard let number = menu?[kCGWindowNumber as String] as? Int,
-              let bounds = (menu?[kCGWindowBounds as String] as? NSDictionary)
+              let bounds = (menu?[kCGWindowBounds as String] as? [String: Any])
                   .flatMap({ CGRect(dictionaryRepresentation: $0 as CFDictionary) })
         else {
             return false

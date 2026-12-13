@@ -211,7 +211,7 @@ struct ScanMemoryTests {
         let saved = "\(other.home.path)/Library/Application Support/DevSweep/last-scan.json"
         let copy = "\(fake.home.path)/Library/Application Support/DevSweep/last-scan.json"
         try FileManager.default.createDirectory(
-            atPath: (copy as NSString).deletingLastPathComponent,
+            atPath: URL(fileURLWithPath: copy).deletingLastPathComponent().path(percentEncoded: false),
             withIntermediateDirectories: true,
         )
         try FileManager.default.copyItem(atPath: saved, toPath: copy)
