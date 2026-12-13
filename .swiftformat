@@ -55,6 +55,8 @@
 --enable singlePropertyPerLine
 # count(where:) over filter(_:).count: it says what it means and builds no array.
 --enable preferCountWhere
+# replacing(_:with:), the Swift string API, over Foundation's replacingOccurrences.
+--enable preferSwiftStringAPI
 
 # Rules left off
 --disable redundantSendable # Keep explicit concurrency contracts visible

@@ -322,6 +322,8 @@ struct WorktreeTests {
         #expect(ShellWord.path(home.path("Work/App"), policy: policy) == "~/Work/App")
         #expect(ShellWord.path(home.path("My Work/App"), policy: policy) == "'\(home.home)/My Work/App'")
         #expect(ShellWord.quoted("it's") == #"'it'\''s'"#)
+        // A joiner or an accent after a quote makes one character with it.
+        #expect(ShellWord.quoted("'\u{200D} '\u{301}") == "''\\''\u{200D} '\\''\u{301}'")
     }
 
     @Test
