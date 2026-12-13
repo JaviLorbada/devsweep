@@ -172,4 +172,46 @@ line_length:
   ignores_comments: true
   ignores_urls: true
 
+# The house rules AGENTS.md states, as regexes. Each is a warning, which
+# --strict fails. match_kinds, or a ^ anchor, keeps them out of comments.
+custom_rules:
+  view_suffix:
+    name: "View suffix"
+    included: ".*/Sources/DevSweepApp/Views/.*\\.swift"
+    # A type or extension with View itself in its inheritance list, whose
+    # name doesn't end in View. ViewModifier and NSViewRepresentable differ.
+    regex: '\b(?:struct|class|enum|actor|extension)[ \t]+(?:\w+\.)*\w+(?<!View)(?:<[^{]*?>)?\s*:\s*(?:[^{=]*?,\s*)?(?:@\w+\s+)?(?:SwiftUI\.)?View\b'
+    match_kinds: [keyword, identifier, typeidentifier, attribute.builtin, attribute.id]
+    message: "A type that conforms to View ends in View under Views; rename it (AGENTS.md)."
+    severity: warning
+  no_free_functions:
+    name: "No free functions"
+    # A func that starts its line: SwiftFormat indents every member.
+    regex: '^(?:(?:@\w+(?:\([^)\n]*\))?|[a-z]+(?:\([a-z]+\))?)[ \t]+)*func\b'
+    match_kinds: [keyword, identifier, typeidentifier, number, attribute.builtin, attribute.id]
+    message: "No free functions: make it a method or property of a type, such as one that holds what it takes (AGENTS.md)."
+    severity: warning
+  mutex_over_nslock:
+    name: "Mutex, not NSLock"
+    regex: '\bNS(?:Recursive|Condition)?Lock\b'
+    match_kinds: [identifier, typeidentifier]
+    message: "Guard shared state with Synchronization's Mutex, not Foundation's locks (AGENTS.md)."
+    severity: warning
+  swift_testing_only:
+    name: "Swift Testing only"
+    regex: '\bimport[ \t]+(?:[a-z]+[ \t]+)?XCTest\b'
+    match_kinds: [keyword, identifier, typeidentifier]
+    message: "Write tests with Swift Testing: import Testing, not XCTest (AGENTS.md)."
+    severity: warning
+  backticked_test_name:
+    name: "Backticked test name"
+    included: ".*/Tests/.*\\.swift"
+    # From a @Test that starts its line to its func, when no backtick follows.
+    # The capture group puts the warning on the func. No match_kinds: they
+    # cover the whole match, and a trait's strings would hide the test.
+    regex: '^[ \t]*(?:@\w+[ \t]+)*@Test\b[^{}`]*?\b(func)[ \t]+(?!`)'
+    capture_group: 1
+    message: "Name a test with a backticked sentence, as in func `skips folders git tracks`() (AGENTS.md)."
+    severity: warning
+
 reporter: "xcode"
