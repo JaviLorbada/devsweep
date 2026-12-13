@@ -61,4 +61,17 @@ public struct CommandName: Sendable, Equatable {
     public func variable(_ name: String) -> String {
         "\(self.environmentPrefix)_\(name)"
     }
+
+    /// The variable `environment` sets for `name`, `DEVSWEEP_PROJECT_DIRS`
+    /// for `PROJECT_DIRS`; nil when it is unset or empty.
+    public func variable(_ name: String, setIn environment: [String: String]) -> String? {
+        let variable = self.variable(name)
+        return (environment[variable] ?? "").isEmpty ? nil : variable
+    }
+
+    /// The value `environment` gives `name`'s variable; an empty one counts
+    /// as unset.
+    public func value(_ name: String, in environment: [String: String]) -> String? {
+        self.variable(name, setIn: environment).flatMap { environment[$0] }
+    }
 }
