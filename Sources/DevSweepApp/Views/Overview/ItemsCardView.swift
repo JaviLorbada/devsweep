@@ -39,7 +39,7 @@ struct ItemsCardView: View {
         let largest = Double(max(rows.map(\.shownKilobytes).max() ?? 1, 1))
         return VStack(spacing: 0) {
             HStack(spacing: 10) {
-                Text("Items").fontWeight(.semibold).layoutPriority(1)
+                Text("Items").fontWeight(.semibold).layoutPriority(1).accessibilityAddTraits(.isHeader)
                 Text(self.note)
                     .font(.callout)
                     .foregroundStyle(.muted)
@@ -111,6 +111,7 @@ struct ItemRowView: View {
         // dark blue item would vanish on it.
         let emphasized = selected && self.appearsActive
         let warning = self.kept.warning(for: self.row.item)
+        let spoken = SpokenRow(self.row, marked: self.marked, warning: warning)
         VStack(alignment: .leading, spacing: 0) {
             self.columns(emphasized: emphasized)
                 .frame(height: 32)
@@ -132,16 +133,26 @@ struct ItemRowView: View {
                 self.overview.select(self.row.item)
             }
         }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(
-            "\(self.row.result?.label ?? self.row.item.name), "
-                + "\(self.sizeText.isEmpty ? RowWords.state(self.row) : self.sizeText)"
-                + (warning.map { ". \($0)" } ?? ""),
-        )
+        // For VoiceOver too it is one element, as a table row is: pressing
+        // it selects it, and marking and cleaning are its actions.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spoken.label)
+        .accessibilityValue(spoken.value)
         .accessibilityAddTraits(.isButton)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityAction {
             self.overview.select(self.row.item)
+        }
+        // VoiceOver lists the last first: Mark, then Clean.
+        .accessibilityActions {
+            if self.canClean {
+                Button("Clean", action: self.clean)
+            }
+            if self.row.isLive {
+                Button(self.marked ? "Unmark" : "Mark") {
+                    self.marks.toggle(self.row.item)
+                }
+            }
         }
         .animation(Motion.animation(.easeInOut(duration: 0.4)), value: self.row.kilobytes)
     }
@@ -270,22 +281,6 @@ struct ItemRowView: View {
             } else {
                 SizeText.of(kilobytes: self.row.kilobytes)
             }
-        }
-    }
-}
-
-enum RowWords {
-    /// What VoiceOver says for a row with no size yet.
-    static func state(_ row: ScanRow) -> String {
-        switch row.state {
-        case .waiting:
-            "waiting"
-        case .measuring:
-            "measuring"
-        case .notMeasured:
-            "not measured"
-        default:
-            ""
         }
     }
 }

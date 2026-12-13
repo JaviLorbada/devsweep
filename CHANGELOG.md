@@ -13,8 +13,9 @@ shows and the update window leaves out.
 - With Increase Contrast on, the Overview's charts draw stronger: the
   ring's segments sit further apart, faded ones keep more of their color,
   each block gets a darker outline, and quieter text darkens.
-- VoiceOver names the menu bar item, and says when an update waits. An
-  Overview row reads as a button, and pressing it selects the row.
+- VoiceOver names the menu bar item, and says when an update waits. It
+  reads each Overview row once, with its size and whether it's marked;
+  pressing a row selects it, and Mark and Clean are its actions.
 - Tab moves through the Overview's items, largest first, and the
   inspector follows the one focused; Space marks it. In the inspector, Tab
   stops at each line you can tick or open, and Space presses it.
