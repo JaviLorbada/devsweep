@@ -60,7 +60,7 @@ struct SourcePackagesScannerTests {
     }
 
     @Test
-    func `devsweep reports package checkouts and devclean leaves them out`() async throws {
+    func `pengki reports package checkouts and devclean leaves them out`() async throws {
         let mac = FakeMac()
         let home = mac.home
         self.fillCache(home.path("Library/Caches/Acme/SourcePackages"), in: home)

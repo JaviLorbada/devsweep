@@ -33,7 +33,7 @@ body:
     id: devsweep-version
     attributes:
       label: DevSweep version
-      description: From the app's About window, or `devsweep --version` for the command line.
+      description: From the app's About window, or `pengki --version` for the command line.
     validations:
       required: true
   - type: input
@@ -45,6 +45,6 @@ body:
   - type: textarea
     id: report
     attributes:
-      label: What devsweep reports
-      description: Optional. The output of `devsweep` on its own, which only reports. Take out anything you'd rather not share, like folder names.
+      label: What pengki reports
+      description: Optional. The output of `pengki` on its own, which only reports. Take out anything you'd rather not share, like folder names.
       render: text

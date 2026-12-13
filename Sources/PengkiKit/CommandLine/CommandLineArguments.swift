@@ -22,7 +22,7 @@ public struct CommandLineOptions: Sendable, Equatable {
     /// Reads arguments left to right, as the script did: the first unknown
     /// option fails, `--help` wins only if nothing before it failed, and
     /// `--skip` and `--projects` take the next argument whatever it is.
-    /// `--version` is devsweep's alone, and wins as `--help` does; the script
+    /// `--version` is pengki's alone, and wins as `--help` does; the script
     /// has none, so under its name it is an unknown option, as there.
     public static func check(_ arguments: [String], command: CommandName = .product) -> Outcome {
         var options = CommandLineOptions()
@@ -79,13 +79,13 @@ public struct CommandLineOptions: Sendable, Equatable {
         return arguments
     }
 
-    /// What `devsweep --version` prints: the version and build, as About
+    /// What `pengki --version` prints: the version and build, as About
     /// writes them.
     public static var versionText: String {
         "\(CommandName.product.name) \(ProductInfo.version) (\(ProductInfo.build))\n"
     }
 
-    /// The help text, naming the command as it was run. Only devsweep lists
+    /// The help text, naming the command as it was run. Only pengki lists
     /// `--version` and the items the script doesn't have; the script's help is
     /// the script's.
     public static func usage(_ command: CommandName = .product) -> String {

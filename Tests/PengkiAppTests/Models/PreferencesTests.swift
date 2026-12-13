@@ -22,7 +22,7 @@ struct PreferencesTests {
         #expect(preferences.scanOnLaunch)
         #expect(preferences.showInMenuBar)
         #expect(preferences.showInDock)
-        // The same folders the command line searches without DEVSWEEP_PROJECT_DIRS.
+        // The same folders the command line searches without PENGKI_PROJECT_DIRS.
         let config = preferences.scanConfig(environment: ["HOME": "/Users/someone"])
         #expect(config.projectDirectories.map { $0.replacing("~", with: "/Users/someone") }
             == ScanConfig.splitList(ScanConfig.defaultProjectDirectories(home: "/Users/someone")))
@@ -52,7 +52,7 @@ struct PreferencesTests {
     }
 
     @Test
-    func `shape the window's scan, while DEVSWEEP_PROJECT_DIRS still wins`() {
+    func `shape the window's scan, while PENGKI_PROJECT_DIRS still wins`() {
         let preferences = Preferences(storage: InMemoryPreferencesStore())
         preferences.projectFolders = ["~/Code", "/Volumes/Work"]
         preferences.skippedItems = [.homebrew]
@@ -66,7 +66,7 @@ struct PreferencesTests {
 
         let overridden = preferences.scanConfig(environment: [
             "HOME": "/Users/someone",
-            "DEVSWEEP_PROJECT_DIRS": "/tmp/a:/tmp/b",
+            "PENGKI_PROJECT_DIRS": "/tmp/a:/tmp/b",
         ])
         #expect(overridden.projectDirectories == ["/tmp/a", "/tmp/b"])
     }

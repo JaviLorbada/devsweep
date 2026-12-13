@@ -1,7 +1,7 @@
 Third-party software in DevSweep
 ================================
 
-The devsweep command line tool is built with swift-argument-parser 1.8.2
+The pengki command line tool is built with swift-argument-parser 1.8.2
 (https://github.com/apple/swift-argument-parser), Copyright Apple Inc. and
 the Swift project authors, licensed under the Apache License 2.0 with the
 Runtime Library Exception.

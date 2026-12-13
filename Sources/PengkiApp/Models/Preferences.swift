@@ -132,7 +132,7 @@ final class Preferences {
     }
 
     /// The scan settings these preferences make, on top of what the
-    /// environment says. `DEVSWEEP_PROJECT_DIRS`, when set, still wins, as it
+    /// environment says. `PENGKI_PROJECT_DIRS`, when set, still wins, as it
     /// does for the command line.
     func scanConfig(environment: [String: String]) -> ScanConfig {
         let fromEnvironment = CommandName.product.value("PROJECT_DIRS", in: environment)

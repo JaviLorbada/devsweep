@@ -6,7 +6,7 @@
 # DevSweep
 
 See how much space developer caches take up on your Mac, and clean what you
-choose. A SwiftUI app and a command line tool, `devsweep`, for macOS 26 on
+choose. A SwiftUI app and a command line tool, `pengki`, for macOS 26 on
 Apple silicon.
 
 **[Download for Mac](https://github.com/JaviLorbada/devsweep/releases/latest)** · macOS 26 on Apple silicon
@@ -44,7 +44,7 @@ touches what git tracks.
   and git worktrees, with what looks unused flagged.
 - **Keeps an eye out:** a menu bar item with the free space, a daily scan,
   and a notification when DerivedData has grown a lot.
-- **Works from the terminal too:** `devsweep` reports the same items and
+- **Works from the terminal too:** `pengki` reports the same items and
   cleans them with `--run`.
 
 ## Safety first
@@ -52,7 +52,7 @@ touches what git tracks.
 DevSweep deletes only caches that tools rebuild or download again, and it is
 built to err on the side of keeping things.
 
-- **Report by default.** `devsweep` on its own only reports. It deletes only
+- **Report by default.** `pengki` on its own only reports. It deletes only
   with `--run`, after asking; without a terminal to ask in, it needs `--yes`.
   The app only cleans when you press Clean.
 - **Trash by default.** The app moves what it cleans to the Trash, with Put
@@ -65,7 +65,7 @@ built to err on the side of keeping things.
   tracks nothing in them. Any doubt keeps the folder.
 - **Never a repository inside, unasked.** A build folder that holds a git
   repository, like a dependency cloned into `node_modules`, gets a yellow
-  warning in the app, which asks before cleaning it, and `devsweep` keeps it
+  warning in the app, which asks before cleaning it, and `pengki` keeps it
   with a warning: your project's repository ignores the folder, so it can't
   see that clone's edits or commits. The clones SwiftPM and Xcode make of
   your packages don't count, wherever a build puts them: each sits in a
@@ -145,7 +145,7 @@ releases page.
 ```bash
 git clone https://github.com/JaviLorbada/devsweep.git && cd devsweep
 make app                       # builds build/DevSweep Dev.app
-Scripts/install-cli.sh         # links devsweep into ~/.local/bin
+Scripts/install-cli.sh         # links pengki into ~/.local/bin
 ```
 
 ## Using the app
@@ -205,15 +205,17 @@ Scripts/install-cli.sh         # links devsweep into ~/.local/bin
 ## Using the command line
 
 ```bash
-devsweep                          # report only
-devsweep --run                    # clean the items in the report, after asking
-devsweep --skip homebrew,npm-cache --projects ~/Code:~/Work
-devsweep --help
-devsweep --version                # the version and build, for a bug report
+pengki                            # report only
+pengki --run                      # clean the items in the report, after asking
+pengki --skip homebrew,npm-cache --projects ~/Code:~/Work
+pengki --help
+pengki --version                  # the version and build, for a bug report
 ```
 
-`DEVSWEEP_PROJECT_DIRS` and `DEVSWEEP_APPLICATIONS_DIRS` set the project and
-applications folders, and `NO_COLOR` turns colors off. The report also lists
+`PENGKI_PROJECT_DIRS` and `PENGKI_APPLICATIONS_DIRS` set the project and
+applications folders (their names from before the rename,
+`DEVSWEEP_PROJECT_DIRS` and `DEVSWEEP_APPLICATIONS_DIRS`, still work), and
+`NO_COLOR` turns colors off. The report also lists
 the git worktrees it found, with the command that removes each one with
 nothing to lose.
 
@@ -265,7 +267,7 @@ back as you build, resolve packages or download again.
    update check's cache in `~/Library/Caches/com.javilorbada.devsweep` and
    `~/Library/HTTPStorages/com.javilorbada.devsweep`, and its settings with
    `defaults delete com.javilorbada.devsweep`.
-3. Remove the `devsweep` tool, or run `Scripts/install-cli.sh --uninstall`
+3. Remove the `pengki` tool, or run `Scripts/install-cli.sh --uninstall`
    if you linked it from a checkout.
 
 ## For developers
@@ -294,7 +296,7 @@ make app          # build/DevSweep Dev.app, beside the released app
 ### How it's built
 
 One Swift package: `PengkiKit` scans, measures and cleans; the
-`devsweep` command line and the app sit on it. The app is MVVM on
+`pengki` command line and the app sit on it. The app is MVVM on
 Observation: a view model per screen, six shared models underneath, plain
 values for the numbers and the words, and a coordinator that builds them.
 The models take each other through small protocols, so each one is tested
@@ -341,7 +343,7 @@ flowchart TB
   Coordinator["AppCoordinator<br/>builds the models, hands each<br/>the others, wires their events"]
   Values["Tally · StatusText · CleanPrompt<br/>numbers and words, as plain values"]
   Seams["App seams<br/>preferences · last scan · notifications<br/>quitting · opening links · updates<br/>the Dock icon · bringing forward, quitting<br/>opening at login"]
-  CLI["devsweep<br/>command line"]
+  CLI["pengki<br/>command line"]
   Mac[("macOS<br/>files · Trash · simctl · brew · git")]
   GitHub[("GitHub<br/>the latest release's appcast")]
 

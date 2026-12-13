@@ -4,7 +4,7 @@
 ///
 /// Run under the original script's name it is the script's `find ROOT \(
 /// -path ~/Library -o -name .git -o -name node_modules -o -name Pods -o -name
-/// DerivedData \) -prune -o -type d -name NAME -prune -print`. As devsweep it
+/// DerivedData \) -prune -o -type d -name NAME -prune -print`. As pengki it
 /// also keeps out of every other build folder, so a folder inside another,
 /// like a node_modules in Gradle's build folder, counts only as part of it.
 actor ProjectSearch {

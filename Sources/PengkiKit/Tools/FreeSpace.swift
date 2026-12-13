@@ -9,7 +9,7 @@ public protocol FreeSpaceReading: Sendable {
     func availableBytes(on path: String) async -> Int64?
 }
 
-/// Asks macOS directly, as the app and `devsweep` do.
+/// Asks macOS directly, as the app and `pengki` do.
 public struct SystemFreeSpace: FreeSpaceReading {
     private let readCapacity: @Sendable (String) -> Int64?
 

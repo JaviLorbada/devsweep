@@ -167,7 +167,7 @@ struct RepositorySearchTests {
     }
 
     @Test
-    func `devsweep --run deletes the clean folder and keeps the one holding a clone`() async throws {
+    func `pengki --run deletes the clean folder and keeps the one holding a clone`() async throws {
         let mac = FakeMac()
         let home = mac.home
         let p = home.projects
