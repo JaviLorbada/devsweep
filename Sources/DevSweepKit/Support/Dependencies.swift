@@ -110,10 +110,6 @@ private struct UnavailableTool: SimctlClient, BrewClient, XcodeDefaultsReading, 
         false
     }
 
-    var isInstalled: Bool {
-        false
-    }
-
     func unavailableDevicesListing() async -> String { "" }
     func runtimesJSON() async -> Data? { nil }
     func devicesJSON(in set: Simulator.DeviceSet) async -> Data? { nil }
