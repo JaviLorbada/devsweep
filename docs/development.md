@@ -75,11 +75,11 @@ The `custom_rules` in `.swiftlint.yml` hold the house rules AGENTS.md states,
 such as the `View` suffix and no free functions. Each warning says what to do
 instead.
 
-`make analyze` checks for unused imports with SwiftLint's analyzer, which
-needs the compiler's log: it builds everything from clean in `.build/analyze`,
-then reads every file, several minutes in all. CI doesn't run it, so run it
-after you add, move or delete code. An import the analyzer reports but the file
-needs keeps a `// swiftlint:disable:next unused_import - why` above it.
+`make analyze` checks for unused imports and declarations with SwiftLint's
+analyzer, which needs the compiler's log: it builds everything from clean in
+`.build/analyze`, then reads every file, several minutes in all. CI doesn't run
+it, so run it after you add, move or delete code. A line the analyzer reports
+but the code needs ends with `// swiftlint:disable:this <rule> - why`.
 
 ## Looking at the window without clicking
 

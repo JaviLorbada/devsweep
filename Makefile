@@ -21,7 +21,8 @@ lint:
 format:
 	./Scripts/lint.sh format
 
-# SwiftLint's analyzer rules, which need a clean build's log: unused imports.
+# SwiftLint's analyzer rules, which need a clean build's log: unused imports
+# and declarations.
 analyze:
 	./Scripts/lint.sh analyze
 
