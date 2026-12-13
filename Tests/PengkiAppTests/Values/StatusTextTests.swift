@@ -44,24 +44,24 @@ struct StatusTextTests {
             == "Not scanned yet.")
         #expect(StatusText.menuBar(StatusText.Facts()) == "Not scanned yet.")
         #expect(StatusText.menuBar(StatusText.Facts(lastScan: self.now, now: self.now))
-            == "Last scanned just now. Scans again a day later while DevSweep runs.")
+            == "Last scanned just now. Scans again a day later while Pengki runs.")
     }
 
     @Test
     func `each listing's subtitle sums it, or says it is being listed`() {
         let runtimes = sampleExtras.runtimes
         #expect(StatusText.runtimes(runtimes, isLoading: false)
-            == "\(SizeText.of(kilobytes: sampleExtras.runtimesKilobytes)) in 3 runtimes. DevSweep never removes "
+            == "\(SizeText.of(kilobytes: sampleExtras.runtimesKilobytes)) in 3 runtimes. Pengki never removes "
             + "these on its own.")
         #expect(StatusText.runtimes(nil, isLoading: true) == "Listing runtimes")
         #expect(StatusText.runtimes(nil, isLoading: false).isEmpty)
         #expect(StatusText.xcodes(Array(sampleExtras.xcodes.prefix(1)), isLoading: false)
-            == "\(SizeText.of(kilobytes: 12_582_912)) in 1 Xcode. DevSweep never removes these.")
+            == "\(SizeText.of(kilobytes: 12_582_912)) in 1 Xcode. Pengki never removes these.")
         #expect(StatusText.androidStudios(sampleAndroid, isLoading: false)
-            == "\(SizeText.of(kilobytes: 3_500_000)) in 1 install. DevSweep never removes these.")
+            == "\(SizeText.of(kilobytes: 3_500_000)) in 1 install. Pengki never removes these.")
         #expect(StatusText.androidSDK(nil, isLoading: true) == "Listing the SDK and emulators")
         #expect(StatusText.gradleCaches(sampleAndroid, isLoading: false)
-            == "\(SizeText.of(kilobytes: 4_000_000)) in ~/.gradle. DevSweep never removes these.")
+            == "\(SizeText.of(kilobytes: 4_000_000)) in ~/.gradle. Pengki never removes these.")
         #expect(StatusText.worktrees([], isLoading: false) == "Nothing to remove.")
     }
 }

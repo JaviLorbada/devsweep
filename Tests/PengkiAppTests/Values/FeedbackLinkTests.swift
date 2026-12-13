@@ -14,7 +14,7 @@ struct FeedbackLinkTests {
     }
 
     @Test
-    func `a problem's form is filled in with DevSweep's and macOS's versions, and nothing else`() {
+    func `a problem's form is filled in with Pengki's and macOS's versions, and nothing else`() {
         let url = FeedbackLink(form: .problem, about: self.about).url
         #expect(url.absoluteString == "https://github.com/JaviLorbada/devsweep/issues/new?template=bug.yml"
             + "&devsweep-version=0.6.0%20(202611141200)&macos-version=26.1%20(25B78)")
@@ -26,7 +26,7 @@ struct FeedbackLinkTests {
     }
 
     @Test
-    func `an idea's form is filled in with DevSweep's version alone`() {
+    func `an idea's form is filled in with Pengki's version alone`() {
         let url = FeedbackLink(form: .idea, about: self.about).url
         #expect(url.absoluteString.hasPrefix(ProductInfo.issues.absoluteString + "/new?"))
         #expect(self.query(url) == ["template=idea.yml", "devsweep-version=0.6.0 (202611141200)"])

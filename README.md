@@ -144,7 +144,7 @@ releases page.
 
 ```bash
 git clone https://github.com/JaviLorbada/devsweep.git && cd devsweep
-make app                       # builds build/DevSweep Dev.app
+make app                       # builds build/Pengki Dev.app
 Scripts/install-cli.sh         # links pengki into ~/.local/bin
 ```
 
@@ -277,7 +277,7 @@ make build        # the kit, the tool and the app
 make test         # Swift Testing, in parallel
 make lint         # SwiftFormat, SwiftLint, ShellCheck and actionlint, strict
 make analyze      # unused imports and declarations (minutes)
-make app          # build/DevSweep Dev.app, beside the released app
+make app          # build/Pengki Dev.app, beside the released app
 ```
 
 - [docs/development.md](docs/development.md): requirements, the three test

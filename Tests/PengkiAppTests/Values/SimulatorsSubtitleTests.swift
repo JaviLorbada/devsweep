@@ -5,7 +5,7 @@ import Testing
 struct SimulatorsSubtitleTests {
     @Test
     func `it sums the simulators, and what the flagged ones hold`() {
-        let tail = " DevSweep never removes these on its own."
+        let tail = " Pengki never removes these on its own."
         #expect(SimulatorsSubtitle(simulators: sampleSimulators, staleDays: 90, isLoading: false).text
             == "27.2 GB in 7 simulators; the 2 unused for 90 days hold 6.4 GB." + tail)
         #expect(SimulatorsSubtitle(simulators: sampleSimulators, staleDays: 30, isLoading: false).text

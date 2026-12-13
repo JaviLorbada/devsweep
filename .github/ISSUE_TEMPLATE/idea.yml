@@ -1,5 +1,5 @@
 name: Idea
-description: Something DevSweep could do.
+description: Something Pengki could do.
 labels: [enhancement]
 body:
   - type: textarea
@@ -13,9 +13,10 @@ body:
     id: idea
     attributes:
       label: The idea
-      description: How DevSweep could help. Rough is fine.
+      description: How Pengki could help. Rough is fine.
+  # The id keeps the old name: copies up to 0.9.0 fill the field in by it.
   - type: input
     id: devsweep-version
     attributes:
-      label: DevSweep version
+      label: Pengki version
       description: Optional. From its About window, or the release you downloaded.

@@ -1,4 +1,4 @@
-/// What DevSweep measures and can delete, in report order.
+/// What Pengki measures and can delete, in report order.
 public enum Item: String, CaseIterable, Sendable, Identifiable, Hashable, Codable {
     case derivedData = "derived-data"
     case compilationCache = "compile-cache"

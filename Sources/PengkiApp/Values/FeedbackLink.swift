@@ -2,7 +2,7 @@ import Foundation
 import PengkiKit
 
 /// A link to one of the project's issue forms on GitHub, with what the form
-/// asks about the app and the Mac filled in: DevSweep's version and build,
+/// asks about the app and the Mac filled in: Pengki's version and build,
 /// and the macOS version. Nothing else goes in it, no paths and nothing a
 /// scan found. Opening it only opens the browser; the
 /// person reads the form there and decides whether to submit it.
@@ -30,7 +30,7 @@ struct FeedbackLink: Equatable {
     /// What the forms ask about the app and the Mac, as a person would
     /// type it in.
     struct About: Equatable {
-        /// DevSweep's version and build, as the About window writes them:
+        /// Pengki's version and build, as the About window writes them:
         /// "0.6.0 (202611141200)".
         let version: String
         /// "26.1 (25B78)".
@@ -41,7 +41,8 @@ struct FeedbackLink: Equatable {
     let about: About
 
     /// The form's fields this link fills in, by their ids, in the form's
-    /// order. An idea asks only which DevSweep it is for.
+    /// order. An idea asks only which Pengki it is for. The version's id keeps
+    /// the old name, which copies up to 0.9.0 fill it in by.
     var fields: [(id: String, value: String)] {
         switch self.form {
         case .problem:

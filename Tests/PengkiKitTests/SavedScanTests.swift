@@ -90,7 +90,7 @@ struct SavedScanTests {
     func `A saved scan comes back as it was, for the same home`() throws {
         let home = FakeHome()
         let store = ScanStore.standard(home: home.home)
-        #expect(store.url.path(percentEncoded: false).hasSuffix("/Library/Application Support/DevSweep/last-scan.json"))
+        #expect(store.url.path(percentEncoded: false).hasSuffix("/Library/Application Support/Pengki/last-scan.json"))
         #expect(store.load(home: home.home) == nil)
         try store.save(self.sample(home: home.home))
         #expect(store.load(home: home.home) == self.sample(home: home.home))

@@ -39,7 +39,7 @@ public struct Extras: Sendable, Codable, Equatable {
 
 /// A linked git worktree: a second working copy of a repository, the kind
 /// coding tools make for each task and leave behind. Its dependencies and
-/// build output can make it large. DevSweep removes one only when asked, with
+/// build output can make it large. Pengki removes one only when asked, with
 /// git's own `worktree remove`, and only when nothing in it would be lost.
 public struct GitWorktree: Sendable, Identifiable, Equatable, Codable {
     /// The worktree's folder, as git lists it.
@@ -99,7 +99,7 @@ public struct GitWorktree: Sendable, Identifiable, Equatable, Codable {
         FileSystem.basename(self.repository)
     }
 
-    /// Why DevSweep keeps it, or nil when it may be removed.
+    /// Why Pengki keeps it, or nil when it may be removed.
     public var keptBecause: String? {
         if self.isLocked {
             return "Locked"
@@ -120,7 +120,7 @@ public struct GitWorktree: Sendable, Identifiable, Equatable, Codable {
         return nil
     }
 
-    /// The command that removes it, the one DevSweep runs when asked, with
+    /// The command that removes it, the one Pengki runs when asked, with
     /// paths from `~/` where that reads the same.
     public func removalCommand(policy: PathPolicy) -> String {
         "git -C \(ShellWord.path(self.repository, policy: policy)) worktree remove "
@@ -269,7 +269,7 @@ public struct SimulatorRuntime: Sendable, Identifiable, Equatable, Codable {
         )
     }
 
-    /// The command that removes it. DevSweep shows it; it never runs it unasked.
+    /// The command that removes it. Pengki shows it; it never runs it unasked.
     public var removalCommand: String {
         "xcrun simctl runtime delete \(self.id)"
     }

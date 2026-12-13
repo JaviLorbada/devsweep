@@ -1,6 +1,6 @@
 import SwiftUI
 
-// What the screens for things DevSweep lists but never deletes on its own
+// What the screens for things Pengki lists but never deletes on its own
 // share: the cards, their columns and an empty row. The screens are in
 // RuntimesViews.swift and XcodesViews.swift.
 

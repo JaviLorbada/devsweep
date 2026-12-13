@@ -23,7 +23,7 @@ cli="$dist/$CLI_NAME"
 cp "$bin/$CLI_NAME" "$cli"
 codesign --force --sign "${DEVELOPER_ID_APPLICATION:--}" --options runtime ${DEVELOPER_ID_APPLICATION:+--timestamp} "$cli" >&2
 
-# The app people download: DevSweep, not the development build.
+# The app people download: Pengki, not the development build.
 app="$(FOR_RELEASE=1 "$root/Scripts/package_app.sh" release)"
 cp -R "$app" "$dist/"
 
@@ -36,7 +36,7 @@ else
   echo "ad hoc" > "$dist/signing.txt"
 fi
 
-# The tool's zip holds it with DevSweep's license and the notices for the
+# The tool's zip holds it with Pengki's license and the notices for the
 # code it links; the app carries its license inside the bundle.
 stage="$dist/$CLI_NAME-$MARKETING_VERSION-macos"
 mkdir -p "$stage"

@@ -129,7 +129,7 @@ public struct DerivedDataScanner: Scanner {
     }
 }
 
-/// Reads plists the way `plutil -extract KEY raw` does for the keys DevSweep needs.
+/// Reads plists the way `plutil -extract KEY raw` does for the keys Pengki needs.
 enum PropertyList {
     static func dictionary(at path: String) -> [String: Any]? {
         guard let data = FileManager.default.contents(atPath: path) else {

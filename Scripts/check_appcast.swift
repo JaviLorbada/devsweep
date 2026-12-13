@@ -1,4 +1,4 @@
-// Checks an appcast the way every installed DevSweep will: that its one
+// Checks an appcast the way every installed Pengki will: that its one
 // update is the zip, at its length, with an EdDSA signature that verifies
 // against the public key the app trusts. An appcast signed with any other
 // key would offer an update that every copy refuses.

@@ -35,7 +35,7 @@ struct BackgroundTests {
             thresholdGigabytes: 20,
         )
         #expect(alert?.title == "DerivedData grew by 21.0 GB")
-        #expect(alert?.body == "It holds 61.0 GB now, up from 40.0 GB at the last scan. Open DevSweep to clean it.")
+        #expect(alert?.body == "It holds 61.0 GB now, up from 40.0 GB at the last scan. Open Pengki to clean it.")
         #expect(GrowthCheck.derivedData(
             previousKilobytes: gigabytes(60),
             currentKilobytes: gigabytes(10),

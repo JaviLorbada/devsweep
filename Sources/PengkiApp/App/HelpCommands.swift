@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The Help menu, in place of a Help book there is none of: the project on
 /// GitHub, its issue forms filled in, and its tip jar. Each item opens a
-/// page in the browser through `links`, and DevSweep sends nothing itself.
+/// page in the browser through `links`, and Pengki sends nothing itself.
 struct HelpCommands: Commands {
     let links: any LinkOpening
 

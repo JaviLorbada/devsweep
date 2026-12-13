@@ -7,12 +7,12 @@
 #
 # Usage: Scripts/package_app.sh [release|debug]   default release
 #
-# What it packages is a development build, "DevSweep Dev" with its own icon
+# What it packages is a development build, "Pengki Dev" with its own icon
 # (docs/icon/development), its own bundle id (the released one's plus .dev,
 # or .debug for a debug build) and so its own settings and last scan: it can
 # run beside the released app and be told apart. FOR_RELEASE=1, as
 # Scripts/build_release.sh sets it, packages the app people download:
-# DevSweep, its bundle id and icon.
+# Pengki, its bundle id and icon.
 # A release build goes to build/, a debug one to build/debug/; OUTPUT names
 # another folder.
 #
@@ -94,7 +94,7 @@ cp "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.txt" "$app/Contents/Resources/"
 # commit, whether the tree had uncommitted changes, whether it is signed for
 # release, and whether it is a development build. The app shows the commit in
 # About, and in the overview's status line unless it is signed for release;
-# a development build names itself DevSweep Dev and keeps its own last scan.
+# a development build names itself Pengki Dev and keeps its own last scan.
 commit="$(git -C "$root" rev-parse --short HEAD 2>/dev/null || echo unknown)"
 dirty="<false/>"
 [[ -z "$(git -C "$root" status --porcelain 2>/dev/null)" ]] || dirty="<true/>"
@@ -131,10 +131,10 @@ cat > "$app/Contents/Info.plist" <<EOF
   <key>LSApplicationCategoryType</key><string>public.app-category.developer-tools</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSPrincipalClass</key><string>NSApplication</string>
-  <key>DevSweepCommit</key><string>$commit</string>
-  <key>DevSweepTreeDirty</key>$dirty
-  <key>DevSweepReleaseSigned</key>$release_signed
-  <key>DevSweepDevelopment</key>$development
+  <key>PengkiCommit</key><string>$commit</string>
+  <key>PengkiTreeDirty</key>$dirty
+  <key>PengkiReleaseSigned</key>$release_signed
+  <key>PengkiDevelopment</key>$development
 $updates
 </dict>
 </plist>
