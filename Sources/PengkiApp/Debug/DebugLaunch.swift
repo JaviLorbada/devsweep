@@ -4,65 +4,65 @@ import PengkiKit
 
 /// Development aid for checking the real window without a mouse. Debug builds only.
 ///
-/// - `DEVSWEEP_SKIP=device-installs,...` leaves items out of the app's scan.
+/// - `PENGKI_SKIP=device-installs,...` leaves items out of the app's scan.
 ///   The first read of the CoreDevice container waits on a macOS prompt, so
 ///   unattended runs skip it.
-/// - `DEVSWEEP_WINDOW_WIDTH=900` resizes the window once it is up.
-/// - `DEVSWEEP_SIDEBAR_WIDTH=298` then sets the sidebar that wide, as
-///   dragging its edge would; `DEVSWEEP_SIDEBAR=hidden` or `shown` hides or
+/// - `PENGKI_WINDOW_WIDTH=900` resizes the window once it is up.
+/// - `PENGKI_SIDEBAR_WIDTH=298` then sets the sidebar that wide, as
+///   dragging its edge would; `PENGKI_SIDEBAR=hidden` or `shown` hides or
 ///   shows it, as its toolbar button does, when it isn't already.
-/// - `DEVSWEEP_SCREEN=xcodes|runtimes|simulators|android-studios|android-sdk|gradle|worktrees|overview`
+/// - `PENGKI_SCREEN=xcodes|runtimes|simulators|android-studios|android-sdk|gradle|worktrees|overview`
 ///   switches screens once the scan and the extras are done, the way a
 ///   click in the sidebar does; `scanning`
 ///   instead winds the finished scan back to look half done, and `blocks`
 ///   shows the overview's blocks.
-/// - `DEVSWEEP_SELECT=swiftpm-builds` selects an item, a runtime by its id,
+/// - `PENGKI_SELECT=swiftpm-builds` selects an item, a runtime by its id,
 ///   or an Xcode by its folder's name, such as `Xcode-26.4.app`.
-/// - `DEVSWEEP_CHART=blocks|ring` picks the overview's chart, as the toggle
+/// - `PENGKI_CHART=blocks|ring` picks the overview's chart, as the toggle
 ///   in its header does. Pressing that toggle by its label finds nothing,
 ///   since the accessibility tree is empty while VoiceOver is off.
-/// - `DEVSWEEP_SCROLL=200` scrolls the center panel down that many points.
-/// - `DEVSWEEP_PRESS=label` then presses the control with that accessibility
+/// - `PENGKI_SCROLL=200` scrolls the center panel down that many points.
+/// - `PENGKI_PRESS=label` then presses the control with that accessibility
 ///   label, as VoiceOver would.
-/// - `DEVSWEEP_PERFORM=View/Blocks` then chooses that menu item, as a click or
+/// - `PENGKI_PERFORM=View/Blocks` then chooses that menu item, as a click or
 ///   its shortcut would (the app menu is `DevSweep/...`), and says which
 ///   windows are open after it and what it changed. A window it opens is
-///   the one `DEVSWEEP_CAPTURE` captures.
-/// - `DEVSWEEP_CLICK=1100,40;600,40` then clicks each point, in points from
+///   the one `PENGKI_CAPTURE` captures.
+/// - `PENGKI_CLICK=1100,40;600,40` then clicks each point, in points from
 ///   the window's top-left corner, with events sent to this app alone (the
 ///   pointer doesn't move). It says which view the window found under each,
 ///   whether that is in the content or the title bar, whether a drag there
 ///   would move the window, and what changed.
-/// - `DEVSWEEP_SIDEBAR_TIMING=1` then hides the sidebar, as its toolbar
+/// - `PENGKI_SIDEBAR_TIMING=1` then hides the sidebar, as its toolbar
 ///   button does, and traces the sidebar column's width every few
 ///   milliseconds while it animates, then shows it again.
-/// - `DEVSWEEP_THEN_WIDTHS=900,1400` then resizes to each width in turn.
-/// - `DEVSWEEP_PROBE=/path/report.txt` then, once the window is steady, writes
+/// - `PENGKI_THEN_WIDTHS=900,1400` then resizes to each width in turn.
+/// - `PENGKI_PROBE=/path/report.txt` then, once the window is steady, writes
 ///   whether the content fits the window (split views, columns, scroll views,
 ///   read from the view hierarchy, no screen recording needed), and quits.
-/// - `DEVSWEEP_CAPTURE=/path/window.png` then draws the window, as the screen
+/// - `PENGKI_CAPTURE=/path/window.png` then draws the window, as the screen
 ///   shows it, into that file and quits. An app may capture its own windows
 ///   without screen recording permission.
-/// - `DEVSWEEP_SETTINGS=Folders` instead opens Settings on that tab, captures
-///   it there and quits; with `DEVSWEEP_SCROLL`, scrolled down that far, and
-///   with `DEVSWEEP_HEIGHT=900`, made that tall before the tab is shown.
-/// - `DEVSWEEP_MENU=1` instead opens the menu bar item's panel, captures it
-///   there and quits; `DEVSWEEP_MENU=item` captures the item itself, as the
-///   menu bar shows it. `DEVSWEEP_MENU=Help`, or any menu's title, opens
+/// - `PENGKI_SETTINGS=Folders` instead opens Settings on that tab, captures
+///   it there and quits; with `PENGKI_SCROLL`, scrolled down that far, and
+///   with `PENGKI_HEIGHT=900`, made that tall before the tab is shown.
+/// - `PENGKI_MENU=1` instead opens the menu bar item's panel, captures it
+///   there and quits; `PENGKI_MENU=item` captures the item itself, as the
+///   menu bar shows it. `PENGKI_MENU=Help`, or any menu's title, opens
 ///   that menu of the menu bar over the window, captures it and quits.
-/// - `DEVSWEEP_APPEARANCE=light|dark` picks the appearance.
-/// - `DEVSWEEP_ACTIVE=1` draws the window as active even when the app can't
+/// - `PENGKI_APPEARANCE=light|dark` picks the appearance.
+/// - `PENGKI_ACTIVE=1` draws the window as active even when the app can't
 ///   be made active, as while the screen is locked: selected rows in the
 ///   selection color rather than gray.
 enum DebugLaunch {
     static var isRequested: Bool {
         let environment = ProcessInfo.processInfo.environment
-        return ["DEVSWEEP_WINDOW_WIDTH", "DEVSWEEP_SCREEN", "DEVSWEEP_PROBE", "DEVSWEEP_CAPTURE"]
+        return ["PENGKI_WINDOW_WIDTH", "PENGKI_SCREEN", "PENGKI_PROBE", "PENGKI_CAPTURE"]
             .contains { !(environment[$0] ?? "").isEmpty }
     }
 
     static var drawsActive: Bool {
-        ProcessInfo.processInfo.environment["DEVSWEEP_ACTIVE"] == "1"
+        ProcessInfo.processInfo.environment["PENGKI_ACTIVE"] == "1"
     }
 
     @MainActor
@@ -86,25 +86,25 @@ enum DebugLaunch {
         if let window = self.mainWindow {
             await self.waitForSteadyDrawing(of: window)
         }
-        if let tab = environment["DEVSWEEP_SETTINGS"], !tab.isEmpty {
+        if let tab = environment["PENGKI_SETTINGS"], !tab.isEmpty {
             await self.captureSettings(
                 tab: tab,
-                height: environment["DEVSWEEP_HEIGHT"].flatMap(Double.init),
-                scroll: environment["DEVSWEEP_SCROLL"].flatMap(Double.init),
-                to: environment["DEVSWEEP_CAPTURE"],
+                height: environment["PENGKI_HEIGHT"].flatMap(Double.init),
+                scroll: environment["PENGKI_SCROLL"].flatMap(Double.init),
+                to: environment["PENGKI_CAPTURE"],
             )
         }
-        switch environment["DEVSWEEP_MENU"] ?? "" {
+        switch environment["PENGKI_MENU"] ?? "" {
         case "":
             break
         case "1":
-            await self.captureMenuBarPanel(itemOnly: false, to: environment["DEVSWEEP_CAPTURE"])
+            await self.captureMenuBarPanel(itemOnly: false, to: environment["PENGKI_CAPTURE"])
         case "item":
-            await self.captureMenuBarPanel(itemOnly: true, to: environment["DEVSWEEP_CAPTURE"])
+            await self.captureMenuBarPanel(itemOnly: true, to: environment["PENGKI_CAPTURE"])
         case let title:
-            self.captureMenu(title, to: environment["DEVSWEEP_CAPTURE"])
+            self.captureMenu(title, to: environment["PENGKI_CAPTURE"])
         }
-        if let output = environment["DEVSWEEP_CAPTURE"], let window = self.opened ?? mainWindow {
+        if let output = environment["PENGKI_CAPTURE"], let window = self.opened ?? mainWindow {
             // Drawn as the key window, so controls don't show their inactive look.
             NSApplication.shared.activate()
             window.makeKeyAndOrderFront(nil)
@@ -119,12 +119,12 @@ enum DebugLaunch {
                     "app menu \(appName), window title \(window.title), process \(ProcessInfo.processInfo.processName)",
                 )
             self.trace(self.capture(window, to: output) ? "captured \(output)" : "capture failed")
-            if (environment["DEVSWEEP_PROBE"] ?? "").isEmpty {
+            if (environment["PENGKI_PROBE"] ?? "").isEmpty {
                 exit(0)
             }
         }
         self.trace("probing")
-        guard let output = environment["DEVSWEEP_PROBE"], !output.isEmpty else {
+        guard let output = environment["PENGKI_PROBE"], !output.isEmpty else {
             return
         }
 
@@ -135,7 +135,7 @@ enum DebugLaunch {
     /// The appearance, then the width once the launch animation has settled.
     @MainActor
     static func setUpWindow(_ environment: [String: String]) async {
-        switch environment["DEVSWEEP_APPEARANCE"] {
+        switch environment["PENGKI_APPEARANCE"] {
         case "light":
             NSApplication.shared.appearance = NSAppearance(named: .aqua)
         case "dark":
@@ -149,7 +149,7 @@ enum DebugLaunch {
         // Best launched with the frame as a defaults argument, `-"NSWindow
         // Frame main" "x y w h screen"`: SwiftUI keeps its own record of the
         // window's size and puts it back after a resize it didn't make.
-        if let width = environment["DEVSWEEP_WINDOW_WIDTH"].flatMap(Double.init), let window = mainWindow,
+        if let width = environment["PENGKI_WINDOW_WIDTH"].flatMap(Double.init), let window = mainWindow,
            abs(window.frame.width - width) > 0.5
         {
             var frame = window.frame
@@ -157,7 +157,7 @@ enum DebugLaunch {
             window.setFrame(frame, display: true)
             await self.waitForSteadyWidth()
         }
-        if let width = environment["DEVSWEEP_SIDEBAR_WIDTH"].flatMap(Double.init),
+        if let width = environment["PENGKI_SIDEBAR_WIDTH"].flatMap(Double.init),
            let content = mainWindow?.contentView
         {
             var splits: [NSSplitView] = []
@@ -166,7 +166,7 @@ enum DebugLaunch {
             splits.first?.setPosition(width, ofDividerAt: 0)
             self.trace("sidebar \(Int(splits.first?.arrangedSubviews.first?.frame.width ?? 0)) wide")
         }
-        if let wanted = environment["DEVSWEEP_SIDEBAR"], ["hidden", "shown"].contains(wanted),
+        if let wanted = environment["PENGKI_SIDEBAR"], ["hidden", "shown"].contains(wanted),
            let content = mainWindow?.contentView
         {
             var splits: [NSSplitView] = []
@@ -213,7 +213,7 @@ enum DebugLaunch {
     /// The screen, the selection and a press, as clicks would make them.
     @MainActor
     static func applyScreen(_ app: AppCoordinator, _ environment: [String: String]) async {
-        self.trace("scan done; switching to \(environment["DEVSWEEP_SCREEN"] ?? "-")")
+        self.trace("scan done; switching to \(environment["PENGKI_SCREEN"] ?? "-")")
         ScreenRequest(environment).show(in: app)
         // snapshot.sh makes the app active once the scan is done, as a Dock
         // click would: macOS won't let it activate itself while the person
@@ -222,11 +222,11 @@ enum DebugLaunch {
         // Each step below starts once the window is steady: SwiftUI animates
         // the chart, the selection and the inspector, and AppKit the sidebar,
         // without saying when they end.
-        if let label = environment["DEVSWEEP_PRESS"], !label.isEmpty, let window = mainWindow {
+        if let label = environment["PENGKI_PRESS"], !label.isEmpty, let window = mainWindow {
             await self.waitForSteadyDrawing(of: window)
             self.trace(self.press(label, in: window) ? "pressed \(label)" : "found nothing labeled \(label)")
         }
-        if let path = environment["DEVSWEEP_PERFORM"], !path.isEmpty {
+        if let path = environment["PENGKI_PERFORM"], !path.isEmpty {
             let before = Set(NSApplication.shared.windows.filter(\.isVisible).map(ObjectIdentifier.init))
             // Done once it returns: a window the item opens is up by then.
             self.trace(self.perform(menuPath: path) ? "chose \(path)" : "no menu item \(path)")
@@ -238,7 +238,7 @@ enum DebugLaunch {
                     + "inspector \(app.window.inspectorPlacement.rawValue), scanning \(app.scan.isScanning)",
             )
         }
-        if let clicks = environment["DEVSWEEP_CLICK"], !clicks.isEmpty, let window = mainWindow {
+        if let clicks = environment["PENGKI_CLICK"], !clicks.isEmpty, let window = mainWindow {
             for pair in clicks.split(separator: ";") {
                 let numbers = pair.split(separator: ",").compactMap { Double($0) }
                 guard numbers.count == 2 else {
@@ -256,11 +256,11 @@ enum DebugLaunch {
                 )
             }
         }
-        if environment["DEVSWEEP_SIDEBAR_TIMING"] == "1", let window = mainWindow {
+        if environment["PENGKI_SIDEBAR_TIMING"] == "1", let window = mainWindow {
             await self.waitForSteadyDrawing(of: window)
             await self.trace(self.sidebarTiming(in: window))
         }
-        if let points = environment["DEVSWEEP_SCROLL"].flatMap(Double.init), let window = mainWindow {
+        if let points = environment["PENGKI_SCROLL"].flatMap(Double.init), let window = mainWindow {
             await self.waitForSteadyDrawing(of: window)
             self.trace(self.scrollCenter(by: points, in: window))
             // The scroll shows the overlay scroller, which fades out within a

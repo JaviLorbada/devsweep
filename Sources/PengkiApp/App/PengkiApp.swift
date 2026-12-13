@@ -29,8 +29,8 @@ struct PengkiApp: App {
     private static var isDevelopmentRun: Bool {
         #if DEBUG
         let environment = ProcessInfo.processInfo.environment
-        return DebugLaunch.isRequested || environment["DEVSWEEP_SNAPSHOT"] != nil
-            || environment["DEVSWEEP_SKIP"] != nil
+        return DebugLaunch.isRequested || environment["PENGKI_SNAPSHOT"] != nil
+            || environment["PENGKI_SKIP"] != nil
         #else
         return false
         #endif

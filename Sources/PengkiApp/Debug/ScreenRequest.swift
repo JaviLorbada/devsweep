@@ -1,9 +1,9 @@
 #if DEBUG
 
 /// The screen, selection and chart a debug launch asks for, in
-/// `DEVSWEEP_SCREEN`, `DEVSWEEP_SELECT` and `DEVSWEEP_CHART`.
+/// `PENGKI_SCREEN`, `PENGKI_SELECT` and `PENGKI_CHART`.
 struct ScreenRequest {
-    /// `DEVSWEEP_SCREEN`'s names for the screens.
+    /// `PENGKI_SCREEN`'s names for the screens.
     private static let screens: [String: Screen] = [
         "overview": .overview,
         "xcodes": .xcodeVersions,
@@ -20,9 +20,9 @@ struct ScreenRequest {
     let chart: String?
 
     init(_ environment: [String: String]) {
-        self.screen = environment["DEVSWEEP_SCREEN"]
-        self.selection = environment["DEVSWEEP_SELECT"]
-        self.chart = environment["DEVSWEEP_CHART"]
+        self.screen = environment["PENGKI_SCREEN"]
+        self.selection = environment["PENGKI_SELECT"]
+        self.chart = environment["PENGKI_CHART"]
     }
 
     /// Switches to the screen, then selects and picks the chart on it.

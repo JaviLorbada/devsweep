@@ -44,7 +44,7 @@ extension DebugLaunch {
     /// Any further widths, one after another, as a person dragging would.
     @MainActor
     static func resizeInTurn(_ environment: [String: String]) async {
-        for width in (environment["DEVSWEEP_THEN_WIDTHS"] ?? "").split(separator: ",").compactMap({ Double($0) }) {
+        for width in (environment["PENGKI_THEN_WIDTHS"] ?? "").split(separator: ",").compactMap({ Double($0) }) {
             guard let window = mainWindow else {
                 break
             }

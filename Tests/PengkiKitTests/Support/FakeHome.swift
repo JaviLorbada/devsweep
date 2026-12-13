@@ -18,14 +18,14 @@ final class FakeHome: @unchecked Sendable {
 
     init() {
         let base = FileManager.default.temporaryDirectory.path(percentEncoded: false)
-        self.root = (base.hasSuffix("/") ? base : base + "/") + "devsweep-tests-\(UUID().uuidString)"
+        self.root = (base.hasSuffix("/") ? base : base + "/") + "pengki-tests-\(UUID().uuidString)"
         self.home = "\(self.root)/home"
         self.projects = "\(self.home)/Workspace"
         FileManager.default.makeFolder(self.projects)
     }
 
     deinit {
-        precondition(root.contains("/devsweep-tests-"), "refusing to remove \(root)")
+        precondition(root.contains("/pengki-tests-"), "refusing to remove \(root)")
         try? FileManager.default.removeItem(atPath: root)
     }
 

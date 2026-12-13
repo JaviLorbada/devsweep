@@ -13,9 +13,9 @@ struct AppDependenciesTests {
     }
 
     @Test
-    func `a debug build trashes into the folder DEVSWEEP_TRASH_FOLDER names, a release one the real Trash`() throws {
+    func `a debug build trashes into the folder PENGKI_TRASH_FOLDER names, a release one the real Trash`() throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString).path
-        let dependencies = Dependencies(app: ["DEVSWEEP_TRASH_FOLDER": folder], runningApps: FakeDeveloperApps())
+        let dependencies = Dependencies(app: ["PENGKI_TRASH_FOLDER": folder], runningApps: FakeDeveloperApps())
         #if DEBUG
         let trash = try #require(dependencies.tools.trash as? FolderTrash)
         #expect(trash.folder == folder)

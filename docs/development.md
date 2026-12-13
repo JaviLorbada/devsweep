@@ -105,11 +105,11 @@ With the screen locked nothing can activate it; `ACTIVE=1` draws it as
 active then, though AppKit still draws checkboxes and prominent buttons
 inactive.
 
-The variables (`DEVSWEEP_CAPTURE`, `DEVSWEEP_SCREEN`, `DEVSWEEP_SELECT`,
-`DEVSWEEP_PRESS`, `DEVSWEEP_CHART`, `DEVSWEEP_SCROLL`, `DEVSWEEP_ACTIVE`,
-`DEVSWEEP_SETTINGS`, `DEVSWEEP_MENU`, `DEVSWEEP_PROBE` and others) are
+The variables (`PENGKI_CAPTURE`, `PENGKI_SCREEN`, `PENGKI_SELECT`,
+`PENGKI_PRESS`, `PENGKI_CHART`, `PENGKI_SCROLL`, `PENGKI_ACTIVE`,
+`PENGKI_SETTINGS`, `PENGKI_MENU`, `PENGKI_PROBE` and others) are
 documented at the top of `Sources/PengkiApp/Debug/DebugLaunch.swift`.
-`DEVSWEEP_PROBE` writes whether every column fits the window, read from the
+`PENGKI_PROBE` writes whether every column fits the window, read from the
 view hierarchy, which is how the window was checked at 900, 1100, 1280 and
 1400 points wide.
 

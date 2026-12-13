@@ -342,19 +342,19 @@ for screen in "${screens[@]}"; do
     # The app's trace, which says when the scan is done.
     log="${CAPTURE_LOG:-$work/$name.log}"
     HOME="$home" PATH="$stubs:/usr/bin:/bin:/usr/sbin:/sbin" PENGKI_APPLICATIONS_DIRS="$home/Applications" \
-      DEVSWEEP_CAPTURE="$out/$name.png" DEVSWEEP_SCREEN="$screen" DEVSWEEP_APPEARANCE="$appearance" \
-      DEVSWEEP_SELECT="${SELECT:-$select}" DEVSWEEP_ACTIVE="${ACTIVE:-}" DEVSWEEP_CHART="${CHART:-}" DEVSWEEP_SCROLL="${SCROLL:-}" \
-      DEVSWEEP_PRESS="${PRESS:-}" DEVSWEEP_PERFORM="${PERFORM:-}" DEVSWEEP_SETTINGS="${SETTINGS:-}" DEVSWEEP_HEIGHT="${HEIGHT:-}" DEVSWEEP_MENU="${MENU:-}" \
-      DEVSWEEP_CLICK="${CLICK:-}" DEVSWEEP_THEN_WIDTHS="${THEN_WIDTHS:-}" DEVSWEEP_PROBE="${PROBE:+$out/$name.txt}" \
-      DEVSWEEP_SIDEBAR_TIMING="${SIDEBAR_TIMING:-}" DEVSWEEP_SIDEBAR_WIDTH="${SIDEBAR_WIDTH:-}" DEVSWEEP_SIDEBAR="${SIDEBAR:-}" \
-      DEVSWEEP_UPDATE="${UPDATE:-}" \
+      PENGKI_CAPTURE="$out/$name.png" PENGKI_SCREEN="$screen" PENGKI_APPEARANCE="$appearance" \
+      PENGKI_SELECT="${SELECT:-$select}" PENGKI_ACTIVE="${ACTIVE:-}" PENGKI_CHART="${CHART:-}" PENGKI_SCROLL="${SCROLL:-}" \
+      PENGKI_PRESS="${PRESS:-}" PENGKI_PERFORM="${PERFORM:-}" PENGKI_SETTINGS="${SETTINGS:-}" PENGKI_HEIGHT="${HEIGHT:-}" PENGKI_MENU="${MENU:-}" \
+      PENGKI_CLICK="${CLICK:-}" PENGKI_THEN_WIDTHS="${THEN_WIDTHS:-}" PENGKI_PROBE="${PROBE:+$out/$name.txt}" \
+      PENGKI_SIDEBAR_TIMING="${SIDEBAR_TIMING:-}" PENGKI_SIDEBAR_WIDTH="${SIDEBAR_WIDTH:-}" PENGKI_SIDEBAR="${SIDEBAR:-}" \
+      PENGKI_UPDATE="${UPDATE:-}" \
       "$app/Contents/MacOS/DevSweep" "${defaults_args[@]}" -"NSWindow Frame main" "100 200 $WIDTH ${HEIGHT:-860} 0 0 2560 1409 " >/dev/null 2>"$log" &
   else
-    HOME="$home" PATH="$stubs:/usr/bin:/bin:/usr/sbin:/sbin" DEVSWEEP_TRASH_FOLDER="$work/trash-$name" \
+    HOME="$home" PATH="$stubs:/usr/bin:/bin:/usr/sbin:/sbin" PENGKI_TRASH_FOLDER="$work/trash-$name" \
       PENGKI_APPLICATIONS_DIRS="$home/Applications" \
-      DEVSWEEP_SNAPSHOT="$out/$name.png" DEVSWEEP_SNAPSHOT_SCREEN="$screen" \
-      DEVSWEEP_SNAPSHOT_APPEARANCE="$appearance" DEVSWEEP_SNAPSHOT_SELECT="${SELECT:-$select}" \
-      DEVSWEEP_SNAPSHOT_WIDTH="${SNAPSHOT_WIDTH:-}" DEVSWEEP_UPDATE="${UPDATE:-}" \
+      PENGKI_SNAPSHOT="$out/$name.png" PENGKI_SNAPSHOT_SCREEN="$screen" \
+      PENGKI_SNAPSHOT_APPEARANCE="$appearance" PENGKI_SNAPSHOT_SELECT="${SELECT:-$select}" \
+      PENGKI_SNAPSHOT_WIDTH="${SNAPSHOT_WIDTH:-}" PENGKI_UPDATE="${UPDATE:-}" \
       "$app/Contents/MacOS/DevSweep" "${defaults_args[@]}" >/dev/null 2>&1 &
   fi
   pid=$!
