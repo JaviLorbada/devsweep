@@ -169,27 +169,6 @@ struct PartsListView: View {
         return Self.ordered(lines)
     }
 
-    /// Largest first, with the summed line, which opens to show the rest,
-    /// last, where "Show fewer" takes its place once open.
-    static func ordered(_ lines: [Line]) -> [Line] {
-        let parts = lines.filter { $0.part != nil }.sorted { $0.kilobytes > $1.kilobytes }
-        return parts + lines.filter { $0.part == nil }
-    }
-
-    /// Each folder by the folder it sits in, "kite-1" for
-    /// `.../kite-1/.build`, and by the two above it where that name repeats.
-    static func folderNames(_ paths: [String]) -> [String: String] {
-        func parents(_ path: String, _ count: Int) -> String {
-            path.split(separator: "/").dropLast().suffix(count).joined(separator: "/")
-        }
-        var names = Dictionary(uniqueKeysWithValues: paths.map { ($0, parents($0, 1)) })
-        let repeated = Dictionary(grouping: names.values) { $0 }.filter { $0.value.count > 1 }
-        for path in paths where repeated[names[path] ?? ""] != nil {
-            names[path] = parents(path, 2)
-        }
-        return names
-    }
-
     /// Room for a checkbox and the space after it, which the bars start past.
     private static let checkboxWidth: CGFloat = 22
 
@@ -331,5 +310,28 @@ struct PartsListView: View {
             }
         }
         .font(.caption)
+    }
+}
+
+extension PartsListView {
+    /// Largest first, with the summed line, which opens to show the rest,
+    /// last, where "Show fewer" takes its place once open.
+    static func ordered(_ lines: [Line]) -> [Line] {
+        let parts = lines.filter { $0.part != nil }.sorted { $0.kilobytes > $1.kilobytes }
+        return parts + lines.filter { $0.part == nil }
+    }
+
+    /// Each folder by the folder it sits in, "kite-1" for
+    /// `.../kite-1/.build`, and by the two above it where that name repeats.
+    static func folderNames(_ paths: [String]) -> [String: String] {
+        func parents(_ path: String, _ count: Int) -> String {
+            path.split(separator: "/").dropLast().suffix(count).joined(separator: "/")
+        }
+        var names = Dictionary(uniqueKeysWithValues: paths.map { ($0, parents($0, 1)) })
+        let repeated = Dictionary(grouping: names.values) { $0 }.filter { $0.value.count > 1 }
+        for path in paths where repeated[names[path] ?? ""] != nil {
+            names[path] = parents(path, 2)
+        }
+        return names
     }
 }
