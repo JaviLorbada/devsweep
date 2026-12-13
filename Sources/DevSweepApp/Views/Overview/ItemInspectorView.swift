@@ -47,7 +47,7 @@ struct ItemDetailsView: View {
             self.header(self.row)
             self.location(self.row)
             VStack(alignment: .leading, spacing: 5) {
-                EyebrowView(text: "What happens")
+                EyebrowView(text: "What happens", isHeading: true)
                 Text(item.whatHappens)
                     .font(.callout)
                     .foregroundStyle(.muted)
@@ -79,6 +79,7 @@ struct ItemDetailsView: View {
             }
             Text(row.shownResult?.label ?? row.item.name)
                 .font(.title3.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text(self.heroSize(row))
                     .font(.largeTitle.weight(.bold))
@@ -88,13 +89,15 @@ struct ItemDetailsView: View {
                     .font(.callout.weight(.medium))
                     .foregroundStyle(row.state == .cleaned ? AnyShapeStyle(.green) : AnyShapeStyle(.muted))
             }
+            // Read together: "204.8 GB, reclaimable".
+            .accessibilityElement(children: .combine)
         }
     }
 
     private func location(_ row: ScanRow) -> some View {
         let paths = row.shownResult?.paths ?? []
         return VStack(alignment: .leading, spacing: 5) {
-            EyebrowView(text: "Where")
+            EyebrowView(text: "Where", isHeading: true)
             Text(row.shownResult?.location ?? "")
                 .font(.caption.monospaced())
                 .foregroundStyle(.muted)

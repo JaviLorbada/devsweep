@@ -401,13 +401,17 @@ extension View {
 /// The small upper-case headings used in the inspector.
 struct EyebrowView: View {
     let text: String
+    /// Whether it titles a section, which VoiceOver can jump to.
+    var isHeading = false
 
     var body: some View {
-        Text(self.text)
+        // Shown in capitals; VoiceOver gets the words as written.
+        Text(self.text.localizedUppercase)
             .font(.caption.weight(.semibold))
-            .textCase(.uppercase)
             .tracking(0.4)
             .foregroundStyle(.muted)
+            .accessibilityLabel(self.text)
+            .accessibilityAddTraits(self.isHeading ? .isHeader : [])
     }
 }
 
