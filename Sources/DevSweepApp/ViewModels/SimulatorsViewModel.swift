@@ -3,7 +3,8 @@ import Foundation
 import Observation
 
 /// The Simulators screen's own state: the simulator selected, and what the
-/// screen says under its title, on its cards and in its delete and erase sheet.
+/// screen says under its title, on its cards and in its sheets: delete or erase
+/// one, and delete all the previews and tests ones.
 @MainActor
 @Observable
 final class SimulatorsViewModel {
@@ -11,7 +12,10 @@ final class SimulatorsViewModel {
     private(set) var selectedID: String?
     /// What the sheet asks to do to which simulator, and how it went.
     let removal = Removal<SimulatorRequest>()
-    /// Covers both the running-app check and the action it allows.
+    /// What the Delete All sheet asks to delete, and how it went.
+    let deletion = Removal<SimulatorsDeletion>()
+    /// Covers both the running-app check and the action it allows, in either
+    /// sheet.
     private(set) var isConfirmingRemoval = false
     private let scan: any Listings
     private let preferences: Preferences
@@ -69,11 +73,8 @@ final class SimulatorsViewModel {
 
     /// Why deleting or erasing is blocked for the selected device.
     func removalBlock(for simulator: Simulator) -> LocalizedStringResource? {
-        if self.apps.running.contains(.simulator) {
-            return "Quit Simulator first."
-        }
-        if self.scan.isLoadingExtras {
-            return "Wait for the simulator listing to finish."
+        if let block = self.listingBlock {
+            return block
         }
         guard let listed = self.all.first(where: {
             $0.id == simulator.id && $0.deviceSet == simulator.deviceSet
@@ -103,7 +104,7 @@ final class SimulatorsViewModel {
 
     /// Opens the sheet that asks to delete or erase `simulator`.
     func ask(_ action: Simulator.Action, about simulator: Simulator) {
-        guard self.removal.pending == nil, !self.isConfirmingRemoval, self.removalBlock(for: simulator) == nil else {
+        guard !self.isAsking, self.removalBlock(for: simulator) == nil else {
             return
         }
 
@@ -135,12 +136,84 @@ final class SimulatorsViewModel {
         }
     }
 
+    /// Why Delete All is blocked for the previews and tests simulators.
+    var deleteAllBlock: LocalizedStringResource? {
+        if let block = self.listingBlock {
+            return block
+        }
+        if !self.previewsAndTests.contains(where: \.isShutdown) {
+            return "Shut them down, then scan again."
+        }
+        return nil
+    }
+
+    /// The reason shown in the Delete All sheet while it awaits confirmation.
+    var pendingDeletionBlock: LocalizedStringResource? {
+        guard self.deletion.pending != nil, !self.isConfirmingRemoval else {
+            return nil
+        }
+
+        return self.listingBlock
+    }
+
+    var canConfirmDeletion: Bool {
+        self.deletion.pending != nil && !self.isConfirmingRemoval && self.pendingDeletionBlock == nil
+    }
+
+    /// Opens the sheet that asks to delete the shut-down previews and tests
+    /// simulators, naming the booted ones it leaves.
+    func askToDeleteAll() {
+        guard !self.isAsking, self.deleteAllBlock == nil else {
+            return
+        }
+
+        self.deletion.clearError()
+        self.deletion.ask(SimulatorsDeletion(self.previewsAndTests))
+    }
+
+    /// Deletes them once Simulator is checked again. simctl checks each is
+    /// still shut down right before deleting it.
+    func confirm(_ deletion: SimulatorsDeletion) async {
+        guard self.deletion.pending == deletion, !self.isConfirmingRemoval else {
+            return
+        }
+
+        self.isConfirmingRemoval = true
+        defer { self.isConfirmingRemoval = false }
+        self.deletion.clearError()
+        await self.apps.refresh()
+        guard self.deletion.pending == deletion, self.listingBlock == nil else {
+            return
+        }
+
+        await self.deletion.run(deletion, failure: SimulatorsDeletion.failure) { deletion in
+            await self.scan.perform(.delete, on: deletion.simulators)
+        }
+    }
+
     var subtitle: String {
         SimulatorsSubtitle(
             simulators: self.scan.extras?.simulators,
             staleDays: self.staleDays,
             isLoading: self.scan.isLoadingExtras,
         ).text
+    }
+
+    /// Whether a sheet is open or confirming, so another can't open.
+    private var isAsking: Bool {
+        self.removal.pending != nil || self.deletion.pending != nil || self.isConfirmingRemoval
+    }
+
+    /// Why nothing can be deleted or erased right now: Simulator is open, or
+    /// the listing is still loading.
+    private var listingBlock: LocalizedStringResource? {
+        if self.apps.running.contains(.simulator) {
+            return "Quit Simulator first."
+        }
+        if self.scan.isLoadingExtras {
+            return "Wait for the simulator listing to finish."
+        }
+        return nil
     }
 
     private var all: [Simulator] {

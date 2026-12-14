@@ -131,6 +131,57 @@ struct SimulatorsViewModelTests {
         #expect(model.current == sampleSimulators[1])
     }
 
+    @Test(arguments: [true, false])
+    func `delete all deletes the shut-down previews and tests ones and leaves the booted`(succeeds: Bool) async {
+        let booted = Simulator(named: "iPhone 18 Pro", state: "Booted", kilobytes: 4096, daysAgo: 0, set: .previews)
+        let listings = FakeListings(extras: Extras(simulators: sampleSimulators + [booted]))
+        listings.removes = succeeds
+        let model = self.model(listings)
+        let deletion = SimulatorsDeletion(model.previewsAndTests)
+        await model.confirm(deletion)
+        model.askToDeleteAll()
+        #expect(model.deletion.pending == deletion)
+        #expect(deletion.skipped == [booted])
+        model.ask(.delete, about: sampleSimulators[2])
+        #expect(model.removal.pending == nil, "one sheet at a time")
+        #expect(listings.askedToRemove.isEmpty)
+
+        await model.confirm(deletion)
+        #expect(listings.askedToRemove == sampleSimulators[3...4].map { "delete \($0.id)" })
+        #expect(model.deletion.pending == (succeeds ? nil : deletion))
+        #expect(model.deletion.error == (succeeds ? nil : SimulatorsDeletion.failure))
+        #expect(model.previewsAndTests == (succeeds ? [booted] : Array(sampleSimulators[3...4]) + [booted]))
+    }
+
+    @Test
+    func `delete all waits for Simulator to quit and for a shut-down one`() async throws {
+        let booted = Simulator(named: "iPhone 18 Pro", state: "Booted", kilobytes: 1, daysAgo: 0, set: .previews)
+        let onlyBooted = self.model(FakeListings(extras: Extras(simulators: [booted])))
+        #expect(onlyBooted.deleteAllBlock == "Shut them down, then scan again.")
+
+        let listings = FakeListings(extras: sampleExtras)
+        let model = self.model(listings)
+        self.apps.running = [.simulator]
+        #expect(model.deleteAllBlock == "Quit Simulator first.")
+        model.askToDeleteAll()
+        #expect(model.deletion.pending == nil)
+
+        self.apps.running = []
+        model.askToDeleteAll()
+        #expect(model.canConfirmDeletion)
+        self.apps.running = [.simulator]
+        #expect(model.pendingDeletionBlock == "Quit Simulator first.")
+        #expect(!model.canConfirmDeletion)
+        self.apps.running = []
+        self.apps.onRefresh = {
+            self.apps.running = [.simulator]
+        }
+        defer { self.apps.onRefresh = nil }
+        try await model.confirm(#require(model.deletion.pending))
+        #expect(listings.askedToRemove.isEmpty)
+        #expect(model.deletion.pending != nil)
+    }
+
     @Test
     func `the subtitle sums the simulators, or says they are being listed`() {
         let listings = FakeListings()
