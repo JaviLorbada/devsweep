@@ -65,7 +65,7 @@ struct PengkiApp: App {
         }
         .defaultSize(width: 1280, height: 860)
         .windowResizability(.contentMinSize)
-        .defaultLaunchBehavior(.presented)
+        .defaultLaunchBehavior(self.app.opensWindowAtLaunch ? .presented : .suppressed)
         .commands {
             AppCommands(scan: self.app.scan, window: self.app.window, updates: self.app.updates)
             HelpCommands(links: self.app.links)

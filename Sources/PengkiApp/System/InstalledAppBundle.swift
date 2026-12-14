@@ -6,15 +6,18 @@ import Foundation
 @MainActor
 struct InstalledAppBundle: AppBundleMoving {
     /// Waits up to a minute for the process to quit, then opens the app
-    /// with the arguments left.
+    /// with the arguments left, in the background (`open -g`) when asked.
     private static let reopen = """
-    pid=$1 app=$2
-    shift 2
+    pid=$1 app=$2 place=$3
+    shift 3
     tries=0
     while /bin/kill -0 "$pid" 2>/dev/null && [ "$tries" -lt 600 ]; do
         /bin/sleep 0.1
         tries=$((tries + 1))
     done
+    if [ "$place" = background ]; then
+        exec /usr/bin/open -g "$app" --args "$@"
+    fi
     exec /usr/bin/open "$app" --args "$@"
     """
 
@@ -49,11 +52,12 @@ struct InstalledAppBundle: AppBundleMoving {
         try FileManager.default.moveItem(at: url, to: destination)
     }
 
-    func relaunch(_ url: URL, arguments: [String]) throws {
+    func relaunch(_ url: URL, arguments: [String], inBackground: Bool) throws {
         let shell = Process()
         shell.executableURL = URL(fileURLWithPath: "/bin/sh")
-        shell.arguments = ["-c", Self.reopen, "reopen", String(self.processIdentifier), url.path(percentEncoded: false)]
-            + arguments
+        let place = inBackground ? "background" : "front"
+        let path = url.path(percentEncoded: false)
+        shell.arguments = ["-c", Self.reopen, "reopen", String(self.processIdentifier), path, place] + arguments
         shell.standardInput = FileHandle.nullDevice
         shell.standardOutput = FileHandle.nullDevice
         shell.standardError = FileHandle.nullDevice

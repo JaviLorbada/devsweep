@@ -107,7 +107,7 @@ The app adds its own:
 | The Dock icon | `DockIconShowing` | `ActivationPolicyDockIcon`, the app's activation policy | `FakeDockIcon`, which keeps what was asked |
 | Bringing the app to the front, quitting it | `AppActivating` | `ApplicationActivator`, through `NSApplication` | `FakeActivator`, which keeps what was asked |
 | Opening at login | `LoginItemRegistering` | `MainAppLoginItem`, `SMAppService.mainApp` | `FakeLoginItem`, which keeps what was asked |
-| Renaming the app's own file, and opening the renamed copy | `AppBundleMoving` | `InstalledAppBundle`: `FileManager`, and a shell that opens the renamed copy once this one quits | `FakeAppBundle`, which moves folders in a temp folder and keeps the relaunches |
+| Renaming the app's own file, and opening the renamed copy | `AppBundleMoving` | `InstalledAppBundle`: `FileManager`, and a shell that opens the renamed copy once this one quits, in the background (`open -g`) at login | `FakeAppBundle`, which moves folders in a temp folder and keeps the relaunches |
 
 No Swift test puts a stub on `PATH`; stubs on `PATH` live only in the bats
 suite, which runs the built binary as a user would.
@@ -213,7 +213,7 @@ cells and ring segments take plain values.
 | `RunningAppsModel` | Whether Xcode and Simulator are open, and quitting them. | `CleaningModel`, `SimulatorsViewModel`, the status line |
 | `UpdatesModel` | Whether the build updates itself, Check for Updates…, the automatic checks, as Sparkle keeps them, and an update the automatic check found waiting. | The app menu, Settings, the menu bar |
 | `DockModel` | Whether the app is in the Dock and the app switcher: which of the window and Settings are open, whether launching opened the window (not at login), and the two settings `DockIcon` decides it from. | The scenes, as the window and Settings open and close; the coordinator, as launching finishes |
-| `AppRenameModel` | A copy updated from DevSweep, still called `DevSweep.app`: renaming it to `Pengki.app` in its folder and opening the renamed copy, or leaving it for a later launch when it can't; turning Open at login back on in the renamed copy if macOS lost it. | The coordinator, as launching finishes |
+| `AppRenameModel` | A copy updated from DevSweep, still called `DevSweep.app`: renaming it to `Pengki.app` in its folder and opening the renamed copy, or leaving it for a later launch when it can't; turning Open at login back on in the renamed copy if macOS lost it; a renamed copy opened in place of a launch at login launching as at login, its window closed until launching finishes. | The coordinator, as launching finishes; the window's scene, for whether it opens at launch |
 | `Tally` | Row order, totals, each family's share, the ring's weights. | `ScanModel`, the charts, the sidebar |
 | `StatusText` | The status lines, the subtitles' words, "3 minutes ago". | The view models, the menu bar |
 | `CleanPrompt` | The questions' words, by name up to three and by count past that. | `CleaningModel`, the window's alerts |

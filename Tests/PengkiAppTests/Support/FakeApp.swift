@@ -18,11 +18,14 @@ struct FakeApp {
     let loginItem = FakeLoginItem()
     let links = RecordingLinkOpener()
     let notifier = RecordingPoster()
+    private let arguments: [String]
 
-    init(bundleName: String = "Pengki.app") {
+    /// - Parameter arguments: the ones the app was opened with.
+    init(bundleName: String = "Pengki.app", arguments: [String] = []) {
         let home = TemporaryHome()
         self.home = home
         self.bundle = FakeAppBundle(url: URL(fileURLWithPath: "\(home.root)/Applications/\(bundleName)"))
+        self.arguments = arguments
     }
 
     /// The environment the app's tests scan in: everything inside the fake
@@ -123,7 +126,7 @@ struct FakeApp {
             activator: self.activator,
             loginItem: self.loginItem,
             bundle: self.bundle,
-            arguments: [],
+            arguments: self.arguments,
         )
     }
 }
