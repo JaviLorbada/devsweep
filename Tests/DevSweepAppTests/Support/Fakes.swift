@@ -54,14 +54,14 @@ final class FakeListings: Listings {
         return self.removes
     }
 
-    func perform(_ action: Simulator.Action, on simulator: Simulator) async -> Bool {
-        self.askedToRemove.append("\(action.rawValue) \(simulator.id)")
+    func perform(_ action: Simulator.Action, on simulators: [Simulator]) async -> Bool {
+        self.askedToRemove += simulators.map { "\(action.rawValue) \($0.id)" }
         if self.removes, action == .delete, let extras = self.extras {
             self.extras = Extras(
                 xcodes: extras.xcodes,
                 runtimes: extras.runtimes,
                 worktrees: extras.worktrees,
-                simulators: extras.simulators.filter { $0.id != simulator.id || $0.deviceSet != simulator.deviceSet },
+                simulators: extras.simulators.filter { !simulators.contains($0) },
             )
         }
         return self.removes

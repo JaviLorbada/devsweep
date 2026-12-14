@@ -128,7 +128,7 @@ final class SimulatorsViewModel {
         }
 
         let done = await self.removal.run(request, failure: request.action.failure) { request in
-            await self.scan.perform(request.action, on: request.simulator)
+            await self.scan.perform(request.action, on: [request.simulator])
         }
         if done, request.action == .delete {
             self.selectedID = nil

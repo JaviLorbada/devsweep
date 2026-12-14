@@ -20,17 +20,7 @@ struct SimulatorRemovalTests {
         let mac = FakeMac()
         mac.tools.stubRuntimes()
         mac.tools.stubDeviceSets()
-        let simulator = Simulator(
-            id: id,
-            name: "iPhone",
-            runtime: "iOS 27",
-            state: "Shutdown",
-            kilobytes: 1,
-            lastUsedDay: nil,
-            daysSinceUsed: nil,
-            deviceSet: set,
-            isAvailable: true,
-        )
+        let simulator = self.simulator(id, in: set)
         let done = try await mac.engine().perform(action, on: simulator)
         #expect(done == (setArguments != nil))
         guard let setArguments else {
@@ -48,5 +38,38 @@ struct SimulatorRemovalTests {
         let udid = try #require(UUID(uuidString: id))
         #expect(await LiveSimctlClient(runner: runner).perform(action, on: udid, in: set))
         #expect(runner.calls == [command])
+    }
+
+    @Test
+    func `deletes each shut-down device in a list and counts them`() async throws {
+        let mac = FakeMac()
+        mac.tools.stubRuntimes()
+        mac.tools.stubDeviceSets()
+        let previews = "8E6A4C2B-7D5F-4E3A-B1C9-2F4D6E8A0B1C"
+        let testing = "4A6C8E0B-2D4F-4A6C-8E0B-2D4F6A8C0E2B"
+        let simulators = [
+            self.simulator(previews, in: .previews),
+            self.simulator(testing, in: .testing),
+            self.simulator(testing, in: .previews), // Not in that set.
+        ]
+        #expect(try await mac.engine().perform(.delete, on: simulators) == 2)
+        #expect(mac.tools.log.calls.filter { $0.contains(" delete ") } == [
+            "xcrun simctl --set previews delete \(previews)",
+            "xcrun simctl --set testing delete \(testing)",
+        ])
+    }
+
+    private func simulator(_ id: String, in set: Simulator.DeviceSet) -> Simulator {
+        Simulator(
+            id: id,
+            name: "iPhone",
+            runtime: "iOS 27",
+            state: "Shutdown",
+            kilobytes: 1,
+            lastUsedDay: nil,
+            daysSinceUsed: nil,
+            deviceSet: set,
+            isAvailable: true,
+        )
     }
 }
