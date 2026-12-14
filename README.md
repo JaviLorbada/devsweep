@@ -140,6 +140,10 @@ DevSweep menu, or let it look every six hours, which it asks about on its
 second launch. The command line tool doesn't; download its new zip from the
 releases page.
 
+Updating from DevSweep, the app's name before 0.10.0, renames its file to
+Pengki.app where it is, the first time the new version opens. Its settings
+and Open at login carry over.
+
 ### From source
 
 ```bash
@@ -333,6 +337,7 @@ flowchart TB
     Apps[RunningAppsModel]
     Updates[UpdatesModel]
     Dock[DockModel]
+    Rename[AppRenameModel]
   end
 
   subgraph Kit["PengkiKit"]
@@ -343,7 +348,7 @@ flowchart TB
 
   Coordinator["AppCoordinator<br/>builds the models, hands each<br/>the others, wires their events"]
   Values["Tally · StatusText · CleanPrompt<br/>numbers and words, as plain values"]
-  Seams["App seams<br/>preferences · last scan · notifications<br/>quitting · opening links · updates<br/>the Dock icon · bringing forward, quitting<br/>opening at login"]
+  Seams["App seams<br/>preferences · last scan · notifications<br/>quitting · opening links · updates<br/>the Dock icon · bringing forward, quitting<br/>opening at login · the app's own file"]
   CLI["pengki<br/>command line"]
   Mac[("macOS<br/>files · Trash · simctl · brew · git")]
   GitHub[("GitHub<br/>the latest release's appcast")]

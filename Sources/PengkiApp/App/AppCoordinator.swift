@@ -8,8 +8,9 @@ import SwiftUI
 /// - A scan's items all measured tick the biggest and, unless it was
 ///   stopped, select the first.
 /// - A scan finished checks DerivedData's growth and may notify.
-/// - Launching finished brings the app to the front, unless macOS opened it
-///   at login.
+/// - Launching finished renames a copy still called DevSweep.app and quits
+///   for the renamed one; otherwise it brings the app to the front, unless
+///   macOS opened it at login.
 /// - Every half minute: the clock, the free space, and the daily scan.
 ///
 /// It is the one place that names the models' classes: they take each other
@@ -39,6 +40,7 @@ final class AppCoordinator {
     let links: any LinkOpening
     private let notifier: any NotificationPoster
     private let activator: any AppActivating
+    private let rename: AppRenameModel
     private let launch = LaunchObserver()
 
     /// Everything is live unless a test says otherwise.
@@ -55,6 +57,9 @@ final class AppCoordinator {
     ///     menu bar panel; `NSApplication` when nil.
     ///   - loginItem: opens the app at login, for Settings; Service
     ///     Management when nil.
+    ///   - bundle: the app's own file, which launching renames from its
+    ///     name before the rename; this copy's bundle when nil.
+    ///   - arguments: the ones the app was opened with.
     init(
         environment: [String: String] = ProcessInfo.processInfo.environment,
         store: (any ScanMemoryStore)? = nil,
@@ -67,6 +72,8 @@ final class AppCoordinator {
         dockIcon: (any DockIconShowing)? = nil,
         activator: (any AppActivating)? = nil,
         loginItem: (any LoginItemRegistering)? = nil,
+        bundle: (any AppBundleMoving)? = nil,
+        arguments: [String] = ProcessInfo.processInfo.arguments,
     ) {
         let preferences = preferences ?? Preferences()
         self.preferences = preferences
@@ -121,7 +128,13 @@ final class AppCoordinator {
         let activator = activator ?? ApplicationActivator()
         self.activator = activator
         self.menuBar = MenuBarViewModel(scan: scan, updates: updates, app: activator)
-        self.settings = SettingsViewModel(loginItem: loginItem ?? MainAppLoginItem())
+        let loginItem = loginItem ?? MainAppLoginItem()
+        self.settings = SettingsViewModel(loginItem: loginItem)
+        self.rename = AppRenameModel(
+            bundle: bundle ?? InstalledAppBundle(),
+            loginItem: loginItem,
+            arguments: arguments,
+        )
 
         self.wire(apps: workspaceApps)
     }
@@ -180,7 +193,17 @@ final class AppCoordinator {
     /// the Dock only as `DockIcon` says with no window open, and leaves the
     /// front to the app in use. The daily scan runs from the half-minute
     /// tick either way.
+    ///
+    /// First, a copy updated from DevSweep, still called DevSweep.app, takes
+    /// its new name and quits, and the renamed copy opens in its place. A
+    /// renamed copy turns Open at login back on if macOS lost it.
     func launched(atLogin: Bool) {
+        if self.rename.renameAndRelaunch() {
+            self.activator.terminate()
+            return
+        }
+
+        self.rename.restoreLoginItem()
         self.dock.launched(withWindow: !atLogin)
         if !atLogin {
             self.activator.activate()

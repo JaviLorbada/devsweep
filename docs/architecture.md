@@ -107,6 +107,7 @@ The app adds its own:
 | The Dock icon | `DockIconShowing` | `ActivationPolicyDockIcon`, the app's activation policy | `FakeDockIcon`, which keeps what was asked |
 | Bringing the app to the front, quitting it | `AppActivating` | `ApplicationActivator`, through `NSApplication` | `FakeActivator`, which keeps what was asked |
 | Opening at login | `LoginItemRegistering` | `MainAppLoginItem`, `SMAppService.mainApp` | `FakeLoginItem`, which keeps what was asked |
+| Renaming the app's own file, and opening the renamed copy | `AppBundleMoving` | `InstalledAppBundle`: `FileManager`, and a shell that opens the renamed copy once this one quits | `FakeAppBundle`, which moves folders in a temp folder and keeps the relaunches |
 
 No Swift test puts a stub on `PATH`; stubs on `PATH` live only in the bats
 suite, which runs the built binary as a user would.
@@ -153,6 +154,7 @@ flowchart TB
     Apps[RunningAppsModel]
     Updates[UpdatesModel]
     Dock[DockModel]
+    Rename[AppRenameModel]
   end
 
   subgraph Kit["PengkiKit"]
@@ -163,7 +165,7 @@ flowchart TB
 
   Coordinator["AppCoordinator<br/>builds the models, hands each<br/>the others, wires their events"]
   Values["Tally · StatusText · CleanPrompt<br/>numbers and words, as plain values"]
-  Seams["App seams<br/>preferences · last scan · notifications<br/>quitting · opening links · updates<br/>the Dock icon · bringing forward, quitting<br/>opening at login"]
+  Seams["App seams<br/>preferences · last scan · notifications<br/>quitting · opening links · updates<br/>the Dock icon · bringing forward, quitting<br/>opening at login · the app's own file"]
   CLI["pengki<br/>command line"]
   Mac[("macOS<br/>files · Trash · simctl · brew · git")]
   GitHub[("GitHub<br/>the latest release's appcast")]
@@ -211,10 +213,11 @@ cells and ring segments take plain values.
 | `RunningAppsModel` | Whether Xcode and Simulator are open, and quitting them. | `CleaningModel`, `SimulatorsViewModel`, the status line |
 | `UpdatesModel` | Whether the build updates itself, Check for Updates…, the automatic checks, as Sparkle keeps them, and an update the automatic check found waiting. | The app menu, Settings, the menu bar |
 | `DockModel` | Whether the app is in the Dock and the app switcher: which of the window and Settings are open, whether launching opened the window (not at login), and the two settings `DockIcon` decides it from. | The scenes, as the window and Settings open and close; the coordinator, as launching finishes |
+| `AppRenameModel` | A copy updated from DevSweep, still called `DevSweep.app`: renaming it to `Pengki.app` in its folder and opening the renamed copy, or leaving it for a later launch when it can't; turning Open at login back on in the renamed copy if macOS lost it. | The coordinator, as launching finishes |
 | `Tally` | Row order, totals, each family's share, the ring's weights. | `ScanModel`, the charts, the sidebar |
 | `StatusText` | The status lines, the subtitles' words, "3 minutes ago". | The view models, the menu bar |
 | `CleanPrompt` | The questions' words, by name up to three and by count past that. | `CleaningModel`, the window's alerts |
-| `AppCoordinator` | Builds everything; wires a scan's start and end to the marks, the selection and the growth check; the half-minute tick and the daily scan, which waits while a clean runs or waits on an answer; what launching does: the app to the front, or, at login, left in the background. | The app's scenes and menus |
+| `AppCoordinator` | Builds everything; wires a scan's start and end to the marks, the selection and the growth check; the half-minute tick and the daily scan, which waits while a clean runs or waits on an answer; what launching does: renaming a copy still called DevSweep.app first, then the app to the front, or, at login, left in the background. | The app's scenes and menus |
 
 State is `private(set)`. What a view binds stays settable (the screen, the
 chart, the Trash toggle, an open sheet); everything else changes through a

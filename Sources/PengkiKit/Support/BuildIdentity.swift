@@ -34,10 +34,16 @@ public struct BuildIdentity: Equatable, Sendable {
         self.appName
     }
 
-    /// The folder it kept its last scan in before the rename: DevSweep, or
-    /// DevSweep Dev.
-    public var formerSupportFolder: String {
+    /// Its name before the rename, DevSweep or DevSweep Dev, which an updated
+    /// copy's file still has until the app renames it.
+    public var formerAppName: String {
         self.isDevelopment ? "\(ProductInfo.formerName) Dev" : ProductInfo.formerName
+    }
+
+    /// The folder it kept its last scan in before the rename, named like the
+    /// app was.
+    public var formerSupportFolder: String {
+        self.formerAppName
     }
 
     /// "506cc8c", "506cc8c with uncommitted changes", or nil when unknown.

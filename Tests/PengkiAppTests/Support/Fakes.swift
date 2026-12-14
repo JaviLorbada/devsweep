@@ -425,6 +425,50 @@ final class FakeLoginItem: LoginItemRegistering {
     func openLoginItems() { self.openedLoginItems += 1 }
 }
 
+/// The app's own file as a test sets it: a folder in the temp folder for
+/// the bundle, whether its folder takes a new name, and errors for a move or
+/// a relaunch macOS refuses. Moves are real, inside the temp folder;
+/// relaunches are kept, so none opens anything.
+@MainActor
+final class FakeAppBundle: AppBundleMoving {
+    struct Relaunch: Equatable {
+        let url: URL
+        let arguments: [String]
+    }
+
+    let url: URL
+    var renamable = true
+    var moveRefusal: (any Error)?
+    var relaunchRefusal: (any Error)?
+    private(set) var relaunches: [Relaunch] = []
+
+    /// Makes the bundle's folder at `url`.
+    init(url: URL) {
+        self.url = url
+        try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+    }
+
+    func canRename(_: URL) -> Bool { self.renamable }
+
+    func exists(_ url: URL) -> Bool { FileManager.default.fileExists(atPath: url.path(percentEncoded: false)) }
+
+    func move(_ url: URL, to destination: URL) throws {
+        if let moveRefusal = self.moveRefusal {
+            throw moveRefusal
+        }
+
+        try FileManager.default.moveItem(at: url, to: destination)
+    }
+
+    func relaunch(_ url: URL, arguments: [String]) throws {
+        if let relaunchRefusal = self.relaunchRefusal {
+            throw relaunchRefusal
+        }
+
+        self.relaunches.append(Relaunch(url: url, arguments: arguments))
+    }
+}
+
 /// Keeps what would have been posted.
 final class RecordingPoster: NotificationPoster {
     let posted = Mutex<[String]>([])

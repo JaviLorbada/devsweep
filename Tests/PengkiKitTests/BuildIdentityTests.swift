@@ -28,11 +28,13 @@ struct BuildIdentityTests {
         #expect(development.isDevelopment)
         #expect(development.appName == "Pengki Dev")
         #expect(development.supportFolder == "Pengki Dev")
+        #expect(development.formerAppName == "DevSweep Dev")
         #expect(development.formerSupportFolder == "DevSweep Dev")
         for released in [BuildIdentity(info: ["PengkiDevelopment": false]), BuildIdentity(info: [:])] {
             #expect(!released.isDevelopment)
             #expect(released.appName == "Pengki")
             #expect(released.supportFolder == "Pengki")
+            #expect(released.formerAppName == "DevSweep")
             #expect(released.formerSupportFolder == "DevSweep")
         }
     }
