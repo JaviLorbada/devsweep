@@ -11,13 +11,13 @@ Scripts/package_app.sh          # release build into build/Pengki Dev.app
 Scripts/package_app.sh debug    # debug build, with the debug-only harnesses
 ```
 
-Both are development builds: DevSweep Dev, with its own icon
+Both are development builds: Pengki Dev, with its own icon
 (`docs/icon/development/AppIcon.icon`), the bundle id
 `com.javilorbada.devsweep.dev`, and its own settings and last scan
 (`~/Library/Application Support/Pengki Dev`), so one runs beside the
-DevSweep you installed and neither touches the other's. Only
+Pengki you installed and neither touches the other's. Only
 `Scripts/build_release.sh` packages the app people download, with
-`FOR_RELEASE=1`: DevSweep, its bundle id and icon.
+`FOR_RELEASE=1`: Pengki, its bundle id and icon.
 
 The debug build goes to `build/debug/Pengki Dev.app` with the bundle id
 `com.javilorbada.devsweep.debug`. `Scripts/snapshot.sh` uses it, so
@@ -58,7 +58,7 @@ The script builds the `PengkiApp` executable and wraps it in a bundle:
   left out, as only a sandboxed app uses them, and so are its headers and
   module map, as Xcode leaves them out. Its license is in
   `THIRD_PARTY_NOTICES.txt`, which goes in `Contents/Resources` beside
-  DevSweep's `LICENSE`.
+  Pengki's `LICENSE`.
 - **Updates**: the app people download gets `SUFeedURL`, the appcast the
   release workflow attaches to each release, and `SUPublicEDKey`, the key
   its updates are signed with, both from `version.env`. A development build

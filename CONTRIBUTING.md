@@ -1,15 +1,15 @@
 # Contributing
 
-Thanks for taking a look. DevSweep is a small project with one maintainer,
+Thanks for taking a look. Pengki is a small project with one maintainer,
 so a few notes first save us both time.
 
 ## Issues
 
 - **A bug:** what you did, what you expected and what happened, with your
-  macOS version and DevSweep's, from its About window. In the app, Help >
+  macOS version and Pengki's, from its About window. In the app, Help >
   Report a Problem… fills those in. The output of `pengki` on its own,
-  which only reports, shows what DevSweep found.
-- **DevSweep deleted, or would delete, something it shouldn't:** please
+  which only reports, shows what Pengki found.
+- **Pengki deleted, or would delete, something it shouldn't:** please
   don't open a public issue. [SECURITY.md](SECURITY.md) says how to report
   it privately.
 - **An idea:** open an issue, or choose Help > Suggest an Idea… in the app,

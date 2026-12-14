@@ -35,7 +35,7 @@ from a laptop.
 5. **Tag.** The workflow refuses a tag that doesn't match `version.env`:
 
    ```bash
-   git tag -a v0.5.0 -m "DevSweep 0.5.0"
+   git tag -a v0.5.0 -m "Pengki 0.5.0"
    git push origin v0.5.0
    ```
 
@@ -45,7 +45,7 @@ from a laptop.
 
    ```bash
    curl -sL https://github.com/JaviLorbada/pengki/archive/refs/tags/v0.5.0.tar.gz | shasum -a 256
-   shasum -a 256 DevSweep-0.5.0.zip
+   shasum -a 256 Pengki-0.5.0.zip
    ```
 
 ## Locally
@@ -92,7 +92,7 @@ With all five set, the release workflow signs both the app and the tool with
 the hardened runtime and a secure timestamp, notarizes them, staples the
 ticket to the app and checks it with `spctl`. Both zips go to the notary
 service before either is waited for. A new team's first submissions can
-wait for hours (DevSweep's first took almost six); later ones take minutes.
+wait for hours (Pengki's first took almost six); later ones take minutes.
 
 Locally, the same happens with `make release` when
 `DEVELOPER_ID_APPLICATION` (the identity's full name, as
@@ -141,7 +141,7 @@ from here. The command line tool doesn't update itself.
   publishing: the release would be the latest, and installed copies would
   find no appcast there.
 - **Trying it** before a release, on this Mac: `Scripts/try_update.sh`
-  builds this checkout as DevSweep Dev twice, the older copy with a lower
+  builds this checkout as Pengki Dev twice, the older copy with a lower
   build number, serves the newer one's zip and appcast on 127.0.0.1, and
   opens the older copy to update from it. It signs the update with a
   throwaway key pair, so the release key stays in the keychain, and with
