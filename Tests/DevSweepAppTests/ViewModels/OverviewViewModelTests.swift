@@ -60,6 +60,15 @@ struct OverviewViewModelTests {
     }
 
     @Test
+    func `clean marked asks to clean the ticked items and keeps the selection`() async {
+        let overview = self.overview
+        overview.select(.npmCache)
+        await overview.clean([.derivedData, .swiftpmCache])
+        #expect(self.cleaning.requests == [[.derivedData, .swiftpmCache]])
+        #expect(overview.selection == .npmCache)
+    }
+
+    @Test
     func `the inspector asks to clean an item's ticked parts and to put an item back`() async {
         let overview = self.overview
         await overview.cleanMarkedParts(of: .derivedData)

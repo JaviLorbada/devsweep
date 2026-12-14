@@ -97,6 +97,7 @@ struct WarningsNoteView: View {
 
 /// The Trash toggle, what is marked, and the button that cleans it.
 struct OverviewFooterView: View {
+    @Environment(OverviewViewModel.self) private var overview
     @Environment(ScanModel.self) private var scan
     @Environment(MarksModel.self) private var marks
     @Environment(CleaningModel.self) private var cleaning
@@ -135,7 +136,7 @@ struct OverviewFooterView: View {
                     : "Clean \(SizeText.of(kilobytes: self.marks.markedKilobytes))",
             ) {
                 Task {
-                    await cleaning.requestClean(self.marks.markedRows.map(\.item))
+                    await self.overview.clean(self.marks.markedRows.map(\.item))
                 }
             }
             .buttonStyle(.prominentAction)
