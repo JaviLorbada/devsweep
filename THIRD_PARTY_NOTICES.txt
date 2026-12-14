@@ -1,4 +1,4 @@
-Third-party software in DevSweep
+Third-party software in Pengki
 ================================
 
 The pengki command line tool is built with swift-argument-parser 1.8.2
@@ -6,12 +6,12 @@ The pengki command line tool is built with swift-argument-parser 1.8.2
 the Swift project authors, licensed under the Apache License 2.0 with the
 Runtime Library Exception.
 
-The DevSweep app embeds Sparkle 2.10.1 (https://sparkle-project.org), the
+The Pengki app embeds Sparkle 2.10.1 (https://sparkle-project.org), the
 framework that updates it, Copyright Andy Matuschak and the other authors
 it names, licensed under the MIT license, with the licenses of the code it
 includes.
 
-Both licenses follow in full. DevSweep itself is under the MIT license in
+Both licenses follow in full. Pengki itself is under the MIT license in
 LICENSE.
 
 -------------------------------------------------------------------------------

@@ -51,7 +51,7 @@ func text(_ s: String, _ font: NSFont, _ color: NSColor, _ rect: NSRect) {
     NSAttributedString(string: s, attributes: [.font: font, .foregroundColor: color, .paragraphStyle: style])
         .draw(with: rect, options: [.usesLineFragmentOrigin])
 }
-text("DevSweep", .systemFont(ofSize: 76, weight: .bold), .white, NSRect(x: 64, y: 252, width: 520, height: 100))
+text("Pengki", .systemFont(ofSize: 76, weight: .bold), .white, NSRect(x: 64, y: 252, width: 520, height: 100))
 text("See how much space developer caches take up on your Mac, and clean what you choose.",
      .systemFont(ofSize: 29, weight: .regular), NSColor(white: 0.80, alpha: 1), NSRect(x: 66, y: 120, width: 500, height: 130))
 text("A SwiftUI app and a command line tool for macOS 26",

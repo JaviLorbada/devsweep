@@ -1,9 +1,12 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/icon/readme-dark.png">
-  <img width="128" alt="The DevSweep icon: a ring of five coloured segments floating over a frosted glass dish" src="docs/icon/readme-light.png">
+  <img width="128" alt="The Pengki icon: a ring of five coloured segments floating over a frosted glass dish" src="docs/icon/readme-light.png">
 </picture>
 
-# DevSweep
+# Pengki
+
+Formerly DevSweep. A pengki is the woven bamboo dustpan of Indonesia and
+Malaysia.
 
 See how much space developer caches take up on your Mac, and clean what you
 choose. A SwiftUI app and a command line tool, `pengki`, for macOS 26 on
@@ -18,14 +21,14 @@ Apple silicon.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
-  <img alt="The DevSweep window: a ring of what each cache holds, the items to clean, and the inspector for DerivedData" src="docs/screenshot-light.png">
+  <img alt="The Pengki window: a ring of what each cache holds, the items to clean, and the inspector for DerivedData" src="docs/screenshot-light.png">
 </picture>
 
 ## Why
 
-DevSweep began as `devclean`, a bash script in my dotfiles for when Xcode's
+Pengki began as `devclean`, a bash script in my dotfiles for when Xcode's
 leftovers filled the disk. Then every branch got its own worktree, and
-every worktree its own `.build` and DerivedData. On my Mac today DevSweep
+every worktree its own `.build` and DerivedData. On my Mac today Pengki
 finds 64 GB it can give back, 35 GB of it in twelve `.build` folders. It
 also shows an iOS 18.5 simulator runtime taking 18 GB on its own. It moves
 what you pick to the Trash, where Put Back can restore it, and never
@@ -49,7 +52,7 @@ touches what git tracks.
 
 ## Safety first
 
-DevSweep deletes only caches that tools rebuild or download again, and it is
+Pengki deletes only caches that tools rebuild or download again, and it is
 built to err on the side of keeping things.
 
 - **Report by default.** `pengki` on its own only reports. It deletes only
@@ -77,13 +80,13 @@ built to err on the side of keeping things.
   command line, `--run` deletes them with the rest of the report; add
   `--skip node-modules,cocoapods-pods,cargo-builds` to keep them.
 - **Not while Xcode runs.** Cleaning the Xcode items or shared package
-  checkouts waits until Xcode and Simulator have quit. DevSweep asks to quit
+  checkouts waits until Xcode and Simulator have quit. Pengki asks to quit
   them for you.
-- **Worktrees only with nothing to lose.** DevSweep removes a git worktree
+- **Worktrees only with nothing to lose.** Pengki removes a git worktree
   only when you ask, with git's own `git worktree remove`, and only when it
   has no uncommitted changes and a branch holds every commit in it. The
   branch stays.
-- **Simulators only when you ask.** DevSweep deletes or erases a simulator,
+- **Simulators only when you ask.** Pengki deletes or erases a simulator,
   or all the shut-down ones Xcode made for previews and tests, only when you
   ask from the Simulators screen.
 - **Never touched:** Xcode Archives (their dSYMs symbolicate crash reports),
@@ -93,7 +96,7 @@ built to err on the side of keeping things.
   files are listed with their sizes, and how to remove them yourself.
 - It never runs as root.
 
-If DevSweep ever deletes, or would delete, something it shouldn't, please
+If Pengki ever deletes, or would delete, something it shouldn't, please
 report it privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## What it cleans
@@ -125,18 +128,18 @@ to the folder around it and isn't listed on its own.
 
 ## Install
 
-DevSweep needs macOS 26 on a Mac with Apple silicon.
+Pengki needs macOS 26 on a Mac with Apple silicon.
 
 Download it from the [releases page](https://github.com/JaviLorbada/pengki/releases):
-`DevSweep-<version>.zip` holds the app, `devsweep-<version>-macos.zip` the
+`Pengki-<version>.zip` holds the app, `pengki-<version>-macos.zip` the
 command line tool.
 
 Both are signed with Developer ID and notarized by Apple, so they open like
-anything else you download. Move DevSweep to Applications, and `devsweep`
+anything else you download. Move Pengki to Applications, and `pengki`
 to a folder on your `PATH`, like `~/.local/bin`.
 
 From then on the app updates itself: choose Check for Updates… in the
-DevSweep menu, or let it look every six hours, which it asks about on its
+Pengki menu, or let it look every six hours, which it asks about on its
 second launch. The command line tool doesn't; download its new zip from the
 releases page.
 
@@ -154,7 +157,7 @@ Scripts/install-cli.sh         # links pengki into ~/.local/bin
 
 ## Using the app
 
-- **Scan and clean.** DevSweep scans when it opens. Mark items and press
+- **Scan and clean.** Pengki scans when it opens. Mark items and press
   Clean, or click Clean on a single row.
 - **Keep part of an item.** Select DerivedData and tick single projects, or
   a shared cache, in the inspector, then clean just those. Build folders
@@ -179,15 +182,15 @@ Scripts/install-cli.sh         # links pengki into ~/.local/bin
   those that's shut down and names the booted ones it leaves; Xcode makes
   new ones when it needs them. The screen marks simulators whose runtime is
   gone and shows what removes them.
-- **Find worktrees.** DevSweep lists the worktrees of the repositories in
+- **Find worktrees.** Pengki lists the worktrees of the repositories in
   your project folders, wherever the worktrees are. If a tool keeps its
   worktrees in a folder of its own, add that folder as a project folder.
 - **Settings** has your project folders, items to skip, when something
   counts as unused, whether to clean to the Trash, scanning on opening, the
   menu bar item, the Dock icon and opening at login.
-- **The menu bar item** shows the free space and keeps DevSweep running after
+- **The menu bar item** shows the free space and keeps Pengki running after
   you close the window, so it can scan once a day. Turn off Show in Dock
-  and, once its windows close, DevSweep is in the menu bar only; the
+  and, once its windows close, Pengki is in the menu bar only; the
   item's panel has About, Check for Updates…, Settings… and Quit. When the
   automatic check finds an update, an orange dot sits in the item's ring
   until you look at it, and the same dot leads Update Available… at the top
@@ -225,12 +228,12 @@ nothing to lose.
 
 ## Privacy
 
-DevSweep collects nothing, and makes one network connection: the app's
-update check. It asks GitHub for the appcast of DevSweep's latest release,
+Pengki collects nothing, and makes one network connection: the app's
+update check. It asks GitHub for the appcast of Pengki's latest release,
 `https://github.com/JaviLorbada/pengki/releases/latest/download/appcast.xml`,
 sending only the app's version, never a profile of your Mac. It checks every
 six hours only if you allow it, which it asks on its second launch; Check
-for Updates… in the DevSweep menu checks when you choose it. To turn the
+for Updates… in the Pengki menu checks when you choose it. To turn the
 automatic check off, untick "Check for updates automatically" in Settings >
 General.
 The command line tool makes no network connections.
@@ -241,23 +244,23 @@ find and clean what they own: `xcrun simctl`, `xcode-select`, `defaults`
 line tool also `pgrep`, to see whether Xcode runs. It keeps its last scan
 in `~/Library/Application Support/Pengki` and its settings in its
 preferences. Help > Report a Problem… and Suggest an Idea… only open
-GitHub's issue form in your browser. The link carries DevSweep's
+GitHub's issue form in your browser. The link carries Pengki's
 version, and for a problem the macOS version, so GitHub sees those when
 the page opens; no issue is created unless you submit the form.
 
 ## Questions
 
-**macOS asks whether DevSweep may access data from other apps.** That's the
+**macOS asks whether Pengki may access data from other apps.** That's the
 device install cache, which lives inside Apple's CoreDevice container.
 Allow it to measure and clean that cache, or skip "Device install cache" in
 Settings.
 
 **Why does it ask to quit Xcode?** Xcode writes to DerivedData and its
 caches while it runs, so those wait until Xcode and Simulator have quit.
-DevSweep asks them to quit for you, and Xcode asks to save your work first.
+Pengki asks them to quit for you, and Xcode asks to save your work first.
 
 **Why does an installed Xcode show 3.7 GB when Finder says 9 GB?** Xcode's
-files are stored compressed. DevSweep counts what removing them would free,
+files are stored compressed. Pengki counts what removing them would free,
 the way `du` does.
 
 **Where does what I clean go?** To the Trash, unless you turned that off in
@@ -266,12 +269,13 @@ back as you build, resolve packages or download again.
 
 ## Uninstalling
 
-1. Quit DevSweep, and move it to the Trash.
+1. Quit Pengki, and move it to the Trash.
 2. Remove what it keeps: `~/Library/Application Support/Pengki` (and
    `DevSweep`, from before the rename), the update check's cache in
    `~/Library/Caches/com.javilorbada.devsweep` and
    `~/Library/HTTPStorages/com.javilorbada.devsweep`, and its settings with
-   `defaults delete com.javilorbada.devsweep`.
+   `defaults delete com.javilorbada.devsweep`. The bundle id keeps the old
+   name, so updates and settings carry over.
 3. Remove the `pengki` tool, or run `Scripts/install-cli.sh --uninstall`
    if you linked it from a checkout.
 
@@ -383,7 +387,7 @@ its test, which builds it with fakes.
 
 ## Support
 
-To support DevSweep: [GitHub Sponsors](https://github.com/sponsors/JaviLorbada)
+To support Pengki: [GitHub Sponsors](https://github.com/sponsors/JaviLorbada)
 or [Ko-fi](https://ko-fi.com/javilorbada).
 
 ## License

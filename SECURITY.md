@@ -1,6 +1,6 @@
 # Security
 
-DevSweep deletes files, so a bug that makes it delete the wrong thing is
+Pengki deletes files, so a bug that makes it delete the wrong thing is
 treated as a security issue here, not just a bug.
 
 ## What to report privately
@@ -22,7 +22,7 @@ Use **Report a vulnerability** on the repository's
 [Security tab](https://github.com/JaviLorbada/pengki/security), so the
 report stays private until it's fixed. Please include:
 
-- DevSweep's version, from its About window or the release you downloaded,
+- Pengki's version, from its About window or the release you downloaded,
   and your macOS version;
 - what you did, and what was, or would have been, deleted;
 - if you can, the output of `pengki` on its own, which only reports and
