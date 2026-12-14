@@ -278,6 +278,16 @@ public struct Engine: Sendable {
         return await simctl.perform(action, on: udid, in: set)
     }
 
+    /// Deletes or erases each simulator in turn, as on one, so a booted one
+    /// stays. How many simctl did.
+    public func perform(_ action: Simulator.Action, on simulators: [Simulator]) async -> Int {
+        var done = 0
+        for simulator in simulators where await self.perform(action, on: simulator) {
+            done += 1
+        }
+        return done
+    }
+
     /// Removes a git worktree with `git worktree remove`, never forced, the
     /// command the report shows. A scan never calls this; only an explicit
     /// request does. Right before, it checks again what the listing said:

@@ -169,11 +169,11 @@ final class ScanModel: ScanResults, Listings, ScanRows, Scanning {
         }
     }
 
-    /// Deletes or erases one simulator through simctl, then lists the extras
-    /// again.
-    func perform(_ action: Simulator.Action, on simulator: Simulator) async -> Bool {
+    /// Deletes or erases each simulator through simctl, then lists the extras
+    /// again if simctl did them all.
+    func perform(_ action: Simulator.Action, on simulators: [Simulator]) async -> Bool {
         await self.removeListing { engine in
-            await engine.perform(action, on: simulator)
+            await engine.perform(action, on: simulators) == simulators.count
         }
     }
 
