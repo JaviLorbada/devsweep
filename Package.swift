@@ -9,44 +9,44 @@ let swiftSettings: [SwiftSetting] = [
 ]
 
 let package = Package(
-    name: "devsweep",
+    name: "pengki",
     platforms: [.macOS(.v26)],
     products: [
-        .library(name: "DevSweepKit", targets: ["DevSweepKit"]),
+        .library(name: "PengkiKit", targets: ["PengkiKit"]),
         .executable(name: "devsweep", targets: ["devsweep"]),
-        .executable(name: "DevSweepApp", targets: ["DevSweepApp"]),
+        .executable(name: "PengkiApp", targets: ["PengkiApp"]),
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-argument-parser", from: "1.6.0"),
         .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.10.1"),
     ],
     targets: [
-        .target(name: "DevSweepKit", swiftSettings: swiftSettings),
+        .target(name: "PengkiKit", swiftSettings: swiftSettings),
         .executableTarget(
             name: "devsweep",
             dependencies: [
-                "DevSweepKit",
+                "PengkiKit",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
             ],
             swiftSettings: swiftSettings
         ),
         .executableTarget(
-            name: "DevSweepApp",
+            name: "PengkiApp",
             dependencies: [
-                "DevSweepKit",
+                "PengkiKit",
                 .product(name: "Sparkle", package: "Sparkle"),
             ],
             swiftSettings: swiftSettings
         ),
         .testTarget(
-            name: "DevSweepKitTests",
-            dependencies: ["DevSweepKit"],
+            name: "PengkiKitTests",
+            dependencies: ["PengkiKit"],
             resources: [.copy("Fixtures")],
             swiftSettings: swiftSettings
         ),
         .testTarget(
-            name: "DevSweepAppTests",
-            dependencies: ["DevSweepApp", "DevSweepKit"],
+            name: "PengkiAppTests",
+            dependencies: ["PengkiApp", "PengkiKit"],
             swiftSettings: swiftSettings
         ),
     ]

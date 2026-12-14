@@ -178,7 +178,7 @@ line_length:
 custom_rules:
   view_suffix:
     name: "View suffix"
-    included: ".*/Sources/DevSweepApp/Views/.*\\.swift"
+    included: ".*/Sources/PengkiApp/Views/.*\\.swift"
     # A type or extension with View itself in its inheritance list, whose
     # name doesn't end in View. ViewModifier and NSViewRepresentable differ.
     regex: '\b(?:struct|class|enum|actor|extension)[ \t]+(?:\w+\.)*\w+(?<!View)(?:<[^{]*?>)?\s*:\s*(?:[^{=]*?,\s*)?(?:@\w+\s+)?(?:SwiftUI\.)?View\b'

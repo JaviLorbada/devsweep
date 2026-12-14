@@ -293,7 +293,7 @@ make app          # build/DevSweep Dev.app, beside the released app
 
 ### How it's built
 
-One Swift package: `DevSweepKit` scans, measures and cleans; the
+One Swift package: `PengkiKit` scans, measures and cleans; the
 `devsweep` command line and the app sit on it. The app is MVVM on
 Observation: a view model per screen, six shared models underneath, plain
 values for the numbers and the words, and a coordinator that builds them.
@@ -332,7 +332,7 @@ flowchart TB
     Dock[DockModel]
   end
 
-  subgraph Kit["DevSweepKit"]
+  subgraph Kit["PengkiKit"]
     Engine
     Rules["Scanners · PathPolicy<br/>SizeMeasurer · cleaning"]
     Deps["Dependencies<br/>live, or fake in tests"]
@@ -366,7 +366,7 @@ Arrows point the way calls go; state comes back up through Observation.
 [docs/architecture.md](docs/architecture.md) says what each type owns and
 follows a scan and a clean through them.
 
-In the code, each kind of piece has a folder under `Sources/DevSweepApp`
+In the code, each kind of piece has a folder under `Sources/PengkiApp`
 (`App`, `Protocols`, `Models`, `ViewModels`, `Values`, `Views`, and `System`
 and `Debug` for the app's own ways into macOS and development builds), and
 the tests use the same folders. To read it, start at `App/AppCoordinator.swift`,

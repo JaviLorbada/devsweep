@@ -25,7 +25,7 @@ captures never replace the bundle you open, and its settings stay apart
 from the release build's. `OUTPUT=<folder>` puts either somewhere else, as
 `Scripts/try_update.sh` does with its two copies.
 
-The script builds the `DevSweepApp` executable and wraps it in a bundle:
+The script builds the `PengkiApp` executable and wraps it in a bundle:
 
 - **Info.plist** gets the bundle id, name and version from `version.env`:
   `PRODUCT_NAME`, `BUNDLE_ID`, `MARKETING_VERSION` and `BUILD_NUMBER`. Change
@@ -97,6 +97,6 @@ Scripts/install-cli.sh --uninstall           # put back what was there
 
 ## Renaming
 
-The product's names live in `version.env` and `Sources/DevSweepKit/Support/ProductInfo.swift`.
+The product's names live in `version.env` and `Sources/PengkiKit/Support/ProductInfo.swift`.
 A new name is a change to those two files, the folder names that carry it
-(`Sources/DevSweepApp`, the test targets), and the Homebrew files in `packaging/`.
+(`Sources/PengkiApp`, the test targets), and the Homebrew files in `packaging/`.
