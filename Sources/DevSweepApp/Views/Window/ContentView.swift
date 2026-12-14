@@ -9,7 +9,6 @@ struct ContentView: View {
     @Environment(SimulatorsViewModel.self) private var simulators
     @Environment(WorktreesViewModel.self) private var worktrees
     @Environment(AndroidViewModel.self) private var android
-    @Environment(ScanModel.self) private var scan
     @Environment(CleaningModel.self) private var cleaning
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// The window's width, which caps the sidebar's.
@@ -21,9 +20,6 @@ struct ContentView: View {
     @State private var sidebarHidden = false
 
     var body: some View {
-        @Bindable var runtimeRemoval = self.runtimes.removal
-        @Bindable var simulatorRemoval = self.simulators.removal
-        @Bindable var worktreeRemoval = self.worktrees.removal
         NavigationSplitView {
             SidebarView()
                 // While the sidebar is hidden, the system's toggle sat in a
@@ -181,19 +177,7 @@ struct ContentView: View {
         } message: { pending in
             Text(CleanPrompt.message(for: pending, moveToTrash: self.cleaning.moveToTrash))
         }
-        .sheet(item: $runtimeRemoval.pending) { runtime in
-            RemoveRuntimeSheetView(runtime: runtime)
-                .environment(self.runtimes)
-        }
-        .sheet(item: $simulatorRemoval.pending) { request in
-            SimulatorActionSheetView(request: request)
-                .environment(self.simulators)
-        }
-        .sheet(item: $worktreeRemoval.pending) { worktree in
-            RemoveWorktreeSheetView(worktree: worktree)
-                .environment(self.worktrees)
-                .environment(self.scan)
-        }
+        .modifier(RemovalSheetsModifier())
         .alert(
             self.cleaning.cleanNotice?.title ?? "",
             isPresented: Binding(
