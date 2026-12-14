@@ -8,4 +8,8 @@ import DevSweepKit
 protocol Cleaning: AnyObject {
     /// Asks to clean `items`: to quit Xcode first, or to confirm, when needed.
     func requestClean(_ items: [Item]) async
+    /// Asks to clean the ticked parts of `item`, as cleaning it would.
+    func requestCleanParts(of item: Item) async
+    /// Moves what cleaning `item` put in the Trash back where it was.
+    func putBack(_ item: Item) async
 }

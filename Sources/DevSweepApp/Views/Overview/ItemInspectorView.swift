@@ -183,9 +183,9 @@ struct ItemDetailsView: View {
 
 /// The inspector's bottom button: Clean, Put back, or a disabled Measuring.
 struct InspectorActionView: View {
+    @Environment(OverviewViewModel.self) private var overview
     @Environment(ScanModel.self) private var scan
     @Environment(MarksModel.self) private var marks
-    @Environment(CleaningModel.self) private var cleaning
     let row: ScanRow
 
     var body: some View {
@@ -201,7 +201,7 @@ struct InspectorActionView: View {
             self.wide(
                 Button("Clean \(parts)") {
                     Task {
-                        await self.cleaning.requestCleanParts(of: item)
+                        await self.overview.cleanMarkedParts(of: item)
                     }
                 }
                 .buttonStyle(.prominentAction)
@@ -211,7 +211,7 @@ struct InspectorActionView: View {
             self.wide(
                 Button("Clean \(self.row.item.shortName)") {
                     Task {
-                        await self.cleaning.requestClean([self.row.item])
+                        await self.overview.clean(self.row.item)
                     }
                 }
                 .buttonStyle(.prominentAction)
@@ -223,7 +223,7 @@ struct InspectorActionView: View {
             self.wide(
                 Button("Put Back") {
                     Task {
-                        await self.cleaning.putBack(self.row.item)
+                        await self.overview.putBack(self.row.item)
                     }
                 }
                 .buttonStyle(.glass)

@@ -300,14 +300,24 @@ final class FakeUpdateChecking: UpdateChecking {
     func installUpdate() { self.installs += 1 }
 }
 
-/// A clean as the overview asks for it. Asking records what was asked, and
-/// nothing is cleaned.
+/// A clean as the overview asks for it. Asking and putting back record what
+/// was asked, and nothing is cleaned.
 @MainActor
 final class FakeCleaning: Cleaning {
     private(set) var requests: [[Item]] = []
+    private(set) var partsRequests: [Item] = []
+    private(set) var putBacks: [Item] = []
 
     func requestClean(_ items: [Item]) async {
         self.requests.append(items)
+    }
+
+    func requestCleanParts(of item: Item) async {
+        self.partsRequests.append(item)
+    }
+
+    func putBack(_ item: Item) async {
+        self.putBacks.append(item)
     }
 }
 

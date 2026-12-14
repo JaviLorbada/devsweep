@@ -43,10 +43,21 @@ final class OverviewViewModel {
         }
     }
 
-    /// A row's Clean: shows the item in the inspector and asks to clean it.
+    /// A row's or the inspector's Clean: shows the item in the inspector and
+    /// asks to clean it.
     func clean(_ item: Item) async {
         self.selection = item
         await self.cleaning.requestClean([item])
+    }
+
+    /// The inspector's Clean when parts of `item` are ticked: asks to clean them.
+    func cleanMarkedParts(of item: Item) async {
+        await self.cleaning.requestCleanParts(of: item)
+    }
+
+    /// The inspector's Put Back.
+    func putBack(_ item: Item) async {
+        await self.cleaning.putBack(item)
     }
 
     /// Selects the biggest item when nothing is selected, as a scan ends.
