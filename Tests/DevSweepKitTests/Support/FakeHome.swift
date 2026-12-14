@@ -79,7 +79,7 @@ final class FakeHome: @unchecked Sendable {
 
         let seconds = Int(modified.timeIntervalSince1970)
         var times = [timeval(tv_sec: seconds, tv_usec: 0), timeval(tv_sec: seconds, tv_usec: 0)]
-        utimes(path, &times)
+        unsafe utimes(path, &times)
     }
 
     /// Creates a build folder with the output xcodebuild leaves behind.

@@ -18,7 +18,7 @@ struct AssistiveClient {
             return
         }
 
-        _ = application.perform(setValue, with: true, with: "AXEnhancedUserInterface")
+        _ = unsafe application.perform(setValue, with: true, with: "AXEnhancedUserInterface")
         self.isListening = true
     }
 }

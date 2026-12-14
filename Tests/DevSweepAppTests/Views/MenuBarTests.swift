@@ -179,7 +179,7 @@ extension NSImage {
     /// The image drawn at twice its size, in an appearance, as the menu bar
     /// would draw it.
     func drawn(in appearance: NSAppearance.Name) -> NSBitmapImageRep {
-        guard let rep = NSBitmapImageRep(
+        guard let rep = unsafe NSBitmapImageRep(
             bitmapDataPlanes: nil,
             pixelsWide: Int(self.size.width * 2),
             pixelsHigh: Int(self.size.height * 2),

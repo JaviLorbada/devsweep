@@ -14,7 +14,7 @@ public enum SizeText {
     public static func of(bytes: Int64) -> String {
         let bytes = max(0, bytes)
         if bytes >= 999_500_000 {
-            return String(format: "%.1f GB", Double(bytes) / 1_000_000_000)
+            return unsafe String(format: "%.1f GB", Double(bytes) / 1_000_000_000)
         }
         if bytes >= 999_500 {
             return "\((bytes + 500_000) / 1_000_000) MB"

@@ -33,7 +33,7 @@ struct WindowWidthReader: NSViewRepresentable {
                 NotificationCenter.default.removeObserver(observation)
             }
             observation = nil
-            guard let window else {
+            guard let window = unsafe window else {
                 return
             }
 
@@ -50,7 +50,7 @@ struct WindowWidthReader: NSViewRepresentable {
         }
 
         private func report() {
-            if let width = window?.frame.width {
+            if let width = unsafe window?.frame.width {
                 self.onChange(width)
             }
         }

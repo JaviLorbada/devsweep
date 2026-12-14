@@ -217,6 +217,6 @@ private struct TreemapCellView: View {
         .accessibilityAddTraits(self.selected ? .isSelected : [])
         .accessibilitySortPriority(Double(self.row.shownKilobytes))
         .offset(x: self.frame.minX, y: self.frame.minY)
-        .transition(.opacity.combined(with: .scale(scale: 0.9)))
+        .transition(.opacity.combined(with: .scale(0.9)))
     }
 }

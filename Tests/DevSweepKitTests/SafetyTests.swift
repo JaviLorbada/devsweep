@@ -209,7 +209,7 @@ struct MeasuringTests {
         home.fill("\(tree)/a/b/c")
         home.writeZeros("\(tree)/big", kilobytes: 1500)
         home.writeZeros("\(tree)/a/odd", kilobytes: 3)
-        link("\(tree)/big", "\(tree)/a/hardlink")
+        unsafe link("\(tree)/big", "\(tree)/a/hardlink")
         home.writeZeros(home.outside("elsewhere/huge"), kilobytes: 5000)
         home.symlink(home.outside("elsewhere"), at: "\(tree)/a/link")
         home.symlink("missing", at: "\(tree)/broken")
@@ -241,8 +241,8 @@ struct MeasuringTests {
     func `A folder that can't be read has an unknown size`() {
         let home = FakeHome()
         home.fill(home.path("locked"))
-        chmod(home.path("locked"), 0)
-        defer { chmod(home.path("locked"), 0o755) }
+        unsafe chmod(home.path("locked"), 0)
+        defer { unsafe chmod(home.path("locked"), 0o755) }
         let measured = SizeMeasurer().measure(home.path("locked"))
         #expect(!measured.readable)
         #expect(measured.kilobytes == 0)

@@ -141,8 +141,8 @@ struct ScanTests {
         let mac = FakeMac()
         let home = mac.home
         home.fill(home.path(FakeHome.deviceInstalls))
-        chmod(home.path(FakeHome.deviceInstalls), 0o100)
-        defer { chmod(home.path(FakeHome.deviceInstalls), 0o755) }
+        unsafe chmod(home.path(FakeHome.deviceInstalls), 0o100)
+        defer { unsafe chmod(home.path(FakeHome.deviceInstalls), 0o755) }
         let events = try await mac.engine().scan().collected()
         let result = try #require(events.result(.deviceInstalls))
         #expect(result.paths.count == 1)

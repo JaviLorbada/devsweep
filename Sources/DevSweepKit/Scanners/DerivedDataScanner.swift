@@ -136,7 +136,7 @@ enum PropertyList {
             return nil
         }
 
-        return (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any]
+        return unsafe (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any]
     }
 
     static func string(at path: String, key: String) -> String? {

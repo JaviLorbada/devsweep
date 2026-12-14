@@ -120,6 +120,6 @@ public struct LiveProcessRunner: ProcessRunning {
     }
 
     private static func isExecutableFile(_ path: String) -> Bool {
-        FileSystem.isRegularFile(path) && access(path, X_OK) == 0
+        unsafe FileSystem.isRegularFile(path) && access(path, X_OK) == 0
     }
 }

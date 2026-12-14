@@ -80,8 +80,8 @@ struct TreeRemoverTests {
         let tree = home.outside("cache")
         home.fill("\(tree)/open")
         let locked = home.fill("\(tree)/locked")
-        chmod(locked, 0o555)
-        defer { chmod(locked, 0o755) }
+        unsafe chmod(locked, 0o555)
+        defer { unsafe chmod(locked, 0o755) }
 
         #expect(!TreeRemover.remove(tree))
         #expect(home.isFile("\(locked)/file"))

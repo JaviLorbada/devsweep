@@ -135,7 +135,7 @@ public struct StandardTerminal: Terminal {
         var offset = 0
         while offset < bytes.count {
             let written = bytes[offset...].withUnsafeBufferPointer {
-                Darwin.write(descriptor, $0.baseAddress, $0.count)
+                unsafe Darwin.write(descriptor, $0.baseAddress, $0.count)
             }
             if written < 0, errno == EINTR {
                 continue

@@ -29,7 +29,7 @@ struct SplitViewsReport {
             if let controller = split.delegate as? NSSplitViewController {
                 let items = controller.splitViewItems
                     .map { item in
-                        String(
+                        unsafe String(
                             format: "%@ min %.0f max %.0f holding %.0f",
                             item.behavior == .sidebar ? "sidebar" : "other",
                             item.minimumThickness,
@@ -40,7 +40,7 @@ struct SplitViewsReport {
                     .joined(separator: "; ")
                 lines.append("split \(index) items: " + items)
             }
-            lines.append(String(
+            lines.append(unsafe String(
                 format: "split %d at %.0f,%.0f %.0fx%.0f %@ columns %@",
                 index,
                 frame.minX,
