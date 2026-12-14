@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        If Pengki deleted, or would delete, something it shouldn't, please don't report it here. Use [Report a vulnerability](https://github.com/JaviLorbada/devsweep/security/advisories/new) instead, as [SECURITY.md](https://github.com/JaviLorbada/devsweep/blob/main/SECURITY.md) describes.
+        If Pengki deleted, or would delete, something it shouldn't, please don't report it here. Use [Report a vulnerability](https://github.com/JaviLorbada/pengki/security/advisories/new) instead, as [SECURITY.md](https://github.com/JaviLorbada/pengki/blob/main/SECURITY.md) describes.
   - type: textarea
     id: what-happened
     attributes:

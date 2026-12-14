@@ -10,4 +10,4 @@
 - [ ] A line under Unreleased in `CHANGELOG.md`, if a user would notice
 - [ ] README.md still right
 
-[AGENTS.md](https://github.com/JaviLorbada/devsweep/blob/main/AGENTS.md) has the project's rules.
+[AGENTS.md](https://github.com/JaviLorbada/pengki/blob/main/AGENTS.md) has the project's rules.

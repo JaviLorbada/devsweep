@@ -38,7 +38,7 @@ public enum ProductInfo {
     public static let build = "202612022332"
 
     /// Where the project lives; the About window and the Help menu link here.
-    public static let repository = URL(string: "https://github.com/JaviLorbada/devsweep")!
+    public static let repository = URL(string: "https://github.com/JaviLorbada/pengki")!
     /// Where to report a problem.
     public static let issues = repository.appending(path: "issues")
     /// The MIT license the project is under.

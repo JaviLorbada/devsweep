@@ -3,11 +3,11 @@
 # and sha256 to the release's source tarball (see docs/releasing.md).
 class Pengki < Formula
   desc "Shows how much space developer caches take up, and cleans them"
-  homepage "https://github.com/JaviLorbada/devsweep"
-  url "https://github.com/JaviLorbada/devsweep/archive/refs/tags/v0.9.0.tar.gz"
+  homepage "https://github.com/JaviLorbada/pengki"
+  url "https://github.com/JaviLorbada/pengki/archive/refs/tags/v0.9.0.tar.gz"
   sha256 "REPLACE_WITH_THE_SOURCE_TARBALL_SHA256"
   license "MIT"
-  head "https://github.com/JaviLorbada/devsweep.git", branch: "main"
+  head "https://github.com/JaviLorbada/pengki.git", branch: "main"
 
   depends_on xcode: ["26.0", :build]
   depends_on macos: :tahoe

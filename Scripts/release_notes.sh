@@ -17,7 +17,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 version="${1:?usage: Scripts/release_notes.sh <version> [--changes]}"
 # shellcheck source=../version.env
 source "$root/version.env"
-repository="${GITHUB_REPOSITORY:-JaviLorbada/devsweep}"
+repository="${GITHUB_REPOSITORY:-JaviLorbada/pengki}"
 app_zip="$PRODUCT_NAME-$version.zip"
 cli_zip="$CLI_NAME-$version-macos.zip"
 download="https://github.com/$repository/releases/download/v$version"

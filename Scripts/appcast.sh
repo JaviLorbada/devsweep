@@ -40,7 +40,7 @@ name="$(basename "$zip" .zip)"
 cp "$zip" "$work/"
 "$root/Scripts/release_notes.sh" "$MARKETING_VERSION" --changes > "$work/$name.md"
 options=(--download-url-prefix "${prefix%/}/" --embed-release-notes
-  --link "https://github.com/${GITHUB_REPOSITORY:-JaviLorbada/devsweep}" -o "$work/appcast.xml")
+  --link "https://github.com/${GITHUB_REPOSITORY:-JaviLorbada/pengki}" -o "$work/appcast.xml")
 if [[ -n "${SPARKLE_PRIVATE_KEY:-}" ]]; then
   printf '%s\n' "$SPARKLE_PRIVATE_KEY" | "$tools/generate_appcast" --ed-key-file - "${options[@]}" "$work" >&2
 else
