@@ -195,7 +195,7 @@ cells and ring segments take plain values.
 | Type | What it owns | Who uses it |
 |---|---|---|
 | `WindowViewModel` | The screen on show, Ring or Blocks, whether the inspector shows and where: docked, or floating once the window is too narrow. | Sidebar, header, the View menu |
-| `OverviewViewModel` | The selected item, picking a family, the status line, a row's Clean, the inspector's Clean and Put Back. | Ring, Blocks, items list, inspector |
+| `OverviewViewModel` | The selected item, picking a family, the status line, the Clean buttons and Put Back. | Ring, Blocks, items list, inspector, Overview footer |
 | `KeptFoldersViewModel` | The build folders a scan kept for their git repositories: the warning under their row, the inspector's list of them, and ticking one to clean it. | Items list, the inspector's Kept list |
 | `XcodesViewModel` | The selected Xcode and the screen's subtitle. | Xcode versions |
 | `RuntimesViewModel` | The selected runtime, its removal sheet, the subtitle. | Simulator runtimes |

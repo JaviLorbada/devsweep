@@ -50,6 +50,11 @@ final class OverviewViewModel {
         await self.cleaning.requestClean([item])
     }
 
+    /// The footer's Clean marked: asks to clean the ticked items.
+    func clean(_ items: [Item]) async {
+        await self.cleaning.requestClean(items)
+    }
+
     /// The inspector's Clean when parts of `item` are ticked: asks to clean them.
     func cleanMarkedParts(of item: Item) async {
         await self.cleaning.requestCleanParts(of: item)
