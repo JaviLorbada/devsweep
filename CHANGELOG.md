@@ -8,20 +8,31 @@ shows and the update window leaves out.
 
 ## Unreleased
 
+## 0.10.0
+
+DevSweep is now Pengki, and updating renames the app where it is, keeping
+its settings, its last scan and Open at login. The Simulators screen deletes
+or erases the simulator you pick, and deletes every previews and tests
+simulator at once, after asking. And the Overview reads better with Increase
+Contrast, the keyboard and VoiceOver.
+
 - DevSweep is now called Pengki, after the bamboo dustpan of Indonesia
   and Malaysia: in the menu bar, the window, About, notifications and
-  Settings. Its settings and last scan carry over.
+  Settings. The project is now at github.com/JaviLorbada/pengki, and the
+  old links lead there.
 - Updating from DevSweep renames the app's file to Pengki.app where it
   is, and opens it again, so nobody has to rename it; at login, it opens
-  in the background, as before. Its settings, Open at login and the
-  permissions macOS gave it carry over. When it can't, in a folder you
-  can't write to or beside another Pengki.app, it tries again at the next
-  launch.
+  in the background, as before. Its settings, last scan, Open at login and
+  the permissions macOS gave it carry over. Where it can't, such as in
+  Applications on an account without admin rights, or beside another
+  Pengki.app, the file stays DevSweep.app and the app works the same; it
+  tries again at each launch.
 - The command line tool is now called `pengki`, and its variables
   `PENGKI_PROJECT_DIRS` and `PENGKI_APPLICATIONS_DIRS`. The `DEVSWEEP_`
   ones still work. `Scripts/install-cli.sh` links `pengki` and removes the
-  `devsweep` link it made before.
-- The Simulators screen asks before deleting the simulator you pick.
+  `devsweep` link it made before. If you copied `devsweep` from a
+  release's zip, put the new zip's `pengki` in its place.
+- The Simulators screen can delete the simulator you pick, after asking.
   The simulator and its apps and data go for good, skipping the Trash.
 - The Simulators screen can also erase all content and settings of the
   simulator you pick, after asking. Its apps, data and settings go for
@@ -42,6 +53,22 @@ shows and the update window leaves out.
 - Tab moves through the Overview's items, largest first, and the
   inspector follows the one focused; Space marks it. In the inspector, Tab
   stops at each line you can tick or open, and Space presses it.
+
+### Before and after
+
+| | Before | After |
+|---|:---:|:---:|
+| The app menu | <img width="390" alt="Before: the app menu says About, Hide and Quit DevSweep Dev" src="https://github.com/user-attachments/assets/7db5a2d3-1d92-491e-9d4f-a92a078650ae" /> | <img width="390" alt="After: the app menu says About, Hide and Quit Pengki Dev" src="https://github.com/user-attachments/assets/e50cf5cf-2ce3-46f9-af99-d12c48d5aaca" /> |
+| The menu bar | <img width="296" alt="Before: the menu bar panel says Open DevSweep" src="https://github.com/user-attachments/assets/c802768f-cf39-4302-b85b-72ddeb4e415e" /> | <img width="296" alt="After: the menu bar panel says Open Pengki" src="https://github.com/user-attachments/assets/64972cab-e982-4f15-86c9-99f24279ac66" /> |
+| Deleting a simulator | <img width="400" alt="Before: the Simulators inspector, with no way to delete the simulator" src="https://github.com/user-attachments/assets/e8ce5c58-52b5-4c00-89c9-2b25951f8303" /> | <img width="400" alt="After: the Simulators inspector with Delete Simulator" src="https://github.com/user-attachments/assets/15d43d3e-9064-41a9-afd8-78b2235b39c1" /> |
+| Deleting a simulator, the question | | <img width="300" alt="The question before deleting: the simulator, its apps and data go for good" src="https://github.com/user-attachments/assets/33ae0e59-8c8d-46ed-ba5d-4740220a2ae0" /> |
+| Erasing a simulator | <img width="400" alt="Before: the Simulators inspector with Delete Simulator only" src="https://github.com/user-attachments/assets/9b59b427-583b-4b91-99cb-4a6ea0ab1491" /> | <img width="400" alt="After: Erase All Content and Settings above Delete Simulator" src="https://github.com/user-attachments/assets/4ed69e74-234b-457b-a77b-ade1671166b7" /> |
+| Erasing a simulator, the question | | <img width="300" alt="The question before erasing: its apps, their data and its settings go, and the simulator stays" src="https://github.com/user-attachments/assets/7987175f-061a-47db-a4ae-cd06d0ab41b2" /> |
+| Delete All, on the previews and tests card | <img width="400" alt="Before: the Previews and tests card with no Delete All" src="https://github.com/user-attachments/assets/9fb094e4-5002-4b14-a1a6-eebdb1a6d1b4" /> | <img width="400" alt="After: the Previews and tests card with Delete All in its title line" src="https://github.com/user-attachments/assets/f7429713-84b1-4f49-b20b-9e39c6efe25a" /> |
+| Delete All, the question | | <img width="300" alt="The question before deleting 3 simulators for previews and tests, 5.7 GB" src="https://github.com/user-attachments/assets/9da8b09a-0376-4f11-a1fe-4ce7356f0000" /> |
+| The ring, with Increase Contrast | <img width="400" alt="Before: the unselected segments faded, thin gaps, gray captions" src="https://github.com/user-attachments/assets/922061b9-f1aa-4fa7-ba14-f4274b972b71" /> | <img width="400" alt="After: the unselected segments keep more color, wider gaps, lighter captions" src="https://github.com/user-attachments/assets/bf526915-eb5e-4cda-babe-f61e0af1882c" /> |
+| The blocks, with Increase Contrast | <img width="400" alt="Before: faint edges in each block's own hue" src="https://github.com/user-attachments/assets/c00619b3-343a-4d33-b25d-543aeb611b91" /> | <img width="400" alt="After: each block outlined a shade darker than its color, darker captions" src="https://github.com/user-attachments/assets/9b4e7b1c-c02a-49df-842b-ef1e8c031974" /> |
+| Tab, five times from the sidebar | <img width="400" alt="Before: focus stays in the sidebar" src="https://github.com/user-attachments/assets/2d12da78-a0f2-4b85-83a3-8ef64fc5346b" /> | <img width="400" alt="After: the fifth row selected, the inspector following" src="https://github.com/user-attachments/assets/008f5b02-a797-4ecb-aff4-460badc709bf" /> |
 
 ## 0.9.0
 
