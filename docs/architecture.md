@@ -195,7 +195,7 @@ cells and ring segments take plain values.
 | Type | What it owns | Who uses it |
 |---|---|---|
 | `WindowViewModel` | The screen on show, Ring or Blocks, whether the inspector shows and where: docked, or floating once the window is too narrow. | Sidebar, header, the View menu |
-| `OverviewViewModel` | The selected item, picking a family, the status line, a row's Clean. | Ring, Blocks, items list, inspector |
+| `OverviewViewModel` | The selected item, picking a family, the status line, a row's Clean, the inspector's Clean and Put Back. | Ring, Blocks, items list, inspector |
 | `KeptFoldersViewModel` | The build folders a scan kept for their git repositories: the warning under their row, the inspector's list of them, and ticking one to clean it. | Items list, the inspector's Kept list |
 | `XcodesViewModel` | The selected Xcode and the screen's subtitle. | Xcode versions |
 | `RuntimesViewModel` | The selected runtime, its removal sheet, the subtitle. | Simulator runtimes |
@@ -236,7 +236,7 @@ hands it fakes instead, so a view model's test needs no scan.
 | `Cleaner` | Cleaning an item or some of its parts, and Put Back. | The kit's `Engine` | `CleaningModel`, only from `ScanRows.beginCleaning()` |
 | `Marking` | The ticked parts, ticking or toggling one, whether they can be ticked while a scan or a clean runs, and clearing what was cleaned. | `MarksModel` | `CleaningModel`, `KeptFoldersViewModel` |
 | `RunningApps` | Whether Xcode and Simulator are open, and quitting them. | `RunningAppsModel` | `CleaningModel`, `OverviewViewModel`, `SimulatorsViewModel` |
-| `Cleaning` | Asking to clean items. | `CleaningModel` | `OverviewViewModel` |
+| `Cleaning` | Asking to clean items or an item's ticked parts, and Put Back. | `CleaningModel` | `OverviewViewModel` |
 | `CleaningTotals` | What this session moved to the Trash and deleted. | `CleaningModel` | `OverviewViewModel` |
 | `Navigation` | The screen on show, and showing another. | `WindowViewModel` | `OverviewViewModel`, `AndroidViewModel` |
 | `Scanning` | Whether a scan runs, whether the window's scan control is available, and starting a scan. | `ScanModel` | `MenuBarViewModel` |

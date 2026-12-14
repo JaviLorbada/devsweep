@@ -60,6 +60,16 @@ struct OverviewViewModelTests {
     }
 
     @Test
+    func `the inspector asks to clean an item's ticked parts and to put an item back`() async {
+        let overview = self.overview
+        await overview.cleanMarkedParts(of: .derivedData)
+        await overview.putBack(.swiftpmCache)
+        #expect(self.cleaning.partsRequests == [.derivedData])
+        #expect(self.cleaning.putBacks == [.swiftpmCache])
+        #expect(self.cleaning.requests.isEmpty)
+    }
+
+    @Test
     func `the status line says what the scan found, what is open, and what this session cleaned`() {
         let overview = self.overview
         #expect(overview.statusLine == "Not scanned yet.")
