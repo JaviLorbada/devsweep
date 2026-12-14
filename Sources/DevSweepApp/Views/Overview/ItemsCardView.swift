@@ -7,7 +7,6 @@ struct ItemsCardView: View {
     @Environment(OverviewViewModel.self) private var overview
     @Environment(ScanModel.self) private var scan
     @Environment(MarksModel.self) private var marks
-    @Environment(CleaningModel.self) private var cleaning
     @Environment(KeptFoldersViewModel.self) private var kept
     let contrast: ChartContrast
 
@@ -66,17 +65,13 @@ struct ItemsCardView: View {
                     canClean: row.isLive && !self.scan.isScanning && !self.scan.isCleaning,
                     contrast: self.contrast,
                     showsBar: showsBar,
-                    clean: { self.clean(row.item) },
+                    clean: {
+                        Task {
+                            await self.overview.clean(row.item)
+                        }
+                    },
                 )
             }
-        }
-    }
-
-    /// What a row's Clean does: shows the item and asks to clean it.
-    private func clean(_ item: Item) {
-        self.overview.select(item)
-        Task {
-            await self.cleaning.requestClean([item])
         }
     }
 

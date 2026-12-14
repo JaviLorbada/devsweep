@@ -105,7 +105,13 @@ final class AppCoordinator {
         // The view models, on the shared models.
         let window = WindowViewModel()
         self.window = window
-        self.overview = OverviewViewModel(window: window, scan: scan, cleaning: cleaning, apps: runningApps)
+        self.overview = OverviewViewModel(
+            window: window,
+            scan: scan,
+            cleaning: cleaning,
+            totals: cleaning,
+            apps: runningApps,
+        )
         self.keptFolders = KeptFoldersViewModel(scan: scan, marks: marks)
         self.xcodes = XcodesViewModel(scan: scan)
         self.runtimes = RuntimesViewModel(scan: scan, preferences: preferences)
