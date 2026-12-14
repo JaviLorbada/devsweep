@@ -49,7 +49,7 @@
 
 ## Tests
 - Swift Testing, with backticked sentence names: ``@Test func `skips folders git tracks`()``.
-- Every test makes its own temp folder and fakes what has side effects through `Dependencies` and the app's seams (`AppQuitting`, `AppUpdating`, `LoginItemRegistering`, the preferences, scan memory and notification stores), and the other models through their protocols. No test checks for updates: the coordinator has no updater unless handed one. Nothing shared, nothing `.serialized`; `swift test --parallel` must pass.
+- Every test makes its own temp folder and fakes what has side effects through `Dependencies` and the app's seams (`AppQuitting`, `AppUpdating`, `LoginItemRegistering`, `AppBundleMoving`, the preferences, scan memory and notification stores), and the other models through their protocols. No test checks for updates: the coordinator has no updater unless handed one. Nothing shared, nothing `.serialized`; `swift test --parallel` must pass.
 - No stubs on `PATH` in Swift tests. They belong to the bats suite, which runs the built binary as a user would.
 - The bats suite is the acceptance test: 57 of 57, and `Scripts/compare.sh` identical.
 

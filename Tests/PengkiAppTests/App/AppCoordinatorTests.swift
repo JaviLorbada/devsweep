@@ -87,6 +87,16 @@ struct AppCoordinatorTests {
     }
 
     @Test
+    func `launching a copy still called DevSweep.app renames it and quits for the renamed one`() {
+        let fake = FakeApp(bundleName: "DevSweep.app")
+        fake.app().launched(atLogin: false)
+        #expect(fake.bundle.relaunches.map(\.url.lastPathComponent) == ["Pengki.app"])
+        #expect(fake.activator.terminated)
+        #expect(fake.activator.activations == 0)
+        #expect(fake.dockIcon.changes.isEmpty)
+    }
+
+    @Test
     func `the menu bar panel scans the app's scan, and quits through the activator it is handed`() {
         let fake = FakeApp()
         let app = fake.app()

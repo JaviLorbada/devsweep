@@ -6,15 +6,24 @@ import PengkiKit
 /// preferences in memory, and macOS as the app's seams show it: the Dock, the
 /// app itself, Login Items, the browser and Notification Center. The models
 /// built on it have none of the tools, so nothing outside the temp folder runs.
+/// The app's own file is called Pengki.app unless a test names it
+/// otherwise, so launching renames nothing.
 @MainActor
 struct FakeApp {
-    let home = TemporaryHome()
+    let home: TemporaryHome
+    let bundle: FakeAppBundle
     let storage = InMemoryPreferencesStore()
     let dockIcon = FakeDockIcon()
     let activator = FakeActivator()
     let loginItem = FakeLoginItem()
     let links = RecordingLinkOpener()
     let notifier = RecordingPoster()
+
+    init(bundleName: String = "Pengki.app") {
+        let home = TemporaryHome()
+        self.home = home
+        self.bundle = FakeAppBundle(url: URL(fileURLWithPath: "\(home.root)/Applications/\(bundleName)"))
+    }
 
     /// The environment the app's tests scan in: everything inside the fake
     /// home, so no test measures the Xcodes in the Mac's own /Applications.
@@ -113,6 +122,8 @@ struct FakeApp {
             dockIcon: self.dockIcon,
             activator: self.activator,
             loginItem: self.loginItem,
+            bundle: self.bundle,
+            arguments: [],
         )
     }
 }
