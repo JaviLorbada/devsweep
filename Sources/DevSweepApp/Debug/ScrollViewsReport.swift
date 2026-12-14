@@ -23,7 +23,7 @@ struct ScrollViewsReport {
                 problems += 1
             }
             let frame = scroll.convert(scroll.bounds, to: nil)
-            lines.append(String(
+            lines.append(unsafe String(
                 format: "scroll %@ at %.0f,%.0f %.0fx%.0f content %.0fx%.0f%@",
                 String(describing: type(of: scroll)),
                 frame.minX,

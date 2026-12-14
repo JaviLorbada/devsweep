@@ -7,37 +7,37 @@ enum FileSystem {
     /// `[[ -d path ]]`: a directory, following symlinks.
     static func isDirectory(_ path: String) -> Bool {
         var info = stat()
-        return stat(path, &info) == 0 && (info.st_mode & S_IFMT) == S_IFDIR
+        return unsafe stat(path, &info) == 0 && (info.st_mode & S_IFMT) == S_IFDIR
     }
 
     /// `[[ -f path ]]`: a regular file, following symlinks.
     static func isRegularFile(_ path: String) -> Bool {
         var info = stat()
-        return stat(path, &info) == 0 && (info.st_mode & S_IFMT) == S_IFREG
+        return unsafe stat(path, &info) == 0 && (info.st_mode & S_IFMT) == S_IFREG
     }
 
     /// `[[ -L path ]]`: the path itself is a symlink.
     static func isSymlink(_ path: String) -> Bool {
         var info = stat()
-        return lstat(path, &info) == 0 && (info.st_mode & S_IFMT) == S_IFLNK
+        return unsafe lstat(path, &info) == 0 && (info.st_mode & S_IFMT) == S_IFLNK
     }
 
     /// `[[ -e path ]]`: something exists there, following symlinks.
     static func exists(_ path: String) -> Bool {
         var info = stat()
-        return stat(path, &info) == 0
+        return unsafe stat(path, &info) == 0
     }
 
     /// `[[ -e path || -L path ]]`: something exists there, counting broken symlinks.
     static func existsOrIsSymlink(_ path: String) -> Bool {
         var info = stat()
-        return lstat(path, &info) == 0
+        return unsafe lstat(path, &info) == 0
     }
 
     /// Modification time in seconds, of the path itself (`stat -f %m`).
     static func modificationTime(_ path: String) -> Int {
         var info = stat()
-        guard lstat(path, &info) == 0 else {
+        guard unsafe lstat(path, &info) == 0 else {
             return 0
         }
 
@@ -47,13 +47,13 @@ enum FileSystem {
     /// `cd -P -- path && pwd -P`: the directory with every symlink and `..`
     /// resolved, or nil when it isn't a directory you can enter.
     static func physicalDirectory(_ path: String) -> String? {
-        guard !path.isEmpty, let resolved = realpath(path, nil) else {
+        guard !path.isEmpty, let resolved = unsafe realpath(path, nil) else {
             return nil
         }
 
-        defer { free(resolved) }
-        let real = String(cString: resolved)
-        guard self.isDirectory(real), access(real, X_OK) == 0 else {
+        defer { unsafe free(resolved) }
+        let real = unsafe String(cString: resolved)
+        guard self.isDirectory(real), unsafe access(real, X_OK) == 0 else {
             return nil
         }
 
@@ -63,16 +63,16 @@ enum FileSystem {
     /// Names inside a directory, without `.` and `..`, in no particular order.
     /// Follows the directory itself when it is a symlink, like a glob does.
     static func childNames(_ directory: String) -> [String] {
-        guard let dir = opendir(directory) else {
+        guard let dir = unsafe opendir(directory) else {
             return []
         }
 
-        defer { closedir(dir) }
+        defer { unsafe closedir(dir) }
         var names: [String] = []
-        while let entry = readdir(dir) {
-            let name = withUnsafePointer(to: &entry.pointee.d_name) {
-                $0.withMemoryRebound(to: CChar.self, capacity: Int(entry.pointee.d_namlen) + 1) {
-                    String(cString: $0)
+        while let entry = unsafe readdir(dir) {
+            let name = unsafe withUnsafePointer(to: &entry.pointee.d_name) {
+                unsafe $0.withMemoryRebound(to: CChar.self, capacity: Int(entry.pointee.d_namlen) + 1) {
+                    unsafe String(cString: $0)
                 }
             }
             if name != ".", name != ".." {
@@ -119,7 +119,7 @@ enum FileSystem {
 
     /// `fnmatch(3)` without flags, as `find -name` uses it.
     static func matches(_ name: String, pattern: String) -> Bool {
-        fnmatch(pattern, name, 0) == 0
+        unsafe fnmatch(pattern, name, 0) == 0
     }
 }
 

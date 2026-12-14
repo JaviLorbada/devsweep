@@ -22,7 +22,7 @@ extension DebugLaunch {
             )
         lines.append("screen \(app.window.screen), inspector \(app.window.inspectorPlacement.rawValue)")
         if let timing = app.scan.scanTiming {
-            lines.append(String(
+            lines.append(unsafe String(
                 format: "scan: items measured after %.1fs, everything after %.1fs",
                 timing.items,
                 timing.total,
@@ -33,7 +33,7 @@ extension DebugLaunch {
         // The traffic lights, which the content runs under with no title bar strip.
         if let zoom = window.standardWindowButton(.zoomButton) {
             let frame = zoom.convert(zoom.bounds, to: nil)
-            lines.append(String(
+            lines.append(unsafe String(
                 format: "window buttons end at %.0f, centered %.1f from the top",
                 frame.maxX,
                 size.height - frame.midY,
@@ -44,7 +44,7 @@ extension DebugLaunch {
         for host in hosts {
             let frame = host.convert(host.bounds, to: nil)
             let name = String(describing: type(of: host)).prefix(90)
-            lines.append(String(
+            lines.append(unsafe String(
                 format: "host at %.0f %.0fx%.0f fitting %.0fx%.0f %@",
                 frame.minX,
                 frame.width,

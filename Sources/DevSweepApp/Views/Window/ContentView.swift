@@ -310,7 +310,7 @@ enum InspectorMotion {
     }
 
     static func transition(reduceMotion: Bool) -> AnyTransition {
-        reduceMotion ? .opacity.animation(self.animation) : .move(edge: .trailing)
+        reduceMotion ? AnyTransition(OpacityTransition()).animation(self.animation) : .move(edge: .trailing)
     }
 }
 

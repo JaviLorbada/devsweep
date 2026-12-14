@@ -32,8 +32,8 @@ struct DevSweepCommand: AsyncParsableCommand {
     static func main() async { // swiftlint:disable:this unused_declaration - @main calls it
         // Numbers like "1.5GB" parse and print the same in every locale, in
         // this process and in every tool it runs.
-        setenv("LC_ALL", "C", 1)
-        setlocale(LC_ALL, "C")
+        unsafe setenv("LC_ALL", "C", 1)
+        unsafe setlocale(LC_ALL, "C")
         let terminal = StandardTerminal(command: Self.commandName)
 
         switch CommandLineOptions.check(Array(CommandLine.arguments.dropFirst()), command: Self.commandName) {

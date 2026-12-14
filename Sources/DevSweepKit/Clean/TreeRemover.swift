@@ -20,7 +20,7 @@ enum TreeRemover {
     /// Whether everything went. `progress` receives the bytes removed so
     /// far, from any of the threads.
     static func remove(_ path: String, progress: (@Sendable (Int64) -> Void)? = nil) -> Bool {
-        let base = open(FileSystem.dirname(path), O_RDONLY | O_DIRECTORY | O_CLOEXEC)
+        let base = unsafe open(FileSystem.dirname(path), O_RDONLY | O_DIRECTORY | O_CLOEXEC)
         guard base >= 0 else {
             return false
         }
@@ -120,7 +120,7 @@ private final class Removal: Sendable {
         case let .list(directory):
             self.list(directory)
         case let .unlink(directory, files):
-            let fd = openat(base, directory.path, Self.openFlags)
+            let fd = unsafe openat(self.base, directory.path, Self.openFlags)
             if fd >= 0 {
                 self.unlink(files, in: fd)
                 close(fd)
@@ -132,7 +132,7 @@ private final class Removal: Sendable {
     }
 
     private func list(_ directory: Directory) {
-        let fd = openat(base, directory.path, Self.openFlags)
+        let fd = unsafe openat(self.base, directory.path, Self.openFlags)
         guard fd >= 0 else {
             switch errno {
             case ENOENT:
@@ -141,7 +141,7 @@ private final class Removal: Sendable {
             // symlink further up makes this fail too, and is left alone.
             case ENOTDIR,
                  ELOOP:
-                if unlinkat(self.base, directory.path, AT_SYMLINK_NOFOLLOW_ANY) != 0, errno != ENOENT {
+                if unsafe unlinkat(self.base, directory.path, AT_SYMLINK_NOFOLLOW_ANY) != 0, errno != ENOENT {
                     self.fail()
                 }
             default:
@@ -181,12 +181,12 @@ private final class Removal: Sendable {
         list.fileattr = attrgroup_t(ATTR_FILE_ALLOCSIZE)
         let size = 128 * 1024
         let buffer = UnsafeMutableRawPointer.allocate(byteCount: size, alignment: 8)
-        defer { buffer.deallocate() }
+        defer { unsafe buffer.deallocate() }
 
         var files: [(file: File, inode: UInt64)] = []
         var subdirectories: [String] = []
         while true {
-            let count = getattrlistbulk(fd, &list, buffer, size, 0)
+            let count = unsafe getattrlistbulk(fd, &list, buffer, size, 0)
             if count < 0 {
                 self.fail()
             }
@@ -196,27 +196,27 @@ private final class Removal: Sendable {
 
             // Each entry: its length, the attributes returned, then each
             // attribute in order. The name's offset counts from its own field.
-            var entry = buffer
+            var entry = unsafe buffer
             for _ in 0..<count {
-                var field = entry + MemoryLayout<UInt32>.size
-                let returned = field.loadUnaligned(as: attribute_set_t.self)
-                field += MemoryLayout<attribute_set_t>.size
-                let nameOffset = Int(field.loadUnaligned(as: Int32.self))
-                let name = String(cString: (field + nameOffset).assumingMemoryBound(to: CChar.self))
-                field += MemoryLayout<attrreference_t>.size
-                let type = field.loadUnaligned(as: fsobj_type_t.self)
-                field += MemoryLayout<fsobj_type_t>.size
-                let inode = field.loadUnaligned(as: UInt64.self)
-                field += MemoryLayout<UInt64>.size
+                var field = unsafe entry + MemoryLayout<UInt32>.size
+                let returned = unsafe field.loadUnaligned(as: attribute_set_t.self)
+                unsafe field += MemoryLayout<attribute_set_t>.size
+                let nameOffset = unsafe Int(field.loadUnaligned(as: Int32.self))
+                let name = unsafe String(cString: (field + nameOffset).assumingMemoryBound(to: CChar.self))
+                unsafe field += MemoryLayout<attrreference_t>.size
+                let type = unsafe field.loadUnaligned(as: fsobj_type_t.self)
+                unsafe field += MemoryLayout<fsobj_type_t>.size
+                let inode = unsafe field.loadUnaligned(as: UInt64.self)
+                unsafe field += MemoryLayout<UInt64>.size
                 if type == VDIR.rawValue {
                     subdirectories.append(name)
                 } else {
-                    let bytes = returned.fileattr & attrgroup_t(ATTR_FILE_ALLOCSIZE) != 0
+                    let bytes = unsafe returned.fileattr & attrgroup_t(ATTR_FILE_ALLOCSIZE) != 0
                         ? field.loadUnaligned(as: off_t.self)
                         : 0
                     files.append((File(name: name, bytes: bytes), inode))
                 }
-                entry += Int(entry.loadUnaligned(as: UInt32.self))
+                unsafe entry += Int(entry.loadUnaligned(as: UInt32.self))
             }
         }
         files.sort { $0.inode < $1.inode }
@@ -227,7 +227,7 @@ private final class Removal: Sendable {
         var removed: Int64 = 0
         for file in files {
             // A name from the listing is one component; the flag makes sure.
-            if Darwin.unlinkat(fd, file.name, AT_SYMLINK_NOFOLLOW_ANY) == 0 {
+            if unsafe Darwin.unlinkat(fd, file.name, AT_SYMLINK_NOFOLLOW_ANY) == 0 {
                 removed += file.bytes
             } else if errno != ENOENT {
                 self.fail()
@@ -245,7 +245,7 @@ private final class Removal: Sendable {
 
     /// Everything in it is done: the directory goes, and its parent counts one less.
     private func finish(_ directory: Directory) {
-        if unlinkat(self.base, directory.path, AT_REMOVEDIR | AT_SYMLINK_NOFOLLOW_ANY) != 0, errno != ENOENT {
+        if unsafe unlinkat(self.base, directory.path, AT_REMOVEDIR | AT_SYMLINK_NOFOLLOW_ANY) != 0, errno != ENOENT {
             self.fail()
         }
         directory.parent.map(self.childFinished)

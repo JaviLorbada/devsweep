@@ -16,7 +16,7 @@ struct ResizableWindow: NSViewRepresentable {
     final class Marker: NSView {
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
-            self.window?.styleMask.insert(.resizable)
+            unsafe self.window?.styleMask.insert(.resizable)
         }
     }
 }

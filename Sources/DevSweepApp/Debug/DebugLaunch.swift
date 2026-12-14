@@ -197,7 +197,7 @@ enum DebugLaunch {
             try? await Task.sleep(for: .milliseconds(100))
             let width = self.mainWindow?.frame.width ?? 0
             if width != lastWidth {
-                self.trace(String(
+                self.trace(unsafe String(
                     format: "at %.1fs width %.0f -> %.0f, measuring %@",
                     Date().timeIntervalSince(start),
                     lastWidth,

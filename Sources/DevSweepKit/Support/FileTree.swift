@@ -34,20 +34,20 @@ enum FileTree {
     }
 
     static func walk(_ root: String, _ visit: (Entry) -> Decision) {
-        guard let rootCopy = strdup(root) else {
+        guard let rootCopy = unsafe strdup(root) else {
             return
         }
 
-        defer { free(rootCopy) }
-        var arguments: [UnsafeMutablePointer<CChar>?] = [rootCopy, nil]
-        guard let stream = fts_open(&arguments, FTS_PHYSICAL | FTS_NOCHDIR, nil) else {
+        defer { unsafe free(rootCopy) }
+        var arguments: [UnsafeMutablePointer<CChar>?] = unsafe [rootCopy, nil]
+        guard let stream = unsafe fts_open(&arguments, FTS_PHYSICAL | FTS_NOCHDIR, nil) else {
             return
         }
 
-        defer { fts_close(stream) }
+        defer { unsafe fts_close(stream) }
 
-        while let node = fts_read(stream) {
-            let info = Int32(node.pointee.fts_info)
+        while let node = unsafe fts_read(stream) {
+            let info = unsafe Int32(node.pointee.fts_info)
             let kind: Kind = switch info {
             case FTS_D:
                 .directory
@@ -62,17 +62,19 @@ enum FileTree {
             default:
                 .other
             }
-            let path = String(cString: node.pointee.fts_path)
-            let level = Int(node.pointee.fts_level)
+            let path = unsafe String(cString: node.pointee.fts_path)
+            let level = unsafe Int(node.pointee.fts_level)
             // fts names the root by the whole argument; find matches its basename.
-            let name = level == 0 ? FileSystem.basename(path) : self.entryName(node)
-            let status: stat? = (kind == .error || node.pointee.fts_statp == nil) ? nil : node.pointee.fts_statp.pointee
+            let name = level == 0 ? FileSystem.basename(path) : unsafe self.entryName(node)
+            let status: stat? = unsafe (kind == .error || node.pointee.fts_statp == nil)
+                ? nil
+                : node.pointee.fts_statp.pointee
             switch visit(Entry(path: path, name: name, level: level, kind: kind, status: status)) {
             case .proceed:
                 break
             case .skipChildren:
                 if kind == .directory {
-                    fts_set(stream, node, FTS_SKIP)
+                    unsafe fts_set(stream, node, FTS_SKIP)
                 }
             case .stop:
                 return
@@ -81,9 +83,9 @@ enum FileTree {
     }
 
     private static func entryName(_ node: UnsafeMutablePointer<FTSENT>) -> String {
-        withUnsafePointer(to: &node.pointee.fts_name) {
-            $0.withMemoryRebound(to: CChar.self, capacity: Int(node.pointee.fts_namelen) + 1) {
-                String(cString: $0)
+        unsafe withUnsafePointer(to: &node.pointee.fts_name) {
+            unsafe $0.withMemoryRebound(to: CChar.self, capacity: Int(node.pointee.fts_namelen) + 1) {
+                unsafe String(cString: $0)
             }
         }
     }

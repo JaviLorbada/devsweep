@@ -33,7 +33,7 @@ extension DebugLaunch {
         }
         clip.scroll(to: origin)
         scroll.reflectScrolledClipView(clip)
-        return String(
+        return unsafe String(
             format: "scrolled the %.0f-wide scroll view to y %.0f of %.0f",
             scroll.frame.width,
             clip.bounds.origin.y,
@@ -131,7 +131,7 @@ extension DebugLaunch {
     /// a drag the down starts, such as the title bar's, ends.
     @MainActor
     static func click(at point: CGPoint, in window: NSWindow) -> String {
-        guard let content = window.contentView, let frameView = content.superview else {
+        guard let content = window.contentView, let frameView = unsafe content.superview else {
             return "no window to click"
         }
 
@@ -156,7 +156,7 @@ extension DebugLaunch {
 
         NSApplication.shared.postEvent(up, atStart: false)
         window.sendEvent(down)
-        return String(
+        return unsafe String(
             format: "clicked %.0f,%.0f, key window %@: %@ %@, %@",
             point.x,
             point.y,
@@ -190,7 +190,7 @@ extension DebugLaunch {
 
         var samples: [String] = []
         while ProcessInfo.processInfo.systemUptime - start < 0.6 {
-            samples.append(String(
+            samples.append(unsafe String(
                 format: "%.3f:%.0f",
                 ProcessInfo.processInfo.systemUptime - start,
                 self.sidebarWidth(in: split),
@@ -267,19 +267,19 @@ extension DebugLaunch {
     @MainActor
     static func image(ofWindow number: Int, over area: CGRect? = nil) -> CGImage? {
         typealias CreateImage = @convention(c) (CGRect, UInt32, UInt32, UInt32) -> Unmanaged<CGImage>?
-        guard let symbol = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "CGWindowListCreateImage"),
+        guard let symbol = unsafe dlsym(UnsafeMutableRawPointer(bitPattern: -2), "CGWindowListCreateImage"),
               let windowNumber = UInt32(exactly: number)
         else {
             return nil
         }
 
-        let createImage = unsafeBitCast(symbol, to: CreateImage.self)
+        let createImage = unsafe unsafeBitCast(symbol, to: CreateImage.self)
         // Just this window, or it and those below it; ignoring its shadow,
         // at full resolution.
         return if let area {
-            createImage(area, 1 << 2 | 1 << 3, windowNumber, 1 << 3)?.takeRetainedValue()
+            unsafe createImage(area, 1 << 2 | 1 << 3, windowNumber, 1 << 3)?.takeRetainedValue()
         } else {
-            createImage(.null, 1 << 3, windowNumber, 1 << 0 | 1 << 3)?.takeRetainedValue()
+            unsafe createImage(.null, 1 << 3, windowNumber, 1 << 0 | 1 << 3)?.takeRetainedValue()
         }
     }
 
