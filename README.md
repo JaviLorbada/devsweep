@@ -9,10 +9,10 @@ See how much space developer caches take up on your Mac, and clean what you
 choose. A SwiftUI app and a command line tool, `pengki`, for macOS 26 on
 Apple silicon.
 
-**[Download for Mac](https://github.com/JaviLorbada/devsweep/releases/latest)** · macOS 26 on Apple silicon
+**[Download for Mac](https://github.com/JaviLorbada/pengki/releases/latest)** · macOS 26 on Apple silicon
 
-[![CI](https://github.com/JaviLorbada/devsweep/actions/workflows/ci.yml/badge.svg)](https://github.com/JaviLorbada/devsweep/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/JaviLorbada/devsweep?include_prereleases&sort=semver)](https://github.com/JaviLorbada/devsweep/releases)
+[![CI](https://github.com/JaviLorbada/pengki/actions/workflows/ci.yml/badge.svg)](https://github.com/JaviLorbada/pengki/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/JaviLorbada/pengki?include_prereleases&sort=semver)](https://github.com/JaviLorbada/pengki/releases)
 ![macOS 26 on Apple silicon](https://img.shields.io/badge/macOS-26_on_Apple_silicon-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -127,7 +127,7 @@ to the folder around it and isn't listed on its own.
 
 DevSweep needs macOS 26 on a Mac with Apple silicon.
 
-Download it from the [releases page](https://github.com/JaviLorbada/devsweep/releases):
+Download it from the [releases page](https://github.com/JaviLorbada/pengki/releases):
 `DevSweep-<version>.zip` holds the app, `devsweep-<version>-macos.zip` the
 command line tool.
 
@@ -147,7 +147,7 @@ and Open at login carry over.
 ### From source
 
 ```bash
-git clone https://github.com/JaviLorbada/devsweep.git && cd devsweep
+git clone https://github.com/JaviLorbada/pengki.git && cd pengki
 make app                       # builds build/Pengki Dev.app
 Scripts/install-cli.sh         # links pengki into ~/.local/bin
 ```
@@ -227,7 +227,7 @@ nothing to lose.
 
 DevSweep collects nothing, and makes one network connection: the app's
 update check. It asks GitHub for the appcast of DevSweep's latest release,
-`https://github.com/JaviLorbada/devsweep/releases/latest/download/appcast.xml`,
+`https://github.com/JaviLorbada/pengki/releases/latest/download/appcast.xml`,
 sending only the app's version, never a profile of your Mac. It checks every
 six hours only if you allow it, which it asks on its second launch; Check
 for Updates… in the DevSweep menu checks when you choose it. To turn the

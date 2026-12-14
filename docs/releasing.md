@@ -44,7 +44,7 @@ from a laptop.
    zip; templates are in `packaging/`.
 
    ```bash
-   curl -sL https://github.com/JaviLorbada/devsweep/archive/refs/tags/v0.5.0.tar.gz | shasum -a 256
+   curl -sL https://github.com/JaviLorbada/pengki/archive/refs/tags/v0.5.0.tar.gz | shasum -a 256
    shasum -a 256 DevSweep-0.5.0.zip
    ```
 
@@ -106,7 +106,7 @@ inside the app, are signed with the same identity before it.
 
 The app updates itself with [Sparkle](https://sparkle-project.org). Every
 copy reads the appcast attached to the latest release,
-`https://github.com/JaviLorbada/devsweep/releases/latest/download/appcast.xml`,
+`https://github.com/JaviLorbada/pengki/releases/latest/download/appcast.xml`,
 which offers the newest app zip and the EdDSA signature that proves it came
 from here. The command line tool doesn't update itself.
 

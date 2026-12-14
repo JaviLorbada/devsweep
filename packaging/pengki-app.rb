@@ -6,10 +6,10 @@ cask "pengki-app" do
   version "0.9.0"
   sha256 "REPLACE_WITH_THE_APP_ZIP_SHA256"
 
-  url "https://github.com/JaviLorbada/devsweep/releases/download/v#{version}/Pengki-#{version}.zip"
+  url "https://github.com/JaviLorbada/pengki/releases/download/v#{version}/Pengki-#{version}.zip"
   name "Pengki"
   desc "Shows how much space developer caches take up, and cleans them"
-  homepage "https://github.com/JaviLorbada/devsweep"
+  homepage "https://github.com/JaviLorbada/pengki"
 
   # The app updates itself with Sparkle, so `brew upgrade` leaves it to that.
   auto_updates true

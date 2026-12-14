@@ -14,12 +14,12 @@ treated as a security issue here, not just a bug.
 - Anything else that could lose someone's data.
 
 Plain bugs, like a wrong size, a screen that looks off, or a crash with
-nothing lost, are welcome as public [issues](https://github.com/JaviLorbada/devsweep/issues).
+nothing lost, are welcome as public [issues](https://github.com/JaviLorbada/pengki/issues).
 
 ## How
 
 Use **Report a vulnerability** on the repository's
-[Security tab](https://github.com/JaviLorbada/devsweep/security), so the
+[Security tab](https://github.com/JaviLorbada/pengki/security), so the
 report stays private until it's fixed. Please include:
 
 - DevSweep's version, from its About window or the release you downloaded,
