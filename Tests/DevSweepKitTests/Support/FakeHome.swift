@@ -122,12 +122,17 @@ final class FakeHome: @unchecked Sendable {
     func isFile(_ path: String) -> Bool { FileSystem.isRegularFile(path) }
     func isSymlink(_ path: String) -> Bool { FileSystem.isSymlink(path) }
 
-    /// Runs git in a folder, for repositories the tests set up.
+    /// Runs git in a folder, for repositories the tests set up. Git's own
+    /// variables are left out: under `git rebase --exec` or a hook, `GIT_DIR`
+    /// names this checkout, and git would work on it instead.
     func git(_ arguments: [String], environment: [String: String] = [:]) {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/git")
         process.arguments = arguments
-        process.environment = ProcessInfo.processInfo.environment.merging(environment) { $1 }
+        process.environment = ProcessInfo.processInfo
+            .environment
+            .filter { !$0.key.hasPrefix("GIT_") }
+            .merging(environment) { $1 }
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice
         process.start()
