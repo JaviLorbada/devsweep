@@ -4,7 +4,7 @@
 class Pengki < Formula
   desc "Shows how much space developer caches take up, and cleans them"
   homepage "https://github.com/JaviLorbada/pengki"
-  url "https://github.com/JaviLorbada/pengki/archive/refs/tags/v0.9.0.tar.gz"
+  url "https://github.com/JaviLorbada/pengki/archive/refs/tags/v0.10.0.tar.gz"
   sha256 "REPLACE_WITH_THE_SOURCE_TARBALL_SHA256"
   license "MIT"
   head "https://github.com/JaviLorbada/pengki.git", branch: "main"

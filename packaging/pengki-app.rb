@@ -3,7 +3,7 @@
 # app zip (see docs/releasing.md). Named pengki-app so it doesn't clash
 # with the pengki formula for the command line tool.
 cask "pengki-app" do
-  version "0.9.0"
+  version "0.10.0"
   sha256 "REPLACE_WITH_THE_APP_ZIP_SHA256"
 
   url "https://github.com/JaviLorbada/pengki/releases/download/v#{version}/Pengki-#{version}.zip"
