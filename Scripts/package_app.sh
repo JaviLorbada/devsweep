@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Packages the app from the DevSweepApp executable: an Info.plist with the
+# Packages the app from the PengkiApp executable: an Info.plist with the
 # bundle id and version from version.env, the icon compiled from its Icon
 # Composer file in docs/icon, Sparkle's framework, and a signature. Prints
 # the bundle's path.
@@ -55,8 +55,8 @@ if [[ "$config" == debug ]]; then
   bundle_id="$BUNDLE_ID.debug"
 fi
 
-swift build --package-path "$root" -c "$config" --product DevSweepApp >&2
-bin="$(swift build --package-path "$root" -c "$config" --product DevSweepApp --show-bin-path)"
+swift build --package-path "$root" -c "$config" --product PengkiApp >&2
+bin="$(swift build --package-path "$root" -c "$config" --product PengkiApp --show-bin-path)"
 
 # The bundle is put together in a temp folder and replaces the one in build/
 # only once it is signed, so a failed step leaves the previous bundle whole.
@@ -65,7 +65,7 @@ trap 'rm -rf "$work"' EXIT
 app="$work/$name.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$app/Contents/Frameworks"
 executable="$app/Contents/MacOS/$PRODUCT_NAME"
-cp "$bin/DevSweepApp" "$executable"
+cp "$bin/PengkiApp" "$executable"
 
 # Sparkle, which updates the app, goes in Contents/Frameworks, where the
 # executable looks for it once it has that rpath; SwiftPM gives it only

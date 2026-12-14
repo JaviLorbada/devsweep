@@ -1,10 +1,10 @@
 # Repository Guidelines
 
 ## Layout
-- `Sources/DevSweepKit`: scanning, measuring, the path policy, cleaning and the report. No AppKit except where a macOS API needs it.
+- `Sources/PengkiKit`: scanning, measuring, the path policy, cleaning and the report. No AppKit except where a macOS API needs it.
 - `Sources/devsweep`: the command line tool. Run under the original script's name, `devclean`, its output is the bash script's, byte for byte.
-- `Sources/DevSweepApp`: the SwiftUI app: the window, Settings and the menu bar item. A folder per kind of piece: `App`, `Protocols`, `Models`, `ViewModels`, `Values`, `Views` (a folder per screen), `System`, `Debug`.
-- `Tests/DevSweepKitTests`, `Tests/DevSweepAppTests`: Swift Testing. The app's tests use the app's folders. Fixtures in `Tests/DevSweepKitTests/Fixtures`.
+- `Sources/PengkiApp`: the SwiftUI app: the window, Settings and the menu bar item. A folder per kind of piece: `App`, `Protocols`, `Models`, `ViewModels`, `Values`, `Views` (a folder per screen), `System`, `Debug`.
+- `Tests/PengkiKitTests`, `Tests/PengkiAppTests`: Swift Testing. The app's tests use the app's folders. Fixtures in `Tests/PengkiKitTests/Fixtures`.
 - `Scripts`: packaging, lint, release, the parity checks and the debug captures.
 - `docs`: architecture, design, development, packaging, parity with the bash script, releasing.
 
@@ -22,8 +22,8 @@
 - State is `private(set)`. Only what a view binds stays settable (the screen, the chart, the Trash toggle, an open sheet); everything else changes through a method named for what it does.
 - New state goes in the model that owns it. No model grows into the app: past SwiftLint's limits, it splits.
 - A new file goes in its kind's folder; a new screen gets a folder under `Views`, its view model goes in `ViewModels`, and its tests in the same folders under `Tests`.
-- Under `Sources/DevSweepApp/Views`, give types that directly conform to `View` a `View` suffix, including private helpers. When a file is named after a view, keep the filename and type name in sync.
-- Each model and view model has its own test file, named after it, that builds it with fakes for the protocols it takes (`Tests/DevSweepAppTests/Support/Fakes.swift`). Only the coordinator's tests, the end-to-end tests in `Flows` and the view tests build the whole app.
+- Under `Sources/PengkiApp/Views`, give types that directly conform to `View` a `View` suffix, including private helpers. When a file is named after a view, keep the filename and type name in sync.
+- Each model and view model has its own test file, named after it, that builds it with fakes for the protocols it takes (`Tests/PengkiAppTests/Support/Fakes.swift`). Only the coordinator's tests, the end-to-end tests in `Flows` and the view tests build the whole app.
 
 ## Apple's APIs
 - Before using an Apple API, read its current documentation, and for anything a person sees, the Human Interface Guidelines.

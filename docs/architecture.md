@@ -4,9 +4,9 @@ One Swift package, three products:
 
 | Target | What it is |
 |---|---|
-| `DevSweepKit` | Scanning, measuring, the path policy, cleaning, the report. No AppKit except where a macOS API needs it (the Trash). |
+| `PengkiKit` | Scanning, measuring, the path policy, cleaning, the report. No AppKit except where a macOS API needs it (the Trash). |
 | `devsweep` | The command line tool on top of the kit. Run under the original script's name, `devclean`, it behaves as the bash script, byte for byte. |
-| `DevSweepApp` | The SwiftUI app: the window, Settings and the menu bar item. |
+| `PengkiApp` | The SwiftUI app: the window, Settings and the menu bar item. |
 
 ## The scan
 
@@ -155,7 +155,7 @@ flowchart TB
     Dock[DockModel]
   end
 
-  subgraph Kit["DevSweepKit"]
+  subgraph Kit["PengkiKit"]
     Engine
     Rules["Scanners · PathPolicy<br/>SizeMeasurer · cleaning"]
     Deps["Dependencies<br/>live, or fake in tests"]
@@ -265,7 +265,7 @@ The app's folders follow those kinds, and its tests use the same ones.
 
 | Folder | What's in it |
 |---|---|
-| `App` | `DevSweepApp` (the scenes), `AppCommands` and `HelpCommands` (the menus), `AppCoordinator`, the daily scan and the growth check. |
+| `App` | `PengkiApp` (the scenes), `AppCommands` and `HelpCommands` (the menus), `AppCoordinator`, the daily scan and the growth check. |
 | `Protocols` | What the models and view models see of each other. |
 | `Models` | The shared models and `Preferences`. |
 | `ViewModels` | A view model per screen, and `Removal`. |

@@ -29,7 +29,7 @@ even for the light hues. Muted text darkens to 7:1 or more.
 | npm | `#C98500` | `#EDA100` | `node_modules` folders, npm cache |
 | Other tools | `#D55181` | `#E87BA4` | Cargo `target` folders, Pods folders, Tool caches, Gradle build folders |
 
-The per-item steps are in `Sources/DevSweepApp/Views/Style/Palette.swift`.
+The per-item steps are in `Sources/PengkiApp/Views/Style/Palette.swift`.
 
 ## The scan
 
