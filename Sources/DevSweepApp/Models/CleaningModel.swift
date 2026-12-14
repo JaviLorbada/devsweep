@@ -8,7 +8,7 @@ import SwiftUI
 /// It keeps what this session cleaned and the notices that follow.
 @MainActor
 @Observable
-final class CleaningModel: CleaningTotals {
+final class CleaningModel: Cleaning, CleaningTotals {
     /// Clean by moving to the Trash, so anything can be put back; off
     /// deletes for good. Starts as the preferences say; the overview's
     /// toggle changes it for this session.

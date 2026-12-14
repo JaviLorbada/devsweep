@@ -2,7 +2,7 @@ import DevSweepKit
 import Observation
 
 /// The overview's own state: the item selected in the chart, the list and
-/// the inspector, and the status line under its title.
+/// the inspector, the status line under its title, and its clean buttons.
 @MainActor
 @Observable
 final class OverviewViewModel {
@@ -10,13 +10,21 @@ final class OverviewViewModel {
     private(set) var selection: Item?
     private let window: any Navigation
     private let scan: any ScanResults
-    private let cleaning: any CleaningTotals
+    private let cleaning: any Cleaning
+    private let totals: any CleaningTotals
     private let apps: any RunningApps
 
-    init(window: any Navigation, scan: any ScanResults, cleaning: any CleaningTotals, apps: any RunningApps) {
+    init(
+        window: any Navigation,
+        scan: any ScanResults,
+        cleaning: any Cleaning,
+        totals: any CleaningTotals,
+        apps: any RunningApps,
+    ) {
         self.window = window
         self.scan = scan
         self.cleaning = cleaning
+        self.totals = totals
         self.apps = apps
     }
 
@@ -35,6 +43,12 @@ final class OverviewViewModel {
         }
     }
 
+    /// A row's Clean: shows the item in the inspector and asks to clean it.
+    func clean(_ item: Item) async {
+        self.selection = item
+        await self.cleaning.requestClean([item])
+    }
+
     /// Selects the biggest item when nothing is selected, as a scan ends.
     func selectFirstIfNone() {
         if self.selection == nil {
@@ -48,8 +62,8 @@ final class OverviewViewModel {
         StatusText.overview(
             self.scan.statusFacts,
             runningApps: self.apps.running,
-            trashedKilobytes: self.cleaning.trashedThisSession,
-            deletedKilobytes: self.cleaning.deletedThisSession,
+            trashedKilobytes: self.totals.trashedThisSession,
+            deletedKilobytes: self.totals.deletedThisSession,
         )
     }
 

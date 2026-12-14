@@ -299,6 +299,17 @@ final class FakeUpdateChecking: UpdateChecking {
     func installUpdate() { self.installs += 1 }
 }
 
+/// A clean as the overview asks for it. Asking records what was asked, and
+/// nothing is cleaned.
+@MainActor
+final class FakeCleaning: Cleaning {
+    private(set) var requests: [[Item]] = []
+
+    func requestClean(_ items: [Item]) async {
+        self.requests.append(items)
+    }
+}
+
 /// This session's totals, as a test sets them.
 @MainActor
 final class FakeCleaningTotals: CleaningTotals {
