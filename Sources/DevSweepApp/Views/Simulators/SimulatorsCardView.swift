@@ -2,7 +2,7 @@ import DevSweepKit
 import SwiftUI
 
 /// A card of simulators, or a line saying why it has none.
-struct SimulatorsCardView: View {
+struct SimulatorsCardView<Accessory: View>: View {
     let title: String
     let note: String
     let simulators: [Simulator]
@@ -12,6 +12,8 @@ struct SimulatorsCardView: View {
     let selectedID: String?
     let staleDays: Int
     let select: @MainActor (Simulator) -> Void
+    /// What the title line holds at its end, such as a button.
+    @ViewBuilder var accessory: Accessory
 
     var body: some View {
         ExtrasCardView(title: self.title, note: self.note, rowCount: self.simulators.count) {
@@ -31,6 +33,32 @@ struct SimulatorsCardView: View {
                     }
                 }
             }
+        } accessory: {
+            self.accessory
+        }
+    }
+}
+
+extension SimulatorsCardView where Accessory == EmptyView {
+    init(
+        title: String,
+        note: String,
+        simulators: [Simulator],
+        empty: String,
+        selectedID: String?,
+        staleDays: Int,
+        select: @escaping @MainActor (Simulator) -> Void,
+    ) {
+        self.init(
+            title: title,
+            note: note,
+            simulators: simulators,
+            empty: empty,
+            selectedID: selectedID,
+            staleDays: staleDays,
+            select: select,
+        ) {
+            EmptyView()
         }
     }
 }

@@ -13,6 +13,9 @@ shows and the update window leaves out.
 - The Simulators screen can also erase all content and settings of the
   simulator you pick, after asking. Its apps, data and settings go for
   good, and the device stays.
+- Delete All, on the Simulators screen's previews and tests card, deletes
+  every simulator Xcode made for previews and tests that's shut down,
+  after asking. The sheet names the booted ones it leaves.
 - With Increase Contrast on, the Overview's charts draw stronger: the
   ring's segments sit further apart, faded ones keep more of their color,
   each block gets a darker outline, and quieter text darkens.

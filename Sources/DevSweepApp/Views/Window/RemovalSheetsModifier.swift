@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The sheets that ask before removing what a scan listed: a runtime, a
-/// simulator or a worktree.
+/// simulator, the previews and tests simulators, or a worktree.
 struct RemovalSheetsModifier: ViewModifier {
     @Environment(RuntimesViewModel.self) private var runtimes
     @Environment(SimulatorsViewModel.self) private var simulators
@@ -11,6 +11,7 @@ struct RemovalSheetsModifier: ViewModifier {
     func body(content: Content) -> some View {
         @Bindable var runtimeRemoval = self.runtimes.removal
         @Bindable var simulatorRemoval = self.simulators.removal
+        @Bindable var simulatorsDeletion = self.simulators.deletion
         @Bindable var worktreeRemoval = self.worktrees.removal
         content
             .sheet(item: $runtimeRemoval.pending) { runtime in
@@ -19,6 +20,10 @@ struct RemovalSheetsModifier: ViewModifier {
             }
             .sheet(item: $simulatorRemoval.pending) { request in
                 SimulatorActionSheetView(request: request)
+                    .environment(self.simulators)
+            }
+            .sheet(item: $simulatorsDeletion.pending) { deletion in
+                DeleteSimulatorsSheetView(deletion: deletion)
                     .environment(self.simulators)
             }
             .sheet(item: $worktreeRemoval.pending) { worktree in

@@ -25,7 +25,18 @@ struct SimulatorsContentView: View {
                 selectedID: selectedID,
                 staleDays: self.simulators.staleDays,
                 select: self.simulators.select,
-            )
+            ) {
+                if !self.simulators.previewsAndTests.isEmpty {
+                    let blocked = self.simulators.deleteAllBlock
+                    Button("Delete All") {
+                        self.simulators.askToDeleteAll()
+                    }
+                    .buttonStyle(.glass)
+                    .controlSize(.small)
+                    .disabled(blocked != nil)
+                    .help(Text(blocked ?? "Delete the shut-down ones. Xcode makes new ones when it needs them."))
+                }
+            }
         }
         .padding(.horizontal, 22)
         .padding(.vertical, 18)
