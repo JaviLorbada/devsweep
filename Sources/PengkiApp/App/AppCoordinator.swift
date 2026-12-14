@@ -10,7 +10,7 @@ import SwiftUI
 /// - A scan finished checks DerivedData's growth and may notify.
 /// - Launching finished renames a copy still called DevSweep.app and quits
 ///   for the renamed one; otherwise it brings the app to the front, unless
-///   macOS opened it at login.
+///   macOS opened it, or the copy it stands in for, at login.
 /// - Every half minute: the clock, the free space, and the daily scan.
 ///
 /// It is the one place that names the models' classes: they take each other
@@ -42,6 +42,13 @@ final class AppCoordinator {
     private let activator: any AppActivating
     private let rename: AppRenameModel
     private let launch = LaunchObserver()
+
+    /// Whether the window opens as the app launches, for its scene: not in
+    /// a renamed copy opened in place of a launch at login, where SwiftUI
+    /// can't tell, until launching has finished.
+    var opensWindowAtLaunch: Bool {
+        !self.rename.keepsWindowClosed
+    }
 
     /// Everything is live unless a test says otherwise.
     /// - Parameters:
@@ -196,18 +203,21 @@ final class AppCoordinator {
     ///
     /// First, a copy updated from DevSweep, still called DevSweep.app, takes
     /// its new name and quits, and the renamed copy opens in its place. A
-    /// renamed copy turns Open at login back on if macOS lost it.
+    /// renamed copy turns Open at login back on if macOS lost it, and, in
+    /// place of a launch at login, launches as at login.
     func launched(atLogin: Bool) {
-        if self.rename.renameAndRelaunch() {
+        if self.rename.renameAndRelaunch(atLogin: atLogin) {
             self.activator.terminate()
             return
         }
 
         self.rename.restoreLoginItem()
-        self.dock.launched(withWindow: !atLogin)
-        if !atLogin {
+        let inBackground = atLogin || self.rename.isLaunchAtLogin
+        self.dock.launched(withWindow: !inBackground)
+        if !inBackground {
             self.activator.activate()
         }
+        self.rename.launchingFinished()
     }
 
     /// The window is up: a scan, when the preferences ask for one at launch;

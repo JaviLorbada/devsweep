@@ -19,6 +19,7 @@ protocol AppBundleMoving {
     /// Moves `url` to `destination`, failing rather than replacing anything
     /// already there.
     func move(_ url: URL, to destination: URL) throws
-    /// Opens the app at `url` with `arguments` once this copy has quit.
-    func relaunch(_ url: URL, arguments: [String]) throws
+    /// Opens the app at `url` with `arguments` once this copy has quit;
+    /// `inBackground` leaves it behind the app in use, as at login.
+    func relaunch(_ url: URL, arguments: [String], inBackground: Bool) throws
 }

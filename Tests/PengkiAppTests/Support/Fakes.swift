@@ -434,6 +434,7 @@ final class FakeAppBundle: AppBundleMoving {
     struct Relaunch: Equatable {
         let url: URL
         let arguments: [String]
+        let inBackground: Bool
     }
 
     let url: URL
@@ -460,12 +461,12 @@ final class FakeAppBundle: AppBundleMoving {
         try FileManager.default.moveItem(at: url, to: destination)
     }
 
-    func relaunch(_ url: URL, arguments: [String]) throws {
+    func relaunch(_ url: URL, arguments: [String], inBackground: Bool) throws {
         if let relaunchRefusal = self.relaunchRefusal {
             throw relaunchRefusal
         }
 
-        self.relaunches.append(Relaunch(url: url, arguments: arguments))
+        self.relaunches.append(Relaunch(url: url, arguments: arguments, inBackground: inBackground))
     }
 }
 

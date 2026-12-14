@@ -97,6 +97,27 @@ struct AppCoordinatorTests {
     }
 
     @Test
+    func `a copy still called DevSweep.app, opened at login, reopens the renamed one in the background`() {
+        let fake = FakeApp(bundleName: "DevSweep.app")
+        fake.app().launched(atLogin: true)
+        #expect(fake.bundle.relaunches.map(\.arguments) == [[AppRenameModel.launchedAtLoginArgument]])
+        #expect(fake.bundle.relaunches.map(\.inBackground) == [true])
+        #expect(fake.activator.terminated)
+    }
+
+    @Test
+    func `a copy opened in place of a launch at login launches as at login, then opens its window as usual`() {
+        let fake = FakeApp(arguments: [AppRenameModel.launchedAtLoginArgument])
+        fake.storage.set(false, forKey: Preferences.Key.showInDock)
+        let app = fake.app()
+        #expect(!app.opensWindowAtLaunch)
+        app.launched(atLogin: false)
+        #expect(fake.dockIcon.changes == [false])
+        #expect(fake.activator.activations == 0)
+        #expect(app.opensWindowAtLaunch)
+    }
+
+    @Test
     func `the menu bar panel scans the app's scan, and quits through the activator it is handed`() {
         let fake = FakeApp()
         let app = fake.app()

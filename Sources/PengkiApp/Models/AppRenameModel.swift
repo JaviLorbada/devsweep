@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import PengkiKit
 import ServiceManagement
 
@@ -14,11 +15,24 @@ import ServiceManagement
 /// that fails. It never removes or replaces anything. Settings, the Dock
 /// and macOS's permissions follow the bundle id, which doesn't change. If
 /// macOS loses Open at login with the old name, the renamed copy turns it
-/// back on.
+/// back on. When macOS opened the old copy at login, the renamed one opens
+/// as it would at login: in the background, with no window.
 @MainActor
+@Observable
 final class AppRenameModel {
     /// Handed to the renamed copy when Open at login was on before the move.
-    static let openedAtLoginArgument = "--open-at-login-before-rename"
+    static let opensAtLoginArgument = "--open-at-login-before-rename"
+    /// Handed to the renamed copy when macOS opened the old one at login.
+    static let launchedAtLoginArgument = "--launched-at-login-before-rename"
+
+    /// Whether this copy was opened in place of one macOS opened at login,
+    /// and so launches as at login.
+    let isLaunchAtLogin: Bool
+    /// Whether the window stays closed as the app launches: in a copy
+    /// opened in place of a launch at login, until launching has finished.
+    /// From then on the window opens as usual, as when the Dock icon of an
+    /// app with no window open is clicked.
+    private(set) var keepsWindowClosed: Bool
 
     private let bundle: any AppBundleMoving
     private let loginItem: any LoginItemRegistering
@@ -42,26 +56,33 @@ final class AppRenameModel {
         self.arguments = arguments
         self.formerName = formerName
         self.name = name
+        let atLogin = arguments.contains(Self.launchedAtLoginArgument)
+        self.isLaunchAtLogin = atLogin
+        self.keepsWindowClosed = atLogin
     }
 
     /// Renames this copy and has the renamed one opened once it quits: true
-    /// when this copy should quit now. When the reopening can't be set up,
-    /// the file gets its old name back and this copy carries on.
-    func renameAndRelaunch() -> Bool {
+    /// when this copy should quit now. `atLogin` says macOS opened this copy
+    /// at login, so the renamed one opens in the background and as at login.
+    /// When the reopening can't be set up, the file gets its old name back
+    /// and this copy carries on.
+    func renameAndRelaunch(atLogin: Bool) -> Bool {
         guard let renamed = self.renamedURL else {
             return false
         }
 
         let url = self.bundle.url
-        let openedAtLogin = [.enabled, .requiresApproval].contains(self.loginItem.status)
+        let opensAtLogin = [.enabled, .requiresApproval].contains(self.loginItem.status)
         do {
             try self.bundle.move(url, to: renamed)
         } catch {
             return false
         }
 
+        let arguments = (opensAtLogin ? [Self.opensAtLoginArgument] : [])
+            + (atLogin ? [Self.launchedAtLoginArgument] : [])
         do {
-            try self.bundle.relaunch(renamed, arguments: openedAtLogin ? [Self.openedAtLoginArgument] : [])
+            try self.bundle.relaunch(renamed, arguments: arguments, inBackground: atLogin)
         } catch {
             try? self.bundle.move(renamed, to: url)
             return false
@@ -73,13 +94,18 @@ final class AppRenameModel {
     /// In the renamed copy: turns Open at login back on when it was on
     /// before the move and macOS no longer has it.
     func restoreLoginItem() {
-        guard self.arguments.contains(Self.openedAtLoginArgument),
+        guard self.arguments.contains(Self.opensAtLoginArgument),
               ![.enabled, .requiresApproval].contains(self.loginItem.status)
         else {
             return
         }
 
         try? self.loginItem.register()
+    }
+
+    /// Launching finished: the window opens as usual from now on.
+    func launchingFinished() {
+        self.keepsWindowClosed = false
     }
 
     /// Where the file goes: beside it, under the new name, when this copy
