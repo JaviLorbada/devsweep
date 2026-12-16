@@ -44,7 +44,8 @@ touches what git tracks.
   folders, and keep the rest.
 - **Points at the rest:** installed Xcodes, simulator runtimes, every
   simulator and what its data takes, Android Studio's SDK and emulators,
-  and git worktrees, with what looks unused flagged.
+  and git worktrees, with what looks unused flagged. Remove a runtime, a
+  simulator or a worktree from there, after it asks.
 - **Keeps an eye out:** a menu bar item with the free space, a daily scan,
   and a notification when DerivedData has grown a lot.
 - **Works from the terminal too:** `pengki` reports the same items and
@@ -89,11 +90,13 @@ built to err on the side of keeping things.
 - **Simulators only when you ask.** Pengki deletes or erases a simulator,
   or all the shut-down ones Xcode made for previews and tests, only when you
   ask from the Simulators screen.
+- **Simulator runtimes only when you ask.** The app removes one, with
+  Apple's own `xcrun simctl runtime delete`, only from the Simulator
+  runtimes screen and after asking. The command line tool never does.
 - **Never touched:** Xcode Archives (their dSYMs symbolicate crash reports),
-  simulator runtimes, installed Xcodes, Android
-  Studio and its SDK and emulators, build folders tracked in git, and
-  anything outside your home folder. Runtimes, Xcodes and Android Studio's
-  files are listed with their sizes, and how to remove them yourself.
+  installed Xcodes, Android Studio and its SDK and emulators, build folders
+  tracked in git, and any other file outside your home folder. Xcodes and
+  Android Studio's files are listed with their sizes, for you to remove.
 - It never runs as root.
 
 If Pengki ever deletes, or would delete, something it shouldn't, please
@@ -145,7 +148,9 @@ releases page.
 
 Updating from DevSweep, the app's name before 0.10.0, renames its file to
 Pengki.app where it is, the first time the new version opens. Its settings
-and Open at login carry over.
+and Open at login carry over. In a folder your account can't change, it
+keeps the old file name and works the same. The command line tool was
+called `devsweep`; put `pengki` in its place.
 
 ### From source
 
@@ -169,8 +174,9 @@ Scripts/install-cli.sh         # links pengki into ~/.local/bin
   ticked, and cleaning it asks first.
 - **Look at what it won't clean.** The sidebar's Also worth a look lists
   installed Xcodes, simulator runtimes, simulators, Android Studio's files
-  and git worktrees, with their sizes, flagging what looks unused. A
-  worktree can be removed from there when nothing in it would be lost.
+  and git worktrees, with their sizes, flagging what looks unused. A runtime
+  can be removed from there after confirming, and a worktree when nothing in
+  it would be lost.
 - **See where simulators take space.** Simulators lists each simulator with
   its runtime, state, size and last use, and flags the ones unused for as
   long as Settings says, as it flags runtimes. The ones Xcode makes on its
@@ -194,10 +200,14 @@ Scripts/install-cli.sh         # links pengki into ~/.local/bin
   item's panel has About, Check for Updates…, Settings… and Quit. When the
   automatic check finds an update, an orange dot sits in the item's ring
   until you look at it, and the same dot leads Update Available… at the top
-  of the panel; no update window opens on its own. When updates download on their own, the row reads Install
-  Update and Relaunch once the download is done. Turn on Open at login and
-  it starts when you log in, waiting in the menu bar without its window, so
-  the daily scan carries on after a restart.
+  of the panel; no update window opens on its own. When updates download on
+  their own, the row reads Install Update and Relaunch once the download is
+  done. Turn on Open at login and it starts when you log in, waiting in the
+  menu bar without its window, so the daily scan carries on after a restart.
+- **The keyboard, VoiceOver and Increase Contrast** work on the Overview:
+  Tab stops at each item and inspector line, VoiceOver reads each one once
+  with its actions, and Increase Contrast makes the charts and the muted
+  text stronger.
 - **Report a problem or suggest an idea** from the Help menu. It opens the
   issue form on GitHub, with the versions filled in, for you to finish and
   send.
@@ -222,9 +232,9 @@ pengki --version                  # the version and build, for a bug report
 `PENGKI_PROJECT_DIRS` and `PENGKI_APPLICATIONS_DIRS` set the project and
 applications folders (their names from before the rename,
 `DEVSWEEP_PROJECT_DIRS` and `DEVSWEEP_APPLICATIONS_DIRS`, still work), and
-`NO_COLOR` turns colors off. The report also lists
-the git worktrees it found, with the command that removes each one with
-nothing to lose.
+`NO_COLOR` turns colors off. The report also lists installed Xcodes,
+simulator runtimes and the git worktrees it found, with the command that
+removes a runtime it flags or a worktree with nothing to lose.
 
 ## Privacy
 
@@ -306,7 +316,7 @@ make app          # build/Pengki Dev.app, beside the released app
 
 One Swift package: `PengkiKit` scans, measures and cleans; the
 `pengki` command line and the app sit on it. The app is MVVM on
-Observation: a view model per screen, six shared models underneath, plain
+Observation: a view model per screen, shared models underneath, plain
 values for the numbers and the words, and a coordinator that builds them.
 The models take each other through small protocols, so each one is tested
 with fakes in place of the others.
