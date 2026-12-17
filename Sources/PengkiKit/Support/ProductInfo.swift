@@ -35,7 +35,7 @@ public enum ProductInfo {
     public static let version = "0.10.0"
 
     /// The build number, as in `version.env`: when the release was cut, in UTC.
-    public static let build = "202612170636"
+    public static let build = "202612172045"
 
     /// Where the project lives; the About window and the Help menu link here.
     public static let repository = URL(string: "https://github.com/JaviLorbada/pengki")!
