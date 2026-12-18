@@ -17,7 +17,7 @@ public struct ProjectBuildScanner: Scanner {
 
     public func collect(in context: ScanContext) async -> [String] {
         var result: [String] = []
-        for folder in await context.projects.folders(named: self.folderName) {
+        for await folder in await context.projects.folders(named: self.folderName) {
             guard let real = context.policy.safePath(folder), qualifies(real) else {
                 continue
             }

@@ -1,6 +1,6 @@
-/// Finds folders by name in the project folders, once per name. It never
-/// follows symlinks, and never descends into a match, `~/Library` or a
-/// pruned folder.
+/// Finds folders by name in the project folders, once per name, handing
+/// each over as soon as it's found. It never follows symlinks, and never
+/// descends into a match, `~/Library` or a pruned folder.
 ///
 /// Run under the original script's name it is the script's `find ROOT \(
 /// -path ~/Library -o -name .git -o -name node_modules -o -name Pods -o -name
@@ -12,9 +12,9 @@ actor ProjectSearch {
     let library: String
     /// Never descended into. A search for one of them still finds it.
     let pruned: Set<String>
-    /// One search per name; a second caller for the same name waits for the
-    /// first, while searches for other names run at the same time.
-    private var searches: [String: Task<[String], Never>] = [:]
+    /// One walk per name; a second caller for the same name shares the
+    /// first's, while walks for other names run at the same time.
+    private var searches: [String: (found: FoundFolders, walk: Task<Void, Never>)] = [:]
 
     /// What the bash script's find never descends into.
     static let prunedNames: Set<String> = [".git", "node_modules", "Pods", "DerivedData"]
@@ -30,37 +30,39 @@ actor ProjectSearch {
         self.pruned = outermostBuildFolders ? Self.prunedNames.union(Self.buildFolderNames) : Self.prunedNames
     }
 
-    func folders(named name: String) async -> [String] {
+    /// The folders called `name`, in the order the walk finds them, each as
+    /// soon as it's found. Cancelling the caller stops the walk.
+    func folders(named name: String) -> AsyncStream<String> {
         let search = self.searches[name] ?? {
-            let roots = roots
-            let library = library
-            let pruned = pruned
-            let search = Task {
-                Self.walk(roots: roots, library: library, pruned: pruned, name: name)
+            let found = FoundFolders()
+            let walk = Task {
+                await self.walk(name: name) { found.append($0) }
+                found.finish()
             }
-            self.searches[name] = search
-            return search
+            self.searches[name] = (found, walk)
+            return (found, walk)
         }()
-        return await withTaskCancellationHandler { await search.value } onCancel: { search.cancel() }
+        return search.found.folders(cancelling: search.walk)
     }
 
-    private static func walk(roots: [String], library: String, pruned: Set<String>, name: String) -> [String] {
-        var found: [String] = []
-        for root in roots {
+    /// Off the actor, so a long walk keeps neither the walks for other
+    /// names nor this name's callers waiting.
+    @concurrent
+    private nonisolated func walk(name: String, found: (String) -> Void) async {
+        for root in self.roots {
             FileTree.walk(root) { entry in
                 if Task.isCancelled {
                     return .stop
                 }
-                if entry.path.bytesEqual(library) {
+                if entry.path.bytesEqual(self.library) {
                     return .skipChildren
                 }
                 if entry.kind == .directory || entry.kind == .unreadable, entry.name == name {
-                    found.append(entry.path)
+                    found(entry.path)
                     return .skipChildren
                 }
-                return pruned.contains(entry.name) ? .skipChildren : .proceed
+                return self.pruned.contains(entry.name) ? .skipChildren : .proceed
             }
         }
-        return found
     }
 }
