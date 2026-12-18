@@ -1,6 +1,7 @@
 import Darwin
 import Dispatch
 import Synchronization
+import System
 
 /// Deletes a folder and everything in it, like `rm -rf`, two to three times
 /// faster than `FileManager`: four threads share the work, and each
@@ -17,19 +18,22 @@ import Synchronization
 enum TreeRemover {
     static let threads = 4
 
-    /// Whether everything went. `progress` receives the bytes removed so
-    /// far, from any of the threads.
-    static func remove(_ path: String, progress: (@Sendable (Int64) -> Void)? = nil) -> Bool {
+    /// Removes everything it can, then throws the first error it met, if
+    /// any. `progress` receives the bytes removed so far, from any of the
+    /// threads.
+    static func remove(_ path: String, progress: (@Sendable (Int64) -> Void)? = nil) throws(Errno) {
         let base = unsafe open(FileSystem.dirname(path), O_RDONLY | O_DIRECTORY | O_CLOEXEC)
         guard base >= 0 else {
-            return false
+            throw Errno(rawValue: errno)
         }
 
         defer { close(base) }
         let removal = Removal(base: base, progress: progress)
         removal.push([.list(Removal.Directory(path: FileSystem.basename(path), parent: nil))])
         DispatchQueue.concurrentPerform(iterations: self.threads) { _ in removal.work() }
-        return !removal.failed.load(ordering: .relaxed)
+        if let error = removal.firstError {
+            throw error
+        }
     }
 }
 
@@ -75,12 +79,18 @@ private final class Removal: Sendable {
     let queue = Mutex(Queue())
     /// Signaled once per queued work, and once per thread when it is all done.
     let ready = DispatchSemaphore(value: 0)
-    let failed = Atomic(false)
+    /// The errno of the first step that failed; zero while none has.
+    let firstErrno = Atomic<CInt>(0)
     let removedBytes = Atomic<Int64>(0)
 
     init(base: Int32, progress: (@Sendable (Int64) -> Void)?) {
         self.base = base
         self.progress = progress
+    }
+
+    var firstError: Errno? {
+        let code = self.firstErrno.load(ordering: .relaxed)
+        return code == 0 ? nil : Errno(rawValue: code)
     }
 
     func push(_ work: [Work]) {
@@ -125,7 +135,7 @@ private final class Removal: Sendable {
                 self.unlink(files, in: fd)
                 close(fd)
             } else {
-                self.fail()
+                self.fail(errno)
             }
             self.childFinished(directory)
         }
@@ -134,7 +144,8 @@ private final class Removal: Sendable {
     private func list(_ directory: Directory) {
         let fd = unsafe openat(self.base, directory.path, Self.openFlags)
         guard fd >= 0 else {
-            switch errno {
+            let error = errno
+            switch error {
             case ENOENT:
                 break
             // A file or a symlink now, not a directory: it goes itself. A
@@ -142,10 +153,10 @@ private final class Removal: Sendable {
             case ENOTDIR,
                  ELOOP:
                 if unsafe unlinkat(self.base, directory.path, AT_SYMLINK_NOFOLLOW_ANY) != 0, errno != ENOENT {
-                    self.fail()
+                    self.fail(errno)
                 }
             default:
-                self.fail()
+                self.fail(error)
             }
             directory.parent.map(self.childFinished)
             return
@@ -188,7 +199,7 @@ private final class Removal: Sendable {
         while true {
             let count = unsafe getattrlistbulk(fd, &list, buffer, size, 0)
             if count < 0 {
-                self.fail()
+                self.fail(errno)
             }
             guard count > 0 else {
                 break
@@ -230,7 +241,7 @@ private final class Removal: Sendable {
             if unsafe Darwin.unlinkat(fd, file.name, AT_SYMLINK_NOFOLLOW_ANY) == 0 {
                 removed += file.bytes
             } else if errno != ENOENT {
-                self.fail()
+                self.fail(errno)
             }
         }
         let total = self.removedBytes.wrappingAdd(removed, ordering: .relaxed).newValue
@@ -246,12 +257,13 @@ private final class Removal: Sendable {
     /// Everything in it is done: the directory goes, and its parent counts one less.
     private func finish(_ directory: Directory) {
         if unsafe unlinkat(self.base, directory.path, AT_REMOVEDIR | AT_SYMLINK_NOFOLLOW_ANY) != 0, errno != ENOENT {
-            self.fail()
+            self.fail(errno)
         }
         directory.parent.map(self.childFinished)
     }
 
-    private func fail() {
-        self.failed.store(true, ordering: .relaxed)
+    /// Keeps `code` when it is the first: later ones often follow from it.
+    private func fail(_ code: CInt) {
+        _ = self.firstErrno.compareExchange(expected: 0, desired: code, ordering: .relaxed)
     }
 }
