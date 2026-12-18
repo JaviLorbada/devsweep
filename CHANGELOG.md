@@ -8,6 +8,10 @@ shows and the update window leaves out.
 
 ## Unreleased
 
+- While a scan runs, the items being measured lead the Overview's list,
+  so their sizes count up where you can see them, and each moves to its
+  place by size once measured.
+
 ## 0.10.0
 
 DevSweep is now Pengki, and updating renames the app where it is, keeping

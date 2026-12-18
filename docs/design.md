@@ -36,5 +36,6 @@ The per-item steps are in `Sources/PengkiApp/Views/Style/Palette.swift`.
 Items fill in as they are measured. Unmeasured segments are drawn in a
 faint tone so the ring is whole from the start; the total, the sidebar and
 the disk meter count up live; the blocks slide into place over 0.4 seconds;
-the row being measured pulses. With Reduce Motion on, all of it stands
-still.
+the rows being measured lead the list, so their counts show without
+scrolling, pulse, and slide to their place by size once measured. With
+Reduce Motion on, all of it stands still.

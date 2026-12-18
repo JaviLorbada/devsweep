@@ -78,7 +78,7 @@ enum StatusText {
     /// many items there are.
     static func items(_ facts: Facts) -> String {
         facts.isScanning
-            ? "\(facts.measured) of \(facts.items) measured, largest first"
+            ? "\(facts.measured) of \(facts.items) measured, measuring first"
             : "\(facts.items), largest first"
     }
 

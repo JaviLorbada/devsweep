@@ -51,7 +51,20 @@ struct OverviewViewModelTests {
     }
 
     @Test
-    func `the list is largest first`() {
+    func `while a scan runs, the rows being measured lead the list, by the last scan's size`() {
+        self.scan.tally = Tally(ordered: [
+            ScanRow(.npmCache, .measured, kilobytes: 10),
+            ScanRow(.homebrew, .measuring, kilobytes: 40, previous: 10),
+            ScanRow(.derivedData, .measuring, kilobytes: 5, previous: 50),
+            ScanRow(.swiftpmCache, .measured, kilobytes: 90),
+            ScanRow(.toolCaches, .waiting, kilobytes: 0, previous: 70),
+        ])
+        // Homebrew counts past DerivedData without passing it: no row moves as it counts.
+        #expect(self.overview.rows.map(\.item) == [.derivedData, .homebrew, .swiftpmCache, .npmCache, .toolCaches])
+    }
+
+    @Test
+    func `once nothing is being measured, the list is largest first`() {
         #expect(self.overview.rows.map(\.item) == [.derivedData, .swiftpmCache, .swiftpmBuilds, .npmCache])
     }
 
