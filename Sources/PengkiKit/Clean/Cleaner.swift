@@ -33,9 +33,43 @@ public struct CleanOutcome: Sendable {
     /// The bash script's warnings, without the "<command>: " prefix.
     public var warnings: [String] = []
 
+    /// What one try at one of the item's paths did.
+    enum Attempt: Equatable {
+        /// Already gone, e.g. inside a folder deleted earlier in this run.
+        case gone
+        /// Changed since the scan, so left alone.
+        case skipped
+        case removed(Removed)
+        case failed(Errno?)
+    }
+
     /// Whether everything removed can be put back.
     public var canPutBack: Bool {
         self.mode == .trash && !self.removed.isEmpty && self.removed.allSatisfy { $0.trashed != nil }
+    }
+
+    /// Adds what `attempt` did with `path`, with the bash script's warning
+    /// when it left the path alone.
+    mutating func record(_ attempt: Attempt, of path: String, policy: PathPolicy) {
+        switch attempt {
+        case .gone:
+            break
+        case .skipped:
+            self.skipped.append(path)
+            self.warnings.append(
+                "Skipped \(policy.tilde(path)): it changed since the scan and may now lead outside your home folder.",
+            )
+        case let .removed(removed):
+            self.removed.append(removed)
+        case let .failed(reason):
+            self.failed.append(path)
+            self.reasons[path] = reason
+            self.warnings.append(
+                self.mode == .delete
+                    ? "Couldn't fully delete \(policy.tilde(path))"
+                    : "Couldn't move \(policy.tilde(path)) to the Trash",
+            )
+        }
     }
 }
 
@@ -74,55 +108,49 @@ extension Engine {
                 outcome.warnings.append("brew cleanup failed. Run it yourself to see why.")
             }
         default:
+            var attempts: [CleanOutcome.Attempt] = []
             for path in result.paths {
-                // Already gone, e.g. inside a folder deleted earlier in this run.
-                guard FileSystem.existsOrIsSymlink(path) else {
-                    continue
+                let attempt = await self.attempt(path, mode: mode, tally: tally)
+                if case let .failed(reason) = attempt {
+                    CleanLog().failed(path, of: result.item, mode: mode, reason: reason)
                 }
-
-                // The list holds resolved paths, so any change since the scan
-                // (like a folder swapped for a symlink) makes this check fail.
-                guard policy.stillSafe(path) else {
-                    outcome.skipped.append(path)
-                    outcome.warnings.append(
-                        "Skipped \(policy.tilde(path)): it changed since the scan and may now lead outside your home "
-                            + "folder.",
-                    )
-                    continue
-                }
-
-                switch mode {
-                case .delete:
-                    do {
-                        try await Self.offPool { [files = dependencies.files] in
-                            try files.remove(path, progress: tally.report)
-                        }
-                        outcome.removed.append(.init(original: path, trashed: nil))
-                    } catch {
-                        self.record(error, of: path, in: &outcome)
-                        outcome.warnings.append("Couldn't fully delete \(policy.tilde(path))")
-                    }
-                    tally.finishPath()
-                case .trash:
-                    do {
-                        let trashed = try tools.trash.trash(path)
-                        outcome.removed.append(.init(original: path, trashed: trashed))
-                    } catch {
-                        self.record(error, of: path, in: &outcome)
-                        outcome.warnings.append("Couldn't move \(policy.tilde(path)) to the Trash")
-                    }
-                }
+                attempts.append(attempt)
+            }
+            for (path, attempt) in zip(result.paths, attempts) {
+                outcome.record(attempt, of: path, policy: policy)
             }
         }
         return outcome
     }
 
-    /// Notes that `path` couldn't go, with its errno, in `outcome` and the log.
-    private func record(_ error: any Error, of path: String, in outcome: inout CleanOutcome) {
-        let reason = Errno(error)
-        outcome.failed.append(path)
-        outcome.reasons[path] = reason
-        CleanLog().failed(path, of: outcome.item, mode: outcome.mode, reason: reason)
+    /// One try at `path`, checked again with the policy first.
+    private func attempt(_ path: String, mode: CleanMode, tally: Tally) async -> CleanOutcome.Attempt {
+        guard FileSystem.existsOrIsSymlink(path) else {
+            return .gone
+        }
+
+        // The list holds resolved paths, so any change since the scan
+        // (like a folder swapped for a symlink) makes this check fail.
+        guard policy.stillSafe(path) else {
+            return .skipped
+        }
+
+        do {
+            switch mode {
+            case .delete:
+                defer {
+                    tally.finishPath()
+                }
+                try await Self.offPool { [files = dependencies.files] in
+                    try files.remove(path, progress: tally.report)
+                }
+                return .removed(.init(original: path, trashed: nil))
+            case .trash:
+                return try .removed(.init(original: path, trashed: tools.trash.trash(path)))
+            }
+        } catch {
+            return .failed(Errno(error))
+        }
     }
 
     /// Runs `work` on a GCD thread, so a delete that takes a minute doesn't
