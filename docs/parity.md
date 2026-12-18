@@ -51,6 +51,11 @@ warning, found while the folder is measured. Under the script's name the
 folders are the script's, which lists them
 (`ScanConfig.keepsFoldersWithRepositories`).
 
+As `pengki`, a clean tries each folder it couldn't remove once more, after
+the item's others, and warns only about those that failed twice. Under the
+script's name each folder gets the script's one `rm -rf`
+(`ScanConfig.retriesFailedRemovals`).
+
 The whole run, from preflight to "Done.", is `CommandLineSession` in the
 kit, writing to a `Terminal`; the binary gives it standard input and output
 and the tests a buffer, so the tests exercise the code the binary runs.

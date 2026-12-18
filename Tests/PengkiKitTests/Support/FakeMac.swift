@@ -31,11 +31,12 @@ struct FakeMac {
 
     /// Runs the command line session as the original script, devclean,
     /// against the fake home: the Swift equivalent of the bats suite's
-    /// `run "$DEVCLEAN" ...`.
+    /// `run "$DEVCLEAN" ...`. `files` stands in for the disk when given.
     func devclean(
         _ arguments: String...,
         environment overrides: [String: String?] = [:],
         input: [String]? = nil,
+        files: (any FileSystemAccess)? = nil,
         effectiveUserID: uid_t = geteuid(),
     ) async -> SessionResult {
         var environment = self.home.environment
@@ -57,8 +58,9 @@ struct FakeMac {
             let status = await CommandLineSession.run(
                 options,
                 environment: environment,
-                tools: self.tools.tools,
+                dependencies: Dependencies(tools: self.tools.tools, files: files ?? LiveFileSystem()),
                 terminal: terminal,
+                command: .original,
                 effectiveUserID: effectiveUserID,
             )
             return SessionResult(status: status, terminal: terminal)
