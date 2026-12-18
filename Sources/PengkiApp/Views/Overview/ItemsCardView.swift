@@ -21,7 +21,7 @@ struct ItemsCardView: View {
     /// Sized from the width it is given (its height is fixed by its rows), so
     /// its minimum never follows the width it last had.
     var body: some View {
-        let rows = self.scan.tally.ordered
+        let rows = self.overview.rows
         GeometryReader { proxy in
             self.table(rows: rows, showsBar: Self.showsBar(forWidth: proxy.size.width))
         }
@@ -39,7 +39,7 @@ struct ItemsCardView: View {
         return VStack(spacing: 0) {
             HStack(spacing: 10) {
                 Text("Items").fontWeight(.semibold).layoutPriority(1).accessibilityAddTraits(.isHeader)
-                Text(self.note)
+                Text(self.overview.itemsNote)
                     .font(.callout)
                     .foregroundStyle(.muted)
                     .lineLimit(1)
@@ -73,13 +73,6 @@ struct ItemsCardView: View {
                 )
             }
         }
-    }
-
-    private var note: String {
-        let count = self.scan.scanOrder.count
-        return self.scan.isScanning
-            ? "\(self.scan.tally.measuredCount) of \(count) measured, largest first"
-            : "\(count), largest first"
     }
 }
 
