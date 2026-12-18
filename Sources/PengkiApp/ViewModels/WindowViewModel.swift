@@ -13,8 +13,8 @@ enum Screen: Hashable {
     case worktrees
 }
 
-/// The window's own state: the screen on show, Ring or Blocks, and whether
-/// and where the inspector shows.
+/// The window's own state: the screen on show, Ring or Blocks, whether and
+/// where the inspector shows, and the sheet that lists a notice in full.
 @MainActor
 @Observable
 final class WindowViewModel: Navigation {
@@ -40,6 +40,9 @@ final class WindowViewModel: Navigation {
     var screen: Screen = .overview
     /// The overview's chart, picked in its header.
     var chartStyle: ChartStyle = .ring
+    /// The notice whose whole list a sheet shows, after its alert's Show
+    /// All; closing the sheet clears it.
+    var listedNotice: CleanNotice?
     /// Whether you want the inspector. It shows whenever you do, beside the
     /// center or over it (`inspectorPlacement`).
     private(set) var wantsInspector = true
@@ -60,6 +63,15 @@ final class WindowViewModel: Navigation {
 
     var inspectorShown: Bool {
         self.inspectorPlacement != .hidden
+    }
+
+    /// Lists every line of `notice` in a sheet, once its alert has had a
+    /// moment to close, as a clean waits before its next alert.
+    func showAll(_ notice: CleanNotice) {
+        Task {
+            try? await Task.sleep(for: .milliseconds(300))
+            self.listedNotice = notice
+        }
     }
 
     /// What the inspector's toggle and the View menu do: show or hide it. In

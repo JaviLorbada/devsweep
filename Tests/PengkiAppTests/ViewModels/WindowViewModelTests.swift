@@ -57,4 +57,14 @@ struct WindowViewModelTests {
         window.detailWidthChanged(between)
         #expect(window.inspectorHasRoom, "and docked stays docked")
     }
+
+    @Test
+    func `Show All lists a notice in a sheet once its alert has closed`() async throws {
+        let window = WindowViewModel()
+        let notice = try #require(CleanNotice.notPutBack((1...5).map { "~/Projects/app\($0)/.build" }))
+        window.showAll(notice)
+        #expect(window.listedNotice == nil, "not while the alert closes")
+        await Condition { window.listedNotice != nil }.met()
+        #expect(window.listedNotice?.id == notice.id)
+    }
 }
