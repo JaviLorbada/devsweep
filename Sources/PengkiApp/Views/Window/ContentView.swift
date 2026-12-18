@@ -178,22 +178,7 @@ struct ContentView: View {
             Text(CleanPrompt.message(for: pending, moveToTrash: self.cleaning.moveToTrash))
         }
         .modifier(RemovalSheetsModifier())
-        .alert(
-            self.cleaning.cleanNotice?.title ?? "",
-            isPresented: Binding(
-                get: { self.cleaning.cleanNotice != nil },
-                set: {
-                    if !$0 {
-                        self.cleaning.dismissCleanNotice()
-                    }
-                },
-            ),
-            presenting: self.cleaning.cleanNotice,
-        ) { _ in
-            Button("OK") {}
-        } message: { notice in
-            Text(notice.message)
-        }
+        .modifier(CleanNoticeModifier())
         #if DEBUG
         .transformEnvironment(\.appearsActive) {
             if DebugLaunch.drawsActive {
