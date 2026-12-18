@@ -7,6 +7,7 @@ public struct Engine: Sendable {
     public let dependencies: Dependencies
     public let policy: PathPolicy
     public var measurer: SizeMeasurer
+    let signposts = Signposts()
 
     public var tools: Tools {
         self.dependencies.tools
@@ -69,11 +70,13 @@ public struct Engine: Sendable {
     public func scan(_ options: ScanOptions = .report) -> AsyncStream<ScanEvent> {
         AsyncStream { continuation in
             let task = Task {
+                let interval = self.signposts.scan(options)
                 if options.concurrentItems > 1 {
                     await self.runConcurrently(continuation, options: options)
                 } else {
                     await self.run(continuation, options: options)
                 }
+                interval.end()
                 continuation.finish()
             }
             continuation.onTermination = { _ in task.cancel() }
@@ -114,7 +117,7 @@ public struct Engine: Sendable {
                 return
             }
             continuation.yield(.started(item))
-            let result = await Scanners.scanner(for: item).scan(in: context) { bytes in
+            let result = await context.scan(item) { bytes in
                 continuation.yield(.progress(item, bytes: bytes))
             }
             if Task.isCancelled {
@@ -169,7 +172,7 @@ public struct Engine: Sendable {
                     }
                 case let .item(item):
                     continuation.yield(.started(item))
-                    let result = await Scanners.scanner(for: item).scan(in: context) { bytes in
+                    let result = await context.scan(item) { bytes in
                         continuation.yield(.progress(item, bytes: bytes))
                     }
                     guard !Task.isCancelled else {

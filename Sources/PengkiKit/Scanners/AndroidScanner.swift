@@ -10,7 +10,12 @@ import Foundation
 /// the command line never asks for.
 struct AndroidScanner: ListingScanner {
     func scan(in context: ScanContext) async -> AndroidReport {
-        await self.scan(in: context, now: context.clock.now())
+        let interval = context.signposts.android()
+        defer {
+            interval.end()
+        }
+
+        return await self.scan(in: context, now: context.clock.now())
     }
 
     func scan(in context: ScanContext, now: Date) async -> AndroidReport {
