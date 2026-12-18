@@ -5,7 +5,7 @@
 - `Sources/pengki`: the command line tool. Run under the original script's name, `devclean`, its output is the bash script's, byte for byte.
 - `Sources/PengkiApp`: the SwiftUI app: the window, Settings and the menu bar item. A folder per kind of piece: `App`, `Protocols`, `Models`, `ViewModels`, `Values`, `Views` (a folder per screen), `System`, `Debug`.
 - `Tests/PengkiKitTests`, `Tests/PengkiAppTests`: Swift Testing. The app's tests use the app's folders. Fixtures in `Tests/PengkiKitTests/Fixtures`.
-- `Scripts`: packaging, lint, release, the parity checks and the debug captures.
+- `Scripts`: packaging, lint, release, the parity checks, the benchmark and the debug captures.
 - `docs`: architecture, design, development, packaging, parity with the bash script, releasing.
 
 ## App architecture
