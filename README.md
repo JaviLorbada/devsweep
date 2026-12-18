@@ -5,8 +5,7 @@
 
 # Pengki
 
-Formerly DevSweep. A pengki is the woven bamboo dustpan of Indonesia and
-Malaysia.
+Formerly DevSweep.
 
 See how much space developer caches take up on your Mac, and clean what you
 choose. A SwiftUI app and a command line tool, `pengki`, for macOS 26 on
@@ -33,6 +32,13 @@ finds 64 GB it can give back, 35 GB of it in twelve `.build` folders. It
 also shows an iOS 18.5 simulator runtime taking 18 GB on its own. It moves
 what you pick to the Trash, where Put Back can restore it, and never
 touches what git tracks.
+
+### Why the name
+
+This app used to be called DevSweep, and so did at least eight others that
+clean developers' disks. I wanted a name of its own and chose pengki, the
+woven bamboo dustpan of Indonesia and Malaysia. A dustpan only takes what
+you sweep into it, and this app only cleans what you choose.
 
 ## What it does
 
