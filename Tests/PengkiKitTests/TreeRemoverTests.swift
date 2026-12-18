@@ -1,5 +1,6 @@
 import Darwin
 import Synchronization
+import System
 import Testing
 @testable import PengkiKit
 
@@ -19,7 +20,7 @@ struct TreeRemoverTests {
     }
 
     @Test
-    func `removes nested folders, hidden files and a folder of more files than one thread takes`() {
+    func `removes nested folders, hidden files and a folder of more files than one thread takes`() throws {
         let home = FakeHome()
         let tree = home.outside("DerivedData")
         home.writeZeros("\(tree)/Project-abc/Build/Intermediates.noindex/App.build/File.o", kilobytes: 64)
@@ -32,14 +33,14 @@ struct TreeRemoverTests {
         let expected = self.allocatedBytes(under: tree)
         let reported = Mutex<Int64>(0)
 
-        #expect(TreeRemover.remove(tree) { bytes in reported.withLock { $0 = max($0, bytes) } })
+        try TreeRemover.remove(tree) { bytes in reported.withLock { $0 = max($0, bytes) } }
         #expect(!home.exists(tree))
         #expect(home.exists(home.outside("")), "the folder above stays")
         #expect(reported.withLock { $0 } == expected)
     }
 
     @Test
-    func `removes a symlink inside without following it`() {
+    func `removes a symlink inside without following it`() throws {
         let home = FakeHome()
         let tree = home.outside("cache")
         let target = home.fill(home.outside("elsewhere"))
@@ -47,35 +48,35 @@ struct TreeRemoverTests {
         home.symlink(target, at: "\(tree)/real/to-folder")
         home.symlink("\(target)/file", at: "\(tree)/to-file")
 
-        #expect(TreeRemover.remove(tree))
+        try TreeRemover.remove(tree)
         #expect(!home.exists(tree))
         #expect(home.isFile("\(target)/file"))
     }
 
     @Test
-    func `a folder that is itself a symlink goes as a link, and what it points to stays`() {
+    func `a folder that is itself a symlink goes as a link, and what it points to stays`() throws {
         let home = FakeHome()
         let target = home.fill(home.outside("elsewhere"))
         let link = home.outside("link")
         home.symlink(target, at: link)
 
-        #expect(TreeRemover.remove(link))
+        try TreeRemover.remove(link)
         #expect(!home.exists(link))
         #expect(home.isFile("\(target)/file"))
     }
 
     @Test
-    func `a file goes too`() {
+    func `a file goes too`() throws {
         let home = FakeHome()
         let file = home.outside("file")
         home.write(file, "data")
 
-        #expect(TreeRemover.remove(file))
+        try TreeRemover.remove(file)
         #expect(!home.exists(file))
     }
 
     @Test
-    func `says so when it can't remove everything, and leaves the rest`() {
+    func `says why when it can't remove everything, and leaves the rest`() {
         let home = FakeHome()
         let tree = home.outside("cache")
         home.fill("\(tree)/open")
@@ -83,11 +84,11 @@ struct TreeRemoverTests {
         unsafe chmod(locked, 0o555)
         defer { unsafe chmod(locked, 0o755) }
 
-        #expect(!TreeRemover.remove(tree))
+        #expect(throws: Errno.permissionDenied) { try TreeRemover.remove(tree) }
         #expect(home.isFile("\(locked)/file"))
         #expect(!home.exists("\(tree)/open"))
-        // FileManager can't either, and says why.
-        #expect(throws: (any Error).self) { try LiveFileSystem().remove(tree) { _ in } }
+        // FileManager can't either; the walk's errno says why.
+        #expect(throws: Errno.permissionDenied) { try LiveFileSystem().remove(tree) { _ in } }
     }
 
     @Test

@@ -1,4 +1,5 @@
 public import Foundation
+import System
 
 /// Everything the kit reads from or does to the machine, in one value. The
 /// app and the command line build the live one; tests build fakes, so no
@@ -62,13 +63,24 @@ public struct LiveFileSystem: FileSystemAccess {
     public func exists(_ path: String) -> Bool { FileSystem.exists(path) }
     public func modificationTime(_ path: String) -> Int { FileSystem.modificationTime(path) }
     public func contents(of path: String) -> Data? { FileManager.default.contents(atPath: path) }
+    /// Throws the fast walk's `Errno` when FileManager can't finish either:
+    /// the walk's is the step that failed, where FileManager's can name another.
     public func remove(_ path: String, progress: @escaping @Sendable (Int64) -> Void) throws {
-        if TreeRemover.remove(path, progress: progress) || !FileSystem.existsOrIsSymlink(path) {
-            return
+        do throws(Errno) {
+            try TreeRemover.remove(path, progress: progress)
+        } catch {
+            guard FileSystem.existsOrIsSymlink(path) else {
+                return
+            }
+
+            // Whatever the fast walk couldn't remove, FileManager tries again.
+            let walk = error
+            do {
+                try FileManager.default.removeItem(atPath: path)
+            } catch {
+                throw walk
+            }
         }
-        // Whatever the fast walk couldn't remove, FileManager tries again,
-        // and says why when it can't either.
-        try FileManager.default.removeItem(atPath: path)
     }
 }
 
