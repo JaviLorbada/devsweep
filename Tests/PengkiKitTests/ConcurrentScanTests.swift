@@ -80,7 +80,7 @@ struct ConcurrentScanTests {
     }
 
     @Test
-    func `starts the quick items first and DerivedData last`() async throws {
+    func `starts the quick items first, then DerivedData, and the project searches last`() async throws {
         let mac = self.richMac()
         var started: [Item] = []
         for await event in try mac.engine().scan(.interactive) {
@@ -90,8 +90,11 @@ struct ConcurrentScanTests {
         }
         #expect(Set(started) == Set(Item.allCases))
         // The first four start together, so their order among themselves is the scheduler's.
-        #expect(Set(started.prefix(4)) == Set(Item.quickestFirst.prefix(4)))
-        #expect(started.last == .derivedData)
+        #expect(Set(started.prefix(4)) == Set(Item.windowOrder.prefix(4)))
+        let searches: [Item] = [.cocoapodsPods, .cargoBuilds, .nodeModules, .gradleBuilds, .xcodeBuilds, .swiftpmBuilds]
+        let derivedData = try #require(started.firstIndex(of: .derivedData))
+        #expect(searches.allSatisfy { started.firstIndex(of: $0) ?? 0 > derivedData })
+        #expect(try searches.contains(#require(started.last)))
     }
 
     @Test

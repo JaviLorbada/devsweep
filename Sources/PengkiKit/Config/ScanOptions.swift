@@ -19,17 +19,19 @@ public struct ScanOptions: Sendable, Equatable {
     public static let report = ScanOptions(concurrentItems: 1, concurrentFolders: 1, order: Item.allCases)
 
     /// For the window: several items at once, the quick ones first so the
-    /// ring fills within seconds, DerivedData last so the big one lands at the
-    /// end. Installed Xcodes and runtimes are listed alongside.
-    public static let interactive = ScanOptions(concurrentItems: 4, concurrentFolders: 4, order: Item.quickestFirst)
+    /// ring fills within seconds, then DerivedData and the compilation
+    /// caches, often the biggest, so their counts climb from the start.
+    /// Installed Xcodes and runtimes are listed alongside.
+    public static let interactive = ScanOptions(concurrentItems: 4, concurrentFolders: 4, order: Item.windowOrder)
 }
 
 extension Item {
-    /// Fixed folders first, then what brew and simctl report, then the project
-    /// folder searches, then DerivedData.
-    public static let quickestFirst: [Item] = [
+    /// Fixed folders first, then DerivedData and the compilation caches,
+    /// which count up as they walk, then what brew reports, which comes only
+    /// at its end, then the project folder searches.
+    public static let windowOrder: [Item] = [
         .npmCache, .toolCaches, .deviceInstalls, .simulators, .deviceSupport, .swiftpmCache, .sourcePackages,
-        .homebrew, .cocoapodsPods, .cargoBuilds, .nodeModules, .gradleBuilds, .xcodeBuilds, .swiftpmBuilds,
-        .compilationCache, .derivedData,
+        .derivedData, .compilationCache, .homebrew, .cocoapodsPods, .cargoBuilds, .nodeModules, .gradleBuilds,
+        .xcodeBuilds, .swiftpmBuilds,
     ]
 }

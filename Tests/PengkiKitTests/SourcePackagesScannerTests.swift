@@ -87,7 +87,7 @@ struct SourcePackagesScannerTests {
                     + "  swiftpm-builds",
             ) == product)
         }
-        let packageItems = Item.quickestFirst.drop(while: { $0 != .swiftpmCache })
+        let packageItems = Item.windowOrder.drop(while: { $0 != .swiftpmCache })
         #expect(Array(packageItems.prefix(2)) == [.swiftpmCache, .sourcePackages])
         #expect(try ScanConfig.parseSkip("source-packages") == [.sourcePackages])
         #expect(throws: PreflightError.self) {
