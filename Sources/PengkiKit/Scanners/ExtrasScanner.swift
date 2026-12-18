@@ -4,6 +4,11 @@ import Foundation
 /// worktrees and every simulator. Listed, never deleted by a scan.
 struct ExtrasScanner: ListingScanner {
     func scan(in context: ScanContext) async -> Extras {
+        let interval = context.signposts.extras()
+        defer {
+            interval.end()
+        }
+
         let now = context.clock.now()
         let deviceSets = context.config.includeSimulators
             ? await SimctlDeviceSets(simctl: context.tools.simctl)

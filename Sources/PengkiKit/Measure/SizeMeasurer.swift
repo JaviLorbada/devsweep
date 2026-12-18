@@ -28,6 +28,7 @@ public struct Measurement: Sendable, Equatable {
 public struct SizeMeasurer: Sendable {
     /// How many entries pass between progress reports.
     public var progressInterval: Int
+    private let signposts = Signposts()
 
     public init(progressInterval: Int = 2000) {
         self.progressInterval = progressInterval
@@ -80,6 +81,7 @@ public struct SizeMeasurer: Sendable {
         shouldStop: () -> Bool,
         progress: ((Int64) -> Void)?,
     ) -> Measurement {
+        let interval = self.signposts.folder(path)
         var blocks: Int64 = 0
         var hardLinks = HardLinks()
         var visited = 0
@@ -121,6 +123,7 @@ public struct SizeMeasurer: Sendable {
         }
 
         let kilobytes = (blocks + 1) / 2
+        interval.end(kilobytes: kilobytes)
         if repository == nil {
             progress?(kilobytes * 1024)
         }

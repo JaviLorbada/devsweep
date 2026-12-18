@@ -49,6 +49,11 @@ extension Engine {
         mode: CleanMode,
         progress: (@Sendable (Int64) -> Void)? = nil,
     ) async -> CleanOutcome {
+        let interval = signposts.clean(result.item, mode: mode)
+        defer {
+            interval.end()
+        }
+
         var outcome = CleanOutcome(item: result.item, mode: mode)
         let tally = Tally(progress)
         switch result.item {

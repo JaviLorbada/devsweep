@@ -23,6 +23,7 @@ public struct ScanContext: Sendable {
     /// order on the scanning task, as the report always has.
     let concurrentFolders: Int
     let warn: @Sendable (String) -> Void
+    let signposts = Signposts()
 
     init(
         config: ScanConfig,
@@ -40,6 +41,14 @@ public struct ScanContext: Sendable {
         self.measurer = measurer
         self.concurrentFolders = concurrentFolders
         self.warn = warn
+    }
+
+    /// Finds and measures one item's folders with its scanner.
+    func scan(_ item: Item, progress: @escaping @Sendable (Int64) -> Void) async -> ItemResult {
+        let interval = self.signposts.item(item)
+        let result = await Scanners.scanner(for: item).scan(in: self, progress: progress)
+        interval.end(kilobytes: result.kilobytes)
+        return result
     }
 
     /// Measures each path, reporting the running total of all of them in
