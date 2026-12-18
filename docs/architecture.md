@@ -16,7 +16,9 @@ the project folders it searches, then each item `started`, its `progress` and
 simulator runtimes, and for the app every simulator) and, when the app asks
 for it, what Android Studio keeps.
 The command line scans one item at a time in report order (`ScanOptions.report`);
-the app scans four at a time, quickest first (`ScanOptions.interactive`).
+the app scans four at a time: the quick fixed folders first, then DerivedData
+and the compilation caches, which count up from the start, then Homebrew and
+the project folder searches (`ScanOptions.interactive`).
 
 Each item has a `Scanner`: it lists the folders the item would delete, each
 through the path policy, and measures them the way `du -sk` does. Groups the

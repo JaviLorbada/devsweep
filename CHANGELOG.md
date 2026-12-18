@@ -25,6 +25,9 @@ shows and the update window leaves out.
 - node_modules, Pods, Cargo and build folders count up as each one is
   found, instead of showing their size only once the search of your
   project folders ends.
+- A scan measures DerivedData and the compilation caches right after the
+  quick items, so the biggest sizes count up from the first second,
+  instead of last.
 
 ## 0.10.0
 
