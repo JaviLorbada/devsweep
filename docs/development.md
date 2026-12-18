@@ -81,6 +81,25 @@ analyzer, which needs the compiler's log: it builds everything from clean in
 it, so run it after you add, move or delete code. A line the analyzer reports
 but the code needs ends with `// swiftlint:disable:this <rule> - why`.
 
+## Recording a scan in Instruments
+
+The kit marks where a scan's time goes with signposts, under the subsystem
+`com.javilorbada.devsweep`: in `Scan`, the whole scan and its listings;
+in `Measure`, each item and each folder walked, with its size; in `Clean`,
+each item cleaned. To see them, record a report with Time Profiler and the
+os_signpost instrument, then open the trace:
+
+```bash
+swift build -c release --product pengki && mkdir -p build
+xcrun xctrace record --template 'Time Profiler' --instrument os_signpost \
+  --output build/scan.trace --launch -- .build/release/pengki
+open build/scan.trace
+```
+
+Instruments shows a folder's path in a recording it launched; the unified
+log otherwise keeps it private. To record the app, choose Pengki Dev as
+the target in Instruments, with the same template and instrument.
+
 ## Looking at the window without clicking
 
 Debug builds read a few environment variables, so the window can be checked
