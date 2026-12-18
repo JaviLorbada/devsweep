@@ -1,7 +1,7 @@
 import PengkiKit
 
 /// What a clean left alone of one item: a line for each thing, saying why.
-struct LeftAlone {
+struct LeftAlone: Hashable {
     let item: Item
     let lines: [String]
 

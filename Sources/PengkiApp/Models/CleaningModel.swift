@@ -288,9 +288,9 @@ final class CleaningModel: Cleaning, CleaningTotals {
         return outcome
     }
 
-    /// Shows `notice`, when there is one.
-    private func show(_ notice: CleanNotice?) {
-        guard let notice else {
+    /// Shows `notice`, when it has something to say.
+    private func show(_ notice: CleanNotice) {
+        guard !notice.isEmpty else {
             return
         }
 
