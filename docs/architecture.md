@@ -55,7 +55,9 @@ removes fastest. Every step starts from the folder's parent, opened once,
 and refuses a symlink anywhere along the path (`O_NOFOLLOW_ANY`), so the
 walk can't be led out of the folder; directories are listed with
 `getattrlistbulk`, which gives each file's size for the progress as well.
-Whatever it can't remove, `FileManager` tries again and says why.
+Whatever it can't remove, `FileManager` tries again; when it can't either,
+the walk's first errno says why. It goes in the outcome's `reasons` and the
+unified log, the path private and the errno public.
 
 In code, a scan and a clean read like this:
 

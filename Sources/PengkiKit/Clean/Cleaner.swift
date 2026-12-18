@@ -1,5 +1,6 @@
 import Dispatch
 import Synchronization
+public import System
 
 public enum CleanMode: Sendable, Equatable {
     /// Move to the Trash, so each folder can be put back.
@@ -24,6 +25,9 @@ public struct CleanOutcome: Sendable {
     public var skipped: [String] = []
     /// Paths that could not be fully removed.
     public var failed: [String] = []
+    /// Why each of `failed` couldn't go, when the system said: the errno of
+    /// the step that failed.
+    public var reasons: [String: Errno] = [:]
     /// For simulators and Homebrew: whether simctl or brew reported success.
     public var toolSucceeded: Bool?
     /// The bash script's warnings, without the "<command>: " prefix.
@@ -95,7 +99,7 @@ extension Engine {
                         }
                         outcome.removed.append(.init(original: path, trashed: nil))
                     } catch {
-                        outcome.failed.append(path)
+                        self.record(error, of: path, in: &outcome)
                         outcome.warnings.append("Couldn't fully delete \(policy.tilde(path))")
                     }
                     tally.finishPath()
@@ -104,13 +108,21 @@ extension Engine {
                         let trashed = try tools.trash.trash(path)
                         outcome.removed.append(.init(original: path, trashed: trashed))
                     } catch {
-                        outcome.failed.append(path)
+                        self.record(error, of: path, in: &outcome)
                         outcome.warnings.append("Couldn't move \(policy.tilde(path)) to the Trash")
                     }
                 }
             }
         }
         return outcome
+    }
+
+    /// Notes that `path` couldn't go, with its errno, in `outcome` and the log.
+    private func record(_ error: any Error, of path: String, in outcome: inout CleanOutcome) {
+        let reason = Errno(error)
+        outcome.failed.append(path)
+        outcome.reasons[path] = reason
+        CleanLog().failed(path, of: outcome.item, mode: outcome.mode, reason: reason)
     }
 
     /// Runs `work` on a GCD thread, so a delete that takes a minute doesn't

@@ -1,4 +1,5 @@
 import Foundation
+import System
 import Testing
 @testable import PengkiKit
 
@@ -266,5 +267,21 @@ struct SessionTests {
             "  Deleting SwiftPM package cache...\n", "  Deleting Tool caches (1)...\n", "\nDone. Free space: ", " -> ",
         ))
         #expect(!run.output.contains("Deleting Homebrew"))
+    }
+
+    @Test
+    func `a folder that can't be deleted is left alone with its errno`() async throws {
+        let mac = FakeMac()
+        let home = mac.home
+        let locked = home.fill(home.path("Library/Caches/CocoaPods/locked"))
+        unsafe chmod(locked, 0o555)
+        defer { unsafe chmod(locked, 0o755) }
+        let engine = try mac.engine()
+        let result = try #require(await engine.scan().collected().result(.toolCaches))
+
+        let outcome = await engine.clean(result, mode: .delete)
+        #expect(outcome.failed == result.paths)
+        #expect(outcome.reasons == Dictionary(uniqueKeysWithValues: result.paths.map { ($0, .permissionDenied) }))
+        #expect(outcome.warnings == result.paths.map { "Couldn't fully delete \(engine.policy.tilde($0))" })
     }
 }
