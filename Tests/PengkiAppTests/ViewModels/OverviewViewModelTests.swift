@@ -51,6 +51,11 @@ struct OverviewViewModelTests {
     }
 
     @Test
+    func `the list is largest first`() {
+        #expect(self.overview.rows.map(\.item) == [.derivedData, .swiftpmCache, .swiftpmBuilds, .npmCache])
+    }
+
+    @Test
     func `clean on a row selects the item and asks to clean it`() async {
         let overview = self.overview
         overview.select(.derivedData)

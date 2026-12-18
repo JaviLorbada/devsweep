@@ -72,6 +72,16 @@ final class OverviewViewModel {
         }
     }
 
+    /// The list's rows, in the tally's order.
+    var rows: [ScanRow] {
+        self.scan.tally.ordered
+    }
+
+    /// Beside the list's title: how far the scan has got, or how many items.
+    var itemsNote: String {
+        StatusText.items(self.scan.statusFacts)
+    }
+
     /// What the scan found, whether Xcode and Simulator are open, and what
     /// this session cleaned.
     var statusLine: String {

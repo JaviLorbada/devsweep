@@ -74,6 +74,14 @@ enum StatusText {
         return "Not scanned yet."
     }
 
+    /// Beside the overview list's title: how far the scan has got, or how
+    /// many items there are.
+    static func items(_ facts: Facts) -> String {
+        facts.isScanning
+            ? "\(facts.measured) of \(facts.items) measured, largest first"
+            : "\(facts.items), largest first"
+    }
+
     /// "just now", "3 minutes ago", "yesterday".
     static func relative(_ date: Date, to now: Date) -> String {
         if now.timeIntervalSince(date) < 60 {

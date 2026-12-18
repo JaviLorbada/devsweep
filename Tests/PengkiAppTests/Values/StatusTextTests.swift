@@ -33,6 +33,13 @@ struct StatusTextTests {
     }
 
     @Test
+    func `the items list's note counts while scanning, then says how many items there are`() {
+        #expect(StatusText.items(StatusText.Facts(isScanning: true, measured: 3, items: 11))
+            == "3 of 11 measured, largest first")
+        #expect(StatusText.items(StatusText.Facts(measured: 11, items: 11)) == "11, largest first")
+    }
+
+    @Test
     func `a stopped scan, a startup error and no scan at all each say so`() {
         let stopped = StatusText.Facts(measured: 4, items: 11, notMeasured: 7, lastScan: self.now, now: self.now)
         #expect(StatusText.overview(stopped, runningApps: [.simulator], trashedKilobytes: 0, deletedKilobytes: 0)
