@@ -190,7 +190,7 @@ final class CleaningModel: Cleaning, CleaningTotals {
         }
 
         let mode: CleanMode = self.moveToTrash ? .trash : .delete
-        var problems: [String] = []
+        var leftAlone: [LeftAlone] = []
 
         for item in items {
             guard let row = self.scan.rows[item], row.isLive, let result = row.result else {
@@ -201,13 +201,13 @@ final class CleaningModel: Cleaning, CleaningTotals {
             if item.needsXcodeClosed {
                 await self.apps.refresh()
                 if !self.apps.running.isEmpty {
-                    problems.append("Skipped \(item.name): \(self.apps.sentence)")
+                    leftAlone.append(LeftAlone(item: item, lines: ["Skipped \(item.name): \(self.apps.sentence)"]))
                     continue
                 }
             }
             self.scan.startCleaning(item, kilobytes: nil)
             let outcome = await self.countingDown(item) { await cleaner.clean(result, mode: mode, progress: $0) }
-            problems += outcome.warnings
+            leftAlone.append(LeftAlone(item: item, lines: outcome.warnings))
             let removedSomething = !outcome.removed.isEmpty || outcome.toolSucceeded == true
             self.scan.finishCleaning(item, outcome: removedSomething ? outcome : nil)
             if removedSomething {
@@ -222,8 +222,8 @@ final class CleaningModel: Cleaning, CleaningTotals {
             }
         }
 
-        self.scan.endCleaning(warnings: problems)
-        self.show(.leftAlone(problems))
+        self.scan.endCleaning(warnings: leftAlone.flatMap(\.lines))
+        self.show(.leftAlone(leftAlone))
     }
 
     private func performClean(_ parts: Set<ItemPart>, of item: Item) async {
@@ -265,7 +265,7 @@ final class CleaningModel: Cleaning, CleaningTotals {
             self.partsCleans[item] = partsClean
         }
         self.scan.endCleaning(warnings: outcome.outcome.warnings)
-        self.show(.leftAlone(outcome.outcome.warnings))
+        self.show(.leftAlone([LeftAlone(item: item, lines: outcome.outcome.warnings)]))
     }
 
     /// Runs a clean with `item`'s row counting down as it reports. The

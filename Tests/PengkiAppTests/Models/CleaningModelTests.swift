@@ -150,6 +150,22 @@ struct CleaningModelTests {
     }
 
     @Test
+    func `many things left alone are summed up an item a line, with every one in the list`() async throws {
+        let builds = (1...46).map { "/Users/someone/Projects/app\($0)/.build" }
+        let rows = FakeScanRows(
+            [ItemResult(item: .swiftpmBuilds, paths: builds, kilobytes: 4096, location: "")],
+            cleaner: FakeCleaner(failing: Set(builds)),
+        )
+        let cleaning = CleaningModel(scan: rows, marks: self.marks, apps: FakeRunningApps(), moveToTrash: true)
+        await cleaning.requestClean([.swiftpmBuilds])
+        await Condition { cleaning.cleanNotice != nil }.met()
+        let notice = try #require(cleaning.cleanNotice)
+        #expect(notice.message == "SwiftPM .build folders: 46 folders were left alone.")
+        #expect(notice.list.count == 46)
+        #expect(rows.warnings.count == 46, "the overview's notes keep them too")
+    }
+
+    @Test
     func `Xcode opened after the question: its items are skipped, the rest cleaned`() async throws {
         let apps = FakeRunningApps()
         let cleaning = self.cleaning(apps: apps, moveToTrash: false)

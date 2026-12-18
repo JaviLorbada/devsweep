@@ -11,6 +11,11 @@ shows and the update window leaves out.
 - While a scan runs, the items being measured lead the Overview's list,
   so their sizes count up where you can see them, and each moves to its
   place by size once measured.
+- When a clean leaves a lot alone, its alert stays short enough to fit
+  the screen, with a line for each item and its OK button in reach. Show
+  All lists everything in a sheet that scrolls, and you can select and
+  copy from it. A put back that leaves many folders in the Trash does the
+  same.
 
 ## 0.10.0
 
