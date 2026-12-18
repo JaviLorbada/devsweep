@@ -52,14 +52,16 @@ folders() {
 plist() { printf '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0"><dict>%s</dict></plist>\n' "$2" > "$1"; }
 
 # package <folder>: a Swift package in a git repository that ignores .build,
-# with sources as many as a real project's, most of them not committed.
+# with sources as many as a real project's, most of them not committed. The
+# commit skips the developer's signing and hooks.
 package() {
   folders "$1/Sources" 5 10
   touch "$1/Package.swift"
   echo ".build/" > "$1/.gitignore"
   git -C "$1" init -q
   git -C "$1" add -A
-  git -C "$1" -c user.name=Benchmark -c user.email=benchmark@example.com commit -qm Sources
+  git -C "$1" -c user.name=Benchmark -c user.email=benchmark@example.com \
+    -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -q --no-verify -m Sources
   folders "$1/Sources/More" 40 100
 }
 
@@ -88,7 +90,7 @@ make_home() {
     folders "$tree/.build/arm64-apple-macosx/debug" 20 300
     if ((n % 8 == 0)); then
       for version in 1 2; do
-        git -C "$tree" worktree add -q "$tree-worktree$version" 2> /dev/null
+        git -C "$tree" -c core.hooksPath=/dev/null worktree add -q "$tree-worktree$version" 2> /dev/null
         folders "$tree-worktree$version/.build/arm64-apple-macosx/debug" 20 300
       done
     fi
