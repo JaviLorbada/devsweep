@@ -72,9 +72,13 @@ final class OverviewViewModel {
         }
     }
 
-    /// The list's rows, in the tally's order.
+    /// The list's rows: while a scan runs, the ones being measured first,
+    /// where their counts show without scrolling, by the last scan's size so
+    /// they keep their places as they count; then the tally's order, which
+    /// is the whole list once the scan is done.
     var rows: [ScanRow] {
-        self.scan.tally.ordered
+        let ordered = self.scan.tally.ordered
+        return ordered.filter { $0.state == .measuring } + ordered.filter { $0.state != .measuring }
     }
 
     /// Beside the list's title: how far the scan has got, or how many items.

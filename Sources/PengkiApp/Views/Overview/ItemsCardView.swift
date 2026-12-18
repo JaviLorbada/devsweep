@@ -1,8 +1,9 @@
 import PengkiKit
 import SwiftUI
 
-/// The eleven items, largest first: mark, color, name, a proportional bar,
-/// size and what can be done with it.
+/// The items, largest first, and while a scan runs the ones being measured
+/// above them: mark, color, name, a proportional bar, size and what can be
+/// done with it.
 struct ItemsCardView: View {
     @Environment(OverviewViewModel.self) private var overview
     @Environment(ScanModel.self) private var scan
