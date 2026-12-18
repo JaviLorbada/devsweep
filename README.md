@@ -35,10 +35,10 @@ touches what git tracks.
 
 ### Why the name
 
-This app used to be called DevSweep, and so did at least eight others that
-clean developers' disks. I wanted a name of its own and chose pengki, the
-woven bamboo dustpan of Indonesia and Malaysia. A dustpan only takes what
-you sweep into it, and this app only cleans what you choose.
+This app used to be called DevSweep, like at least eight others that clean
+developers' disks. I wanted a name of its own and chose pengki, the woven
+bamboo dustpan of Indonesia and Malaysia. A dustpan only takes what you
+sweep into it, and this app only cleans what you choose.
 
 ## What it does
 
