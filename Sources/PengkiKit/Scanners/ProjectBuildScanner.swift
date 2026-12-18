@@ -16,33 +16,24 @@ public struct ProjectBuildScanner: Scanner {
     }
 
     public func collect(in context: ScanContext) async -> [String] {
-        var result: [String] = []
-        for await folder in await context.projects.folders(named: self.folderName) {
-            guard let real = context.policy.safePath(folder), qualifies(real) else {
-                continue
-            }
-
-            if await GitTracking.isUntracked(
-                real,
-                environment: context.config.environment,
-                git: context.tools.git,
-                policy: context.policy,
-                warn: context.warn,
-            ) {
-                result.append(real)
-            }
-        }
-        return result
+        let (found, finding) = AsyncStream.makeStream(of: String.self)
+        await self.list(in: context, to: finding)
+        return await found.reduce(into: []) { $0.append($1) }
     }
 
-    /// Lists and measures, one walk per folder. A folder holding a git
-    /// repository is kept, with its size: left out with a warning, or for
-    /// the app listed with the others.
+    /// Lists and measures, one walk per folder, each folder as soon as the
+    /// search finds it, so the count climbs while the search goes on. A
+    /// folder holding a git repository is kept, with its size: left out with
+    /// a warning, or for the app listed with the others.
     public func scan(in context: ScanContext, progress: @escaping @Sendable (Int64) -> Void) async -> ItemResult {
-        let folders = await collect(in: context).sortedUniqueBytewise()
+        let (found, finding) = AsyncStream.makeStream(of: String.self)
+        async let listing: Void = self.list(in: context, to: finding)
         let search = context.config.keepsFoldersWithRepositories ? self.repositories : nil
-        let sizes = await context.measure(folders, search: search, progress: progress)
-        let measured = Array(zip(folders, sizes))
+        let measured = await context.measure(found, search: search, progress: progress)
+            .sorted { $0.path.utf8.lexicographicallyPrecedes($1.path.utf8) }
+        await listing
+        let folders = measured.map(\.path)
+        let sizes = measured.map(\.measurement)
         let kept = measured.compactMap { folder, measurement in
             measurement.repository.map {
                 KeptFolder(path: folder, repository: $0, kilobytes: measurement.kilobytes)
@@ -56,6 +47,30 @@ public struct ProjectBuildScanner: Scanner {
         }
         let listed = measured.filter { $0.1.repository == nil }
         return await self.result(listed.map(\.0), measured: listed.map(\.1), kept: kept, in: context)
+    }
+
+    /// Hands over each folder the search finds that the item lists, once git
+    /// has answered for it, in the order the search finds them, each once.
+    private func list(in context: ScanContext, to finding: AsyncStream<String>.Continuation) async {
+        var listed = Set<[UInt8]>()
+        for await folder in await context.projects.folders(named: self.folderName) {
+            guard let real = context.policy.safePath(folder), qualifies(real) else {
+                continue
+            }
+
+            let untracked = await GitTracking.isUntracked(
+                real,
+                environment: context.config.environment,
+                git: context.tools.git,
+                policy: context.policy,
+                warn: context.warn,
+            )
+            // Bytes, as `sort -u` compares them.
+            if untracked, listed.insert(Array(real.utf8)).inserted {
+                finding.yield(real)
+            }
+        }
+        finding.finish()
     }
 
     /// Why a folder holding a git repository is kept.
