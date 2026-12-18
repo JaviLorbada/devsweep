@@ -59,44 +59,73 @@ public struct ScanContext: Sendable {
         search: RepositorySearch? = nil,
         progress: @escaping @Sendable (Int64) -> Void,
     ) async -> [Measurement] {
-        if self.concurrentFolders <= 1 || paths.count <= 1 {
-            var results: [Measurement] = []
+        let (listed, listing) = AsyncStream.makeStream(of: String.self)
+        for path in paths {
+            listing.yield(path)
+        }
+        listing.finish()
+        let atOnce = min(self.concurrentFolders, paths.count)
+        return await self.measure(listed, atOnce: atOnce, search: search, progress: progress).map(\.measurement)
+    }
+
+    /// `measure` for paths still being found: each is measured as soon as
+    /// `paths` hands it over. The results come back in the order the paths
+    /// came, each with its path.
+    func measure(
+        _ paths: AsyncStream<String>,
+        search: RepositorySearch? = nil,
+        progress: @escaping @Sendable (Int64) -> Void,
+    ) async -> [(path: String, measurement: Measurement)] {
+        await self.measure(paths, atOnce: self.concurrentFolders, search: search, progress: progress)
+    }
+
+    /// Up to `atOnce` walks at the same time; with 1 or fewer, one after
+    /// another on the scanning task.
+    private func measure(
+        _ paths: AsyncStream<String>,
+        atOnce: Int,
+        search: RepositorySearch?,
+        progress: @escaping @Sendable (Int64) -> Void,
+    ) async -> [(path: String, measurement: Measurement)] {
+        if atOnce <= 1 {
+            var results: [(path: String, measurement: Measurement)] = []
             var done: Int64 = 0
-            for path in paths {
+            for await path in paths {
                 if Task.isCancelled {
                     break
                 }
                 let base = done * 1024
                 let measured = self.measurer.measure(path, search: search) { progress(base + $0) }
                 done += measured.repository == nil ? measured.kilobytes : 0
-                results.append(measured)
+                results.append((path, measured))
             }
             return results
         }
-        let running = Mutex([Int64](repeating: 0, count: paths.count))
-        return await withTaskGroup(of: (Int, Measurement).self) { group in
-            var next = 0
-            func add() {
-                let index = next
-                next += 1
+        let running = Mutex<[Int64]>([])
+        return await withTaskGroup(of: (Int, String, Measurement).self) { group in
+            var results: [(Int, String, Measurement)] = []
+            var started = 0
+            for await path in paths {
+                if started - results.count >= atOnce, let measured = await group.next() {
+                    results.append(measured)
+                }
+                if Task.isCancelled {
+                    break
+                }
+                let index = started
+                started += 1
+                running.withLock { $0.append(0) }
                 group.addTask {
-                    let measured = await measurer.measureOffPool(paths[index], search: search) { bytes in
+                    let measured = await measurer.measureOffPool(path, search: search) { bytes in
                         progress(running.withLock { $0[index] = bytes; return $0.reduce(0, +) })
                     }
-                    return (index, measured)
+                    return (index, path, measured)
                 }
             }
-            while next < min(self.concurrentFolders, paths.count) {
-                add()
+            for await measured in group {
+                results.append(measured)
             }
-            var results = [Measurement?](repeating: nil, count: paths.count)
-            while let (index, measured) = await group.next() {
-                results[index] = measured
-                if next < paths.count, !Task.isCancelled {
-                    add()
-                }
-            }
-            return results.compactMap(\.self)
+            return results.sorted { $0.0 < $1.0 }.map { ($0.1, $0.2) }
         }
     }
 

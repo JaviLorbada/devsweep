@@ -32,7 +32,7 @@ final class FakeTools: @unchecked Sendable {
     var freeBytes: Int64?
     var gitEnvironment: [String: String]
     /// Replaces git with an answer, nil meaning git failed.
-    var gitAnswer: (@Sendable (String, String) -> String?)?
+    var gitAnswer: (@Sendable (String, String) async -> String?)?
     let trashFolder: String
 
     init(home: FakeHome) {
@@ -228,11 +228,11 @@ struct LoggingGit: GitClient {
 
 struct FakeGit: GitClient {
     let log: CallLog
-    let answer: @Sendable (String, String) -> String?
+    let answer: @Sendable (String, String) async -> String?
 
     func trackedFiles(in directory: String, named name: String) async -> String? {
         self.log.record("git -C \(directory) ls-files -- \(name)")
-        return self.answer(directory, name)
+        return await self.answer(directory, name)
     }
 
     // Answers only `ls-files`; everything else fails, as a broken git would.

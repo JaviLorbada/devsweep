@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 import Testing
 @testable import PengkiKit
 
@@ -96,6 +97,84 @@ struct ProjectBuildScannerTests {
         let engine = try mac.engine()
         let result = try #require(await engine.scan().collected().result(kind.item))
         #expect(result.paths == ["\(engine.policy.homeReal)/Workspace/Ignored/\(kind.folder)"])
+    }
+
+    @Test(arguments: [ScanOptions.report, .interactive])
+    func `a folder's size counts as soon as the search finds it`(_ options: ScanOptions) async throws {
+        let mac = FakeMac()
+        let home = mac.home
+        let p = home.projects
+        // Each in a git repository, so git is asked about each folder.
+        for project in ["A", "B"] {
+            home.mkdir("\(p)/\(project)/.git")
+            home.touch("\(p)/\(project)/package.json")
+            home.writeZeros("\(p)/\(project)/node_modules/blob", kilobytes: 64)
+        }
+        // Git answers for the second folder once a size has come in, or
+        // after ten seconds.
+        let asked = Mutex(0)
+        let counted = Mutex(false)
+        let answeredSecond = Mutex(false)
+        mac.tools.gitAnswer = { _, _ in
+            if asked.withLock({ $0 += 1; return $0 }) == 2 {
+                let deadline = ContinuousClock.now + .seconds(10)
+                while !counted.withLock({ $0 }), ContinuousClock.now < deadline {
+                    try? await Task.sleep(for: .milliseconds(10))
+                }
+                answeredSecond.withLock { $0 = true }
+            }
+            return ""
+        }
+
+        let engine = try mac.engine(skipped: Set(Item.allCases).subtracting([.nodeModules]), includeExtras: false)
+        var countedBeforeSecondAnswer: Bool?
+        var result: ItemResult?
+        for await event in engine.scan(options) {
+            switch event {
+            case let .progress(.nodeModules, bytes) where bytes > 0 && countedBeforeSecondAnswer == nil:
+                countedBeforeSecondAnswer = !answeredSecond.withLock { $0 }
+                counted.withLock { $0 = true }
+            case let .finished(finished):
+                result = finished
+            default:
+                break
+            }
+        }
+        #expect(countedBeforeSecondAnswer == true)
+        #expect(result?.paths == ["A", "B"].map { "\(engine.policy.homeReal)/Workspace/\($0)/node_modules" })
+        #expect(result?.kilobytes == 128)
+    }
+
+    @Test(arguments: [ScanOptions.report, .interactive])
+    func `a search that finds nothing to list still ends`(_ options: ScanOptions) async throws {
+        let mac = FakeMac()
+        let home = mac.home
+        let p = home.projects
+        home.touch("\(p)/App/package.json")
+        home.fill("\(p)/Loose/node_modules")
+
+        let engine = try mac.engine(skipped: Set(Item.allCases).subtracting([.nodeModules]), includeExtras: false)
+        var events: [ScanEvent] = []
+        for await event in engine.scan(options) {
+            events.append(event)
+        }
+        let result = try #require(events.result(.nodeModules))
+        #expect(result.paths.isEmpty)
+        #expect(result.kilobytes == 0)
+        #expect(!events.contains {
+            if case let .progress(_, bytes) = $0 {
+                bytes > 0
+            } else {
+                false
+            }
+        })
+        #expect(events.contains {
+            if case .done = $0 {
+                true
+            } else {
+                false
+            }
+        })
     }
 
     @Test(arguments: kinds)

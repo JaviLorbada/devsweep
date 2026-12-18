@@ -22,6 +22,9 @@ shows and the update window leaves out.
   All lists everything in a sheet that scrolls, and you can select and
   copy from it. A put back that leaves many folders in the Trash does the
   same.
+- node_modules, Pods, Cargo and build folders count up as each one is
+  found, instead of showing their size only once the search of your
+  project folders ends.
 
 ## 0.10.0
 
