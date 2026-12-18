@@ -8,6 +8,8 @@ shows and the update window leaves out.
 
 ## Unreleased
 
+- Why a clean couldn't delete a folder goes to the system log, under the
+  Clean category, to find what held it up.
 - While a scan runs, the items being measured lead the Overview's list,
   so their sizes count up where you can see them, and each moves to its
   place by size once measured.
