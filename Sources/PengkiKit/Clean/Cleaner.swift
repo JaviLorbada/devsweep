@@ -41,6 +41,13 @@ public struct CleanOutcome: Sendable {
         case skipped
         case removed(Removed)
         case failed(Errno?)
+
+        var failed: Bool {
+            if case .failed = self {
+                return true
+            }
+            return false
+        }
     }
 
     /// Whether everything removed can be put back.
@@ -76,9 +83,11 @@ public struct CleanOutcome: Sendable {
 extension Engine {
     /// Cleans one scanned item. Every path is checked again with the policy
     /// right before it goes; one that no longer resolves to the same place is
-    /// skipped with a warning. Simulators go through `simctl delete
-    /// unavailable` and Homebrew through `brew cleanup` whatever the mode, since
-    /// those tools own their files.
+    /// skipped with a warning. With `retriesFailedRemovals`, each path that
+    /// couldn't go is tried once more after the others; the warnings stay in
+    /// the paths' order. Simulators go through `simctl delete unavailable`
+    /// and Homebrew through `brew cleanup` whatever the mode, since those
+    /// tools own their files.
     ///
     /// - Parameter progress: while deleting, the bytes removed so far across
     ///   the item's paths, several times a second, from any thread.
@@ -112,15 +121,46 @@ extension Engine {
             for path in result.paths {
                 let attempt = await self.attempt(path, mode: mode, tally: tally)
                 if case let .failed(reason) = attempt {
-                    CleanLog().failed(path, of: result.item, mode: mode, reason: reason)
+                    CleanLog().failed(path, of: result.item, mode: mode, reason: reason, try: 1)
                 }
                 attempts.append(attempt)
+            }
+            if config.retriesFailedRemovals {
+                await self.retry(&attempts, of: result, mode: mode, tally: tally)
             }
             for (path, attempt) in zip(result.paths, attempts) {
                 outcome.record(attempt, of: path, policy: policy)
             }
         }
         return outcome
+    }
+
+    /// Tries each path that failed once more, after the item's others: what
+    /// held one up, like a folder something was still writing to, has often
+    /// passed by then.
+    private func retry(
+        _ attempts: inout [CleanOutcome.Attempt],
+        of result: ItemResult,
+        mode: CleanMode,
+        tally: Tally,
+    ) async {
+        for (index, path) in result.paths.enumerated() where attempts[index].failed {
+            var attempt = await self.attempt(path, mode: mode, tally: tally)
+            // Deleting, a path gone now went with the first try's rest.
+            if attempt == .gone, mode == .delete {
+                attempt = .removed(.init(original: path, trashed: nil))
+            }
+            switch attempt {
+            case let .failed(reason):
+                CleanLog().failed(path, of: result.item, mode: mode, reason: reason, try: 2)
+            case .removed:
+                CleanLog().recovered(path, of: result.item, mode: mode)
+            case .gone,
+                 .skipped:
+                break
+            }
+            attempts[index] = attempt
+        }
     }
 
     /// One try at `path`, checked again with the policy first.
