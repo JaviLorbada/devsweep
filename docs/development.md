@@ -100,6 +100,22 @@ Instruments shows a folder's path in a recording it launched; the unified
 log otherwise keeps it private. To record the app, choose Pengki Dev as
 the target in Instruments, with the same template and instrument.
 
+## Timing a scan
+
+`make benchmark` builds a fake home in a temp folder and times the tool's
+report on it, in a few minutes: 1.8 million entries in DerivedData folders,
+Swift packages in git with worktrees, node_modules, simulators, and project
+folders with as many sources as real ones. Stubs answer for simctl and brew,
+and it never passes `--run`. It prints the median of five runs. To compare
+builds, give the runs and the tools, which take turns on one home:
+
+```bash
+Scripts/benchmark.sh 7 /tmp/before/pengki .build/release/pengki
+```
+
+`SCALE=2` doubles the projects; `KEEP=1` keeps the home, for a recording
+in Instruments.
+
 ## Looking at the window without clicking
 
 Debug builds read a few environment variables, so the window can be checked

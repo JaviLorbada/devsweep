@@ -302,11 +302,12 @@ make build        # the kit, the tool and the app
 make test         # Swift Testing, in parallel
 make lint         # SwiftFormat, SwiftLint, ShellCheck and actionlint, strict
 make analyze      # unused imports and declarations (minutes)
+make benchmark    # the tool's report timed on a large fake home (minutes)
 make app          # build/Pengki Dev.app, beside the released app
 ```
 
 - [docs/development.md](docs/development.md): requirements, the three test
-  layers, checking the window from a script.
+  layers, recording and timing a scan, checking the window from a script.
 - [docs/architecture.md](docs/architecture.md): how the kit and the app are
   built.
 - [docs/parity.md](docs/parity.md): how the tool matches `devclean`, the bash
