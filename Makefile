@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: build test acceptance lint format analyze app release
+.PHONY: build test acceptance benchmark lint format analyze app release
 
 build:
 	swift build
@@ -14,6 +14,11 @@ test:
 acceptance:
 	./Scripts/bats.sh
 	RUN=1 ./Scripts/compare.sh
+
+# The tool's report timed on a large fake home in a temp folder: the median
+# of five runs.
+benchmark:
+	./Scripts/benchmark.sh
 
 lint:
 	./Scripts/lint.sh lint
