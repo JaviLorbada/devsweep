@@ -11,6 +11,8 @@ import SwiftUI
 /// - Launching finished renames a copy still called DevSweep.app and quits
 ///   for the renamed one; otherwise it brings the app to the front, unless
 ///   macOS opened it, or the copy it stands in for, at login.
+/// - A change of the active Space closes the menu bar panel, as it does a
+///   menu.
 /// - Every half minute: the clock, the free space, and the daily scan.
 ///
 /// It is the one place that names the models' classes: they take each other
@@ -42,6 +44,7 @@ final class AppCoordinator {
     private let activator: any AppActivating
     private let rename: AppRenameModel
     private let launch = LaunchObserver()
+    private let spaces: any ActiveSpaceObserving
 
     /// Whether the window opens as the app launches, for its scene: not in
     /// a renamed copy opened in place of a launch at login, where SwiftUI
@@ -66,6 +69,8 @@ final class AppCoordinator {
     ///     Management when nil.
     ///   - bundle: the app's own file, which launching renames from its
     ///     name before the rename; this copy's bundle when nil.
+    ///   - spaces: says when the active Space changes, for the menu bar
+    ///     panel; the workspace when nil.
     ///   - arguments: the ones the app was opened with.
     init(
         environment: [String: String] = ProcessInfo.processInfo.environment,
@@ -80,6 +85,7 @@ final class AppCoordinator {
         activator: (any AppActivating)? = nil,
         loginItem: (any LoginItemRegistering)? = nil,
         bundle: (any AppBundleMoving)? = nil,
+        spaces: (any ActiveSpaceObserving)? = nil,
         arguments: [String] = ProcessInfo.processInfo.arguments,
     ) {
         let preferences = preferences ?? Preferences()
@@ -142,13 +148,14 @@ final class AppCoordinator {
             loginItem: loginItem,
             arguments: arguments,
         )
+        self.spaces = spaces ?? WorkspaceActiveSpace()
 
         self.wire(apps: workspaceApps)
     }
 
     /// What a scan's start and end set off in the other models, and what
-    /// launching, Xcode or Simulator launching or quitting, and the
-    /// half-minute tick set off.
+    /// launching, Xcode or Simulator launching or quitting, a change of
+    /// Space and the half-minute tick set off.
     private func wire(apps: WorkspaceRunningApps) {
         self.scan.onStart = { [weak self] in
             guard let self else {
@@ -181,6 +188,9 @@ final class AppCoordinator {
             Task {
                 await runningApps?.refresh()
             }
+        }
+        self.spaces.onChange = { [weak menuBar = self.menuBar] in
+            menuBar?.activeSpaceChanged()
         }
         Task { [weak self] in
             while !Task.isCancelled {

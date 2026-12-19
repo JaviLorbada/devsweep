@@ -4,7 +4,7 @@ import PengkiKit
 
 /// A fake Mac for one app test: a home of its own in a temp folder, the
 /// preferences in memory, and macOS as the app's seams show it: the Dock, the
-/// app itself, Login Items, the browser and Notification Center. The models
+/// app itself, Login Items, the browser, Notification Center and Spaces. The models
 /// built on it have none of the tools, so nothing outside the temp folder runs.
 /// The app's own file is called Pengki.app unless a test names it
 /// otherwise, so launching renames nothing.
@@ -18,6 +18,7 @@ struct FakeApp {
     let loginItem = FakeLoginItem()
     let links = RecordingLinkOpener()
     let notifier = RecordingPoster()
+    let spaces = FakeActiveSpace()
     private let arguments: [String]
 
     /// - Parameter arguments: the ones the app was opened with.
@@ -126,6 +127,7 @@ struct FakeApp {
             activator: self.activator,
             loginItem: self.loginItem,
             bundle: self.bundle,
+            spaces: self.spaces,
             arguments: self.arguments,
         )
     }

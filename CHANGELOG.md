@@ -34,6 +34,8 @@ shows and the update window leaves out.
 - A scan searches your project folders once for node_modules, Pods,
   Cargo and build folders together, instead of once for each, so it
   finishes sooner.
+- The menu bar item's panel closes when you switch to another Space, as a
+  menu does, so the next click on the item opens it on the Space you're on.
 
 ## 0.10.0
 

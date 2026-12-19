@@ -3,12 +3,15 @@ import PengkiKit
 
 /// The menu bar item's own state and actions, and its panel's: an update
 /// that waits, Scan Now, Check for Updates…, bringing the app to the front
-/// once the window, Settings or About opens, and Quit. What the last scan
-/// found the panel reads from the scan as it is, through `Tally` and
-/// `StatusText`.
+/// once the window, Settings or About opens, Quit, and closing the panel
+/// when the active Space changes. What the last scan found the panel reads
+/// from the scan as it is, through `Tally` and `StatusText`.
 @MainActor
 @Observable
 final class MenuBarViewModel {
+    /// How many times the panel was asked to close. The panel closes on
+    /// each new request, with SwiftUI's own action.
+    private(set) var closeRequests = 0
     private let scan: any Scanning
     private let updates: any UpdateChecking
     private let app: any AppActivating
@@ -17,6 +20,13 @@ final class MenuBarViewModel {
         self.scan = scan
         self.updates = updates
         self.app = app
+    }
+
+    /// The active Space changed. The panel closes, as a menu does, so it
+    /// isn't left open on a Space no longer in front, and the next click
+    /// on the item opens it on the one that is.
+    func activeSpaceChanged() {
+        self.closeRequests += 1
     }
 
     var scanTitle: String {
