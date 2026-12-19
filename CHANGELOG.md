@@ -36,7 +36,8 @@ shows and the update window leaves out.
   finishes sooner.
 - A scan stops waiting for Homebrew after a minute, so a stuck `brew`
   can no longer keep it from finishing. Homebrew's size then shows as
-  unknown, in the app and in `pengki`.
+  unknown, in the app and in `pengki`, whose report now says unknown for
+  anything it couldn't measure, where it said none.
 
 ## 0.10.0
 
