@@ -33,7 +33,7 @@ struct TreeRemoverTests {
         let expected = self.allocatedBytes(under: tree)
         let reported = Mutex<Int64>(0)
 
-        try TreeRemover.remove(tree) { bytes in reported.withLock { $0 = max($0, bytes) } }
+        try TreeRemover().remove(tree) { bytes in reported.withLock { $0 = max($0, bytes) } }
         #expect(!home.exists(tree))
         #expect(home.exists(home.outside("")), "the folder above stays")
         #expect(reported.withLock { $0 } == expected)
@@ -48,7 +48,7 @@ struct TreeRemoverTests {
         home.symlink(target, at: "\(tree)/real/to-folder")
         home.symlink("\(target)/file", at: "\(tree)/to-file")
 
-        try TreeRemover.remove(tree)
+        try TreeRemover().remove(tree)
         #expect(!home.exists(tree))
         #expect(home.isFile("\(target)/file"))
     }
@@ -60,7 +60,7 @@ struct TreeRemoverTests {
         let link = home.outside("link")
         home.symlink(target, at: link)
 
-        try TreeRemover.remove(link)
+        try TreeRemover().remove(link)
         #expect(!home.exists(link))
         #expect(home.isFile("\(target)/file"))
     }
@@ -71,7 +71,7 @@ struct TreeRemoverTests {
         let file = home.outside("file")
         home.write(file, "data")
 
-        try TreeRemover.remove(file)
+        try TreeRemover().remove(file)
         #expect(!home.exists(file))
     }
 
@@ -84,7 +84,7 @@ struct TreeRemoverTests {
         unsafe chmod(locked, 0o555)
         defer { unsafe chmod(locked, 0o755) }
 
-        #expect(throws: Errno.permissionDenied) { try TreeRemover.remove(tree) }
+        #expect(throws: Errno.permissionDenied) { try TreeRemover().remove(tree) }
         #expect(home.isFile("\(locked)/file"))
         #expect(!home.exists("\(tree)/open"))
         // FileManager can't either; the walk's errno says why.
