@@ -48,7 +48,10 @@ struct PengkiApp: App {
         // What the App Intents reach the app through, before one can run:
         // the system may launch the app just to perform one. Here and not in
         // the coordinator, which tests build many of at once. The registry
-        // is App Intents' own shared one, which it reads; only this adds to it.
+        // is App Intents' own `shared`, which the SDK declares
+        // `nonisolated(unsafe)`: the compiler can't check it for data races,
+        // so strict memory safety asks for `unsafe`. Only this adds to it, on
+        // the main actor, before any intent reads it.
         let scan: any Scanning = app.scan
         let results: any ScanResults = app.scan
         let navigation: any Navigation = app.window
