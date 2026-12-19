@@ -67,7 +67,7 @@ public struct LiveFileSystem: FileSystemAccess {
     /// the walk's is the step that failed, where FileManager's can name another.
     public func remove(_ path: String, progress: @escaping @Sendable (Int64) -> Void) throws {
         do throws(Errno) {
-            try TreeRemover.remove(path, progress: progress)
+            try TreeRemover().remove(path, progress: progress)
         } catch {
             guard FileSystem.existsOrIsSymlink(path) else {
                 return

@@ -15,20 +15,20 @@ import System
 /// Directories are listed with `getattrlistbulk`, which also gives each
 /// file's allocated size for the progress at no extra cost; a `stat` per file
 /// made the whole thing 40% slower.
-enum TreeRemover {
-    static let threads = 4
+struct TreeRemover {
+    private let threads = 4
 
     /// Removes everything it can, then throws the first error it met, if
     /// any. `progress` receives the bytes removed so far, from any of the
     /// threads.
-    static func remove(_ path: String, progress: (@Sendable (Int64) -> Void)? = nil) throws(Errno) {
+    func remove(_ path: String, progress: (@Sendable (Int64) -> Void)? = nil) throws(Errno) {
         let base = unsafe open(FileSystem.dirname(path), O_RDONLY | O_DIRECTORY | O_CLOEXEC)
         guard base >= 0 else {
             throw Errno(rawValue: errno)
         }
 
         defer { close(base) }
-        let removal = Removal(base: base, progress: progress)
+        let removal = Removal(base: base, threads: self.threads, progress: progress)
         removal.push([.list(Removal.Directory(path: FileSystem.basename(path), parent: nil))])
         DispatchQueue.concurrentPerform(iterations: self.threads) { _ in removal.work() }
         if let error = removal.firstError {
@@ -75,6 +75,8 @@ private final class Removal: Sendable {
     static let openFlags = O_RDONLY | O_DIRECTORY | O_NOFOLLOW_ANY | O_CLOEXEC
 
     let base: Int32
+    /// The threads sharing the work, each woken when it is all done.
+    let threads: Int
     let progress: (@Sendable (Int64) -> Void)?
     let queue = Mutex(Queue())
     /// Signaled once per queued work, and once per thread when it is all done.
@@ -83,8 +85,9 @@ private final class Removal: Sendable {
     let firstErrno = Atomic<CInt>(0)
     let removedBytes = Atomic<Int64>(0)
 
-    init(base: Int32, progress: (@Sendable (Int64) -> Void)?) {
+    init(base: Int32, threads: Int, progress: (@Sendable (Int64) -> Void)?) {
         self.base = base
+        self.threads = threads
         self.progress = progress
     }
 
@@ -118,7 +121,7 @@ private final class Removal: Sendable {
                 return $0.outstanding == 0
             }
             if over {
-                for _ in 0..<TreeRemover.threads {
+                for _ in 0..<self.threads {
                     self.ready.signal()
                 }
             }
