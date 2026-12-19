@@ -12,7 +12,7 @@ struct CleanNoticeSheetView: View {
             Text(self.notice.title)
                 .font(.title3.weight(.semibold))
             ScrollView {
-                Text(self.notice.list.joined(separator: "\n"))
+                Text(self.notice.listText)
                     .font(.callout)
                     .textSelection(.enabled)
                     .padding(10)

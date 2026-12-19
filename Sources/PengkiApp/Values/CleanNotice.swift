@@ -66,7 +66,7 @@ enum CleanNotice: Hashable, Identifiable {
             return AlertLines(items.filter { !$0.lines.isEmpty }.map(\.summary)).text
         case let .notPutBack(folders):
             return "Something now stands where they were, or the folder that held them changed. They are still "
-                + "in the Trash:\n" + AlertLines(folders).text
+                + "in the Trash:\n\n" + AlertLines(folders).text
         }
     }
 
@@ -84,5 +84,11 @@ enum CleanNotice: Hashable, Identifiable {
             AlertLines([])
         }
         return lines.isShortened ? lines.lines : []
+    }
+
+    /// Every line, a blank line apart, as Show All's sheet lists them; empty
+    /// when the message says everything.
+    var listText: String {
+        AlertLines(self.list).whole
     }
 }

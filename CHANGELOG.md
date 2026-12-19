@@ -34,6 +34,9 @@ shows and the update window leaves out.
 - A scan searches your project folders once for node_modules, Pods,
   Cargo and build folders together, instead of once for each, so it
   finishes sooner.
+- The alert after a clean that left things alone puts a blank line
+  between them, so each folder and why it stayed reads as one. Show All,
+  and a put back's list of folders still in the Trash, do the same.
 
 ## 0.10.0
 
