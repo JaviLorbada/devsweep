@@ -106,7 +106,7 @@ struct ConcurrentScanTests {
             config: engine.config,
             policy: engine.policy,
             dependencies: Dependencies(tools: mac.tools.tools),
-            projects: ProjectSearch(roots: [], homeReal: engine.policy.homeReal),
+            roots: [],
             measurer: SizeMeasurer(progressInterval: 1),
             warn: { _ in },
         )
@@ -114,7 +114,7 @@ struct ConcurrentScanTests {
             config: engine.config,
             policy: engine.policy,
             dependencies: Dependencies(tools: mac.tools.tools),
-            projects: ProjectSearch(roots: [], homeReal: engine.policy.homeReal),
+            roots: [],
             measurer: SizeMeasurer(progressInterval: 1),
             concurrentFolders: 4,
             warn: { _ in },

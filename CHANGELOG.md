@@ -34,6 +34,10 @@ shows and the update window leaves out.
 - A scan searches your project folders once for node_modules, Pods,
   Cargo and build folders together, instead of once for each, so it
   finishes sooner.
+- The Worktrees list finds its repositories in that same search, instead
+  of searching your project folders again. Like the build folders, it no
+  longer looks inside build, target and .venv folders, whose repositories
+  are a build's own checkouts.
 
 ## 0.10.0
 

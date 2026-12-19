@@ -25,11 +25,12 @@ public struct ScanContext: Sendable {
     let warn: @Sendable (String) -> Void
     let signposts = Signposts()
 
+    /// - Parameter roots: The project folders to search, resolved.
     init(
         config: ScanConfig,
         policy: PathPolicy,
         dependencies: Dependencies,
-        projects: ProjectSearch,
+        roots: [String],
         measurer: SizeMeasurer,
         concurrentFolders: Int = 1,
         warn: @escaping @Sendable (String) -> Void,
@@ -37,7 +38,11 @@ public struct ScanContext: Sendable {
         self.config = config
         self.policy = policy
         self.dependencies = dependencies
-        self.projects = projects
+        self.projects = ProjectSearch(
+            roots: roots,
+            homeReal: policy.homeReal,
+            outermostBuildFolders: config.outermostBuildFolders,
+        )
         self.measurer = measurer
         self.concurrentFolders = concurrentFolders
         self.warn = warn
