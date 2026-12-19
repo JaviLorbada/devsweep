@@ -9,7 +9,8 @@
 /// folder inside another, like a node_modules in Gradle's build folder,
 /// counts only as part of it. Every name it looks for is then pruned, so
 /// each name's walk would go through the same folders: one walk finds them
-/// all, each name's in the order its own walk would.
+/// all, each name's in the order its own walk would, and every `.git` on the
+/// way, for the worktree listing.
 actor ProjectSearch {
     let roots: [String]
     let library: String
@@ -31,16 +32,21 @@ actor ProjectSearch {
     /// belong to it.
     static let buildFolderNames = searchedNames.union([".venv"])
 
+    /// What makes a folder a repository, a linked worktree or a submodule. A
+    /// search for it finds every one, whether a folder, a file or a symlink.
+    static let gitName = ".git"
+
     init(roots: [String], homeReal: String, outermostBuildFolders: Bool = true) {
         self.roots = roots
         self.library = "\(homeReal)/Library"
         self.pruned = outermostBuildFolders ? Self.prunedNames.union(Self.buildFolderNames) : Self.prunedNames
-        self.sharedNames = outermostBuildFolders ? Self.searchedNames : []
+        self.sharedNames = outermostBuildFolders ? Self.searchedNames.union([Self.gitName]) : []
     }
 
-    /// The folders called `name`, in the order the walk finds them, each as
-    /// soon as it's found. The walk stops once every caller has stopped
-    /// listening; a caller after that starts it again.
+    /// The folders called `name`, or for `gitName` every `.git`, in the
+    /// order the walk finds them, each as soon as it's found. What the walk
+    /// found stays for a caller after it ends. The walk stops once every
+    /// caller has stopped listening; a caller after that starts it again.
     func folders(named name: String) -> AsyncStream<String> {
         if let search = self.searches[name], let folders = search.found.folders(named: name, cancelling: search.walk) {
             return folders
@@ -70,10 +76,16 @@ actor ProjectSearch {
                 if Task.isCancelled {
                     return .stop
                 }
+                // A folder comes again once its insides are done.
+                if entry.kind == .directoryPost {
+                    return .proceed
+                }
                 if entry.path.bytesEqual(self.library) {
                     return .skipChildren
                 }
-                if entry.kind == .directory || entry.kind == .unreadable, names.contains(entry.name) {
+                if names.contains(entry.name),
+                   entry.kind == .directory || entry.kind == .unreadable || entry.name == Self.gitName
+                {
                     found(entry.name, entry.path)
                     return .skipChildren
                 }
