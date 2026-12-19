@@ -12,8 +12,9 @@ actor ProjectSearch {
     let library: String
     /// Never descended into. A search for one of them still finds it.
     let pruned: Set<String>
-    /// One walk per name; a second caller for the same name shares the
-    /// first's, while walks for other names run at the same time.
+    /// One walk per name, while it can still be joined; a second caller for
+    /// the same name shares the first's, while walks for other names run at
+    /// the same time.
     private var searches: [String: (found: FoundFolders, walk: Task<Void, Never>)] = [:]
 
     /// What the bash script's find never descends into.
@@ -31,18 +32,20 @@ actor ProjectSearch {
     }
 
     /// The folders called `name`, in the order the walk finds them, each as
-    /// soon as it's found. Cancelling the caller stops the walk.
+    /// soon as it's found. The walk stops once every caller has stopped
+    /// listening; a caller after that starts it again.
     func folders(named name: String) -> AsyncStream<String> {
-        let search = self.searches[name] ?? {
-            let found = FoundFolders()
-            let walk = Task {
-                await self.walk(name: name) { found.append($0) }
-                found.finish()
-            }
-            self.searches[name] = (found, walk)
-            return (found, walk)
-        }()
-        return search.found.folders(cancelling: search.walk)
+        if let search = self.searches[name], let folders = search.found.folders(cancelling: search.walk) {
+            return folders
+        }
+        let found = FoundFolders()
+        let walk = Task {
+            await self.walk(name: name) { found.append($0) }
+            found.finish()
+        }
+        self.searches[name] = (found, walk)
+        // A walk no one has joined yet can't have stopped.
+        return self.folders(named: name)
     }
 
     /// Off the actor, so a long walk keeps neither the walks for other
