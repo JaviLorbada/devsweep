@@ -218,7 +218,7 @@ models and the window's view model through protocols, as view models do.
 
 | Type | What it owns | Who uses it |
 |---|---|---|
-| `WindowViewModel` | The screen on show, Ring or Blocks, whether the inspector shows and where: docked, or floating once the window is too narrow; the sheet that lists a notice in full; and the window asked to open from outside it, which the menu bar item opens, as the view that's there while it is closed. | Sidebar, header, the View menu, the menu bar item |
+| `WindowViewModel` | The screen on show, Ring or Blocks, whether the inspector shows and where: docked, or floating once the window is too narrow; the sheet that lists a notice in full; and the window asked to open from outside it, which the window's scene opens. | Sidebar, header, the View menu, the window's scene |
 | `OverviewViewModel` | The selected item, picking a family, the status line, the Clean buttons and Put Back. | Ring, Blocks, items list, inspector, Overview footer |
 | `KeptFoldersViewModel` | The build folders a scan kept for their git repositories: the warning under their row, the inspector's list of them, and ticking one to clean it. | Items list, the inspector's Kept list |
 | `XcodesViewModel` | The selected Xcode and the screen's subtitle. | Xcode versions |
@@ -383,9 +383,11 @@ properties, which `PengkiApp.init` registers with App Intents'
 just to perform one. The coordinator doesn't, as tests build many of it at
 once. `perform()` only calls the protocols: what it decides is in
 `ReclaimableSpace` and `WindowViewModel.open(_:)`, which the tests build
-with fakes. Opening the window takes a view, and while it is closed the
-menu bar item's label is the one that's there: it opens the window each
-time `openRequests` grows. Nothing cleans from an intent yet.
+with fakes. The window's scene opens the window each time `openRequests`
+grows: the scene is there while the window is closed and the menu bar item
+is off, when no view is. macOS has no App Intents routing to scenes
+(`onAppIntentExecution`), so the scene watches the count instead. Nothing
+cleans from an intent yet.
 `Scripts/package_app.sh` writes the metadata the system reads them from, as
 [packaging](packaging.md) says.
 

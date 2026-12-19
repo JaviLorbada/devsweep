@@ -54,8 +54,8 @@ final class WindowViewModel: Navigation {
     /// above so the footer's buttons stay in reach.
     private(set) var overviewFooterHeight: CGFloat = 0
     /// How many times something outside the window asked for it, as an App
-    /// Intent does. The menu bar item opens the window each time, as only a
-    /// view can: with the window closed, it is the view that's there.
+    /// Intent does. The window's scene opens the window each time: it is
+    /// there while the window is closed, when no view may be.
     private(set) var openRequests = 0
 
     var inspectorPlacement: InspectorPlacement {

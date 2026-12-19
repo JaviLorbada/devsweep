@@ -8,6 +8,7 @@ struct PengkiApp: App {
     @NSApplicationDelegateAdaptor
     private var delegate: AppDelegate // swiftlint:disable:this unused_declaration - SwiftUI installs it
     @State private var app: AppCoordinator
+    @Environment(\.openWindow) private var openWindow
 
     /// Development runs, with or without a fake home, never ask to notify.
     private static var notifier: any NotificationPoster {
@@ -82,6 +83,13 @@ struct PengkiApp: App {
         .commands {
             AppCommands(scan: self.app.scan, window: self.app.window, updates: self.app.updates)
             HelpCommands(links: self.app.links)
+        }
+        // The window, asked for from outside it, as Scan from Shortcuts does.
+        // The scene is there while its window is closed and the menu bar item
+        // is off, when no view of the app is.
+        .onChange(of: self.app.window.openRequests) {
+            self.openWindow(id: "main")
+            self.app.menuBar.bringToFront()
         }
 
         Window("About \(BuildIdentity.current.appName)", id: "about") {
