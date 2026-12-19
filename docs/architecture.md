@@ -386,6 +386,8 @@ once. `perform()` only calls the protocols: what it decides is in
 with fakes. Opening the window takes a view, and while it is closed the
 menu bar item's label is the one that's there: it opens the window each
 time `openRequests` grows. Nothing cleans from an intent yet.
+`Scripts/package_app.sh` writes the metadata the system reads them from, as
+[packaging](packaging.md) says.
 
 ### Layout
 

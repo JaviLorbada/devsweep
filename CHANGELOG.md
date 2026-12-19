@@ -34,6 +34,9 @@ shows and the update window leaves out.
 - A scan searches your project folders once for node_modules, Pods,
   Cargo and build folders together, instead of once for each, so it
   finishes sooner.
+- Shortcuts and Spotlight have two Pengki actions: Scan opens the window
+  and starts a scan, and Get Reclaimable Space says how much the last scan
+  found, without scanning again.
 
 ## 0.10.0
 
