@@ -8,6 +8,8 @@ shows and the update window leaves out.
 
 ## Unreleased
 
+- Pengki's new icon is a glass ring in the chart's five colours, with a
+  bite out of the blue segment. The menu bar keeps its ring.
 - Why a clean couldn't delete a folder goes to the system log, under the
   Clean category, to find what held it up.
 - While a scan runs, the items being measured lead the Overview's list,
