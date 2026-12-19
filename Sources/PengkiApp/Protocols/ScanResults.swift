@@ -2,9 +2,10 @@
 ///
 /// `ScanModel` conforms. `OverviewViewModel`, `MarksModel` and
 /// `KeptFoldersViewModel` take it, so their tests hand them a fake with the
-/// rows they need instead of a scan.
+/// rows they need instead of a scan; `ReclaimableSpaceIntent` reads it.
+/// `Sendable` because an App Intent, which isn't on the main actor, keeps it.
 @MainActor
-protocol ScanResults: AnyObject {
+protocol ScanResults: AnyObject, Sendable {
     /// The rows' order, totals and weights.
     var tally: Tally { get }
     /// What the status lines are written from.

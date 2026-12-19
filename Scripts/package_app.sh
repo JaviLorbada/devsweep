@@ -2,8 +2,8 @@
 #
 # Packages the app from the PengkiApp executable: an Info.plist with the
 # bundle id and version from version.env, the icon compiled from its Icon
-# Composer file in docs/icon, Sparkle's framework, and a signature. Prints
-# the bundle's path.
+# Composer file in docs/icon, the App Intents' metadata, Sparkle's
+# framework, and a signature. Prints the bundle's path.
 #
 # Usage: Scripts/package_app.sh [release|debug]   default release
 #
@@ -54,6 +54,9 @@ if [[ "$config" == debug ]]; then
   destination="${OUTPUT:-$root/build/debug}/$name.app"
   bundle_id="$BUNDLE_ID.debug"
 fi
+
+# Package.swift's platform, which the App Intents' metadata is built for too.
+minimum_system=26.0
 
 swift build --package-path "$root" -c "$config" --product PengkiApp >&2
 bin="$(swift build --package-path "$root" -c "$config" --product PengkiApp --show-bin-path)"
@@ -120,6 +123,7 @@ cat > "$app/Contents/Info.plist" <<EOF
 <dict>
   <key>CFBundleName</key><string>$name</string>
   <key>CFBundleDisplayName</key><string>$name</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleIdentifier</key><string>$bundle_id</string>
   <key>CFBundleExecutable</key><string>$PRODUCT_NAME</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
@@ -127,7 +131,7 @@ cat > "$app/Contents/Info.plist" <<EOF
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$MARKETING_VERSION</string>
   <key>CFBundleVersion</key><string>$BUILD_NUMBER</string>
-  <key>LSMinimumSystemVersion</key><string>26.0</string>
+  <key>LSMinimumSystemVersion</key><string>$minimum_system</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.developer-tools</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSPrincipalClass</key><string>NSApplication</string>
@@ -139,6 +143,50 @@ $updates
 </dict>
 </plist>
 EOF
+
+# The App Intents, which Shortcuts, Spotlight and Siri offer: the system
+# reads them from Metadata.appintents in Contents/Resources, not from the
+# code. Xcode makes it with two tools after linking. SwiftPM compiles what
+# they read, the list of sources and the constant values, and runs neither,
+# so they run here, with the flags Xcode passes them. The inputs are in
+# SwiftPM's intermediates folder, which a new Xcode can move: then the build
+# fails, as an app without its intents would still run, and ship.
+case "$config" in
+  debug) intermediates=Debug ;;
+  *) intermediates=Release ;;
+esac
+arch="$(uname -m)"
+objects="$(dirname "$(dirname "$bin")")/Intermediates.noindex/pengki.build/$intermediates/PengkiApp-p.build/Objects-normal/$arch"
+constvalues=("$objects"/*.swiftconstvalues)
+if [[ ! -f "$objects/PengkiApp.SwiftFileList" || ! -f "${constvalues[0]}" ]]; then
+  echo "error: the App Intents' inputs aren't in $objects" >&2
+  exit 1
+fi
+printf '%s\n' "${constvalues[@]}" > "$work/constvalues.list"
+resources="$app/Contents/Resources"
+metadata="$resources/Metadata.appintents"
+toolchain="$(dirname "$(dirname "$(dirname "$(xcrun --find swift)")")")"
+xcrun appintentsmetadataprocessor --module-name PengkiApp --toolchain-dir "$toolchain" \
+  --sdk-root "$(xcrun --sdk macosx --show-sdk-path)" \
+  --xcode-version "$(xcodebuild -version | awk '/Build version/ { print $3 }')" \
+  --platform-family macOS --deployment-target "$minimum_system" \
+  --target-triple "$arch-apple-macos$minimum_system" --bundle-identifier "$bundle_id" \
+  --binary-file "$executable" --source-file-list "$objects/PengkiApp.SwiftFileList" \
+  --swift-const-vals-list "$work/constvalues.list" --compile-time-extraction \
+  --deployment-aware-processing --no-app-shortcuts-localization --output "$resources" >&2
+if [[ ! -f "$metadata/extract.actionsdata" ]]; then
+  echo "error: no App Intents metadata in $metadata" >&2
+  exit 1
+fi
+# The second trains Siri on the App Shortcuts' phrases, in the Info.plist's
+# development region. It exits 0 when it fails, so its output is the check.
+xcrun appintentsnltrainingprocessor --infoplist-path "$app/Contents/Info.plist" \
+  --temp-dir-path "$work/phrases" --bundle-id "$bundle_id" --product-path "$resources" \
+  --extracted-metadata-path "$metadata" --archive-ssu-assets >&2
+if [[ ! -d "$metadata/nlu" ]]; then
+  echo "error: no App Shortcuts phrases in $metadata" >&2
+  exit 1
+fi
 
 # Inside out, as nested code has to be: Sparkle's helpers, its framework,
 # then the app. Each gets the hardened runtime, and none keeps the

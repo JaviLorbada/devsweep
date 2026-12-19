@@ -1,3 +1,4 @@
+import AppIntents
 import AppKit
 import PengkiKit
 import SwiftUI
@@ -6,7 +7,8 @@ import SwiftUI
 struct PengkiApp: App {
     @NSApplicationDelegateAdaptor
     private var delegate: AppDelegate // swiftlint:disable:this unused_declaration - SwiftUI installs it
-    @State private var app = AppCoordinator(notifier: Self.notifier, updater: Self.updater)
+    @State private var app: AppCoordinator
+    @Environment(\.openWindow) private var openWindow
 
     /// Development runs, with or without a fake home, never ask to notify.
     private static var notifier: any NotificationPoster {
@@ -41,6 +43,21 @@ struct PengkiApp: App {
         // state can say the window was closed, after which the app launched
         // with no window at all. Registered before AppKit reads it.
         UserDefaults.standard.register(defaults: ["ApplePersistenceIgnoreState": true])
+        let app = AppCoordinator(notifier: Self.notifier, updater: Self.updater)
+        self.app = app
+        // What the App Intents reach the app through, before one can run:
+        // the system may launch the app just to perform one. Here and not in
+        // the coordinator, which tests build many of at once. The registry
+        // is App Intents' own `shared`, which the SDK declares
+        // `nonisolated(unsafe)`: the compiler can't check it for data races,
+        // so strict memory safety asks for `unsafe`. Only this adds to it, on
+        // the main actor, before any intent reads it.
+        let scan: any Scanning = app.scan
+        let results: any ScanResults = app.scan
+        let navigation: any Navigation = app.window
+        unsafe AppDependencyManager.shared.add(dependency: scan)
+        unsafe AppDependencyManager.shared.add(dependency: results)
+        unsafe AppDependencyManager.shared.add(dependency: navigation)
     }
 
     var body: some Scene {
@@ -69,6 +86,13 @@ struct PengkiApp: App {
         .commands {
             AppCommands(scan: self.app.scan, window: self.app.window, updates: self.app.updates)
             HelpCommands(links: self.app.links)
+        }
+        // The window, asked for from outside it, as Scan from Shortcuts does.
+        // The scene is there while its window is closed and the menu bar item
+        // is off, when no view of the app is.
+        .onChange(of: self.app.window.openRequests) {
+            self.openWindow(id: "main")
+            self.app.menuBar.bringToFront()
         }
 
         Window("About \(BuildIdentity.current.appName)", id: "about") {

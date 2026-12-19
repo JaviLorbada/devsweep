@@ -210,6 +210,10 @@ Scripts/install-cli.sh         # links pengki into ~/.local/bin
   their own, the row reads Install Update and Relaunch once the download is
   done. Turn on Open at login and it starts when you log in, waiting in the
   menu bar without its window, so the daily scan carries on after a restart.
+- **Shortcuts and Spotlight** have two of Pengki's actions: Scan opens
+  the window and starts a scan, and Get Reclaimable Space says how much
+  the last scan found, without scanning again. Use them in a shortcut or
+  an automation, or type their names in Spotlight.
 - **The keyboard, VoiceOver and Increase Contrast** work on the Overview:
   Tab stops at each item and inspector line, VoiceOver reads each one once
   with its actions, and Increase Contrast makes the charts and the muted
@@ -371,12 +375,15 @@ flowchart TB
   Values["Tally · StatusText · CleanPrompt<br/>numbers and words, as plain values"]
   Seams["App seams<br/>preferences · last scan · notifications<br/>quitting · opening links · updates<br/>the Dock icon · bringing forward, quitting<br/>opening at login · the app's own file"]
   CLI["pengki<br/>command line"]
+  Intents["App Intents<br/>Shortcuts · Spotlight · Siri"]
   Mac[("macOS<br/>files · Trash · simctl · brew · git")]
   GitHub[("GitHub<br/>the latest release's appcast")]
 
   Views -->|"read state, call methods"| ViewModels
   Views -->|"read state, call methods"| Models
   ViewModels -->|"through protocols"| Models
+  Intents -->|"through protocols"| ViewModels
+  Intents -->|"through protocols"| Models
   ViewModels -.-> Values
   Models -.-> Values
   Models -->|"async calls, scan events back"| Engine
@@ -396,9 +403,9 @@ Arrows point the way calls go; state comes back up through Observation.
 follows a scan and a clean through them.
 
 In the code, each kind of piece has a folder under `Sources/PengkiApp`
-(`App`, `Protocols`, `Models`, `ViewModels`, `Values`, `Views`, and `System`
-and `Debug` for the app's own ways into macOS and development builds), and
-the tests use the same folders. To read it, start at `App/AppCoordinator.swift`,
+(`App`, `Protocols`, `Intents`, `Models`, `ViewModels`, `Values`, `Views`,
+and `System` and `Debug` for the app's own ways into macOS and development
+builds), and the tests use the same folders. To read it, start at `App/AppCoordinator.swift`,
 where everything is built and wired, then pick a screen's view model and
 its test, which builds it with fakes.
 

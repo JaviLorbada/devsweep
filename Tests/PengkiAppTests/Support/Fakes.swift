@@ -340,6 +340,10 @@ final class FakeNavigation: Navigation {
     func show(_ screen: Screen) {
         self.screen = screen
     }
+
+    func open(_ screen: Screen) {
+        self.screen = screen
+    }
 }
 
 // MARK: macOS, as the app's seams show it

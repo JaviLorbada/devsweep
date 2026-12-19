@@ -17,6 +17,17 @@ struct WindowViewModelTests {
     }
 
     @Test
+    func `opening from outside the window shows the screen and asks for the window each time`() {
+        let window = WindowViewModel()
+        window.show(.simulators)
+        window.open(.overview)
+        #expect(window.screen == .overview)
+        #expect(window.openRequests == 1)
+        window.open(.overview)
+        #expect(window.openRequests == 2, "asked again on the same screen, the window opens again")
+    }
+
+    @Test
     func `the inspector toggles, docked with room and floating over the center without it`() {
         let window = WindowViewModel()
         let wide = WindowLayout.inspectorShowFrom
