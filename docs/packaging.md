@@ -39,19 +39,20 @@ The script builds the `PengkiApp` executable and wraps it in a bundle:
   shows the commit, and so does the overview's status line unless the build
   is signed for release. `defaults read <bundle>/Contents/Info PengkiCommit`
   reads it from outside.
-- **The icon** is an Icon Composer file, `docs/icon/AppIcon.icon`: a frosted
-  dish and the ring of the five families as separate layers, each with a
-  light and a dark version, over a porcelain or indigo fill. The development
-  build's, `docs/icon/development/AppIcon.icon`, is a blueprint of the same
-  ring and dish in white line art on a graphite grid, labelled DEV. `Scripts/compile_icon.sh`
-  compiles one with Xcode's `actool` into `Assets.car`, where macOS 26 finds
-  the layers and draws the light, dark, clear and tinted appearances, and a
-  flat `AppIcon.icns`; the plist names both as `AppIcon`. Open the file in
-  Icon Composer (in Xcode's Applications) to change it.
-  `swift Scripts/render_icon.swift <icon> <png> [side] [light|dark]` draws it
-  into a PNG as Finder shows it, with Icon Composer's renderer: `AppIcon.png`
-  for the social preview, and the README's `readme-light.png` and
-  `readme-dark.png` at 256 pixels.
+- **The icon** in `docs/icon/AppIcon.icon` shows the five cache families as
+  a glass ring with a bite out of the blue segment. A faint grid of rounded
+  cells sits behind it, six across, on a frosted white tile in light mode
+  and deep indigo in dark mode. Clear and tinted use their own monochrome
+  layers without the grid. Pengki Dev's `docs/icon/development/AppIcon.icon`
+  is a dark blueprint of the same ring, outlined in white with DEV in the
+  centre and amber dashes tracing the bite.
+  Open either file in Icon Composer to adjust the layers or replace an SVG.
+  `Scripts/compile_icon.sh` uses Xcode's `actool` to compile the layers into
+  `Assets.car` and draw a flat `AppIcon.icns`. The plist names both as
+  `AppIcon`. For a PNG as Finder shows it, run
+  `swift Scripts/render_icon.swift <icon> <png> [side] [light|dark]`.
+  The social preview uses the 1024-pixel `AppIcon.png` and the README uses
+  `readme-light.png` and `readme-dark.png` at 256 pixels.
 - **Sparkle**, which updates the app, goes in `Contents/Frameworks`, copied
   with `ditto` so its symlinks stay, and the executable gets the rpath
   `@executable_path/../Frameworks` to find it there. Its XPC services are

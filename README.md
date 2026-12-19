@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/icon/readme-dark.png">
-  <img width="128" alt="The Pengki icon: a ring of five coloured segments floating over a frosted glass dish" src="docs/icon/readme-light.png">
+  <img width="128" alt="Pengki's five-colour glass ring with a bite out of the blue segment, on a faint grid" src="docs/icon/readme-light.png">
 </picture>
 
 # Pengki
