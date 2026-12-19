@@ -56,8 +56,9 @@ public struct CleanOutcome: Sendable {
     }
 
     /// Adds what `attempt` did with `path`, with the bash script's warning
-    /// when it left the path alone.
-    mutating func record(_ attempt: Attempt, of path: String, policy: PathPolicy) {
+    /// when it left the path alone. With `saysWhy`, a failed path's warning
+    /// ends with why it couldn't go, when the system said.
+    mutating func record(_ attempt: Attempt, of path: String, policy: PathPolicy, saysWhy: Bool) {
         switch attempt {
         case .gone:
             break
@@ -71,11 +72,14 @@ public struct CleanOutcome: Sendable {
         case let .failed(reason):
             self.failed.append(path)
             self.reasons[path] = reason
-            self.warnings.append(
-                self.mode == .delete
-                    ? "Couldn't fully delete \(policy.tilde(path))"
-                    : "Couldn't move \(policy.tilde(path)) to the Trash",
-            )
+            let warning = self.mode == .delete
+                ? "Couldn't fully delete \(policy.tilde(path))"
+                : "Couldn't move \(policy.tilde(path)) to the Trash"
+            if saysWhy, let reason {
+                self.warnings.append("\(warning): \(reason.explanation)")
+            } else {
+                self.warnings.append(warning)
+            }
         }
     }
 }
@@ -129,7 +133,7 @@ extension Engine {
                 await self.retry(&attempts, of: result, mode: mode, tally: tally)
             }
             for (path, attempt) in zip(result.paths, attempts) {
-                outcome.record(attempt, of: path, policy: policy)
+                outcome.record(attempt, of: path, policy: policy, saysWhy: config.explainsFailedRemovals)
             }
         }
         return outcome

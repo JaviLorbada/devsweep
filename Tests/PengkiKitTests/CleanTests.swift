@@ -270,7 +270,7 @@ struct SessionTests {
     }
 
     @Test
-    func `a folder that can't be deleted is left alone with its errno`() async throws {
+    func `a folder that can't be deleted is left alone with its errno, and the warning says why`() async throws {
         let mac = FakeMac()
         let home = mac.home
         let locked = home.fill(home.path("Library/Caches/CocoaPods/locked"))
@@ -282,6 +282,8 @@ struct SessionTests {
         let outcome = await engine.clean(result, mode: .delete)
         #expect(outcome.failed == result.paths)
         #expect(outcome.reasons == Dictionary(uniqueKeysWithValues: result.paths.map { ($0, .permissionDenied) }))
-        #expect(outcome.warnings == result.paths.map { "Couldn't fully delete \(engine.policy.tilde($0))" })
+        #expect(outcome.warnings == result.paths.map {
+            "Couldn't fully delete \(engine.policy.tilde($0)): some of it is read-only or belongs to another user"
+        })
     }
 }

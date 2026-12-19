@@ -40,6 +40,10 @@ public struct ScanConfig: Sendable {
     /// the item's others. Run under the original script's name it doesn't,
     /// as the script's `rm -rf` doesn't.
     public var retriesFailedRemovals: Bool
+    /// Whether a clean's warning about a folder that couldn't go says why,
+    /// when the system said. Run under the original script's name it
+    /// doesn't, as the script's doesn't.
+    public var explainsFailedRemovals: Bool
     /// The environment the scan runs in. Git's `GIT_DIR` and `GIT_WORK_TREE`
     /// come from here.
     public var environment: [String: String]
@@ -57,6 +61,7 @@ public struct ScanConfig: Sendable {
         outermostBuildFolders: Bool = true,
         keepsFoldersWithRepositories: Bool = true,
         retriesFailedRemovals: Bool = true,
+        explainsFailedRemovals: Bool = true,
         environment: [String: String] = [:],
     ) {
         self.home = home
@@ -71,6 +76,7 @@ public struct ScanConfig: Sendable {
         self.outermostBuildFolders = outermostBuildFolders
         self.keepsFoldersWithRepositories = keepsFoldersWithRepositories
         self.retriesFailedRemovals = retriesFailedRemovals
+        self.explainsFailedRemovals = explainsFailedRemovals
         self.environment = environment
     }
 
@@ -101,6 +107,7 @@ public struct ScanConfig: Sendable {
             outermostBuildFolders: command == .product,
             keepsFoldersWithRepositories: command == .product,
             retriesFailedRemovals: command == .product,
+            explainsFailedRemovals: command == .product,
             environment: environment,
         )
     }

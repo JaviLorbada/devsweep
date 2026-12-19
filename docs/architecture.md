@@ -66,7 +66,9 @@ Whatever it can't remove, `FileManager` tries again; when it can't either,
 the walk's first errno says why. It goes in the outcome's `reasons` and the
 unified log, the path private and the errno public. A clean tries each
 folder that couldn't go once more after the item's others
-(`ScanConfig.retriesFailedRemovals`).
+(`ScanConfig.retriesFailedRemovals`), and the warning about one that
+still couldn't says why in plain words, `Errno.explanation`
+(`ScanConfig.explainsFailedRemovals`).
 
 In code, a scan and a clean read like this:
 
