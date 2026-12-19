@@ -1,4 +1,5 @@
 import Darwin
+import Synchronization
 import Testing
 @testable import PengkiKit
 
@@ -25,6 +26,39 @@ struct ProjectSearchTests {
     }
 
     @Test
+    func `as pengki, one walk gives each name the folders its own walk would, in the same order`() async throws {
+        let home = FakeHome()
+        let (roots, homeReal) = try self.awkwardTree(in: home)
+        defer { self.unlock(home) }
+        let search = ProjectSearch(roots: roots, homeReal: homeReal)
+
+        var found: [String: [String]] = [:]
+        for name in ProjectSearch.searchedNames.sorted() {
+            found[name] = await search.folders(named: name).collected()
+            let alone = await self.ownWalk(name, in: search)
+            #expect(found[name] == alone, "\(name)")
+            #expect(!alone.isEmpty, "\(name)")
+        }
+        #expect(found["build"]?.contains("\(homeReal)/Workspace/Gone/build") == true)
+        #expect(found["Pods"]?.contains("\(FileSystem.dirname(homeReal))/Code/Game/Pods") == true)
+    }
+
+    @Test
+    func `as devclean, each name has a walk of its own, which goes inside the other build folders`() async throws {
+        let home = FakeHome()
+        let (roots, homeReal) = try self.awkwardTree(in: home)
+        defer { self.unlock(home) }
+        let search = ProjectSearch(roots: roots, homeReal: homeReal, outermostBuildFolders: false)
+
+        let builds = await search.folders(named: "build").collected()
+
+        #expect(builds.contains("\(homeReal)/Workspace/Mixed/target/build"))
+        #expect(builds.contains("\(homeReal)/Workspace/Pkg/.build/checkouts/Dep/build"))
+        let alone = await self.ownWalk("build", in: search)
+        #expect(builds == alone)
+    }
+
+    @Test
     func `a caller that stops listening leaves the others every folder`() async throws {
         let home = FakeHome()
         let (roots, homeReal) = try self.awkwardTree(in: home)
@@ -32,13 +66,13 @@ struct ProjectSearchTests {
         self.slowDown(in: home)
         let search = ProjectSearch(roots: roots, homeReal: homeReal)
 
-        let first = await search.folders(named: "build")
-        let second = await search.folders(named: "build")
-        await first.stopListening()
-        let found = await second.collected()
+        let builds = await search.folders(named: "build")
+        let packages = await search.folders(named: "node_modules")
+        await builds.stopListening()
+        let found = await packages.collected()
 
         let fresh = ProjectSearch(roots: roots, homeReal: homeReal)
-        let uninterrupted = await fresh.folders(named: "build").collected()
+        let uninterrupted = await fresh.folders(named: "node_modules").collected()
         #expect(found == uninterrupted)
     }
 
@@ -52,10 +86,10 @@ struct ProjectSearchTests {
 
         let builds = await search.folders(named: "build")
         await builds.stopListening()
-        let late = await search.folders(named: "build").collected()
+        let late = await search.folders(named: "target").collected()
 
         let fresh = ProjectSearch(roots: roots, homeReal: homeReal)
-        let uninterrupted = await fresh.folders(named: "build").collected()
+        let uninterrupted = await fresh.folders(named: "target").collected()
         #expect(late == uninterrupted)
     }
 
@@ -103,5 +137,14 @@ struct ProjectSearchTests {
     private func unlock(_ home: FakeHome) {
         unsafe chmod("\(home.projects)/Locked", 0o755)
         unsafe chmod("\(home.projects)/Gone/build", 0o755)
+    }
+
+    /// The folders a walk for `name` alone finds, in its order.
+    private func ownWalk(_ name: String, in search: ProjectSearch) async -> [String] {
+        let found = Mutex<[String]>([])
+        await search.walk(names: [name]) { _, folder in
+            found.withLock { $0.append(folder) }
+        }
+        return found.withLock { $0 }
     }
 }

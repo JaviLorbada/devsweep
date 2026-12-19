@@ -31,6 +31,9 @@ shows and the update window leaves out.
 - A scan measures DerivedData and the compilation caches right after the
   quick items, so the biggest sizes count up from the first second,
   instead of last.
+- A scan searches your project folders once for node_modules, Pods,
+  Cargo and build folders together, instead of once for each, so it
+  finishes sooner.
 
 ## 0.10.0
 

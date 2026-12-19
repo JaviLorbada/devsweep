@@ -50,10 +50,14 @@ walked twice. The command line leaves a kept folder out with a warning; the
 app's scan lists it with the others, flagged in the result's `kept`
 (`ScanConfig.listsKeptFolders`), and warns at its row.
 
-`ProjectSearch` walks the project folders once per name and hands each
-folder over as it finds it, so git is asked and the folder measured while
-the walk goes on, and the item's count climbs from its first folder. The
-result is sorted once all are in, so the report reads the same.
+`ProjectSearch` walks the project folders once for every name it looks
+for: pengki keeps out of every build folder, so each name's own walk would
+go through the same folders. Under the script's name, whose search goes
+inside `.build` and `target`, it walks once per name. It hands each folder
+over as it finds it, so git is asked and the folder measured while the
+walk goes on, and the item's count climbs from its first folder. The walk
+stops only once every item waiting on it has stopped. The result is sorted
+once all are in, so the report reads the same.
 
 Deleting for good goes through `TreeRemover`, about twice as fast as
 `FileManager` on a DerivedData folder: four threads share the walk, and each
