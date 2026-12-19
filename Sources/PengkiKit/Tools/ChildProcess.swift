@@ -12,15 +12,14 @@ final class ChildProcess: Sendable {
         var stopped = false
     }
 
-    /// How long the processes get to exit on SIGTERM, which lets git remove
-    /// its lock files, before SIGKILL ends whatever is left.
-    static let grace = DispatchTimeInterval.seconds(1)
-
     private let executable: String
     private let arguments: [String]
     private let environment: [String: String]
     private let input: Data?
     private let passthrough: Bool
+    /// How long the processes get to exit on SIGTERM, which lets git remove
+    /// its lock files, before SIGKILL ends whatever is left.
+    private let grace = DispatchTimeInterval.seconds(1)
     private let state = Mutex(State())
 
     init(executable: String, arguments: [String], environment: [String: String], input: Data?, passthrough: Bool) {
@@ -110,7 +109,7 @@ final class ChildProcess: Sendable {
     /// SIGTERM to the group, then SIGKILL once the grace has passed.
     private func end(_ processGroup: pid_t) {
         killpg(processGroup, SIGTERM)
-        DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + Self.grace) {
+        DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + self.grace) {
             killpg(processGroup, SIGKILL)
         }
     }
