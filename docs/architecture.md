@@ -57,7 +57,13 @@ inside `.build` and `target`, it walks once per name. It hands each folder
 over as it finds it, so git is asked and the folder measured while the
 walk goes on, and the item's count climbs from its first folder. The walk
 stops only once every item waiting on it has stopped. The result is sorted
-once all are in, so the report reads the same.
+once all are in, so the report reads the same. As pengki the walk also
+hands over every `.git` it passes, and keeps what it found, so the
+worktree listing, after the items, reads its repositories from the walk
+instead of walking the folders again. It asks git about the repositories
+and linked worktrees among them, none inside another, and like the
+searches none inside a build folder, where a repository is a build's own
+checkout.
 
 Deleting for good goes through `TreeRemover`, about twice as fast as
 `FileManager` on a DerivedData folder: four threads share the walk, and each

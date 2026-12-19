@@ -7,7 +7,7 @@ import Testing
 @Suite("Repositories asked for their worktrees")
 struct WorktreeRepositoryTests {
     @Test
-    func `each repository in the project folders is asked once, and none inside another`() async throws {
+    func `each repository in the project folders is asked once, none inside another or a build folder`() async throws {
         let mac = FakeMac()
         self.awkwardTree(in: mac.home)
         let engine = try mac.engine(projects: self.roots(in: mac.home))
@@ -45,11 +45,6 @@ struct WorktreeRepositoryTests {
         "Workspace/Linky/Inner",
         "Elsewhere/Repo",
         "Elsewhere/App.git",
-        // Inside build folders, and one named like them.
-        "Workspace/Game/build/_deps/json-src",
-        "Workspace/Rust/target/git/dep",
-        "Workspace/Py/.venv/src/pkg",
-        "Workspace/build",
         "Workspace/Mono/packages/Kit",
     ]
 

@@ -8,8 +8,8 @@ import Foundation
 /// Listing changes nothing.
 struct WorktreeScanner: ListingScanner {
     func scan(in context: ScanContext) async -> [GitWorktree] {
-        let roots = context.policy.projectFolders(context.config.projectDirectories).roots
-        let repositories = self.repositories(under: roots, policy: context.policy)
+        let gits = await context.projects.folders(named: ProjectSearch.gitName).reduce(into: []) { $0.append($1) }
+        let repositories = self.repositories(among: gits, under: context.projects.roots, policy: context.policy)
         var seen: Set<String> = []
         var worktrees: [GitWorktree] = []
         for repository in repositories {
@@ -36,50 +36,61 @@ struct WorktreeScanner: ListingScanner {
         return worktrees.sorted { $0.kilobytes > $1.kilobytes }
     }
 
-    /// The repositories to ask git about, each once: folders holding a `.git`
+    /// The repositories to ask git about, each once, root by root, from
+    /// the `.git` the project search found: folders holding a `.git`
     /// folder, and for a linked worktree, whose `.git` is a file, the
     /// repository it belongs to, when that is inside the home folder, as
-    /// removing a worktree checks. Neither is searched further, nor are
-    /// dependency and build folders, where package checkouts would count as
-    /// repositories.
-    func repositories(under roots: [String], policy: PathPolicy) -> [String] {
-        let library = "\(policy.homeReal)/Library"
-        let pruned = ProjectSearch.prunedNames.union([".build"])
+    /// removing a worktree checks. Nothing inside either counts, nor inside
+    /// the dependency and build folders the search keeps out of, where
+    /// package checkouts would count as repositories.
+    private func repositories(among gits: [String], under roots: [String], policy: PathPolicy) -> [String] {
+        let stops = self.stops(among: gits, policy: policy)
+        let folders = Set(stops.map(\.folder))
         var found: [String] = []
         var seen: Set<String> = []
         for root in roots {
-            FileTree.walk(root) { entry in
-                if Task.isCancelled {
-                    return .stop
-                }
-                guard entry.kind == .directory else {
-                    return .proceed
-                }
-
-                if entry.path.bytesEqual(library) || pruned.contains(entry.name) {
-                    return .skipChildren
-                }
-                let dotGit = "\(entry.path)/.git"
-                guard !FileSystem.isSymlink(dotGit) else {
-                    return .proceed
+            for stop in stops where "\(stop.folder)/".hasBytePrefix("\(root)/") {
+                guard !self.isNested(stop.folder, in: folders, below: root),
+                      let repository = stop.repository, seen.insert(repository).inserted
+                else {
+                    continue
                 }
 
-                if FileSystem.isDirectory(dotGit) {
-                    if seen.insert(entry.path).inserted {
-                        found.append(entry.path)
-                    }
-                    return .skipChildren
-                }
-                if let repository = self.repository(ofWorktree: entry.path) {
-                    if let real = policy.safePath(repository), seen.insert(real).inserted {
-                        found.append(real)
-                    }
-                    return .skipChildren
-                }
-                return .proceed
+                found.append(repository)
             }
         }
         return found
+    }
+
+    /// Each folder whose `.git` makes it a repository or a linked worktree,
+    /// once, in the order the search found them, with the repository to ask:
+    /// nil for a worktree whose repository is outside the home folder. A
+    /// symlinked `.git` doesn't count.
+    private func stops(among gits: [String], policy: PathPolicy) -> [(folder: String, repository: String?)] {
+        var stops: [(folder: String, repository: String?)] = []
+        var seen: Set<String> = []
+        for git in gits where seen.insert(git).inserted && !FileSystem.isSymlink(git) {
+            let folder = FileSystem.dirname(git)
+            if FileSystem.isDirectory(git) {
+                stops.append((folder, folder))
+            } else if let repository = self.repository(ofWorktree: folder) {
+                stops.append((folder, policy.safePath(repository)))
+            }
+        }
+        return stops
+    }
+
+    /// Whether a folder is inside another of `folders`, below `root` or
+    /// `root` itself, as a walk from `root` would have stopped at first.
+    private func isNested(_ folder: String, in folders: Set<String>, below root: String) -> Bool {
+        var parent = folder
+        while parent.hasBytePrefix("\(root)/") {
+            parent = FileSystem.dirname(parent)
+            if folders.contains(parent) {
+                return true
+            }
+        }
+        return false
     }
 
     /// The repository a linked worktree belongs to, from the files git keeps:
