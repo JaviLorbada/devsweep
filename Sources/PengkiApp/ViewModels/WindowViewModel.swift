@@ -14,7 +14,8 @@ enum Screen: Hashable {
 }
 
 /// The window's own state: the screen on show, Ring or Blocks, whether and
-/// where the inspector shows, and the sheet that lists a notice in full.
+/// where the inspector shows, the sheet that lists a notice in full, and
+/// the window asked to open from outside it.
 @MainActor
 @Observable
 final class WindowViewModel: Navigation {
@@ -52,6 +53,10 @@ final class WindowViewModel: Navigation {
     /// The height of the overview's footer, which a floating inspector stays
     /// above so the footer's buttons stay in reach.
     private(set) var overviewFooterHeight: CGFloat = 0
+    /// How many times something outside the window asked for it, as an App
+    /// Intent does. The menu bar item opens the window each time, as only a
+    /// view can: with the window closed, it is the view that's there.
+    private(set) var openRequests = 0
 
     var inspectorPlacement: InspectorPlacement {
         guard self.wantsInspector else {
@@ -103,6 +108,13 @@ final class WindowViewModel: Navigation {
     /// Shows `screen`, as the sidebar does.
     func show(_ screen: Screen) {
         self.screen = screen
+    }
+
+    /// Shows `screen` and asks for the window, open or closed, for what runs
+    /// outside any view.
+    func open(_ screen: Screen) {
+        self.show(screen)
+        self.openRequests += 1
     }
 
     /// Shows the overview with `style`, as the View menu's Ring and Blocks do.

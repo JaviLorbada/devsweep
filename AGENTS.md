@@ -3,7 +3,7 @@
 ## Layout
 - `Sources/PengkiKit`: scanning, measuring, the path policy, cleaning and the report. No AppKit except where a macOS API needs it.
 - `Sources/pengki`: the command line tool. Run under the original script's name, `devclean`, its output is the bash script's, byte for byte.
-- `Sources/PengkiApp`: the SwiftUI app: the window, Settings and the menu bar item. A folder per kind of piece: `App`, `Protocols`, `Models`, `ViewModels`, `Values`, `Views` (a folder per screen), `System`, `Debug`.
+- `Sources/PengkiApp`: the SwiftUI app: the window, Settings and the menu bar item. A folder per kind of piece: `App`, `Protocols`, `Intents`, `Models`, `ViewModels`, `Values`, `Views` (a folder per screen), `System`, `Debug`.
 - `Tests/PengkiKitTests`, `Tests/PengkiAppTests`: Swift Testing. The app's tests use the app's folders. Fixtures in `Tests/PengkiKitTests/Fixtures`.
 - `Scripts`: packaging, lint, release, the parity checks, the benchmark and the debug captures.
 - `docs`: architecture, design, development, packaging, parity with the bash script, releasing.
@@ -14,6 +14,7 @@
 - Shared models hold what several screens read: `ScanModel` (the rows, the scan, the listings, the last scan; only it changes the rows), `CleaningModel`, `MarksModel`, `RunningAppsModel`, `UpdatesModel` (Sparkle, through `AppUpdating`), `DockModel` (the Dock icon, through `DockIconShowing`). Only they call the kit.
 - A view model per screen, or per panel with actions of its own, holds what it owns: `WindowViewModel`, `OverviewViewModel`, `KeptFoldersViewModel` (kept build folders: their rows' warning and the inspector's list), `XcodesViewModel`, `RuntimesViewModel`, `SimulatorsViewModel`, `WorktreesViewModel`, `AndroidViewModel`, `MenuBarViewModel` (the menu bar item's panel), `SettingsViewModel` (Settings' Open at login, through `LoginItemRegistering`). They call the shared models, never the kit.
 - Models and view models take each other through the protocols in `Protocols`, each named for what its user reads: `ScanResults`, `Listings`, `ScanRows`, `Marking`, `RunningApps`, `Cleaning`, `CleaningTotals`, `Navigation`, `Scanning`, `UpdateChecking`; and `Cleaner`, the kit's engine as a clean sees it, which only taking the rows hands out. Only `AppCoordinator` names the classes. `Preferences` is passed as it is.
+- App Intents, in `Intents`, take the protocols as `@Dependency` properties. `PengkiApp.init` registers them, not the coordinator, so no test touches `AppDependencyManager.shared`. `perform()` only calls them: what it decides goes in a value or a model's method.
 - No protocol for the coordinator, which nothing depends on, or for a view model as its views see it: views take the class from the environment.
 - A protocol whose callers and conformers live on the main actor is `@MainActor` as a whole, not member by member, as `AppUpdating`, `AppActivating` and `DockIconShowing` are; each conformer says `@MainActor` itself. Only a protocol that crosses actors is `Sendable`.
 - Numbers and words are plain values, tested without a model: `Tally`, `StatusText`, `CleanPrompt`.

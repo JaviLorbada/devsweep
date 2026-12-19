@@ -3,10 +3,13 @@ import PengkiKit
 import SwiftUI
 
 /// The menu bar item: the icon's ring as a glyph, then the boot volume's
-/// free space.
+/// free space. It also opens the window when an App Intent asks: it is
+/// there while the window is closed, and opening a window takes a view.
 struct MenuBarLabelView: View {
     @Environment(ScanModel.self) private var scan
     @Environment(MenuBarViewModel.self) private var menuBar
+    @Environment(WindowViewModel.self) private var window
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         HStack(spacing: 4) {
@@ -16,6 +19,10 @@ struct MenuBarLabelView: View {
                 Text(Self.title(space))
                     .monospacedDigit()
             }
+        }
+        .onChange(of: self.window.openRequests) {
+            self.openWindow(id: "main")
+            self.menuBar.bringToFront()
         }
     }
 

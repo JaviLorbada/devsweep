@@ -1,3 +1,4 @@
+import AppIntents
 import AppKit
 import PengkiKit
 import SwiftUI
@@ -6,7 +7,7 @@ import SwiftUI
 struct PengkiApp: App {
     @NSApplicationDelegateAdaptor
     private var delegate: AppDelegate // swiftlint:disable:this unused_declaration - SwiftUI installs it
-    @State private var app = AppCoordinator(notifier: Self.notifier, updater: Self.updater)
+    @State private var app: AppCoordinator
 
     /// Development runs, with or without a fake home, never ask to notify.
     private static var notifier: any NotificationPoster {
@@ -41,6 +42,18 @@ struct PengkiApp: App {
         // state can say the window was closed, after which the app launched
         // with no window at all. Registered before AppKit reads it.
         UserDefaults.standard.register(defaults: ["ApplePersistenceIgnoreState": true])
+        let app = AppCoordinator(notifier: Self.notifier, updater: Self.updater)
+        self.app = app
+        // What the App Intents reach the app through, before one can run:
+        // the system may launch the app just to perform one. Here and not in
+        // the coordinator, which tests build many of at once. The registry
+        // is App Intents' own shared one, which it reads; only this adds to it.
+        let scan: any Scanning = app.scan
+        let results: any ScanResults = app.scan
+        let navigation: any Navigation = app.window
+        unsafe AppDependencyManager.shared.add(dependency: scan)
+        unsafe AppDependencyManager.shared.add(dependency: results)
+        unsafe AppDependencyManager.shared.add(dependency: navigation)
     }
 
     var body: some Scene {

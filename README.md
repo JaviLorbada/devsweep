@@ -371,12 +371,15 @@ flowchart TB
   Values["Tally · StatusText · CleanPrompt<br/>numbers and words, as plain values"]
   Seams["App seams<br/>preferences · last scan · notifications<br/>quitting · opening links · updates<br/>the Dock icon · bringing forward, quitting<br/>opening at login · the app's own file"]
   CLI["pengki<br/>command line"]
+  Intents["App Intents<br/>Shortcuts · Spotlight · Siri"]
   Mac[("macOS<br/>files · Trash · simctl · brew · git")]
   GitHub[("GitHub<br/>the latest release's appcast")]
 
   Views -->|"read state, call methods"| ViewModels
   Views -->|"read state, call methods"| Models
   ViewModels -->|"through protocols"| Models
+  Intents -->|"through protocols"| ViewModels
+  Intents -->|"through protocols"| Models
   ViewModels -.-> Values
   Models -.-> Values
   Models -->|"async calls, scan events back"| Engine
@@ -396,9 +399,9 @@ Arrows point the way calls go; state comes back up through Observation.
 follows a scan and a clean through them.
 
 In the code, each kind of piece has a folder under `Sources/PengkiApp`
-(`App`, `Protocols`, `Models`, `ViewModels`, `Values`, `Views`, and `System`
-and `Debug` for the app's own ways into macOS and development builds), and
-the tests use the same folders. To read it, start at `App/AppCoordinator.swift`,
+(`App`, `Protocols`, `Intents`, `Models`, `ViewModels`, `Values`, `Views`,
+and `System` and `Debug` for the app's own ways into macOS and development
+builds), and the tests use the same folders. To read it, start at `App/AppCoordinator.swift`,
 where everything is built and wired, then pick a screen's view model and
 its test, which builds it with fakes.
 

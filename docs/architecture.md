@@ -184,12 +184,15 @@ flowchart TB
   Values["Tally · StatusText · CleanPrompt<br/>numbers and words, as plain values"]
   Seams["App seams<br/>preferences · last scan · notifications<br/>quitting · opening links · updates<br/>the Dock icon · bringing forward, quitting<br/>opening at login · the app's own file"]
   CLI["pengki<br/>command line"]
+  Intents["App Intents<br/>Shortcuts · Spotlight · Siri"]
   Mac[("macOS<br/>files · Trash · simctl · brew · git")]
   GitHub[("GitHub<br/>the latest release's appcast")]
 
   Views -->|"read state, call methods"| ViewModels
   Views -->|"read state, call methods"| Models
   ViewModels -->|"through protocols"| Models
+  Intents -->|"through protocols"| ViewModels
+  Intents -->|"through protocols"| Models
   ViewModels -.-> Values
   Models -.-> Values
   Models -->|"async calls, scan events back"| Engine
@@ -209,11 +212,13 @@ Views call view models and shared models; view models call shared models;
 only shared models call the kit, and only the kit touches macOS. No view
 reads the coordinator: the scenes put its models in the environment with
 `environment(models:)`, and each view takes only those it reads. Rows,
-cells and ring segments take plain values.
+cells and ring segments take plain values. The App Intents, which
+Shortcuts, Spotlight and Siri run, are the other way in: they call the
+models and the window's view model through protocols, as view models do.
 
 | Type | What it owns | Who uses it |
 |---|---|---|
-| `WindowViewModel` | The screen on show, Ring or Blocks, whether the inspector shows and where: docked, or floating once the window is too narrow; and the sheet that lists a notice in full. | Sidebar, header, the View menu |
+| `WindowViewModel` | The screen on show, Ring or Blocks, whether the inspector shows and where: docked, or floating once the window is too narrow; the sheet that lists a notice in full; and the window asked to open from outside it, which the menu bar item opens, as the view that's there while it is closed. | Sidebar, header, the View menu, the menu bar item |
 | `OverviewViewModel` | The selected item, picking a family, the status line, the Clean buttons and Put Back. | Ring, Blocks, items list, inspector, Overview footer |
 | `KeptFoldersViewModel` | The build folders a scan kept for their git repositories: the warning under their row, the inspector's list of them, and ticking one to clean it. | Items list, the inspector's Kept list |
 | `XcodesViewModel` | The selected Xcode and the screen's subtitle. | Xcode versions |
@@ -244,13 +249,16 @@ method named for what it does: `select(_:)`, `askToRemove(_:)`,
 ### Protocols
 
 The models and view models take each other through protocols, each named
-for what its user reads and no more. `AppCoordinator` is the one place that
+for what its user reads and no more, and the App Intents take them the same
+way.
+`ScanResults`, `Navigation` and `Scanning` are `Sendable` for the intents,
+which aren't on the main actor. `AppCoordinator` is the one place that
 names the classes: it builds each model and hands it the real ones. A test
 hands it fakes instead, so a view model's test needs no scan.
 
 | Protocol | What it gives | Who conforms | Who takes it |
 |---|---|---|---|
-| `ScanResults` | The tally, the facts the status lines are written from, whether a clean holds the rows, and paths with a `~`. | `ScanModel` | `OverviewViewModel`, `MarksModel`, `KeptFoldersViewModel` |
+| `ScanResults` | The tally, the facts the status lines are written from, whether a clean holds the rows, and paths with a `~`. | `ScanModel` | `OverviewViewModel`, `MarksModel`, `KeptFoldersViewModel`, `ReclaimableSpaceIntent` |
 | `Listings` | The Xcodes, runtimes, simulators, worktrees and Android lists; removing one runtime, simulator or worktree, erasing a simulator, and deleting several. | `ScanModel` | The Xcodes, runtimes, simulators, worktrees and Android view models |
 | `ScanRows` | The rows as a clean changes them, and the lock that hands over the `Cleaner` when scanning, cleaning and listing removal are idle. | `ScanModel` | `CleaningModel` |
 | `Cleaner` | Cleaning an item or some of its parts, and Put Back. | The kit's `Engine` | `CleaningModel`, only from `ScanRows.beginCleaning()` |
@@ -258,8 +266,8 @@ hands it fakes instead, so a view model's test needs no scan.
 | `RunningApps` | Whether Xcode and Simulator are open, and quitting them. | `RunningAppsModel` | `CleaningModel`, `OverviewViewModel`, `SimulatorsViewModel` |
 | `Cleaning` | Asking to clean items or an item's ticked parts, and Put Back. | `CleaningModel` | `OverviewViewModel` |
 | `CleaningTotals` | What this session moved to the Trash and deleted. | `CleaningModel` | `OverviewViewModel` |
-| `Navigation` | The screen on show, and showing another. | `WindowViewModel` | `OverviewViewModel`, `AndroidViewModel` |
-| `Scanning` | Whether a scan runs, whether the window's scan control is available, and starting a scan. | `ScanModel` | `MenuBarViewModel` |
+| `Navigation` | The screen on show, showing another, and opening the window on one from outside it. | `WindowViewModel` | `OverviewViewModel`, `AndroidViewModel`, `ScanIntent` |
+| `Scanning` | Whether a scan runs, whether the window's scan control is available, and starting a scan. | `ScanModel` | `MenuBarViewModel`, `ScanIntent` |
 | `UpdateChecking` | Whether the build updates itself, whether a check can start, starting one, and the update that waits, with installing it once it is downloaded. | `UpdatesModel` | `MenuBarViewModel` |
 
 Three things have no protocol, on purpose:
@@ -285,11 +293,12 @@ The app's folders follow those kinds, and its tests use the same ones.
 
 | Folder | What's in it |
 |---|---|
-| `App` | `PengkiApp` (the scenes), `AppCommands` and `HelpCommands` (the menus), `AppCoordinator`, the daily scan and the growth check. |
+| `App` | `PengkiApp` (the scenes, and what the App Intents reach), `AppCommands` and `HelpCommands` (the menus), `AppCoordinator`, the daily scan and the growth check. |
 | `Protocols` | What the models and view models see of each other. |
+| `Intents` | The App Intents, Scan and Get Reclaimable Space, and `PengkiShortcuts`, their phrases. |
 | `Models` | The shared models and `Preferences`. |
 | `ViewModels` | A view model per screen, and `Removal`. |
-| `Values` | `Tally`, `StatusText`, `CleanPrompt`, `CleanNotice` (what the window says after a clean, a few lines however much was left alone), `LeftAlone` (what a clean left alone of one item), `AlertLines` (an alert's lines, the first few when there are many), `PendingClean` (the question a clean waits on), `PartsClean` (what a parts clean took, and putting it back), `FeedbackLink` (the issue forms, filled in), the items', a kept folder's and the simulators' words, what VoiceOver says for an Overview row and an inspector line (`SpokenRow`, `SpokenLine`), the Simulators screen's subtitle (`SimulatorsSubtitle`), `SimulatorRequest`, the delete or erase a simulator's sheet waits on, `SimulatorsDeletion`, what Delete All deletes and the booted ones it leaves, free space and a disk's capacity as Finder writes them (sizes are the kit's `SizeText`), the window's and Settings' sizes (`WindowLayout`, `SettingsLayout`), `ScanStopwatch`, which times a scan, `DockIcon`, when the app shows in the Dock, `WaitingUpdate`, an update found or downloaded, with its row's words, `LaunchEnvironment`, the `PATH` the tools run with, Homebrew's places added when Finder opens the app, and `LaunchEvent`, whether macOS opened the app at login. |
+| `Values` | `Tally`, `StatusText`, `CleanPrompt`, `ReclaimableSpace` (what Get Reclaimable Space answers), `CleanNotice` (what the window says after a clean, a few lines however much was left alone), `LeftAlone` (what a clean left alone of one item), `AlertLines` (an alert's lines, the first few when there are many), `PendingClean` (the question a clean waits on), `PartsClean` (what a parts clean took, and putting it back), `FeedbackLink` (the issue forms, filled in), the items', a kept folder's and the simulators' words, what VoiceOver says for an Overview row and an inspector line (`SpokenRow`, `SpokenLine`), the Simulators screen's subtitle (`SimulatorsSubtitle`), `SimulatorRequest`, the delete or erase a simulator's sheet waits on, `SimulatorsDeletion`, what Delete All deletes and the booted ones it leaves, free space and a disk's capacity as Finder writes them (sizes are the kit's `SizeText`), the window's and Settings' sizes (`WindowLayout`, `SettingsLayout`), `ScanStopwatch`, which times a scan, `DockIcon`, when the app shows in the Dock, `WaitingUpdate`, an update found or downloaded, with its row's words, `LaunchEnvironment`, the `PATH` the tools run with, Homebrew's places added when Finder opens the app, and `LaunchEvent`, whether macOS opened the app at login. |
 | `Views` | A folder per screen (`Overview`, `Xcodes`, `Runtimes`, `Simulators`, `Worktrees`, `Android`), the window's frame (`Window`), `MenuBar`, `Settings`, pieces the screens share (`Shared`), and `Style`: the palette, how the charts draw at each contrast (`ChartContrast`) and the icon. |
 | `System` | The app's own ways into macOS: its live dependencies, quitting Xcode, Reveal in Finder, opening a page in the browser, Sparkle, the Dock icon, bringing the app forward and quitting it, the login item, and when launching finishes. |
 | `Debug` | Development builds only: the debug launch and the screenshots. |
@@ -363,6 +372,20 @@ sequenceDiagram
     Cleaning-->>Window: cleanNotice, what was left alone, a line an item when it's a lot
   end
 ```
+
+### App Intents
+
+Scan and Get Reclaimable Space run from Shortcuts, Spotlight and Siri, and
+`PengkiShortcuts` gives them phrases that say the app's name, so Pengki Dev
+answers to its own. An intent takes the protocols as `@Dependency`
+properties, which `PengkiApp.init` registers with App Intents'
+`AppDependencyManager` before one can run, as the system may launch the app
+just to perform one. The coordinator doesn't, as tests build many of it at
+once. `perform()` only calls the protocols: what it decides is in
+`ReclaimableSpace` and `WindowViewModel.open(_:)`, which the tests build
+with fakes. Opening the window takes a view, and while it is closed the
+menu bar item's label is the one that's there: it opens the window each
+time `openRequests` grows. Nothing cleans from an intent yet.
 
 ### Layout
 
