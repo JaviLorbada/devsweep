@@ -129,6 +129,15 @@ struct AppCoordinatorTests {
     }
 
     @Test
+    func `switching Spaces closes the menu bar panel, through the Spaces it is handed`() {
+        let fake = FakeApp()
+        let app = fake.app()
+        #expect(app.menuBar.closeRequests == 0)
+        fake.spaces.change()
+        #expect(app.menuBar.closeRequests == 1)
+    }
+
+    @Test
     func `the daily scan waits while a clean's question is open`() async {
         let fake = FakeApp()
         fake.write(64, to: "Library/Developer/Xcode/DerivedData/Atlas-abc")

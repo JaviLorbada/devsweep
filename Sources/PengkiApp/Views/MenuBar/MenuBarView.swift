@@ -105,7 +105,9 @@ struct MenuBarGlyph {
 /// list, in a group of its own, after the item's orange dot: Update
 /// Available…, or Install Update and Relaunch once it is downloaded.
 /// Its buttons go through `MenuBarViewModel`, except for opening the
-/// window, Settings and About, which only a view can do.
+/// window, Settings and About, which only a view can do. It closes when the
+/// view model asks, as it does when the active Space changes, with
+/// SwiftUI's own action, which does nothing while it is closed.
 /// It sits on a material, where
 /// the hierarchical styles turn vibrant, and in the light appearance vibrancy
 /// drew `.secondary` darker than `.primary`: the volume name gray, its free
@@ -116,6 +118,7 @@ struct MenuBarPanelView: View {
     @Environment(MenuBarViewModel.self) private var menuBar
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openSettings) private var openSettings
+    @Environment(\.dismiss) private var dismiss
 
     /// The menu bar's text color, plain. The material makes
     /// `Color(nsColor: .labelColor)` vibrant, as it does `.primary`.
@@ -234,6 +237,9 @@ struct MenuBarPanelView: View {
         }
         .padding(16)
         .frame(width: 280)
+        .onChange(of: self.menuBar.closeRequests) {
+            self.dismiss()
+        }
     }
 
     /// A menu item's title, and its shortcut to the right, as a menu shows it.

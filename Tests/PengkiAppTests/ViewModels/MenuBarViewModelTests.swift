@@ -81,6 +81,16 @@ struct MenuBarViewModelTests {
     }
 
     @Test
+    func `a change of Space asks the panel to close, each time, as a menu would`() {
+        let menuBar = MenuBarViewModel(scan: FakeScanning(), updates: FakeUpdateChecking(), app: FakeActivator())
+        #expect(menuBar.closeRequests == 0)
+        menuBar.activeSpaceChanged()
+        #expect(menuBar.closeRequests == 1)
+        menuBar.activeSpaceChanged()
+        #expect(menuBar.closeRequests == 2, "a panel opened again closes on the next change too")
+    }
+
+    @Test
     func `opening the window or Settings brings the app to the front, and Quit quits it`() {
         let app = FakeActivator()
         let menuBar = MenuBarViewModel(scan: FakeScanning(), updates: FakeUpdateChecking(), app: app)

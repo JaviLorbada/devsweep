@@ -392,6 +392,17 @@ final class FakeActivator: AppActivating {
     func terminate() { self.terminated = true }
 }
 
+/// The active Space as a test changes it. The Mac's own never changes.
+@MainActor
+final class FakeActiveSpace: ActiveSpaceObserving {
+    var onChange: (@MainActor () -> Void)?
+
+    /// Switches to another Space, as Control-arrow would.
+    func change() {
+        self.onChange?()
+    }
+}
+
 /// Login Items as a test sets them: the status macOS reports, what
 /// registering leaves, and an error for macOS refusing. Registering and
 /// unregistering change the status as macOS would, and are kept: true for
