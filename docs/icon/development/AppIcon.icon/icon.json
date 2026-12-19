@@ -3,8 +3,8 @@
     {
       "value": {
         "linear-gradient": [
-          "srgb:0.12157,0.17647,0.23137,1.00000",
-          "srgb:0.04706,0.09020,0.13725,1.00000"
+          "srgb:0.12157,0.22353,0.34118,1.00000",
+          "srgb:0.03529,0.09804,0.15686,1.00000"
         ],
         "orientation": {
           "start": {
@@ -22,8 +22,8 @@
       "appearance": "dark",
       "value": {
         "linear-gradient": [
-          "srgb:0.12157,0.17647,0.23137,1.00000",
-          "srgb:0.04706,0.09020,0.13725,1.00000"
+          "srgb:0.12157,0.22353,0.34118,1.00000",
+          "srgb:0.03529,0.09804,0.15686,1.00000"
         ],
         "orientation": {
           "start": {
@@ -40,79 +40,52 @@
   ],
   "groups": [
     {
-      "name": "Ring",
+      "name": "Drawing",
       "layers": [
         {
-          "name": "ring",
-          "image-name": "ring.png",
+          "name": "dev",
           "glass": false,
-          "position": {
-            "scale": 1.24,
-            "translation-in-points": [
-              0,
-              0
-            ]
-          }
+          "image-name": "04-dev.svg"
+        },
+        {
+          "name": "cut",
+          "glass": false,
+          "image-name": "03-cut.svg"
+        },
+        {
+          "name": "chart",
+          "glass": false,
+          "image-name": "02-chart.svg"
         }
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.3
+        "opacity": 0
       },
       "translucency": {
         "enabled": false,
         "value": 0.0
-      }
+      },
+      "specular": false
     },
     {
-      "name": "Dish",
+      "name": "Grid",
       "layers": [
         {
-          "name": "dish",
-          "image-name": "dish.png",
+          "name": "guides",
           "glass": false,
-          "position": {
-            "scale": 1.24,
-            "translation-in-points": [
-              0,
-              0
-            ]
-          }
+          "image-name": "01-guides.svg"
         }
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.2
+        "opacity": 0
       },
       "translucency": {
         "enabled": false,
         "value": 0.0
-      }
-    },
-    {
-      "name": "Blueprint",
-      "layers": [
-        {
-          "name": "grid",
-          "image-name": "grid.png",
-          "glass": false,
-          "position": {
-            "scale": 1.24,
-            "translation-in-points": [
-              0,
-              0
-            ]
-          }
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.0
       },
-      "translucency": {
-        "enabled": false,
-        "value": 0.0
-      }
+      "specular": false
     }
   ],
   "supported-platforms": {

@@ -40,78 +40,165 @@
   ],
   "groups": [
     {
-      "name": "Ring",
+      "name": "Families",
       "layers": [
         {
-          "name": "ring",
+          "name": "pink",
+          "glass": true,
           "image-name-specializations": [
             {
-              "value": "ring-light.png"
+              "value": "07-pink.svg"
             },
             {
               "appearance": "dark",
-              "value": "ring-dark.png"
+              "value": "07-pink-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "07-pink-mono.svg"
             }
-          ],
-          "position": {
-            "scale": 1.24,
-            "translation-in-points": [
-              0,
-              0
-            ]
-          },
-          "glass": false
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.4
-      },
-      "translucency": {
-        "enabled": false,
-        "value": 0.0
-      }
-    },
-    {
-      "name": "Dish",
-      "layers": [
+          ]
+        },
         {
-          "name": "dish",
+          "name": "amber",
+          "glass": true,
           "image-name-specializations": [
             {
-              "value": "dish-light.png"
+              "value": "06-amber.svg"
             },
             {
               "appearance": "dark",
-              "value": "dish-dark.png"
+              "value": "06-amber-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "06-amber-mono.svg"
             }
-          ],
-          "position": {
-            "scale": 1.24,
-            "translation-in-points": [
-              0,
-              0
-            ]
-          },
-          "opacity-specializations": [
+          ]
+        },
+        {
+          "name": "green",
+          "glass": true,
+          "image-name-specializations": [
             {
-              "value": 1.0
+              "value": "05-green.svg"
             },
             {
               "appearance": "dark",
-              "value": 0.7
+              "value": "05-green-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "05-green-mono.svg"
+            }
+          ]
+        },
+        {
+          "name": "orange",
+          "glass": true,
+          "image-name-specializations": [
+            {
+              "value": "04-orange.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "04-orange-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "04-orange-mono.svg"
+            }
+          ]
+        },
+        {
+          "name": "blue",
+          "glass": true,
+          "image-name-specializations": [
+            {
+              "value": "03-blue.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "03-blue-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "03-blue-mono.svg"
             }
           ]
         }
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.3
+        "opacity": 0.25
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      },
+      "specular": true
+    },
+    {
+      "name": "Glass",
+      "layers": [
+        {
+          "name": "carrier",
+          "glass": true,
+          "image-name-specializations": [
+            {
+              "value": "02-carrier.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "02-carrier-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "02-carrier-mono.svg"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.48
       },
       "translucency": {
         "enabled": true,
-        "value": 0.3
-      }
+        "value": 0.35
+      },
+      "specular": true
+    },
+    {
+      "name": "Grid",
+      "layers": [
+        {
+          "name": "grid",
+          "glass": false,
+          "image-name-specializations": [
+            {
+              "value": "01-grid.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "01-grid-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "01-grid-mono.svg"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      },
+      "specular": false
     }
   ],
   "supported-platforms": {
