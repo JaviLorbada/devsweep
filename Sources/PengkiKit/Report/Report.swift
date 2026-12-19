@@ -39,9 +39,19 @@ public enum Report {
         return "Project folders: \(found)\(suffix)\n\n"
     }
 
-    /// An item's row, the dim line saying where it looks, and for DerivedData the breakdown.
-    public static func row(_ result: ItemResult, style: ReportStyle = .plain) -> String {
-        let size = result.isEmpty ? "none" : SizeText.of(kilobytes: result.kilobytes)
+    /// An item's row, the dim line saying where it looks, and for DerivedData
+    /// the breakdown. As `pengki`, an item that couldn't be measured says
+    /// unknown, where the script says none.
+    public static func row(
+        _ result: ItemResult,
+        style: ReportStyle = .plain,
+        command: CommandName = .product,
+    ) -> String {
+        let size = if result.isEmpty {
+            !result.sizeKnown && command == .product ? "unknown" : "none"
+        } else {
+            SizeText.of(kilobytes: result.kilobytes)
+        }
         var text = "  \(left(result.item.rawValue, 16)) \(self.left(result.label, 38)) \(self.right(size, 10))\n"
         text += "  \(self.left("", 16)) \(style.dim)\(result.location)\(style.reset)\n"
         if let breakdown = result.derivedData, !result.isEmpty {

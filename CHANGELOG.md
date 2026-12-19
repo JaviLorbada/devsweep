@@ -34,6 +34,10 @@ shows and the update window leaves out.
 - A scan searches your project folders once for node_modules, Pods,
   Cargo and build folders together, instead of once for each, so it
   finishes sooner.
+- A scan stops waiting for Homebrew after a minute, so a stuck `brew`
+  can no longer keep it from finishing. Homebrew's size then shows as
+  unknown, in the app and in `pengki`, whose report now says unknown for
+  anything it couldn't measure, where it said none.
 
 ## 0.10.0
 

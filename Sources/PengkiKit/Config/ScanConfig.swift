@@ -44,6 +44,10 @@ public struct ScanConfig: Sendable {
     /// when the system said. Run under the original script's name it
     /// doesn't, as the script's doesn't.
     public var explainsFailedRemovals: Bool
+    /// How long a scan waits for Homebrew's dry run before it stops brew and
+    /// leaves Homebrew unmeasured. Run under the original script's name it
+    /// waits as long as brew takes, as the script does.
+    public var homebrewTimeLimit: Duration?
     /// The environment the scan runs in. Git's `GIT_DIR` and `GIT_WORK_TREE`
     /// come from here.
     public var environment: [String: String]
@@ -62,6 +66,7 @@ public struct ScanConfig: Sendable {
         keepsFoldersWithRepositories: Bool = true,
         retriesFailedRemovals: Bool = true,
         explainsFailedRemovals: Bool = true,
+        homebrewTimeLimit: Duration? = ScanConfig.homebrewDryRunLimit,
         environment: [String: String] = [:],
     ) {
         self.home = home
@@ -77,8 +82,13 @@ public struct ScanConfig: Sendable {
         self.keepsFoldersWithRepositories = keepsFoldersWithRepositories
         self.retriesFailedRemovals = retriesFailedRemovals
         self.explainsFailedRemovals = explainsFailedRemovals
+        self.homebrewTimeLimit = homebrewTimeLimit
         self.environment = environment
     }
+
+    /// Homebrew's dry run takes 2 to 7 seconds; a minute leaves room for a
+    /// big Cellar on a slow disk.
+    public static let homebrewDryRunLimit = Duration.seconds(60)
 
     /// The configuration the bash script derives from its environment:
     /// `HOME`, `<PREFIX>_PROJECT_DIRS` and `<PREFIX>_APPLICATIONS_DIRS`, the prefix being the command name's, with
@@ -108,6 +118,7 @@ public struct ScanConfig: Sendable {
             keepsFoldersWithRepositories: command == .product,
             retriesFailedRemovals: command == .product,
             explainsFailedRemovals: command == .product,
+            homebrewTimeLimit: command == .product ? self.homebrewDryRunLimit : nil,
             environment: environment,
         )
     }

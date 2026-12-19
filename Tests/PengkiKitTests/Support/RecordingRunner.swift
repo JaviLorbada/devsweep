@@ -23,7 +23,13 @@ final class RecordingRunner: ProcessRunning {
         name
     }
 
-    func run(_ name: String, _ arguments: [String], input: Data?, passthrough: Bool) async -> ProcessOutput? {
+    func run(
+        _ name: String,
+        _ arguments: [String],
+        input: Data?,
+        passthrough: Bool,
+        stopsWhenCancelled: Bool,
+    ) async -> ProcessOutput? {
         self.recorded.withLock { recorded in
             recorded.calls.append([name] + arguments)
             if let input {

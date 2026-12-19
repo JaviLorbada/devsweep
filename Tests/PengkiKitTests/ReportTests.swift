@@ -30,6 +30,29 @@ struct ReportFormatTests {
     }
 
     @Test
+    func `an item that couldn't be measured shows unknown, where the script shows none`() {
+        let result = ItemResult(item: .homebrew, paths: [], kilobytes: 0, location: "where", sizeKnown: false)
+        #expect(Report.row(result) == """
+          homebrew         Homebrew old versions and downloads       unknown
+                           where
+
+        """)
+        #expect(Report.row(result, command: .original).hasSuffix(" none\n                   where\n"))
+    }
+
+    @Test
+    func `a folder that can't be read shows unknown too, and none as the script`() async throws {
+        let mac = FakeMac()
+        let home = mac.home
+        home.fill(home.path(FakeHome.deviceInstalls))
+        unsafe chmod(home.path(FakeHome.deviceInstalls), 0o100)
+        defer { unsafe chmod(home.path(FakeHome.deviceInstalls), 0o755) }
+        let result = try #require(await mac.engine().scan().collected().result(.deviceInstalls))
+        #expect(Report.row(result).split(separator: "\n").first?.hasSuffix(" unknown") == true)
+        #expect(Report.row(result, command: .original).split(separator: "\n").first?.hasSuffix(" none") == true)
+    }
+
+    @Test
     func `the DerivedData breakdown matches the script's columns`() {
         let projects = (1...7).map { n in
             DerivedDataProject(

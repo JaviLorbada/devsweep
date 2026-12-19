@@ -133,6 +133,9 @@ struct FakeBrew: BrewClient {
     let log: CallLog
     var installed = true
     var dryRun = ""
+    /// False makes the dry run wait until it is cancelled, as a brew stuck
+    /// on something would.
+    var answers = true
     var cleanupSucceeds = true
 
     var isAvailable: Bool {
@@ -141,6 +144,9 @@ struct FakeBrew: BrewClient {
 
     func cleanupDryRun() async -> String {
         self.log.record("brew cleanup --prune=all --dry-run")
+        if !self.answers {
+            try? await Task.sleep(for: .seconds(3600))
+        }
         return self.dryRun
     }
 
