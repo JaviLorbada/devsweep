@@ -14,7 +14,13 @@ final class RuntimeRemovalRunner: ProcessRunning {
         name
     }
 
-    func run(_ name: String, _ arguments: [String], input: Data?, passthrough: Bool) async -> ProcessOutput? {
+    func run(
+        _ name: String,
+        _ arguments: [String],
+        input: Data?,
+        passthrough: Bool,
+        stopsWhenCancelled: Bool,
+    ) async -> ProcessOutput? {
         switch Array(arguments.prefix(3)) {
         case ["simctl", "runtime", "delete"]:
             self.removalCount += 1

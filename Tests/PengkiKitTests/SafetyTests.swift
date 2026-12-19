@@ -177,6 +177,34 @@ struct ProcessRunnerTests {
         #expect(output.text.split(separator: "\n").contains("LC_ALL=C"))
     }
 
+    @Test(.timeLimit(.minutes(1)))
+    func `cancelling a run that stops when cancelled ends the tool and everything it started`() async throws {
+        let home = FakeHome()
+        let pids = home.path("pids")
+        // A child that ignores SIGTERM and holds the output open, as git can under brew.
+        let script = "(trap '' TERM; exec /bin/sleep 30) & echo $$ $! > '\(pids)'; wait"
+        let runner = LiveProcessRunner(environment: [:])
+        let run = Task {
+            await runner.run("/bin/sh", ["-c", script], stopsWhenCancelled: true)
+        }
+        let started = try await self.processes(listedIn: pids)
+        let cancelled = ContinuousClock.now
+        run.cancel()
+        #expect(await run.value == nil)
+        #expect(ContinuousClock.now - cancelled < .seconds(1), "it returns before the child holding the output ends")
+        #expect(await self.ended(started))
+    }
+
+    @Test
+    func `cancelling any other run lets it finish`() async {
+        let runner = LiveProcessRunner(environment: [:])
+        let run = Task {
+            await runner.run("/bin/sh", ["-c", "/bin/sleep 0.2; echo done"])
+        }
+        run.cancel()
+        #expect(await run.value?.text == "done")
+    }
+
     @Test
     func `A tool that isn't installed is reported, not run`() async {
         let runner = LiveProcessRunner(environment: ["PATH": "/nonexistent"])
@@ -184,6 +212,31 @@ struct ProcessRunnerTests {
         #expect(!LiveSimctlClient(runner: runner).isAvailable)
         #expect(!LiveBrewClient(runner: runner).isAvailable)
         #expect(await LiveSimctlClient(runner: runner).deleteUnavailable() == false)
+    }
+
+    /// The two process ids the script writes to `path`, once it has.
+    private func processes(listedIn path: String) async throws -> [pid_t] {
+        for _ in 0..<500 {
+            let text = (try? String(contentsOfFile: path, encoding: .utf8)) ?? ""
+            let ids = text.split(whereSeparator: \.isWhitespace).compactMap { pid_t($0) }
+            if ids.count == 2 {
+                return ids
+            }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        Issue.record("the script never wrote its process ids")
+        return []
+    }
+
+    /// Whether every one of `ids` is gone within a few seconds.
+    private func ended(_ ids: [pid_t]) async -> Bool {
+        for _ in 0..<500 {
+            if ids.allSatisfy({ kill($0, 0) != 0 }) {
+                return true
+            }
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        return false
     }
 }
 

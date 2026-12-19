@@ -31,22 +31,35 @@ public protocol ProcessRunning: Sendable {
     /// Runs `name` found through `PATH` with standard error closed, and
     /// standard input closed or reading `input`. With `passthrough`, its
     /// output goes to this process's standard output and error instead of
-    /// being captured. Nil when it can't be found or started.
-    func run(_ name: String, _ arguments: [String], input: Data?, passthrough: Bool) async -> ProcessOutput?
+    /// being captured. With `stopsWhenCancelled`, cancelling the task ends
+    /// it and every process it started, and returns at once. Nil when it
+    /// can't be found or started, or was stopped.
+    func run(
+        _ name: String,
+        _ arguments: [String],
+        input: Data?,
+        passthrough: Bool,
+        stopsWhenCancelled: Bool,
+    ) async -> ProcessOutput?
 }
 
 extension ProcessRunning {
     public func run(_ name: String, _ arguments: [String]) async -> ProcessOutput? {
-        await self.run(name, arguments, input: nil, passthrough: false)
+        await self.run(name, arguments, input: nil, passthrough: false, stopsWhenCancelled: false)
     }
 
     public func run(_ name: String, _ arguments: [String], passthrough: Bool) async -> ProcessOutput? {
-        await self.run(name, arguments, input: nil, passthrough: passthrough)
+        await self.run(name, arguments, input: nil, passthrough: passthrough, stopsWhenCancelled: false)
     }
 
     /// Runs `name` with `input` on its standard input, as a here-document gives it.
     public func run(_ name: String, _ arguments: [String], input: Data) async -> ProcessOutput? {
-        await self.run(name, arguments, input: input, passthrough: false)
+        await self.run(name, arguments, input: input, passthrough: false, stopsWhenCancelled: false)
+    }
+
+    /// Runs `name`, ending it and everything it started when the task is cancelled.
+    public func run(_ name: String, _ arguments: [String], stopsWhenCancelled: Bool) async -> ProcessOutput? {
+        await self.run(name, arguments, input: nil, passthrough: false, stopsWhenCancelled: stopsWhenCancelled)
     }
 }
 
@@ -76,46 +89,32 @@ public struct LiveProcessRunner: ProcessRunning {
         return nil
     }
 
-    public func run(_ name: String, _ arguments: [String], input: Data?, passthrough: Bool) async -> ProcessOutput? {
+    public func run(
+        _ name: String,
+        _ arguments: [String],
+        input: Data?,
+        passthrough: Bool,
+        stopsWhenCancelled: Bool,
+    ) async -> ProcessOutput? {
         guard let executable = locate(name) else {
             return nil
         }
 
-        let environment = environment
-        return await withCheckedContinuation { continuation in
-            DispatchQueue.global(qos: .userInitiated).async {
-                let process = Process()
-                process.executableURL = URL(fileURLWithPath: executable)
-                process.arguments = arguments
-                process.environment = environment
-                let inputPipe = input.map { _ in Pipe() }
-                process.standardInput = inputPipe ?? FileHandle.nullDevice
-                let pipe = Pipe()
-                if !passthrough {
-                    process.standardOutput = pipe
-                    process.standardError = FileHandle.nullDevice
-                }
-                do {
-                    try process.run()
-                } catch {
-                    continuation.resume(returning: nil)
-                    return
-                }
-                if let inputPipe, let input {
-                    // Written from another thread, so a large input can't
-                    // block on a full pipe while its output goes unread. A
-                    // tool that exits without reading it, as a test's stub
-                    // may, makes the write fail rather than raise SIGPIPE.
-                    _ = fcntl(inputPipe.fileHandleForWriting.fileDescriptor, F_SETNOSIGPIPE, 1)
-                    DispatchQueue.global(qos: .userInitiated).async {
-                        try? inputPipe.fileHandleForWriting.write(contentsOf: input)
-                        try? inputPipe.fileHandleForWriting.close()
-                    }
-                }
-                let data = passthrough ? Data() : pipe.fileHandleForReading.readDataToEndOfFile()
-                process.waitUntilExit()
-                continuation.resume(returning: ProcessOutput(status: process.terminationStatus, standardOutput: data))
-            }
+        let child = ChildProcess(
+            executable: executable,
+            arguments: arguments,
+            environment: self.environment,
+            input: input,
+            passthrough: passthrough,
+        )
+        guard stopsWhenCancelled else {
+            return await child.run()
+        }
+
+        return await withTaskCancellationHandler {
+            await child.run()
+        } onCancel: {
+            child.stop()
         }
     }
 
