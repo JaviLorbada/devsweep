@@ -37,7 +37,7 @@ struct CleanRetryTests {
     }
 
     @Test
-    func `folders that fail twice are left alone with their errno, warned about in the paths' order`() async throws {
+    func `folders that fail twice are left alone with their errno, and why, in the paths' order`() async throws {
         let mac = FakeMac()
         let paths = try ["CocoaPods", "Sourcery"].map { try self.cache($0, in: mac.home) }
         let files = FlakyFileSystem(failing: [paths[0]: .permissionDenied, paths[1]: .notPermitted], times: 2)
@@ -47,7 +47,11 @@ struct CleanRetryTests {
         #expect(files.tries.withLock { $0 } == result.paths + result.paths)
         #expect(outcome.failed == result.paths)
         #expect(outcome.reasons == [paths[0]: .permissionDenied, paths[1]: .notPermitted])
-        #expect(outcome.warnings == paths.map { "Couldn't fully delete \(engine.policy.tilde($0))" })
+        let tilde = engine.policy.tilde
+        #expect(outcome.warnings == [
+            "Couldn't fully delete \(tilde(paths[0])): some of it is read-only or belongs to another user",
+            "Couldn't fully delete \(tilde(paths[1])): some of it is locked or protected by macOS",
+        ])
     }
 
     @Test
@@ -66,9 +70,11 @@ struct CleanRetryTests {
     }
 
     @Test
-    func `only the original script's name turns the second try off`() {
+    func `only the original script's name turns the second try and the reasons off`() {
         let environment = FakeHome().environment
-        #expect(ScanConfig.fromEnvironment(environment, command: .product).retriesFailedRemovals)
-        #expect(!ScanConfig.fromEnvironment(environment, command: .original).retriesFailedRemovals)
+        let product = ScanConfig.fromEnvironment(environment, command: .product)
+        let original = ScanConfig.fromEnvironment(environment, command: .original)
+        #expect(product.retriesFailedRemovals && product.explainsFailedRemovals)
+        #expect(!original.retriesFailedRemovals && !original.explainsFailedRemovals)
     }
 }

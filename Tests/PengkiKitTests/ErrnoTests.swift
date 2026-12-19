@@ -23,4 +23,15 @@ struct ErrnoTests {
         #expect(Errno(Errno.tooManyOpenFiles) == .tooManyOpenFiles)
         #expect(Errno(CocoaError(.fileReadUnknown)) == nil)
     }
+
+    @Test
+    func `says in plain words why a folder couldn't go`() {
+        #expect(Errno.directoryNotEmpty.explanation == "something was still writing to it")
+        #expect(Errno.tooManyOpenFilesInSystem.explanation == "too many files were open at once")
+    }
+
+    @Test
+    func `with no words of its own, gives the system's, mid-sentence`() {
+        #expect(Errno.timedOut.explanation == "operation timed out")
+    }
 }

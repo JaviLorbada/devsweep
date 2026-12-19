@@ -8,6 +8,9 @@ shows and the update window leaves out.
 
 ## Unreleased
 
+- When a clean can't delete a folder, the app and `pengki` say why, such
+  as "something was still writing to it" or "some of it is locked or
+  protected by macOS".
 - A clean tries a folder it couldn't delete once more, after the rest of
   its item, so one that something held up for a moment still goes.
 - Pengki's new icon is a glass ring in the chart's five colours, with a

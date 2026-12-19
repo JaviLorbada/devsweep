@@ -54,7 +54,9 @@ folders are the script's, which lists them
 As `pengki`, a clean tries each folder it couldn't remove once more, after
 the item's others, and warns only about those that failed twice. Under the
 script's name each folder gets the script's one `rm -rf`
-(`ScanConfig.retriesFailedRemovals`).
+(`ScanConfig.retriesFailedRemovals`). Its warning about one that couldn't
+go says why, such as "something was still writing to it", where the
+script's names only the folder (`ScanConfig.explainsFailedRemovals`).
 
 The whole run, from preflight to "Done.", is `CommandLineSession` in the
 kit, writing to a `Terminal`; the binary gives it standard input and output
