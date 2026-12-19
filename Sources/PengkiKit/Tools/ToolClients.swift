@@ -22,9 +22,10 @@ public protocol SimctlClient: Sendable {
 /// `brew`, which measures and deletes its own leftovers.
 public protocol BrewClient: Sendable {
     var isAvailable: Bool { get }
-    /// What `brew cleanup --prune=all --dry-run` prints.
+    /// What `brew cleanup --prune=all --dry-run` prints. Cancelling the task
+    /// ends brew and everything it started.
     func cleanupDryRun() async -> String
-    /// `brew cleanup --prune=all`, output discarded.
+    /// `brew cleanup --prune=all`, output discarded. Never stopped halfway.
     func cleanup() async -> Bool
 }
 
@@ -160,7 +161,8 @@ public struct LiveBrewClient: BrewClient {
     }
 
     public func cleanupDryRun() async -> String {
-        guard let output = await runner.run("brew", ["cleanup", "--prune=all", "--dry-run"]) else {
+        guard let output = await runner.run("brew", ["cleanup", "--prune=all", "--dry-run"], stopsWhenCancelled: true)
+        else {
             return ""
         }
 

@@ -59,7 +59,9 @@ go says why, such as "something was still writing to it", where the
 script's names only the folder (`ScanConfig.explainsFailedRemovals`).
 
 As `pengki`, a row it couldn't measure says unknown, where the script's
-says none.
+says none. A scan stops waiting for Homebrew's dry run after a minute, and
+its row says unknown; under the script's name it waits as long as brew
+takes, as the script does (`ScanConfig.homebrewTimeLimit`).
 
 The whole run, from preflight to "Done.", is `CommandLineSession` in the
 kit, writing to a `Terminal`; the binary gives it standard input and output

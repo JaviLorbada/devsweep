@@ -11,12 +11,45 @@ public struct HomebrewScanner: Scanner {
     }
 
     public func scan(in context: ScanContext, progress: @escaping @Sendable (Int64) -> Void) async -> ItemResult {
-        var kilobytes: Int64 = 0
-        if context.tools.brew.isAvailable {
-            kilobytes = await Self.kilobytes(fromDryRun: context.tools.brew.cleanupDryRun())
+        guard context.tools.brew.isAvailable else {
+            progress(0)
+            return await ItemResult(item: self.item, paths: [], kilobytes: 0, location: self.location(in: context))
         }
+        guard let output = await dryRun(context.tools.brew, within: context.config.homebrewTimeLimit) else {
+            progress(0)
+            return ItemResult(
+                item: self.item,
+                paths: [],
+                kilobytes: 0,
+                location: "brew cleanup --prune=all took too long to answer",
+                sizeKnown: false,
+            )
+        }
+
+        let kilobytes = Self.kilobytes(fromDryRun: output)
         progress(kilobytes * 1024)
         return await ItemResult(item: self.item, paths: [], kilobytes: kilobytes, location: self.location(in: context))
+    }
+
+    /// What the dry run prints, or nil when `limit` passes first: then brew
+    /// is stopped, with everything it started.
+    private func dryRun(_ brew: any BrewClient, within limit: Duration?) async -> String? {
+        guard let limit else {
+            return await brew.cleanupDryRun()
+        }
+
+        return await withTaskGroup(of: String?.self) { group in
+            group.addTask {
+                await brew.cleanupDryRun()
+            }
+            group.addTask {
+                try? await Task.sleep(for: limit)
+                return nil
+            }
+            let first = await group.next()
+            group.cancelAll()
+            return first.flatMap(\.self)
+        }
     }
 
     /// Size in KB from the dry run's "would free approximately 1.5GB" line.

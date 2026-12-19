@@ -115,6 +115,28 @@ struct ScanTests {
         #expect(events.result(.homebrew)?.location == "brew cleanup --prune=all")
     }
 
+    @Test(.timeLimit(.minutes(1)))
+    func `a dry run that never answers leaves Homebrew unknown once its time limit passes`() async throws {
+        let mac = FakeMac()
+        mac.tools.brew.answers = false
+        var config = ScanConfig.fromEnvironment(mac.home.environment)
+        config.environment = mac.home.environment
+        config.homebrewTimeLimit = .milliseconds(50)
+        let events = try await Engine(config: config, tools: mac.tools.tools).scan().collected()
+        let homebrew = try #require(events.result(.homebrew))
+        #expect(!homebrew.sizeKnown)
+        #expect(homebrew.isEmpty)
+        #expect(homebrew.location == "brew cleanup --prune=all took too long to answer")
+        #expect(events.result(.toolCaches) != nil, "the scan goes on")
+    }
+
+    @Test
+    func `only pengki gives Homebrew's dry run a time limit`() {
+        let environment = FakeHome().environment
+        #expect(ScanConfig.fromEnvironment(environment, command: .product).homebrewTimeLimit == .seconds(60))
+        #expect(ScanConfig.fromEnvironment(environment, command: .original).homebrewTimeLimit == nil)
+    }
+
     @Test
     func `homebrew that isn't installed says so and costs nothing`() async throws {
         let mac = FakeMac()

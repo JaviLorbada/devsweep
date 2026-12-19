@@ -59,6 +59,18 @@ walk goes on, and the item's count climbs from its first folder. The walk
 stops only once every item waiting on it has stopped. The result is sorted
 once all are in, so the report reads the same.
 
+Homebrew measures its own leftovers: `HomebrewScanner` reads what
+`brew cleanup --prune=all --dry-run` says it would free. brew can wait
+forever, as git under it does when its config links to a folder macOS asks
+permission for, so a scan gives the dry run a minute
+(`ScanConfig.homebrewTimeLimit`). Then, or when the scan is cancelled, the
+runner ends brew's process group, Foundation starting every tool in one of
+its own, so the ruby and git it started end too: SIGTERM, so git can remove
+its lock files, then SIGKILL a second later. It returns at once, without
+waiting for the output those processes hold open, and the row's size is
+unknown. The clean's `brew cleanup` has no limit: stopped halfway, it would
+leave Homebrew half cleaned.
+
 Deleting for good goes through `TreeRemover`, about twice as fast as
 `FileManager` on a DerivedData folder: four threads share the walk, and each
 directory's files go in the order of their inode numbers, which APFS
