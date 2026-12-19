@@ -58,6 +58,9 @@ script's name each folder gets the script's one `rm -rf`
 go says why, such as "something was still writing to it", where the
 script's names only the folder (`ScanConfig.explainsFailedRemovals`).
 
+As `pengki`, a row it couldn't measure says unknown, where the script's
+says none.
+
 The whole run, from preflight to "Done.", is `CommandLineSession` in the
 kit, writing to a `Terminal`; the binary gives it standard input and output
 and the tests a buffer, so the tests exercise the code the binary runs.

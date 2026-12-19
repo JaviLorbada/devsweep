@@ -22,7 +22,7 @@ struct TerminalSweep {
                 if !result.isEmpty {
                     found.append(result)
                 }
-                self.terminal.write(Report.row(result, style: self.style))
+                self.terminal.write(Report.row(result, style: self.style, command: self.command))
             case let .done(totalBytes, _):
                 // Finder's figure, asked for here rather than by the scan,
                 // which the app runs and has no use for it.

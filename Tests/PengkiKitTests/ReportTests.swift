@@ -30,6 +30,17 @@ struct ReportFormatTests {
     }
 
     @Test
+    func `an item that couldn't be measured shows unknown, where the script shows none`() {
+        let result = ItemResult(item: .homebrew, paths: [], kilobytes: 0, location: "where", sizeKnown: false)
+        #expect(Report.row(result) == """
+          homebrew         Homebrew old versions and downloads       unknown
+                           where
+
+        """)
+        #expect(Report.row(result, command: .original).hasSuffix(" none\n                   where\n"))
+    }
+
+    @Test
     func `the DerivedData breakdown matches the script's columns`() {
         let projects = (1...7).map { n in
             DerivedDataProject(
