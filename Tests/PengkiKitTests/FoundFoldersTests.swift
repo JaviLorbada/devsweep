@@ -8,15 +8,16 @@ struct FoundFoldersTests {
         let found = FoundFolders()
         let walk = self.walkUntilCancelled()
         defer { walk.cancel() }
-        let first = try #require(found.folders(cancelling: walk))
-        let second = try #require(found.folders(cancelling: walk))
+        let builds = try #require(found.folders(named: "build", cancelling: walk))
+        let pods = try #require(found.folders(named: "Pods", cancelling: walk))
 
-        await first.stopListening()
-        found.append("/p/build")
+        await builds.stopListening()
+        found.append("/p/Pods", named: "Pods")
+        found.append("/p/build", named: "build")
         found.finish()
 
         #expect(!walk.isCancelled)
-        #expect(await second.collected() == ["/p/build"])
+        #expect(await pods.collected() == ["/p/Pods"])
     }
 
     @Test
@@ -24,14 +25,14 @@ struct FoundFoldersTests {
         let found = FoundFolders()
         let walk = self.walkUntilCancelled()
         defer { walk.cancel() }
-        let first = try #require(found.folders(cancelling: walk))
-        let second = try #require(found.folders(cancelling: walk))
+        let builds = try #require(found.folders(named: "build", cancelling: walk))
+        let pods = try #require(found.folders(named: "Pods", cancelling: walk))
 
-        await first.stopListening()
-        await second.stopListening()
+        await builds.stopListening()
+        await pods.stopListening()
 
         #expect(walk.isCancelled)
-        #expect(found.folders(cancelling: walk) == nil)
+        #expect(found.folders(named: "target", cancelling: walk) == nil)
     }
 
     @Test
@@ -39,14 +40,14 @@ struct FoundFoldersTests {
         let found = FoundFolders()
         let walk = self.walkUntilCancelled()
         defer { walk.cancel() }
-        found.append("/p/build")
+        found.append("/p/build", named: "build")
         found.finish()
-        let caller = try #require(found.folders(cancelling: walk))
+        let builds = try #require(found.folders(named: "build", cancelling: walk))
 
-        await caller.stopListening()
+        await builds.stopListening()
 
         #expect(!walk.isCancelled)
-        #expect(await found.folders(cancelling: walk)?.collected() == ["/p/build"])
+        #expect(await found.folders(named: "build", cancelling: walk)?.collected() == ["/p/build"])
     }
 
     /// Stands in for a walk that goes on until it's cancelled.
